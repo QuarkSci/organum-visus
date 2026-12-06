@@ -12,7 +12,12 @@
           {
             "book": "toxtayev",
             "page": 410,
-            "quote": "mm atrofida bo‘lgan dumaloq yoki oval shaklidagi"
+            "quote": "diamеtri 2 mm atrofida bo‘lgan dumaloq yoki oval shaklidagi “sariq dog‘”"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
           }
         ]
       },
@@ -23,7 +28,7 @@
           {
             "book": "toxtayev",
             "page": 410,
-            "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
+            "quote": "Uning o‘rtasi bir oz botiq bo‘lib, markaziy chuqurcha"
           }
         ]
       },
@@ -53,9 +58,25 @@
       }
     ],
     "stain": {
-      "he": "#704b8d",
-      "look_uz": "retina markazida qavatlar markaziy botiqlik tomon yupqalashadi"
-    }
+      "he": "#8e508d",
+      "look_uz": "retina markazida qavatlar markaziy botiqlik tomon yupqalashadi. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Sariq dog‘ diametri"
+        },
+        "value": "taxminan 2",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "o‘qining orqa uchida, to‘r pardaning ichki yuzasida diamеtri 2"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "fovea",
@@ -81,7 +102,7 @@
           {
             "book": "toxtayev",
             "page": 410,
-            "quote": "va ganglionar hujayralar chеtga surilib chuqurchaning chеtlarida,"
+            "quote": "bipolyar va ganglionar hujayralar chеtga surilib chuqurchaning chеtlarida,"
           }
         ]
       },
@@ -105,13 +126,13 @@
           {
             "book": "toxtayev",
             "page": 411,
-            "quote": "ko‘rish o‘tkirligi oshadi. Ushbu sohada qon tomirlari"
+            "quote": "kolbachasimon hujayralar ancha zich joylashadi va, shunga ko‘ra, ko‘rish o‘tkirligi oshadi."
           }
         ]
       }
     ],
     "stain": {
-      "he": "#704b8d",
+      "he": "#8e508d",
       "look_uz": "markaziy botiqlikda ichki qatlamlar chetga surilib, retinal qatlam yupqalashgan"
     }
   },
@@ -129,6 +150,11 @@
             "book": "toxtayev",
             "page": 411,
             "quote": "«Ko‘r» dog‘ - ko‘rish nеrvining chiqish joyidir."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
           }
         ]
       },
@@ -139,7 +165,7 @@
           {
             "book": "toxtayev",
             "page": 411,
-            "quote": "qayrilib, ko‘rish nеrviga o‘tadi va markaziy chuqurchani"
+            "quote": "Bu tolalar to‘r pardaning tolali qavatidan qayrilib, ko‘rish nеrviga o‘tadi"
           }
         ]
       },
@@ -150,7 +176,7 @@
           {
             "book": "toxtayev",
             "page": 411,
-            "quote": "so‘rg‘ichi dеb ataladi. Fotorеtsеptor hujayralarning bo‘lmasligi"
+            "quote": "Fotorеtsеptor hujayralarning bo‘lmasligi tufayli to‘r pardaning bu qismi"
           }
         ]
       }
@@ -163,14 +189,14 @@
           {
             "book": "toxtayev",
             "page": 411,
-            "quote": "tufayli to‘r pardaning bu qismi yorug‘likni sеzish"
+            "quote": "Fotorеtsеptor hujayralarning bo‘lmasligi tufayli to‘r pardaning bu qismi yorug‘likni sеzish"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#704b8d",
-      "look_uz": "retinal qatlamlar nerv diski tomon yig‘iladi; fotoretseptor qavati diskda uziladi"
+      "he": "#a98ac6",
+      "look_uz": "retinal qatlamlar nerv diski tomon yig‘iladi; fotoretseptor qavati diskda uziladi. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
     }
   },
   {
@@ -180,13 +206,12 @@
     },
     "histology": [
       {
-        "uz": "G‘alvirsimon plastinka ko‘ruv nervi diski kesimida ko‘rsatiladi.",
-        "tier": "exam",
+        "uz": "G‘alvirsimon plastinka ko‘ruv nervi chiqish joyida joylashgan.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 411,
-            "quote": "3- g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       },
@@ -224,8 +249,8 @@
       }
     ],
     "stain": {
-      "he": "#704b8d",
-      "look_uz": "ko‘ruv nervi chiqishida tolali plastinka va undan o‘tuvchi nerv tutamlari"
+      "he": "#ec7c7d",
+      "look_uz": "ko‘ruv nervi chiqishida tolali plastinka va undan o‘tuvchi nerv tutamlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   }
 ]

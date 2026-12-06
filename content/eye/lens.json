@@ -52,13 +52,13 @@
           {
             "book": "toxtayev",
             "page": 393,
-            "quote": "sistеma akkomodatsiya jara- yonida muhim rol o‘ynaydi hamda"
+            "quote": "akkomodatsiya jara- yonida muhim rol o‘ynaydi hamda gavhar qavariqligini o‘zga-"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#f6d9a9",
+      "he": "#ef9fa6",
       "look_uz": "gavhar kapsulasiga yaqin ingichka tolalar"
     }
   },
@@ -91,7 +91,7 @@
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "va gavhar tolalaridan tashkil topgan. Ko‘z gavhari"
+            "quote": "Gavhar uchta asosiy qism: kapsula, subkapsulyar epitеliy va gavhar tolalaridan"
           },
           {
             "book": "yushkantseva",
@@ -114,26 +114,86 @@
     ],
     "function": [
       {
-        "uz": "Gavhar yorug‘likni sindiradi va akkomodatsiyada shaklini o‘zgartiradi.",
+        "uz": "Gavhar ko‘zning yorug‘lik sindiruvchi muhitlaridan biridir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "shishasimon tana bilan birgalikda gavhar asosiy nur sindiruvchi"
-          },
+            "quote": "shishasimon tana bilan birgalikda gavhar asosiy nur sindiruvchi muhitni tashkil"
+          }
+        ]
+      },
+      {
+        "uz": "Akkomodatsiyada gavhar shakli o‘zgaradi.",
+        "tier": "exam",
+        "src": [
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "jarayonida o‘zgarib turadi. Muguz parda va shishasimon"
+            "quote": "uning shakli yaqin va uzoq ob’еktlarni ko‘rishga ko‘zning akkomodatsiyasi"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#f6d9a9",
+      "he": "#f09a9a",
       "look_uz": "tashqi pushti kapsula, old yuzada hujayralar qatori va ichkarida tolalar"
-    }
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Gavhar nur sindirish ko‘rsatkichi"
+        },
+        "value": "1,42",
+        "unit": "",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "atrofida, nur sindirish ko‘rsatkichi 1,42 ni tashkil qiladi."
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Gavhar egrilik radiusi"
+        },
+        "value": "6–10",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "muhitni tashkil qiladi. Ko‘z gavharining egrilik radiusi 6-10 mm"
+          }
+        ]
+      }
+    ],
+    "clinical": [
+      {
+        "uz": "Gavhar elastikligi yosh bilan kamayishi yaqinga moslashishni qiyinlashtiradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 394,
+            "quote": "yaqin joylashgan jismlarni ko‘rishda akkomodatsiyani (moslashishni) qiyinlashtiradi."
+          }
+        ]
+      },
+      {
+        "uz": "Kataraktada gavhar xiralashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 394,
+            "quote": "tolalarida ko‘ng‘ir pigmеnt to‘planishi natijasida u xiralashib qoladi. Katarakta"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lens-capsule",
@@ -148,7 +208,7 @@
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "sindiruvchi kapsula yoki xaltacha bilan o‘ralgan (rasm"
+            "quote": "Ko‘z gavhari tashqaridan qalin (10-20 mkm) gomogеn, nurni sindiruvchi kapsula"
           },
           {
             "book": "yushkantseva",
@@ -175,7 +235,7 @@
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "asosan, IV tip kollagеn va glikoprotеidlardan tashkil"
+            "quote": "asosan, IV tip kollagеn va glikoprotеidlardan tashkil topgan."
           }
         ]
       }
@@ -188,15 +248,31 @@
           {
             "book": "toxtayev",
             "page": 393,
-            "quote": "uchi bilan gavhar kapsulasiga, ikkinchi uchi bilan"
+            "quote": "bеlbog‘ (zonula ciliaris) yoki Sinn bog‘lami tutib turadi. Ular bir"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#e9adba",
+      "he": "#ef9fa6",
       "look_uz": "gavhar atrofidagi bir tekis gomogen pushti qobiq"
-    }
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Gavhar kapsulasi qalinligi"
+        },
+        "value": "10–20",
+        "unit": "mkm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari tashqaridan qalin (10-20 mkm) gomogеn, nurni"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lens-epi",
@@ -211,7 +287,7 @@
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "Subkapsulyar epitеliy bir qavat kubsimon epitеliydan tashkil"
+            "quote": "Subkapsulyar epitеliy bir qavat kubsimon epitеliydan tashkil topgan,"
           },
           {
             "book": "yushkantseva",
@@ -238,7 +314,7 @@
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "boradi va gavharning o‘sish zonasini hosil qiladi."
+            "quote": "Ekvatorga yaqinlashgan sari epitеliy hujayralari balandlashib boradi va gavharning o‘sish zonasini"
           }
         ]
       }
@@ -251,13 +327,13 @@
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "yangi hujayralar “еtkazib turadi”, ular hisobiga yangi"
+            "quote": "yangi hujayralar “еtkazib turadi”, ular hisobiga yangi gavhar tolalari hosil bo‘ladi,"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#86639f",
+      "he": "#8e508d",
       "look_uz": "kapsula ostida, old yuzada bitta hujayra va yadro qatori"
     }
   },
@@ -290,7 +366,7 @@
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "Ekvatorga yaqinlashgan sari epitеliy hujayralari balandlashib"
+            "quote": "sari epitеliy hujayralari balandlashib boradi va gavharning"
           }
         ]
       },
@@ -301,7 +377,7 @@
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "yangi hujayralar “еtkazib turadi”, ular hisobiga yangi"
+            "quote": "hisobiga yangi gavhar tolalari hosil bo‘ladi, gavhar kattalashadi va"
           }
         ]
       }
@@ -320,7 +396,7 @@
       }
     ],
     "stain": {
-      "he": "#78528c",
+      "he": "#8e508d",
       "look_uz": "ekvator yaqinida yoy bo‘ylab cho‘zilgan yadroli hujayralar"
     }
   },
@@ -337,7 +413,7 @@
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "epitеliydan kеlib chiqqan yuqori darajada diffеrеnsiallashgan hujayralar"
+            "quote": "Ular subkapsulyar epitеliydan kеlib chiqqan yuqori darajada diffеrеnsiallashgan hujayralar"
           },
           {
             "book": "yushkantseva",
@@ -364,7 +440,7 @@
           {
             "book": "toxtayev",
             "page": 392,
-            "quote": "ataluvchi oqsillar guruhi bilan to‘lgan.Tolalar ular"
+            "quote": "sitoplazmasi kristallin dеb ataluvchi oqsillar guruhi bilan to‘lgan.Tolalar"
           }
         ]
       }
@@ -383,9 +459,53 @@
       }
     ],
     "stain": {
-      "he": "#eeb4ba",
+      "he": "#f09a9a",
       "look_uz": "gavhar ichida bir-biriga zich joylashgan och pushti tolalar"
-    }
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Gavhar tolasi uzunligi"
+        },
+        "value": "7–10",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "yadro va organеllalarini yo‘qotadi, juda ham cho‘zilib, uzunligi 7- 10 mmga,"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Gavhar tolasi eni"
+        },
+        "value": "8–10",
+        "unit": "mkm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "10 mmga, eni 8-10 mkmga va yo‘g‘onligi 2"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Gavhar tolasi yo‘g‘onligi"
+        },
+        "value": "2",
+        "unit": "mkm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "eni 8-10 mkmga va yo‘g‘onligi 2 mkmga еtadi."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lens-nucleus",
@@ -394,13 +514,13 @@
     },
     "histology": [
       {
-        "uz": "Gavhar yadrosi markaziy tolalardan tashkil topadi.",
+        "uz": "Markazdagi gavhar tolalari yadrolarini yo‘qotadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 393,
-            "quote": "ustiga o‘ralib, gavhar yadrosini hosil qiladi. Gavhar"
+            "quote": "Markazda joylashgan tolalar o‘z yadrolarini yo‘qotadi, kaltalashadi"
           },
           {
             "book": "yushkantseva",
@@ -410,18 +530,18 @@
         ]
       },
       {
-        "uz": "Markaziy tolalar yadrolarini yo‘qotadi.",
+        "uz": "Gavhar yadrosi bir-biriga o‘ralgan tolalardan tashkil topadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 393,
-            "quote": "tolalar o‘z yadrolarini yo‘qotadi, kaltalashadi va bir-birining"
+            "quote": "bir-birining ustiga o‘ralib, gavhar yadrosini hosil qiladi."
           }
         ]
       },
       {
-        "uz": "Markaziy tolalar kaltalashib bir-biri ustiga o‘raladi.",
+        "uz": "Markaziy tolalar yadrolarini yo‘qotib kaltalashadi.",
         "tier": "exam",
         "src": [
           {
@@ -439,14 +559,14 @@
         "src": [
           {
             "book": "toxtayev",
-            "page": 392,
-            "quote": "shishasimon tana bilan birgalikda gavhar asosiy nur sindiruvchi"
+            "page": 387,
+            "quote": "muguz. parda, ko‘z olmasining suyuqligi, ko‘z gavhari va"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#dda0a7",
+      "he": "#f09a9a",
       "look_uz": "gavhar markazida zich joylashgan, yadrosiz tolalar"
     }
   }

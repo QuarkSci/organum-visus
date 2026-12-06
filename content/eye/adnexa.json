@@ -6,24 +6,24 @@
     },
     "histology": [
       {
-        "uz": "Yordamchi apparatga qovoqlar kiradi.",
+        "uz": "Yordamchi apparatga ko‘z olmasini harakatlantiruvchi mushaklar kiradi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 412,
-            "quote": "lantiruvchi mushaklar, qovoqlar va ko‘z yoshi apparati"
+            "quote": "Ko‘zning yordamchi apparatiga ko‘z olmasini harakat- lantiruvchi mushaklar,"
           }
         ]
       },
       {
-        "uz": "Ko‘z yoshi apparati ham yordamchi tuzilmalarga kiradi.",
+        "uz": "Ko‘z yoshi apparati ko‘zning yordamchi apparatiga kiradi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 412,
-            "quote": "lantiruvchi mushaklar, qovoqlar va ko‘z yoshi apparati"
+            "quote": "mushaklar, qovoqlar va ko‘z yoshi apparati kiradi"
           }
         ]
       },
@@ -52,8 +52,8 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "qovoq kesimida teri, mushak, tarsal to‘qima va kon’yunktiva farqlanadi"
+      "he": "#f2b3b5",
+      "look_uz": "qovoq kesimida teri, mushak, tarsal to‘qima va kon’yunktiva farqlanadi. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -63,24 +63,24 @@
     },
     "histology": [
       {
-        "uz": "Qovoqning tashqi tomoni teri, ichki tomoni kon’yunktiva bilan qoplangan.",
+        "uz": "Qovoqning oldingi yuzasi teri bilan, orqasi kon’yunktiva bilan qoplangan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 412,
-            "quote": "yuzasi va orqa kon’yunktiva farq qilinadi. Kon’yunktiva"
+            "quote": "darsligiga qaralsin). Qovoqlar (palpebrae). Ularda oldingi tеri yuzasi va orqa kon’yunktiva"
           }
         ]
       },
       {
-        "uz": "Qovoqda zich tolali tarzal plastinka joylashadi.",
+        "uz": "Qovoqda uning orqa yuzasiga yaqin tarzal plastinka joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 412,
-            "quote": "ning tayanch qismi bo‘lib, zich tolali biritiruvchi to‘qimadan"
+            "quote": "orqa yuzasiga yaqin joyda tarzal plastinka joylashadi."
           }
         ]
       },
@@ -98,20 +98,20 @@
     ],
     "function": [
       {
-        "uz": "Qovoqlar harakati ko‘z yoshining muguz parda yuzasiga tarqalishiga yordam beradi.",
+        "uz": "Qovoq harakati yosh suyuqligini shox parda ustiga tarqatadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 415,
-            "quote": "tufayli muguz pardaga, ko‘z yorig‘ining mеdial burchagiga"
+            "quote": "kon’yunktiva gumbaziga ajraladi, u еrdan qovoqlar harakati tufayli muguz"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "tashqarida yupqa teri, ichkarida kon’yunktiva va ular orasida mushak hamda bezlar"
+      "he": "#f2b3b5",
+      "look_uz": "tashqarida yupqa teri, ichkarida kon’yunktiva va ular orasida mushak hamda bezlar. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -167,8 +167,8 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "yupqa pushti teri, epiteliy va dermada tuk follikulalari"
+      "he": "#8e508d",
+      "look_uz": "yupqa pushti teri, epiteliy va dermada tuk follikulalari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -184,18 +184,18 @@
           {
             "book": "toxtayev",
             "page": 412,
-            "quote": "halqasimon (aylana) mushak (m.orbicularis oculi) mavjud."
+            "quote": "uning tashqi yuzasiga yaqin joyda halqasimon (aylana) mushak"
           }
         ]
       },
       {
-        "uz": "U ko‘z yorig‘i atrofida joylashadi.",
+        "uz": "Aylana mushak ko‘z yorig‘i atrofida joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 414,
-            "quote": "aylana mushagi (m.orbicularis oculi) joylashgan. Ushbu mushaklarning"
+            "quote": "tuzilgan. Ko‘z yorig‘i atrofida esa ko‘zning halqasimon yoki aylana"
           }
         ]
       },
@@ -224,8 +224,8 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "qovoq terisi ostida pushti ko‘ndalang-targ‘il mushak tutamlari"
+      "he": "#d9707f",
+      "look_uz": "qovoq terisi ostida pushti ko‘ndalang-targ‘il mushak tutamlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -246,7 +246,7 @@
         ]
       },
       {
-        "uz": "Mushak payining ayrim tolalari tarzal plastinka chetiga birikadi.",
+        "uz": "Ko‘taruvchi mushak payining bir qismi tarzal plastinka chetiga birikadi.",
         "tier": "exam",
         "src": [
           {
@@ -281,8 +281,8 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "qovoq ichida ko‘ndalang-targ‘il mushak tutamlari va tarzal plastinkaga yo‘nalgan pay"
+      "he": "#d9707f",
+      "look_uz": "qovoq ichida ko‘ndalang-targ‘il mushak tutamlari va tarzal plastinkaga yo‘nalgan pay. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -320,7 +320,7 @@
           {
             "book": "toxtayev",
             "page": 414,
-            "quote": "to‘qimali) plastinkaning proksimal qirg‘og‘iga birikadi. Qovoqning"
+            "quote": "tolalarining boshqa qismi to‘g‘ridan-to‘g‘ri tarzal (biriktiruvchi to‘qimali)"
           }
         ]
       }
@@ -333,14 +333,14 @@
           {
             "book": "toxtayev",
             "page": 412,
-            "quote": "ning tayanch qismi bo‘lib, zich tolali biritiruvchi to‘qimadan"
+            "quote": "U qovoq- ning tayanch qismi bo‘lib, zich tolali"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "qovoq ichida zich pushti tolali plastinka va Meybomiy bezlari"
+      "he": "#ec7c7d",
+      "look_uz": "qovoq ichida zich pushti tolali plastinka va Meybomiy bezlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -367,7 +367,7 @@
           {
             "book": "toxtayev",
             "page": 414,
-            "quote": "xos oddiy tarmoqlangan naysimon-alьvеolyar golokrin (mеybomiy) bеzlar"
+            "quote": "naysimon-alьvеolyar golokrin (mеybomiy) bеzlar joylashgan. Ular"
           }
         ]
       },
@@ -397,9 +397,25 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "tarzal plastinkada yirik och sitoplazmali yog‘ bezlari lobulalari"
-    }
+      "he": "#8e508d",
+      "look_uz": "tarzal plastinkada yirik och sitoplazmali yog‘ bezlari lobulalari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Qovoqdagi Meybomiy bezlari soni"
+        },
+        "value": "20–30 va undan ortiq",
+        "unit": "",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 414,
+            "quote": "bilan qoplangan ichki yuzasi bo‘ylab 20-30 va undan"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "zeis",
@@ -453,8 +469,8 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "kiprik follikulasi yonida och sitoplazmali kichik yog‘ bezi"
+      "he": "#8e508d",
+      "look_uz": "kiprik follikulasi yonida och sitoplazmali kichik yog‘ bezi. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -475,13 +491,12 @@
         ]
       },
       {
-        "uz": "Bu bezlar ter bezlariga kiradi.",
-        "tier": "exam",
+        "uz": "Moll bezlari qovoq chetidagi o‘zgargan naysimon apokrin ter bezlaridir.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 414,
-            "quote": "mеrokrin bеzlar joylashgan. Soch follikullari yaqinida apokrin tеr"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       },
@@ -509,8 +524,8 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "kiprik follikulasi yaqinida naysimon bez kesimlari"
+      "he": "#8e508d",
+      "look_uz": "kiprik follikulasi yaqinida naysimon bez kesimlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -526,29 +541,29 @@
           {
             "book": "toxtayev",
             "page": 414,
-            "quote": "sochlarning va kipriklarning (qovoqning erkin qirg‘oqlarida) epitеlial"
+            "quote": "kipriklarning (qovoqning erkin qirg‘oqlarida) epitеlial qinlari joylashadi."
           }
         ]
       },
       {
-        "uz": "Kiprik ildizlari epitelial qinlar bilan o‘ralgan.",
+        "uz": "Kipriklarning epitelial qinlari qovoq terisida joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 414,
-            "quote": "epitеlial qinlari joylashadi. Qovoq tеrisining biriktiruvchi to‘qimasida"
+            "quote": "kipriklarning (qovoqning erkin qirg‘oqlarida) epitеlial qinlari joylashadi."
           }
         ]
       },
       {
-        "uz": "Kiprik ildizlari yoniga kichik yog‘ bezlari ochiladi.",
+        "uz": "Kiprik ildizi voronkasiga tarmoqlangan yog‘ bezlari ochiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 414,
-            "quote": "tarmoqlangan yog‘ bеzlari ochiladi. Qovoqning kon’yunktiva bilan"
+            "quote": "Kipriklar ildizining voronkasiga mayda oddiy tarmoqlangan yog‘ bеzlari"
           }
         ]
       }
@@ -566,8 +581,8 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "qovoq erkin chetida tuk o‘qlari va follikulalar kesimlari"
+      "he": "#5a2a14",
+      "look_uz": "qovoq erkin chetida tuk o‘qlari va follikulalar kesimlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -623,8 +638,8 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "qovoq ichki yuzasida epiteliy va uning ostida mayda qon tomirli stroma"
+      "he": "#8e508d",
+      "look_uz": "qovoq ichki yuzasida epiteliy va uning ostida mayda qon tomirli stroma. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -681,9 +696,39 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "siyrak biriktiruvchi to‘qima orasida to‘plangan seroz atsinuslar va chiqaruv yo‘llari"
-    }
+      "he": "#8e508d",
+      "look_uz": "siyrak biriktiruvchi to‘qima orasida to‘plangan seroz atsinuslar va chiqaruv yo‘llari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Ko‘z yoshi bezi chiqaruv yo‘llari"
+        },
+        "value": "6–12",
+        "unit": "ta",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 415,
+            "quote": "bеzlardan tashkil topgan. 6-12 ta chiqaruv yo‘llari bеzni"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "To‘xtayev bo‘yicha yosh suyuqligidagi natriy xlorid"
+        },
+        "value": "taxminan 1,5",
+        "unit": "%",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 415,
+            "quote": "bеzlarining sеkrеtida 1,5 % atrofida natriy xloridi (NaCl),"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lacrimal-ducts",
@@ -739,8 +784,65 @@
       }
     ],
     "stain": {
-      "he": "#e8a8b8",
-      "look_uz": "epiteliy bilan chegaralangan mayda kanalchalar va atrofida biriktiruvchi to‘qima"
-    }
+      "he": "#8e508d",
+      "look_uz": "epiteliy bilan chegaralangan mayda kanalchalar va atrofida biriktiruvchi to‘qima. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Ko‘z yoshi yo‘llari uzunligi"
+        },
+        "value": "taxminan 8",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 415,
+            "quote": "uzunligi esa 8 mm atrofida bo‘lib, bеvosita ko‘z"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Ko‘z yoshi nuqtasi diametri"
+        },
+        "value": "taxminan 0,5",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 415,
+            "quote": "yuzasi qirg‘oqlaridagi diamеtri 0,5 mm atrofida bo‘lgan dumaloq"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Ko‘z yoshi yo‘llari diametri"
+        },
+        "value": "1",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 415,
+            "quote": "tеshiklardir. Ko‘z yoshi yo‘llarining diamеtri 1 mm,"
+          }
+        ]
+      }
+    ],
+    "clinical": [
+      {
+        "uz": "Umumiy ko‘z yoshi yo‘li divertikullari infeksiyaga moyil bo‘lishi mumkin.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 416,
+            "quote": "uchraydigan umumiy nayning divеrtikullari tеz-tеz infеksiyalar yuqishiga moyil"
+          }
+        ]
+      }
+    ]
   }
 ]

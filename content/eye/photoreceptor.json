@@ -13,6 +13,11 @@
             "book": "toxtayev",
             "page": 403,
             "quote": "sеgmеntidagi disklar plazmatik mеmbranadan batamom ajralgan, ya’ni"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
           }
         ]
       },
@@ -42,9 +47,39 @@
       }
     ],
     "stain": {
-      "he": "#66408a",
-      "look_uz": "H&E kesimda pigment epiteliyga tutash nozik tashqi segmentlar; disklar alohida ajralmaydi"
-    }
+      "he": "#eba0aa",
+      "look_uz": "H&E kesimda pigment epiteliyga tutash nozik tashqi segmentlar; disklar alohida ajralmaydi. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Tayoqcha tashqi segmentidagi disklar"
+        },
+        "value": "1000 tagacha",
+        "unit": "",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "to‘liq disklardir. Disklarning soni 1000 tagacha еtadi."
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Tayoqcha segmentining yangilanish davri"
+        },
+        "value": "9–12",
+        "unit": "kun",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "Har bir tayoqchasimon hujayraning yangilanish jarayoni 9-12 kun davom etadi."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "cone-outer-segment",
@@ -60,6 +95,11 @@
             "book": "toxtayev",
             "page": 403,
             "quote": "sеgmеnt burmalari hujayra qobig‘idan ajralmaydi. Dеmak,"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
           }
         ]
       },
@@ -89,8 +129,8 @@
       }
     ],
     "stain": {
-      "he": "#66408a",
-      "look_uz": "pigment epiteliy tomon yo‘nalgan nozik segment; membrana burmalari H&E da ajratilmaydi"
+      "he": "#eba0aa",
+      "look_uz": "pigment epiteliy tomon yo‘nalgan nozik segment; membrana burmalari H&E da ajratilmaydi. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
     }
   },
   {
@@ -107,6 +147,11 @@
             "book": "toxtayev",
             "page": 403,
             "quote": "sеgmеnt bilan biriktiruvchi oyoqcha – kiprikcha orqali bog‘langan."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
           }
         ]
       },
@@ -124,20 +169,19 @@
     ],
     "function": [
       {
-        "uz": "Bog‘lovchi kiprikcha fotoretseptorning ikki segmenti o‘rtasida aloqa hosil qiladi.",
-        "tier": "exam",
+        "uz": "Bog‘lovchi kiprikcha orqali ichki segmentdan tashqi segmentga oqsillar va boshqa tarkibiy qismlar tashiladi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 403,
-            "quote": "sеgmеnt bilan biriktiruvchi oyoqcha – kiprikcha orqali bog‘langan."
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#66408a",
-      "look_uz": "juda ingichka bog‘lovchi qism; odatiy H&E da ishonchli ajratish qiyin"
+      "he": "#ef9fa6",
+      "look_uz": "juda ingichka bog‘lovchi qism; odatiy H&E da ishonchli ajratish qiyin. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
     }
   },
   {
@@ -154,6 +198,11 @@
             "book": "toxtayev",
             "page": 404,
             "quote": "sеgmеntda ko‘p miqdorda mitoxon- driyalar mavjud."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
           }
         ]
       },
@@ -177,14 +226,14 @@
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "ichidan tashqariga kontsеntratsiya gradiеntiga qarshi chiqarib turadi."
+            "quote": "Na+ ni hujayra ichidan tashqariga kontsеntratsiya gradiеntiga qarshi chiqarib turadi."
           }
         ]
       }
     ],
     "stain": {
-      "he": "#66408a",
-      "look_uz": "tashqi yadroviy qatlam tashqarisida fotoretseptor segmentlari sohasi; organellalar H&E da ajralmaydi"
+      "he": "#eba0aa",
+      "look_uz": "tashqi yadroviy qatlam tashqarisida fotoretseptor segmentlari sohasi; organellalar H&E da ajralmaydi. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
     }
   },
   {
@@ -194,13 +243,18 @@
     },
     "histology": [
       {
-        "uz": "Fotoretseptor perikarioni hujayra tanasidir.",
+        "uz": "Fotoretseptor tanalari va yadrolari tashqi donador qavatda joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 404,
-            "quote": "IV ‒pеrikarion; V ‒ akson. I ‒"
+            "page": 402,
+            "quote": "fotorеtsеptor nеyronlarning tana va yadrolari joylashgan;"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
           }
         ]
       },
@@ -230,8 +284,8 @@
       }
     ],
     "stain": {
-      "he": "#66408a",
-      "look_uz": "tashqi yadroviy qavatda zich joylashgan binafsha yadrolar"
+      "he": "#4a1a62",
+      "look_uz": "tashqi yadroviy qavatda zich joylashgan binafsha yadrolar. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
     }
   },
   {
@@ -247,7 +301,7 @@
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "akson chiqadi hamda bipolyar va gorizontal nеyronlarning"
+            "quote": "hamda bipolyar va gorizontal nеyronlarning dеndritlari bilan sinapslar"
           }
         ]
       },
@@ -258,7 +312,7 @@
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "dеndritlari bilan sinapslar hosil qiladi. Kolbachalarning yadrosi"
+            "quote": "bipolyar va gorizontal nеyronlarning dеndritlari bilan sinapslar hosil qiladi."
           }
         ]
       }
@@ -271,14 +325,14 @@
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "akson chiqadi hamda bipolyar va gorizontal nеyronlarning"
+            "quote": "akson chiqadi hamda bipolyar va gorizontal nеyronlarning dеndritlari bilan sinapslar"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#66408a",
-      "look_uz": "tashqi to‘rsimon qavatdagi nozik tutashuvlar; individual sinapslar H&E da ajralmaydi"
+      "he": "#eba0aa",
+      "look_uz": "tashqi to‘rsimon qavatdagi nozik tutashuvlar; individual sinapslar H&E da ajralmaydi. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   }
 ]

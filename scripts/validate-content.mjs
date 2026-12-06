@@ -20,11 +20,38 @@ const normalized = text => String(text).toLowerCase()
   .replace(/[ʻ’‘`]/g, "'").replace(/[‐‑–—-]/g, '')
   .replace(/\s+/g, '').trim()
 const pages = new Map()
+const captionRanges = new Map()
+// Source-specific figure-caption boundaries; ordinary prose remains eligible for citation.
+const captionMarkers = {
+  383: [['Rasm 11.1.', null]],
+  384: [['1 – fibroz qavat', 'Taraqqiyoti.']],
+  385: [['Rasm 11.2.', 'Ko‘z bokali tеshigining']],
+  391: [['Rasm 11.4.', null]],
+  393: [['Rasm. 11.5.', 'Gavharni o‘z joyida']],
+  397: [['Rasm 11.6.', 'Siliar mushak uchta']],
+  400: [['Rasm 11.7.', 'Ko‘zning rеtsеptor apparati']],
+  401: [['Rasm 11.8.', null]],
+  402: [['4 – tashqi donador', '1. Pigmеntli qavat']],
+  404: [['Rasm 11.9.', 'Tayoqchalar tashqi']],
+  405: [['2. Bu holat', 'Kolbachalarning tashqi sеgmеnti']],
+  411: [['Rasm 11.11.', 'hujayralarga o‘xshab']],
+  413: [['Rasm 11.13.', 'Mushak tutamlari']],
+}
 try {
   const raw = fs.readFileSync(sourcePath, 'utf8')
   const parts = raw.split(/=== BET (\d+) ===/g)
-  for (let i = 1; i < parts.length; i += 2) pages.set(Number(parts[i]), normalized(parts[i + 1]))
+  for (let i = 1; i < parts.length; i += 2) {
+    const number = Number(parts[i]), content = normalized(parts[i + 1])
+    pages.set(number, content)
+    for (const [startMarker, endMarker] of captionMarkers[number] ?? []) {
+      const start = content.indexOf(normalized(startMarker))
+      const end = endMarker ? content.indexOf(normalized(endMarker), start) : content.length
+      if (start < 0 || end < 0 || end <= start) fail(`Manba ${number}-betida rasm izohi chegarasi aniqlanmadi`)
+      else captionRanges.set(number, [...(captionRanges.get(number) ?? []), [start, end]])
+    }
+  }
 } catch (error) { fail(`To‘xtayev manbasi o‘qilmadi: ${sourcePath} (${error.message})`) }
+for (let page = 382; page <= 416; page++) if (!pages.has(page) || !pages.get(page)) fail(`To‘xtayev manbasida ${page}-bet yo‘q yoki bo‘sh`)
 
 const registry = readJson(registryPath)
 const structures = Array.isArray(registry?.structures) ? registry.structures : []
@@ -32,6 +59,7 @@ const ids = new Set(structures.map(item => item.id))
 if (structures.length !== 95 || ids.size !== 95) fail('registry: aynan 95 ta noyob tuzilma kerak')
 const levels = new Map(structures.map(item => [item.id, item.level]))
 const seen = new Map()
+const quoteUses = new Map()
 
 const checkRef = (ref, where) => {
   if (!ref || typeof ref !== 'object' || typeof ref.book !== 'string') return fail(`${where}: manba noto‘g‘ri`)
@@ -40,9 +68,22 @@ const checkRef = (ref, where) => {
     if (typeof ref.quote !== 'string' || !ref.quote.trim()) return fail(`${where}: To‘xtayev quote majburiy`)
     const words = ref.quote.trim().split(/\s+/).filter(Boolean)
     if (words.length < 4 || words.length > 12) fail(`${where}: quote 4–12 so‘z bo‘lishi kerak`)
+    const quoteKey = normalized(ref.quote)
+    const uses = quoteUses.get(quoteKey) ?? []
+    uses.push(where)
+    quoteUses.set(quoteKey, uses)
     const page = pages.get(ref.page)
     if (!page) fail(`${where}: ${ref.page}-bet manbada topilmadi`)
-    else if (!page.includes(normalized(ref.quote))) fail(`${where}: quote ${ref.page}-betda topilmadi`)
+    else {
+      const quote = normalized(ref.quote)
+      let pos = page.indexOf(quote), proseOccurrence = false
+      while (pos >= 0) {
+        if (!(captionRanges.get(ref.page) ?? []).some(([start, end]) => pos < end && pos + quote.length > start)) proseOccurrence = true
+        pos = page.indexOf(quote, pos + 1)
+      }
+      if (!page.includes(quote)) fail(`${where}: quote ${ref.page}-betda topilmadi`)
+      else if (!proseOccurrence) fail(`${where}: rasm izohidan iqtibos olish mumkin emas`)
+    }
   } else if (ref.book === 'ross' || ref.book === 'junqueira') {
     if (ref.page !== undefined) fail(`${where}: ${ref.book} uchun bet raqami taqiqlangan`)
     if (typeof ref.chapter !== 'string' || !ref.chapter.trim()) fail(`${where}: ${ref.book} uchun chapter majburiy`)
@@ -74,6 +115,7 @@ for (const file of fs.existsSync(path.join(repo, 'content', 'eye')) ? fs.readdir
     const where = `content/eye/${file}[${index}]`
     if (!entry || typeof entry.id !== 'string' || !ids.has(entry.id)) fail(`${where}: registryda yo‘q id`)
     else seen.set(entry.id, (seen.get(entry.id) ?? 0) + 1)
+    if (typeof entry?.tissue?.uz !== 'string' || !entry.tissue.uz.trim()) fail(`${where}: tissue.uz majburiy`)
     checkFacts(entry?.histology, `${where}.histology`)
     checkFacts(entry?.function, `${where}.function`)
     const level = levels.get(entry?.id)
@@ -105,6 +147,8 @@ else {
     else if (item.type === 'order-layers') {
       if (!Array.isArray(item.answer) || item.answer.length !== item.options.length || new Set(item.answer).size !== item.options.length || item.answer.some(n => !Number.isInteger(n) || n < 0 || n >= item.options.length)) fail(`${where}: tartib javobi variantlar indekslarining to‘liq almashinuvi bo‘lishi kerak`)
     } else if (!Number.isInteger(item.answer) || item.answer < 0 || item.answer >= item.options.length) fail(`${where}: javob mavjud variant indeksi bo‘lishi kerak`)
+    if (item?.type !== 'order-layers' && Array.isArray(item?.options) && item.options.length !== 4) fail(`${where}: tanlov savolida aynan 4 variant bo‘lishi kerak`)
+    if (Array.isArray(item?.options) && item.options.every(option => typeof option?.uz === 'string') && new Set(item.options.map(option => option.uz.trim().toLocaleLowerCase('uz'))).size !== item.options.length) fail(`${where}: variantlar takrorlanmasligi kerak`)
   })
   for (const [sid, count] of [['cornea',5],['retina',10],['choroidea',4],['iris',5]]) if (!quiz.some(item => item?.sid === sid && item.type === 'order-layers' && item.options?.length === count)) fail(`content/quiz.json: ${sid} uchun ${count} qavatli tartiblash kerak`)
   for (const structure of structures.filter(item => item.level === 1)) if (!quiz.some(item => item?.sid === structure.id)) fail(`content/quiz.json: ${structure.id} uchun savol yo‘q`)
@@ -133,4 +177,5 @@ if (fs.existsSync(microPath)) {
     })
   }
 }
+for (const uses of quoteUses.values()) if (uses.length > 2) fail(`Iqtibos ${uses.length} marta ishlatilgan (ko‘pi bilan 2): ${uses.join(', ')}`)
 if (errors.length) { console.error(`❌ ${errors.length} xato`); errors.forEach(error => console.error(`- ${error}`)); process.exitCode = 1 } else console.log(`✅ Kontent valid: ${ids.size}/${ids.size} id, ${quiz.length} savol`)

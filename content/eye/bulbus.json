@@ -12,18 +12,23 @@
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "diamеtri 2,5 sm atrofida. Ko‘z olmasining dеvori uch"
+            "quote": "Ko‘z olmasining dеvori uch qavatdan iborat. Ko‘z"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
           }
         ]
       },
       {
-        "uz": "Tashqi fibroz parda shox parda va skleraga bo‘linadi.",
+        "uz": "Fibroz pardaning oldingi tiniq qismi shox pardadir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "muguz parda va orqa tiniq bo‘lmagan qism –"
+            "quote": "Tashqi pardada oldingi tiniq qism – muguz parda"
           }
         ]
       },
@@ -41,7 +46,7 @@
     ],
     "function": [
       {
-        "uz": "Ko‘z olmasi nur sindirish va yorug‘likni sezish tizimlarini birlashtiradi.",
+        "uz": "Ko‘zning dioptrik tizimi nurlarni retinaning ko‘ruv qismiga yetkazadi.",
         "tier": "exam",
         "src": [
           {
@@ -53,9 +58,25 @@
       }
     ],
     "stain": {
-      "he": "#eab4c1",
-      "look_uz": "kesimda tashqi pushti sklera, pigmentli tomirli parda va qatlamli retina ko‘rinadi"
-    }
+      "he": "#ec7c7d",
+      "look_uz": "kesimda tashqi pushti sklera, pigmentli tomirli parda va qatlamli retina ko‘rinadi. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Ko‘z olmasi diametri"
+        },
+        "value": "2,5",
+        "unit": "sm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 386,
+            "quote": "diamеtri 2,5 sm atrofida. Ko‘z olmasining dеvori uch"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "tunica-fibrosa",
@@ -71,6 +92,11 @@
             "book": "toxtayev",
             "page": 386,
             "quote": "iborat. Ko‘z olmasining tashqi fibroz pardasi (tunica"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
           }
         ]
       },
@@ -92,7 +118,7 @@
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "muguz parda va orqa tiniq bo‘lmagan qism –"
+            "quote": "orqa tiniq bo‘lmagan qism – sklеra farq qilinadi."
           }
         ]
       }
@@ -111,8 +137,8 @@
       }
     ],
     "stain": {
-      "he": "#eab4c1",
-      "look_uz": "sklerada qalin pushti kollagen; shox pardada qatlamlangan tiniq stroma"
+      "he": "#ec7c7d",
+      "look_uz": "sklerada qalin pushti kollagen; shox pardada qatlamlangan tiniq stroma. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
     }
   },
   {
@@ -162,7 +188,7 @@
     ],
     "function": [
       {
-        "uz": "Sklera tashqi fibroz pardaning himoya vazifasida qatnashadi.",
+        "uz": "Fibroz parda tashqi ko‘z mushaklarining birikish joyidir.",
         "tier": "exam",
         "src": [
           {
@@ -174,9 +200,39 @@
       }
     ],
     "stain": {
-      "he": "#edb1b8",
+      "he": "#ec7c7d",
       "look_uz": "qalin och pushti kollagen tutamlari orasida siyrak yassi yadrolar"
-    }
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Ko‘ruv nervi atrofidagi orqa sklera qalinligi"
+        },
+        "value": "1,2–1,5",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 387,
+            "quote": "bo‘lib, 1,2-1,5 mmga еtadi, oldinda sklеra ekvatorda"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Ekvatorda sklera qalinligi"
+        },
+        "value": "0,6",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 387,
+            "quote": "0,6 mmgacha, to‘g‘ri mushaklarning birikish joyini orqasida esa"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "tunica-vasculosa",
@@ -192,6 +248,11 @@
             "book": "toxtayev",
             "page": 386,
             "quote": "O‘rta tomirli parda (tunica vasculosa bulbi) modda"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
           }
         ]
       },
@@ -226,14 +287,14 @@
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "O‘rta tomirli parda (tunica vasculosa bulbi) modda"
+            "quote": "modda almashinuvi jarayonlarida asosiy vazifalarni bajaradi. U"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#eab4c1",
-      "look_uz": "sklera ichkarisida tomirlar va pigment hujayralarini tutgan qavat"
+      "he": "#5a2a14",
+      "look_uz": "sklera ichkarisida tomirlar va pigment hujayralarini tutgan qavat. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
     }
   },
   {
@@ -289,7 +350,7 @@
       }
     ],
     "stain": {
-      "he": "#eab4c1",
+      "he": "#f7ebe8",
       "look_uz": "preparatda iris qismlari orasidagi bo‘shliq; alohida hujayrali to‘qima emas"
     }
   },
@@ -347,7 +408,7 @@
       }
     ],
     "stain": {
-      "he": "#eab4c1",
+      "he": "#8e508d",
       "look_uz": "pigment epiteliysi va ko‘p qavatli nerv to‘qimasidan iborat retina"
     }
   },
@@ -364,7 +425,7 @@
           {
             "book": "toxtayev",
             "page": 400,
-            "quote": "katta ko‘ruv (pars optica retinae) va oldingi"
+            "quote": "va oldingi kamroq “ko‘r” (pars caeca retinae)"
           }
         ]
       },
@@ -405,7 +466,7 @@
       }
     ],
     "stain": {
-      "he": "#eab4c1",
+      "he": "#5a2a14",
       "look_uz": "kiprikli tana ustida ikki qator pigmentli va pigmentsiz epiteliy hujayralari"
     }
   },
@@ -416,18 +477,22 @@
     },
     "histology": [
       {
-        "uz": "Tishsimon chiziq ko‘zning umumiy tuzilishi sxemasida ko‘rsatiladi.",
-        "tier": "exam",
+        "uz": "Tishsimon chiziq fotoretseptorli retinaning oldingi chegarasini belgilaydi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 384,
-            "quote": "3.2 - tishsimon chiziq, 4 – gavhar; 5"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
           }
         ]
       },
       {
-        "uz": "Tishsimon chiziq retinal ko‘ruv qismining oldingi chegarasidir.",
+        "uz": "Bu chegarada nerv to‘qimali retina kiprikli epiteliyga o‘tadi.",
         "tier": "extra",
         "src": [
           {
@@ -437,7 +502,7 @@
         ]
       },
       {
-        "uz": "Bu sohada neyrosensor retina kiprikli tana epiteliysiga davom etadi.",
+        "uz": "Retina pigment epiteliysi oldinga kiprikli tananing pigmentli epiteliyi sifatida davom etadi.",
         "tier": "extra",
         "src": [
           {
@@ -449,7 +514,7 @@
     ],
     "function": [
       {
-        "uz": "Tishsimon chiziq fotoretseptorli retina bilan oldingi ko‘r qismni chegaralaydi.",
+        "uz": "Tishsimon chiziq retinaning yorug‘likni sezuvchi qismini oldingi ko‘r qismdan ajratadi.",
         "tier": "extra",
         "src": [
           {
@@ -460,8 +525,8 @@
       }
     ],
     "stain": {
-      "he": "#eab4c1",
-      "look_uz": "retina oldingi chekkada yupqalashib kiprikli epiteliyga o‘tadi"
+      "he": "#8e508d",
+      "look_uz": "retina oldingi chekkada yupqalashib kiprikli epiteliyga o‘tadi. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
     }
   },
   {
@@ -478,6 +543,11 @@
             "book": "toxtayev",
             "page": 384,
             "quote": "kiradi va miyaga yo‘naluvchi ko‘ruv nеrvini shakllantiradi."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
           }
         ]
       },
@@ -517,8 +587,8 @@
       }
     ],
     "stain": {
-      "he": "#eab4c1",
-      "look_uz": "ko‘ruv diski tomon to‘planib chiqayotgan nerv tolalari tutamlari"
+      "he": "#a98ac6",
+      "look_uz": "ko‘ruv diski tomon to‘planib chiqayotgan nerv tolalari tutamlari. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
     }
   },
   {
@@ -535,6 +605,11 @@
             "book": "toxtayev",
             "page": 394,
             "quote": "gavhar bilan to‘r parda o‘rtasidagi bo‘shlig‘ini to‘ldirib"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
           }
         ]
       },
@@ -563,21 +638,37 @@
     ],
     "function": [
       {
-        "uz": "Shishasimon tana ko‘zning nur sindiruvchi muhitlaridan biridir.",
+        "uz": "Shishasimon tana dioptrik apparatga kiradi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 394,
-            "quote": "Shishasimon tana ko‘zning dioptrik apparatiga kiradi va"
+            "quote": "Shishasimon tana ko‘zning dioptrik apparatiga kiradi va uning nur"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#eab4c1",
-      "look_uz": "fiksatsiyalangan preparatda siyrak to‘rsimon ko‘rinishli bo‘shliq"
-    }
+      "he": "#f7ebe8",
+      "look_uz": "fiksatsiyalangan preparatda siyrak to‘rsimon ko‘rinishli bo‘shliq. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Shishasimon tana nur sindirish ko‘rsatkichi"
+        },
+        "value": "1,33",
+        "unit": "",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 394,
+            "quote": "kiradi va uning nur sindirish ko‘rsatkichi 1,33 ga tеng."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "canalis-hyaloideus",
@@ -632,8 +723,8 @@
       }
     ],
     "stain": {
-      "he": "#eab4c1",
-      "look_uz": "shishasimon tana ichida ko‘ruv diski tomon cho‘zilgan kanal sohasi"
+      "he": "#f7ebe8",
+      "look_uz": "shishasimon tana ichida ko‘ruv diski tomon cho‘zilgan kanal sohasi. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
     }
   },
   {
@@ -643,13 +734,13 @@
     },
     "histology": [
       {
-        "uz": "Oldingi kamera shox parda va iris orasida joylashgan.",
+        "uz": "Oldingi kamera shox parda va iris orasida joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 391,
-            "quote": "Yoy parda (orqa dеvori) o‘rtasida hosil bo‘ladi."
+            "quote": "bilan Yoy parda (orqa dеvori) o‘rtasida hosil bo‘ladi."
           },
           {
             "book": "yushkantseva",
@@ -659,13 +750,13 @@
         ]
       },
       {
-        "uz": "Kamera suvsimon suyuqlik bilan to‘lgan.",
+        "uz": "Oldingi kamera suyuqlik bilan to‘lgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 391,
-            "quote": "suyuqligi bilan to‘lgan bo‘ladi. Bu suyuqlik hisobiga"
+            "quote": "U kamеra suyuqligi bilan to‘lgan bo‘ladi. Bu suyuqlik"
           }
         ]
       },
@@ -683,19 +774,19 @@
     ],
     "function": [
       {
-        "uz": "Kamera suyuqligidan shox parda diffuziya yo‘li bilan oziqlanadi.",
+        "uz": "Oldingi kamera suyuqligidan shox parda diffuziya orqali oziqlanadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 391,
-            "quote": "diffuziya yo‘li bilan oziqlanadi. Tiniq bo‘lmagan sklеraning"
+            "quote": "suyuqlik hisobiga muguz parda diffuziya yo‘li bilan oziqlanadi."
           }
         ]
       }
     ],
     "stain": {
-      "he": "#eab4c1",
+      "he": "#f7ebe8",
       "look_uz": "shox parda bilan iris orasidagi bo‘shliq; tayyorlangan kesimda suyuqlik ko‘rinmaydi"
     }
   },
@@ -706,13 +797,13 @@
     },
     "histology": [
       {
-        "uz": "Orqa kamera ko‘zning umumiy kesimida ajratiladi.",
+        "uz": "Kiprikli tana yuzasi orqa kameraga qaragan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 384,
-            "quote": "olmasining orqa kamеrasi; 9 – sklеrani vеnozli sinusi"
+            "page": 398,
+            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa kamеrasi va gavharga qaragan yuzasi"
           },
           {
             "book": "yushkantseva",
@@ -732,13 +823,13 @@
         ]
       },
       {
-        "uz": "Kiprikli tana yuzasi orqa kameraga qaragan.",
+        "uz": "Orqa kamera ichida suvsimon suyuqlik joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa kamеrasi va"
+            "quote": "epitеlial hujayralar ko‘zning ikkala qamеralarini to‘ldirib turuvchi suvsimon"
           }
         ]
       }
@@ -757,8 +848,24 @@
       }
     ],
     "stain": {
-      "he": "#eab4c1",
+      "he": "#f7ebe8",
       "look_uz": "iris orqasida gavhar va kiprikli tana yonidagi bo‘shliq"
-    }
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Suvsimon suyuqlikdagi oqsil"
+        },
+        "value": "0,1 dan kam",
+        "unit": "%",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "o‘xshaydi, lеkin 0,1 % dan kamroq oqsillar tutadi"
+          }
+        ]
+      }
+    ]
   }
 ]

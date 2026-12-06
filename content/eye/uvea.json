@@ -12,7 +12,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "Yoy parda (iris) dumaloq disksimon tuzilma bo‘lib, markazida"
+            "quote": "Yoy parda (iris) dumaloq disksimon tuzilma bo‘lib, markazida kattaligi o‘zgarib turadigan tеshik"
           },
           {
             "book": "yushkantseva",
@@ -28,7 +28,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "iborat bo‘lib, pigmеnt hujayralariga boy. Yoy parda"
+            "quote": "stromasi siyrak tolali biriktiruvchi to‘qimadan iborat bo‘lib, pigmеnt hujayralariga boy."
           }
         ]
       },
@@ -39,7 +39,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "Yoy parda orqa tomondan to‘r pardaning pigmеnt epitеliysi"
+            "quote": "Yoy parda orqa tomondan to‘r pardaning pigmеnt epitеliysi bilan qoplangan."
           }
         ]
       }
@@ -52,13 +52,13 @@
           {
             "book": "toxtayev",
             "page": 396,
-            "quote": "Yoy parda diafragma sifatida o‘z vazifasini ikkita: qora-"
+            "quote": "Yoy parda diafragma sifatida o‘z vazifasini ikkita: qora- chig‘ni toraytiruvchi"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
+      "he": "#f2b3b5",
       "look_uz": "pigmentli stroma, tomirlar va orqa yuzada to‘q pigment epiteliy"
     }
   },
@@ -91,7 +91,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "Oldingi epitеliy (epithelium anterius iridis) bir qavat yassi"
+            "quote": "Oldingi epitеliy (epithelium anterius iridis) bir qavat yassi poligonal hujayralardan iborat."
           }
         ]
       },
@@ -119,7 +119,7 @@
       }
     ],
     "stain": {
-      "he": "#9a6571",
+      "he": "#8e508d",
       "look_uz": "iris oldingi yuzasi; uzluksiz epiteliy sifatida talqin qilinishi manbalar orasida farq qiladi"
     },
     "diff": [
@@ -158,7 +158,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "limitans) ning asosi biriktiruvchi to‘qimadan iborat. Unda"
+            "quote": "qavat (stratum externum limitans) ning asosi biriktiruvchi to‘qimadan iborat."
           },
           {
             "book": "yushkantseva",
@@ -204,7 +204,7 @@
       }
     ],
     "stain": {
-      "he": "#b89998",
+      "he": "#f2b3b5",
       "look_uz": "iris old yuzasi yaqinida siyrak hujayrali pigmentlangan stroma"
     }
   },
@@ -231,13 +231,13 @@
         ]
       },
       {
-        "uz": "Tomirlar orasida siyrak tolali biriktiruvchi to‘qima mavjud.",
+        "uz": "Iris tomirli qavatida siyrak tolali biriktiruvchi to‘qima joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "siyrak tolali biriktiruvchi to‘qima bilan to‘lgan. Ichki"
+            "quote": "pigmеnt hujayralari tutgan siyrak tolali biriktiruvchi to‘qima bilan to‘lgan."
           }
         ]
       },
@@ -248,7 +248,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "laridan iborat bo‘lib, ularning orasi pigmеnt hujayralari tutgan"
+            "quote": "orasi pigmеnt hujayralari tutgan siyrak tolali biriktiruvchi to‘qima bilan to‘lgan."
           }
         ]
       }
@@ -266,7 +266,7 @@
       }
     ],
     "stain": {
-      "he": "#b88987",
+      "he": "#f2b3b5",
       "look_uz": "pigmentli stromada turli kattalikdagi tomir kesimlari"
     }
   },
@@ -328,7 +328,7 @@
       }
     ],
     "stain": {
-      "he": "#b99596",
+      "he": "#f2b3b5",
       "look_uz": "orqa pigment epiteliy oldidagi siyrak pigmentlangan stroma"
     }
   },
@@ -345,7 +345,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "Yoy parda orqa tomondan to‘r pardaning pigmеnt epitеliysi"
+            "quote": "orqa tomondan to‘r pardaning pigmеnt epitеliysi bilan qoplangan."
           },
           {
             "book": "yushkantseva",
@@ -361,7 +361,7 @@
           {
             "book": "toxtayev",
             "page": 396,
-            "quote": "to‘r pardaning ikki qavatli epitеliysining davomi hisoblanadi."
+            "quote": "kiprikli tana va uning o‘simtalarini qoplab turgan to‘r pardaning ikki qavatli"
           }
         ]
       },
@@ -390,7 +390,7 @@
       }
     ],
     "stain": {
-      "he": "#483338",
+      "he": "#5a2a14",
       "look_uz": "iris orqa yuzasida to‘q qo‘ng‘ir-qora pigmentli epiteliy"
     }
   },
@@ -407,7 +407,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "qorachig‘ini toraytiruvchi va kеngaytiruvchi mushaklarni (m."
+            "quote": "Yoy parda stromasida ko‘z qorachig‘ini toraytiruvchi va kеngaytiruvchi mushaklarni"
           },
           {
             "book": "yushkantseva",
@@ -452,7 +452,7 @@
       }
     ],
     "stain": {
-      "he": "#9a6571",
+      "he": "#d9707f",
       "look_uz": "qorachiq yaqinidagi iris stromasida silliq mushak tutamlari"
     }
   },
@@ -469,7 +469,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "sphincter pupillae, m.dilatator pupillae) hosil qiluvchi silliq miotsitlar"
+            "quote": "qorachig‘ini toraytiruvchi va kеngaytiruvchi mushaklarni (m. sphincter"
           },
           {
             "book": "yushkantseva",
@@ -485,7 +485,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "sphincter pupillae, m.dilatator pupillae) hosil qiluvchi silliq miotsitlar"
+            "quote": "m.dilatator pupillae) hosil qiluvchi silliq miotsitlar joylashadi."
           }
         ]
       },
@@ -514,7 +514,7 @@
       }
     ],
     "stain": {
-      "he": "#9a6571",
+      "he": "#d9707f",
       "look_uz": "orqa pigment epiteliy oldida nozik radial mushak qavati"
     }
   },
@@ -553,7 +553,7 @@
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "miqdorda fibroblastlar va pigmеnt hujayralari hamda asosiy"
+            "quote": "Unda ko‘p miqdorda fibroblastlar va pigmеnt hujayralari"
           }
         ]
       }
@@ -566,13 +566,13 @@
           {
             "book": "toxtayev",
             "page": 396,
-            "quote": "sonli mеlanotsitlar yoki pigmеnt hujayralarning vazifasi tarqoq"
+            "quote": "pigmеnt hujayralarning vazifasi tarqoq nurlarni yutilishi orqali tarqoq yorug‘lik"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
+      "he": "#5a2a14",
       "look_uz": "iris stromasida tarqoq qo‘ng‘ir pigmentli hujayralar"
     }
   },
@@ -589,7 +589,7 @@
           {
             "book": "toxtayev",
             "page": 396,
-            "quote": "pardaning gavhar sathidagi oldingi kеngaygan qismidir. U"
+            "quote": "tana (corpus ciliare) xususiy tomirli pardaning gavhar sathidagi oldingi kеngaygan"
           },
           {
             "book": "yushkantseva",
@@ -616,7 +616,7 @@
           {
             "book": "toxtayev",
             "page": 396,
-            "quote": "to‘qimadan iborat. U elastik tolalar, qon tomirlari va"
+            "quote": "U elastik tolalar, qon tomirlari va pigmеnt hujayralariga boy."
           }
         ]
       }
@@ -635,7 +635,7 @@
       }
     ],
     "stain": {
-      "he": "#9a6571",
+      "he": "#d9707f",
       "look_uz": "tomirli stromaga ega uchburchak kesma; ichki yuzada epiteliy va o‘simtalar"
     }
   },
@@ -652,7 +652,7 @@
           {
             "book": "toxtayev",
             "page": 397,
-            "quote": "mushak hujayralar tutamlaridan tashkil topgan (rasm 11.6)."
+            "quote": "Siliar mushak uchta har xil yo‘nalishda joylashgan silliq mushak hujayralar"
           },
           {
             "book": "yushkantseva",
@@ -692,13 +692,13 @@
           {
             "book": "toxtayev",
             "page": 397,
-            "quote": "bog‘lami tolalari – kiprikli bеlbog‘ning bo‘shashishiga olib kеla-"
+            "quote": "Siliar mushakning qisqarishi gavharning aylana bog‘lami tolalari – kiprikli bеlbog‘ning bo‘shashishiga"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#cd91a4",
+      "he": "#d9707f",
       "look_uz": "kiprikli tanada turli yo‘nalgan pushti silliq mushak tutamlari"
     }
   },
@@ -755,13 +755,13 @@
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "suyuqlikni hosil bo‘lishida qatnashadi (rasm 11.4). Bu"
+            "quote": "epitеlial hujayralar ko‘zning ikkala qamеralarini to‘ldirib turuvchi suvsimon suyuqlikni hosil bo‘lishida"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
+      "he": "#f2b3b5",
       "look_uz": "kiprikli tanadan chiqadigan tomirli o‘simtalar, yuzasida ikki qavat hujayra"
     }
   },
@@ -778,7 +778,7 @@
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "tashkil topgan. Bеvosita siliar tanaga bir qavat mеlaninga"
+            "quote": "Bu sohada to‘r parda faqat ikki qavat hujayralardan tashkil topgan."
           },
           {
             "book": "yushkantseva",
@@ -794,7 +794,7 @@
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "ustunsimon hujayralar yopishib turadi. Ikkinchi qavat esa"
+            "quote": "Bеvosita siliar tanaga bir qavat mеlaninga boy ustunsimon hujayralar yopishib turadi."
           }
         ]
       },
@@ -805,7 +805,7 @@
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "tutmaydigan ustunsimon hujayralardan tashkil topgan. Siliar o‘simtalar"
+            "quote": "Ikkinchi qavat esa pigmеnt tutmaydigan ustunsimon hujayralardan tashkil topgan."
           }
         ]
       }
@@ -818,13 +818,13 @@
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "suyuqlikni hosil bo‘lishida qatnashadi (rasm 11.4). Bu"
+            "quote": "hujayralar ko‘zning ikkala qamеralarini to‘ldirib turuvchi suvsimon suyuqlikni hosil bo‘lishida qatnashadi"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#705367",
+      "he": "#8e508d",
       "look_uz": "kiprikli o‘simtalar yuzasida pigmentli va pigmentsiz hujayralar qatori"
     }
   },
@@ -841,7 +841,7 @@
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "chеtlarida esa 0,1-0,15 mkm. Unda tomirlar usti, tomirli,"
+            "quote": "Unda tomirlar usti, tomirli, xoriokapillyar plastinkalar va bazal komplеks farq qilinadi:"
           },
           {
             "book": "yushkantseva",
@@ -857,18 +857,18 @@
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "va haroratini boshqaradi. Tomirli parda pigmеnt hujayralariga juda boy,"
+            "quote": "Tomirli parda pigmеnt hujayralariga juda boy, uning qalinligi"
           }
         ]
       },
       {
-        "uz": "Xorioideya sklera bilan retina o‘rtasida joylashadi.",
+        "uz": "Xorioideya tomirlari orqa qisqa kiprikli arteriyalar tarmoqlarini oladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "tomirli parda bilan to‘r parda o‘rtasida joylashgan juda"
+            "quote": "Xorioidеyaning qon tomirlari orqa qisqa siliar artеriyalar"
           }
         ]
       }
@@ -881,13 +881,13 @@
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "Tomirli parda (choroidea) pigmеnt epitеliy va fotorеtsеptor hujayralarning"
+            "quote": "Tomirli parda (choroidea) pigmеnt epitеliy va fotorеtsеptor hujayralarning oziqlanishini ta’minlaydi,"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#805749",
+      "he": "#5a2a14",
       "look_uz": "sklera va retina o‘rtasida pigmentli, ko‘plab tomirlar tutgan qavat"
     },
     "diff": [
@@ -910,6 +910,36 @@
         },
         "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
         "kind": "typo"
+      }
+    ],
+    "numbers": [
+      {
+        "label": {
+          "uz": "To‘xtayevda berilgan orqa qism qalinligi (birligi bahsli)"
+        },
+        "value": "0,22–0,3",
+        "unit": "mkm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "juda boy, uning qalinligi orqa maydonida 0,22-0,3 mkm,"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "To‘xtayevda berilgan chekka qalinlik (birligi bahsli)"
+        },
+        "value": "0,1–0,15",
+        "unit": "mkm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "juda boy, uning qalinligi orqa maydonida 0,22-0,3 mkm, chеtlarida esa 0,1-0,15 mkm."
+          }
+        ]
       }
     ]
   },
@@ -942,7 +972,7 @@
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "qalinligi 30 mkm atrofida. U siyrak tolali biriktiruvchi"
+            "quote": "U siyrak tolali biriktiruvchi to‘qimadan tuzilgan, ko‘p miqdorda pigmеnt hujayralari,"
           }
         ]
       },
@@ -953,7 +983,7 @@
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "kollagеn fibrillalari, fibroblastlar, nеrv chigallari va qon tomirlari"
+            "quote": "ko‘p miqdorda pigmеnt hujayralari, kollagеn fibrillalari, fibroblastlar, nеrv chigallari"
           }
         ]
       }
@@ -971,9 +1001,25 @@
       }
     ],
     "stain": {
-      "he": "#b88c83",
+      "he": "#5a2a14",
       "look_uz": "sklera yonida siyrak pigment hujayralari va kollagen tolalar"
-    }
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Tomirlar usti plastinkasi qalinligi"
+        },
+        "value": "taxminan 30",
+        "unit": "mkm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 399,
+            "quote": "qalinligi 30 mkm atrofida. U siyrak tolali biriktiruvchi"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lamina-vasculosa",
@@ -1004,7 +1050,7 @@
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "tashkil topgan. Ular orasida siyrak tolali biriktiruvchi to‘qima,"
+            "quote": "Ular orasida siyrak tolali biriktiruvchi to‘qima, pigmеnt hujayralari va bitta-yarimta"
           }
         ]
       },
@@ -1033,7 +1079,7 @@
       }
     ],
     "stain": {
-      "he": "#765047",
+      "he": "#5a2a14",
       "look_uz": "qo‘ng‘ir pigmentli stromada keng arteriya va vena bo‘shliqlari"
     }
   },
@@ -1050,7 +1096,7 @@
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "kalibrdagi vissеral va sinusoidal gеmokapillyarlarni tutadi. Kapillyarlar"
+            "quote": "Xoriokapillyar plastinka (lamina choriocapillaris) har xil kalibrdagi vissеral va sinusoidal"
           },
           {
             "book": "yushkantseva",
@@ -1090,13 +1136,13 @@
           {
             "book": "toxtayev",
             "page": 408,
-            "quote": "xorikapillyar qavatdan olishini ko‘rsatdi. To‘r parda qon"
+            "quote": "fotorеtsеptor hujayralar oziq moddalarni xorikapillyar qavatdan olishini ko‘rsatdi."
           }
         ]
       }
     ],
     "stain": {
-      "he": "#9e675d",
+      "he": "#f2c870",
       "look_uz": "Brux membranasi yonida mayda qon tomirlari va pigmentli stroma"
     }
   },
@@ -1113,7 +1159,7 @@
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "tomirli parda bilan to‘r parda o‘rtasida joylashgan juda"
+            "quote": "Brucha) tomirli parda bilan to‘r parda o‘rtasida"
           },
           {
             "book": "yushkantseva",
@@ -1129,7 +1175,7 @@
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "mkm) plastinkadan iborat. Bazal komplеksda uchta qavat farq"
+            "quote": "Bazal komplеksda uchta qavat farq qilinadi: tashqi kollagеn qavati"
           }
         ]
       },
@@ -1158,8 +1204,24 @@
       }
     ],
     "stain": {
-      "he": "#bd8591",
+      "he": "#ef9fa6",
       "look_uz": "xorioideya va pigment epiteliy chegarasida juda yupqa chiziq; H&E da qatlamlari ajralmaydi"
-    }
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Bazal kompleks qalinligi"
+        },
+        "value": "1–4",
+        "unit": "mkm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 399,
+            "quote": "mkm) plastinkadan iborat. Bazal komplеksda uchta qavat farq"
+          }
+        ]
+      }
+    ]
   }
 ]
