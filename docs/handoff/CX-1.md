@@ -32,6 +32,7 @@
 - **Xalqaro qo‘shimchalar:** Ross va Junqueira kitoblarining to‘liq matni mavjud emas; bob havolalari bilim asosida berilgan, sahifa to‘qilmagan. Aniq bob atributsiyasi CL tomonidan kitob nusxasida tekshirilishi kerak.
 - **Manbalar farqi:** xorioideya qalinligi birligi, Boumen nomi, shox parda qalinligi, L-kolbacha yutilishi, RPE tabiati va iris oldingi yuzasi neytral `diff[]`da berilgan. Tibbiy raqamlarni va yettita xalqaro talqinni CL alohida tekshirsin.
 - **H&E:** atlasdagi ko‘rinishlar bilan asosiy qatlamlar solishtirildi; ayrim subhujayraviy qismlar odatiy H&E da farqlanmasligi matnda aytilgan. Barcha rang va tavsiflar vizual auditdan o‘tgan deb hisoblanmasin.
+- **Qovoq uchun mavjud tasvir:** manbalar katalogidagi To‘xtayev 413-bet, 11.13-rasm ham ko‘rib chiqildi. U yordamchi apparatning rangli sxemasi, H&E mikrofoto emas; shu bois undan preparat ranglari o‘lchanmagan. Yushkantseva 59–62-betlari ham qovoqning alohida H&E kesimini bermaydi.
 - **Yosh suyuqligi:** To‘xtayev 415-betdagi natriy xlorid qiymati `numbers`ga aynan darslik qiymati sifatida kiritildi; qiymat zamonaviy manba bilan alohida tekshirilishi kerak.
 
 ## Ochiq savollar / qolgan ishlar
