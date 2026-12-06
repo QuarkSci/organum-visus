@@ -4,6 +4,8 @@
 
 > **Atlas qamrovi:** 72 ta tuzilma 125–132-rasmlarga bog‘langan; 125/132 sxematik, 130 elektron mikroskopik tasvir. Qovoq va boshqa ayrim tuzilmalar atlasning 59–62-betlarida alohida H&E tasviriga ega emas. Bu cheklov tegishli `look_uz` tavsiflarida yozilgan; ularga soxta atlas rasmi yoki alohida o‘lchov biriktirilmagan.
 
+> **Qo‘shimcha manba auditi:** yordamchi apparat, ko‘z olmasi va taraqqiyot yozuvlarida mavzuni qisman qamragan iqtiboslar batafsilroq parchalar bilan almashtirildi. To‘xtayevning o‘zi mavjud bo‘lsa ham, Ross va Junqueira boblarining to‘liq matni mavjud emas; fakt–iqtibos ma’nosi va xalqaro atributsiyani CL namunaviy auditda mustaqil tekshirishi kerak.
+
 ## Nima qilindi
 
 - To‘qqiz sahna faylida registrydagi 95 ta `sid` uchun kontent yozildi. Dastlabki `a89905e` commitidagi umumiy shablonlar qayta ishlandi; bu commitning o‘zi integratsiyaga tayyor emas.
