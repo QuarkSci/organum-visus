@@ -1,0 +1,343 @@
+# AI.md — Organum Visus 3D: uch agent uchun yagona ish hujjati
+
+> **Loyiha:** Ko'ruv a'zosi gistologiyasi bo'yicha interaktiv 3D atlas (14-mavzu: "Sezgi a'zolari I. Ko'ruv a'zosi").
+> **Muddat:** 2026-12-09 (chorshanba) kechqurun. **Maqsad:** 100 ball.
+> **Agentlar:** Claude Code = **CL** (supervisor/integrator), Codex = **CX**, Antigravity = **AG**.
+> Foydalanuvchi (MuhammadYusuf) o'zbekcha yozadi → javoblar o'zbekcha, kod izohlari inglizcha.
+> O'qish tartibi: 0 → 1 → 2 → 3 → 4 → o'z bo'limingiz (5/6/7) → 8 (taxta).
+
+---
+
+## 0. Ishni boshlash — tayyor promptlar
+
+Hammasi `docs/PROMPTS.md` da ham bor (nusxa olish uchun). Har bir agentga **yangi chat** ochiladi.
+Bitta vazifa = bitta chat (kontekst va token tejaladi).
+
+---
+
+## 1. Loyiha
+
+**G'oya.** Raqobatchilar (Complete Anatomy, Essential Eye, SEE/PolyU, Heidelberg Retinal Layers) ko'zni
+*anatomik* ko'rsatadi. Bizda esa **gistologiya**: bitta uzluksiz zoom bilan a'zodan qavatga, qavatdan hujayraga,
+hujayradan diskka tushish, hamda **"Preparat (H&E)" rejimi** (3D blokni kesganda kesim gematoksilin-eozin ranglarida
+ko'rinadi va yonida haqiqiy mikrofoto turadi). Har bir fakt manbasi va beti bilan ko'rsatiladi.
+
+**Manbalar (ustuvorlik tartibida):**
+> **Mualliflik huquqi bilan himoyalangan manbalar repodan TASHQARIDA turadi:** `~/Documents/Loyihalar/organum-visus-sources/`
+> (har bir worktree'dan `../organum-visus-sources/`; skriptlarda `OV_SOURCES` muhit o'zgaruvchisi, standart shu yo'l).
+> Bu papkadagi hech narsa repoga, `public/` ga yoki saytga **ko'chirilmaydi**: faqat o'qish va solishtirish uchun.
+
+1. **To'xtayev Q.R. "Gistologiya" (2019, lotin), XI bob, 382–416-betlar.** Imtihon manbasi. To'liq matni:
+   `../organum-visus-sources/toxtayev/toxtayev_eye.txt` (`=== BET N ===` belgilari bilan; PDF beti = kitob beti).
+   Rasmlari: `../organum-visus-sources/toxtayev/figs/tox-<bet>.jpg`.
+2. **Ross & Pawlina, *Histology: A Text and Atlas* (8e), Ch 24 "Eye".**
+3. **Junqueira's *Basic Histology* (16e), Ch 23 "The Eye and Ear: Special Sense Organs".**
+   2–3 PDF sifatida yo'q, agentlarning o'z bilimidan olinadi → **faqat bob ko'rsatiladi, bet raqami HECH QACHON
+   to'qib chiqarilmaydi.** Shubhali xalqaro fakt yozilmaydi.
+4. **Yushkantseva S.I., Bykov V.L. Gistologiya atlasi (o'zbekcha, kirill), 59–62-betlar, 125–132-rasmlar**: ko'z
+   olmasi, shox parda (H&E), gavhar, kiprikli tana va rangdor parda, orqa devor (sklera + xorioideya + to'r parda,
+   H&E), fotoretseptorlarning elektron mikrofotosi, to'r parda. `../organum-visus-sources/atlas-yushkantseva/atlas-p<59–62>.jpg`
+   va `atlas-p59-62.txt`. Bu **H&E ranglari va 3D proporsiyalari uchun asosiy vizual etalon**, kitob kodi `yushkantseva`
+   (`page` + `fig`).
+5. **Internetdagi "kesim" rasmlari** (mikrofotolar va virtual preparatlar): AG-0 to'playdi, ro'yxati
+   `content/micrographs.json`. Ikki xil bo'ladi: **embed** (ochiq litsenziya → `public/micro/` ga yuklanadi, saytda
+   ko'rinadi) va **link** (mualliflik huquqi bilan himoyalangan yoki litsenziyasi noaniq → faqat havola va tavsif,
+   "Manbada ochish" kartasi).
+
+**Masshtab darajalari (sahnalar)** — to'liq ro'yxat `content/registry.json` → `scenes`:
+
+| Sahna | Nima | Egasi |
+|---|---|---|
+| S0-bulbus | Ko'z olmasi kesmasi: 3 parda, kameralar, gavhar, shishasimon tana | CX |
+| S1-cornea | Shox parda 5 qavat + limb, trabekula, Shlemm kanali | CX |
+| S1-uvea | Rangdor parda, kiprikli tana, xorioideya + Brux | CX |
+| S1-lens | Gavhar (kapsula, epiteliy, o'sish zonasi, tolalar) + Sinn bog'lami | CX |
+| S2-retina ⭐ | To'r parda 10 qavat, 7 xil hujayra, yo'llar | AG |
+| S2-fovea | Sariq dog'/fovea, ko'r dog', g'alvirsimon plastinka | AG |
+| S3-photoreceptor | Tayoqcha va kolbacha ultrastrukturasi | AG |
+| S1-adnexa | Qovoq, kon'yunktiva, ko'z yoshi bezi | CX |
+| S0-development | Taraqqiyot (ixtiyoriy) | CX |
+
+**Stack** (NeuroAtlas'dan, `../neuro-atlas`): Vite + React 19 + TypeScript + Three.js + Zustand + Tailwind 4 +
+Liquid Glass CSS. Hamma 3D geometriya **kodda (prosedural)** yasaladi: tashqi 3D model yo'q (litsenziya va vaqt).
+
+---
+
+## 2. Qat'iy qoidalar (hamma agent uchun)
+
+1. **Aniqlik birinchi.** Har bir `Fact` da kamida bitta `src`. To'xtayev manbasida `page` + `quote` (`toxtayev_eye.txt` dagi o'sha betdan
+   4–12 so'z, aynan) majburiy, `node scripts/validate-content.mjs` buni tekshiradi. Imtihon fakti = `tier: 'exam'`
+   (To'xtayevda bor), faqat xalqaro kitobda bo'lsa `tier: 'extra'`.
+2. **Ziddiyat yashirilmaydi.** To'xtayev va Ross/Junqueira farq qilsa, `diff[]` ga yoziladi (neytral, "imtihonda
+   To'xtayev javobi" eslatmasi bilan). Ma'lum farqlar: `docs/SOURCES.md`.
+3. **Kontrakt muqaddas.** `src/contract.ts` va `content/registry.json` faqat CL va foydalanuvchi roziligi bilan
+   o'zgaradi. Yangi `sid` kerak bo'lsa → handoff'da so'rang, o'zingiz qo'shmang.
+4. **Fayl egaligi.** Har vazifa faqat o'zining "Tegadigan fayllar"ini o'zgartiradi. Boshqasiga tegish kerak bo'lsa,
+   to'xtab handoff'da so'rang.
+5. **`master`ga faqat CL yozadi.** CX → `cx/<id>`, AG → `ag/<id>` branch, har biri o'z worktree'sida.
+6. **3D qoidalari:** har bir bosiladigan mesh `userData.sid` ga ega; material faqat `ctx.material(sid)` orqali (H&E va
+   sxema rejimi shunga bog'liq); InstancedMesh ko'p hujayra uchun majburiy (≥50 nusxa); sahna ≤ 150k uchburchak,
+   MacBook'da ≥ 50 fps; `clearcoat: 0`; `material.side` o'zgarsa `needsUpdate = true`; `ctx.clipPlanes` ni
+   qayta tayinlamang. Proporsiyalar haqiqiy o'lchamlarga yaqin (`docs/research/dimensions.md`, AG-0).
+7. **Litsenziya:** saytga faqat CC0/PD/CC BY/CC BY-SA/CC BY-NC(-SA) rasmlar yuklanadi (**ND taqiq**: o'zgartirib, masalan
+   qirqib bo'lmaydi), har biri `ATTRIBUTION.md` va `micrographs.json` da muallif, havola va litsenziya bilan. Qolgan
+   hamma topilgan kesimlar `kind: 'link'` sifatida havola bo'lib kiradi, shu tarzda **internetda topilgan barcha kesimlar
+   ishlatiladi**, lekin qonuniy yo'l bilan. To'xtayev, atlas, Ross va Junqueira rasmlari saytga qo'yilmaydi
+   (faqat "To'xtayev, 401-bet, 11.8-rasm" kabi havola).
+8. **Commit oldidan:** `npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs`
+   (CL-0 dan oldin faqat validator). Commit xabari o'zbekcha: nima, nega, qanday tekshirildi. Har agent o'z
+   `Co-Authored-By:` qatorini qo'shadi. Git akkaunt: **QuarkSci**.
+9. **Tekshirilmagan = tayyor emas.** 3D vazifa handoff'ida 2–4 ta screenshot (≈900×560) majburiy.
+10. **Token tejash:** `toxtayev_eye.txt` ni bo'lib o'qing (kerakli betlar); katta fayllarni butunlay chiqarmang;
+    screenshot kichik.
+
+---
+
+## 3. Muhit va buyruqlar
+
+| Nusxa | Yo'l | Branch | Port |
+|---|---|---|---|
+| CL (asosiy) | `~/Documents/Loyihalar/organum-visus` | `master` | 3030 |
+| AG | `~/Documents/Loyihalar/organum-visus-ag` | `ag/<id>` | 3031 |
+| CX | `~/Documents/Loyihalar/organum-visus-cx` | `cx/<id>` | 3032 |
+| Manbalar (git emas) | `~/Documents/Loyihalar/organum-visus-sources` | — | — |
+
+- Bir martalik sozlash: `bash setup.sh` (foydalanuvchi terminalda bajaradi, 9-bo'lim).
+- Dev: `npm run dev -- --port <port> --strictPort`. Skriptlar `OV_URL` ni o'qiydi (standart `http://localhost:3030/`).
+- Screenshot (CL-0 dan keyin): `OV_URL=http://localhost:3031/ node scripts/shot.mjs /tmp/x.png --w 900 --h 560 --setup "__ov.getState().openScene('S2-retina')"`.
+- Dev'da global ilgaklar: `window.__ov` (store), `window.__engine`.
+- Yangi vazifa boshlash (CX/AG): `git fetch origin && git switch -c cx/CX-2 origin/master && npm i`.
+
+---
+
+## 4. Hamkorlik protokoli
+
+**Rollar.**
+- **CL (Claude Code): supervisor.** Engine, UI va integratsiyani yozadi, CX/AG ishini tekshiradi, foydalanuvchi
+  **rozi bo'lgandagina** `master`ga birlashtiradi. Taxtani (8-bo'lim) faqat CL yangilaydi.
+- **CX (Codex): kontent va old segment.** Kontent JSON, validator, S0/S1 sahnalari.
+- **AG (Antigravity): to'r parda va vizual sifat.** Mikrofotolar (brauzer), S2/S3 sahnalari, brauzerda QA.
+
+**Oqim.**
+1. CX/AG vazifani taxtadan oladi → o'z branchida ishlaydi → `docs/handoff/<id>.md` yozadi (shablon pastda) →
+   commit → `git push -u origin <branch>` → foydalanuvchiga 5 qatorlik xulosa.
+2. Foydalanuvchi CL ga "<id> ni tekshir" deydi. CL: qamrov (`git diff --stat master...<branch>` → faqat ruxsat
+   etilgan fayllar), kod o'qish, tsc + build + validator, 2–4 o'z screenshoti, kontentda **To'xtayevdan 5 ta va
+   xalqaro manbadan 3 ta faktni tasodifiy tekshirish** → foydalanuvchiga xulosa.
+3. Foydalanuvchi "ha" desa → `git merge --no-ff`, push, taxtada ✅. Yo'q bo'lsa → handoff'ning "Ko'rib chiqish"
+   bo'limiga aniq tuzatishlar, taxtada 🔧, agent o'sha branchda tuzatadi.
+4. Bog'liqlik: vazifa `Bog'liq` ustunidagilar ✅ bo'lmaguncha boshlanmaydi (kontentga bog'liq 3D ishlar
+   `registry.json` va kontrakt bilan boshlanishi mumkin, kontent keyin ulanadi).
+
+**Handoff shabloni — `docs/handoff/<id>.md`:**
+```
+# <id> — <nom>   (agent: CX|AG, branch: …, sana)
+## Nima qilindi
+## O'zgargan fayllar (hammasi vazifaning "Tegadigan fayllar" ro'yxatida)
+## Tekshiruv (buyruqlar natijasi, screenshotlar: docs/qa/<id>-*.png)
+## Manbalar bo'yicha eslatma (qaysi faktlarda ikkilanding)
+## Ochiq savollar / qolgan ishlar
+## Ko'rib chiqish (CL to'ldiradi)
+```
+
+---
+
+## 5. CL — Claude Code vazifalari
+
+#### CL-0 — Skelet + engine (BIRINCHI, yakshanba kechqurun)
+NeuroAtlas'dan kerakli qismlarni ko'chirib (`../neuro-atlas`: package.json bog'liqliklari, vite/tsconfig, Liquid Glass
+CSS, shadcn bazasi) toza loyiha. AI panel, BodyParts3D pipeline va jarrohlik qismlari **ko'chirilmaydi**.
+- `src/engine/Engine.ts`: renderer, OrbitControls, yorug'lik, `SceneCtx` (contract.ts) ni amalga oshirish,
+  `material(sid)` fabrikasi (real / he / schema ranglari: `content/eye/*.json` → `stain.he`, bo'lmasa neytral),
+  picking (`userData.sid`, InstancedMesh ham), hover + tanlash yoritilishi, kesish tekisligi + **qopqoq (cap)**,
+  explode animatsiyasi, sahnalar registri va navigatsiya (`zoomTo` → ikki marta bosish; breadcrumb orqaga).
+- `src/store/useOV.ts` (zustand, dev'da `__ov`): `scene`, `selected`, `mode`, `lang`, `openScene()`, `select()`.
+- `src/content/load.ts`: registry + `content/eye/*.json` + `content/quiz.json` ni birlashtiradi.
+- UI: Header (breadcrumb L0→L3, til uz/la/en, rejim Real/H&E/Sxema), Inspector (nom 3 tilda, to'qima, faktlar
+  `exam`/`extra` belgisi bilan, raqamlar, klinika, manba chiplari "📘 To'xtayev s.401", diff kartasi),
+  ScaleBar, AnimationBar.
+- `src/scenes/_example/` — kontraktni ko'rsatuvchi namunaviy sahna (3 qavatli blok), CX/AG shundan nusxa oladi.
+  `src/scenes/index.ts` — registr (dinamik import, har sahna alohida chunk).
+- `scripts/shot.mjs` (puppeteer, `OV_URL`), `.github/workflows/pages.yml` (GitHub Pages, `VITE_BASE=/organum-visus/`).
+- **Tayyor mezoni:** build o'tadi; namunaviy sahna ochiladi; bosish → Inspector; H&E rejimi ranglarni almashtiradi;
+  kesim qopqog'i ko'rinadi; 2 screenshot. Push `master`.
+- **Tegadigan fayllar:** hammasi, `content/**`, `scripts/validate-content.mjs` va `src/scenes/S*` dan tashqari.
+
+#### CL-1 — "Preparat (H&E)" rejimi + kesimlar galereyasi (dushanba)
+- Kesim tekisligi bo'yicha kesimni 2D "virtual preparat" sifatida yon panelda ko'rsatish (ortografik kamera, H&E
+  ranglari, ozgina shovqin/teksturasi bilan). Ranglar atlas etaloniga moslanadi (`atlas-p59..62.jpg`: sklera — och
+  pushti tolalar, xorioideya — qo'ng'ir pigment + sariq eritrotsitlar, ONL/INL — to'q binafsha yadrolar).
+- **Kesimlar galereyasi** (tanlangan `sid` bo'yicha, `content/micrographs.json`): embed rasmlar (zoom, izoh, muallif,
+  litsenziya chipi), link kartalari (sayt nomi, tavsif, "Manbada ochish ↗"), virtual preparatlar (WSI) alohida
+  belgilanadi. Kitob/atlas uchun "📘 To'xtayev 401-bet, 11.8-rasm · 📙 Atlas 61-bet, 129-rasm" havolalari.
+- "Solishtirish" rejimi: chapda 3D kesim, o'ngda haqiqiy mikrofoto. Inspector to'liq. CX-1 va AG-0 ni tekshirib birlashtirish.
+
+#### CL-2 — Viktorina, manbalar paneli, demo yo'li (seshanba)
+Viktorina dvigateli (`content/quiz.json`): `identify-3d` (sahnada yoritish → nomini tanlash), `order-layers`
+(qavatlarni tartiblash), `he-slide` (preparatdan topish), `mcq`. "Manbalar farqi" ko'rinishi (hamma `diff[]`).
+**Demo yo'li** (2 daqiqalik avtomatik tur: ko'z olmasi → shox parda → to'r parda → fotoretseptor → H&E → viktorina).
+
+#### CL-3 — Yakuniy audit, deploy (chorshanba)
+Mustaqil fakt auditi (validator + To'xtayevdan 20 ta, xalqarodan 10 ta tasodifiy fakt), barcha sahnalar
+screenshot galereyasi, README, GitHub Pages, taqdimot uchun qisqa reja.
+
+---
+
+## 6. CX — Codex vazifalari
+
+Ish joyi: `~/Documents/Loyihalar/organum-visus-cx`, port 3032.
+
+#### CX-1 — Kontent bazasi + validator (yakshanba kechqurun → dushanba ertalab) ⭐ eng muhim
+- `content/eye/{bulbus,cornea,uvea,lens,retina,fovea,photoreceptor,adnexa,development}.json` — har biri
+  `StructureContent[]` (`src/contract.ts`). **`registry.json` dagi barcha 95 ta id** uchun yozuv bo'lsin
+  (hujayra ichidagi L3 qismlarda kamida 2 fakt; L0–L2 da kamida 3 histologiya + 1 funksiya fakti).
+- Manba matni: `../organum-visus-sources/toxtayev/toxtayev_eye.txt` (atlas: `../organum-visus-sources/atlas-yushkantseva/atlas-p59-62.txt`
+  → `{ book: 'yushkantseva', page, fig }`, H&E ko'rinishi (`stain.look_uz`) uchun ayniqsa foydali).
+- Har bir To'xtayev fakti: `{ book: 'toxtayev', page, quote }`. `quote` — o'sha betdan aynan 4–12 so'z (kirill
+  aralash harflari bilan qanday bo'lsa shunday, validator normallashtiradi). Faktning o'zi o'zbekcha **o'z so'zingiz
+  bilan qisqa** (kitobni qayta yozmang).
+- Xalqaro faktlar (`tier: 'extra'`): masalan Dua qavati, RPE ning tight junction/qon-to'r parda to'sig'i, kolbacha
+  opsin cho'qqilari, fotoretseptor disk yangilanishi (Young), keratan sulfat/proteoglikanlar, tight junctions
+  (siliar epiteliy, qon-suyuqlik to'sig'i), keratositlar, gavhar kristallinlari, aquaporin-0. Faqat ishonchli
+  bo'lganini yozing, `chapter` bilan.
+- `stain.he` + `look_uz` har bir id uchun (masalan Dessemet: kuchli eozinofil gomogen chiziq; ONL: zich
+  gematoksilin yadrolar; RPE: qo'ng'ir melanin).
+- `diff[]`: `docs/SOURCES.md` dagi ma'lum farqlar + o'qib topganlaringiz.
+- `content/quiz.json` — ≥ 60 savol (har bir L1 tuzilmaga ≥ 1; `order-layers`: shox parda 5, to'r parda 10,
+  xorioideya 4, rangdor parda 5; `he-slide` ≥ 10), har birida `src`.
+- `scripts/validate-content.mjs` (Node, bog'liqliksiz): JSON sxema, id'lar registrda, har id qamrab olingan,
+  To'xtayev `quote` o'sha betda bor (manba yo'li: `process.env.OV_SOURCES ?? path.resolve(repo, '..', 'organum-visus-sources')`; normallashtirish: kirill е/о/а/с/р/х/у → lotin, ‘’ʻ' → ', bo'shliq/defis/
+  satr ko'chirish olib tashlanadi), sahifa 382–416, `ross/junqueira` da `page` yo'q, `yushkantseva` da `page` 59–62.
+  `content/micrographs.json` mavjud bo'lsa: har yozuvda `sid` registrda, `embed` da fayl bor va litsenziya ND emas.
+  Xatolar soni 0 → exit 0.
+- **Tegadigan fayllar:** `content/eye/**`, `content/quiz.json`, `scripts/validate-content.mjs`, `docs/handoff/CX-1.md`.
+- **Tayyor mezoni:** validator 0 xato; 95/95 id; handoff'da "ikkilangan faktlar" ro'yxati.
+
+#### CX-2 — S0-bulbus + S1-cornea (dushanba) — bog'liq: CL-0
+- `src/scenes/S0-bulbus/`: meridional kesma (yarim sfera + kesish), sklera, shox parda, xorioideya, to'r parda,
+  kiprikli tana, rangdor parda, gavhar, shishasimon tana (+ kanali), kameralar, ko'ruv nervi, tishsimon chiziq;
+  haqiqiy o'lchamlar (diametr ~24 mm). `zoomTo`: cornea→S1-cornea, iris/corpus-ciliare/choroidea→S1-uvea,
+  lens→S1-lens, retina→S2-retina, macula/discus→S2-fovea.
+- `src/scenes/S1-cornea/`: 5 qavatli blok (epiteliy: bazal prizmatik, qanotli, yuza yassi hujayralar
+  InstancedMesh; Boumen; stroma — kesishgan plastinkalar + keratositlar; Dessemet; endoteliy olti burchakli
+  mozaika), qalinlik nisbatlari to'g'ri; limb: trabekulyar to'r → Shlemm kanali; **animatsiya:** suvsimon suyuqlik
+  yo'li (siliar o'simta → orqa kamera → qorachiq → oldingi kamera → burchak → trabekula → Shlemm → venalar) va
+  "glaukoma" holati (to'siq).
+- **Tegadigan fayllar:** `src/scenes/S0-bulbus/**`, `src/scenes/S1-cornea/**`, `docs/qa/CX-2-*`, `docs/handoff/CX-2.md`.
+
+#### CX-3 — S1-uvea + S1-lens + akkomodatsiya (seshanba)
+- Rangdor parda: 5 qavat (To'xtayev 395) + sfinkter (qorachiq qirg'og'ida halqa) + dilatator (radial,
+  pigment epiteliy oldida), melanotsitlar; **animatsiya:** qorachiq refleksi (yorug' ↔ qorong'i).
+- Kiprikli tana: uchburchak kesma, 3 yo'nalishdagi mushak tutamlari, o'simtalar, ikki qavatli epiteliy (pigmentli/
+  pigmentsiz). Xorioideya: 4 plastinka + Brux (3 qavat).
+- Gavhar: kapsula, faqat oldingi yuzada epiteliy, ekvatorda o'sish zonasi (yadrolar "kamon"i), olti burchakli
+  tolalar kesimi, yadro; Sinn bog'lami. **Animatsiya:** akkomodatsiya (uzoq ↔ yaqin; To'xtayev 393–394, rasm 11.6).
+- **Tegadigan fayllar:** `src/scenes/S1-uvea/**`, `src/scenes/S1-lens/**`, `docs/qa/CX-3-*`, `docs/handoff/CX-3.md`.
+
+#### CX-4 — S1-adnexa (+ vaqt qolsa S0-development) (chorshanba ertalab)
+Qovoq sagittal bloki (To'xtayev rasm 11.13: teri, aylana mushak, tarzal plastinka va Meybomiy bezlari, levator,
+kon'yunktiva, Seys, Moll, kipriklar); ko'z yoshi bezi atsinuslari (seroz + mioepitelial). Development: ko'z
+pufakchasi → qadah → gavhar pufakchasi (rasm 11.2–11.3), 3 bosqichli slayder.
+- **Tegadigan fayllar:** `src/scenes/S1-adnexa/**`, `src/scenes/S0-development/**`, `docs/qa/CX-4-*`, `docs/handoff/CX-4.md`.
+
+---
+
+## 7. AG — Antigravity vazifalari
+
+Ish joyi: `~/Documents/Loyihalar/organum-visus-ag`, port 3031. Brauzer agentidan foydalaning (qidiruv, litsenziya
+sahifasi, vizual QA).
+
+#### AG-0 — Internetdagi BARCHA ko'z kesimlarini to'plash + o'lchamlar (yakshanba kechqurun → dushanba 12:00)
+Maqsad: internetda topiladigan **barcha** ko'z gistologiyasi kesimlari (H&E, PAS, Masson, kumush, yarim yupqa,
+elektron mikrofoto, virtual preparat/WSI) loyihada bo'lsin: ochiq litsenziyalisi **embed**, qolgani **link**.
+- **Usul (skript bilan, qo'lda emas):** `scripts/harvest/` da Node skriptlari (faqat shu papka, saytga kirmaydi):
+  1. Wikimedia Commons API (`action=query&generator=search|categorymembers&prop=imageinfo&iiprop=url|extmetadata`): kategoriyalar
+     va qidiruvlar: "Histology of the eye", "Retina histology", "Cornea histology", "Human eye micrographs", "Iris (anatomy)",
+     "Ciliary body", "Lens (anatomy)", "Choroid", "Optic disc", "Fovea", "Eyelid histology", "Lacrimal gland", "Meibomian gland",
+     "Conjunctiva histology" + lotin/inglizcha sinonimlar. Litsenziya `extmetadata.LicenseShortName` dan.
+  2. Openverse API (CC rasmlar agregatori, Flickr va boshqalar), shu jumladan **Berkshire Community College Bioscience
+     Image Library** (Flickr, katta gistologiya to'plami; litsenziyasini har rasmda tekshiring).
+  3. Europe PMC / PMC Open Access: CC BY maqolalardagi inson ko'zi gistologiyasi rasmlari (figure + DOI + litsenziya).
+  4. OpenStax *Anatomy & Physiology* va boshqa ochiq darsliklardagi ko'z mikrofotolari (har rasmning o'z litsenziyasi).
+  5. **Faqat link** sifatida (mualliflik huquqi bilan himoyalangan yoki litsenziya noaniq): universitetlarning virtual
+     preparatlari va atlaslari: Duke, Michigan (Histology), Leeds, Blue Histology (UWA), Histology Guide, PEIR (UAB),
+     WebPath, Webvision (retina), Moran CORE va shunga o'xshash saytlar. Har biridan ko'zga oid **har bir** sahifa yoki
+     preparat alohida yozuv: `url`, sarlavha, qisqa o'zbekcha tavsif, qaysi `sid` lar ko'rinadi, bo'yoq, kattalashtirish.
+- **Har bir embed uchun:** litsenziya sahifasini o'qing (avtomatik metadata + qo'lda 10 ta tasodifiy tekshiruv),
+  ND bo'lsa → link. Yuklash: `public/micro/<asosiy-sid>__<qisqa-nom>.jpg` (uzun tomoni ≤ 1600 px, ≤ 350 KB, EXIF
+  olib tashlanadi). Hayvon to'qimasi bo'lsa `species` da yozing (inson ustun). Dublikatlar (bir xil rasm turli
+  saytlarda) bitta yozuvga birlashtiriladi.
+- **`content/micrographs.json`** — `Micrograph[]` (`src/contract.ts`). **`docs/research/micro-coverage.md`** — qamrov
+  matritsasi: har bir L0–L1 `sid` uchun embed/link soni; 0 bo'lganlar alohida ro'yxat (qidiruvni kengaytiring).
+  Minimal maqsad: **≥ 60 embed, ≥ 40 link, har L1 sid ≥ 1 embed yoki link**; to'r parda, shox parda, limb, gavhar
+  ekvatori va fovea uchun ≥ 3 embed. `ATTRIBUTION.md` — har embed: muallif, sarlavha, havola, litsenziya (+ havola).
+- **`docs/research/dimensions.md`**: 3D proporsiyalar uchun raqamlar (to'r parda qavatlarining mkm qalinligi
+  parafovea va fovea'da, fotoretseptor o'lchamlari va zichligi, shox parda qavatlari, xorioideya, gavhar) — har biri
+  PubMed yoki Crossref'da tekshirilgan DOI/PMID bilan yoki To'xtayev beti bilan.
+- Vizual etalon sifatida atlasni ko'ring: `../organum-visus-sources/atlas-yushkantseva/atlas-p59..62.jpg` (saytga qo'ymang).
+- **Tegadigan fayllar:** `public/micro/**`, `content/micrographs.json`, `ATTRIBUTION.md`, `scripts/harvest/**`,
+  `docs/research/**`, `docs/handoff/AG-0.md`.
+- **Tayyor mezoni:** yuqoridagi minimal sonlar; validator `micrographs` qismi 0 xato (CX-1 dan keyin); handoff'da
+  "ND tufayli link'ga o'tkazilganlar" va "qamrovda bo'sh qolgan sid'lar" ro'yxati.
+
+#### AG-1 — S2-retina ⭐ (dushanba, AG-0 dan keyin) — bog'liq: CL-0
+Vizual etalon: atlas 61–62-betlar (129, 131, 132-rasmlar), To'xtayev rasm 11.7–11.8 (400–401-betlar), AG-0 mikrofotolari.
+- 10 qavatli to'r parda bloki (parafoveal proporsiyalar, AG-0 raqamlari): RPE (olti burchakli hujayralar,
+  mikrovorsinkalar fotoretseptorlarni o'rab), tayoqcha va kolbachalar (InstancedMesh, kolbachalar kamroq),
+  OLM chizig'i, ONL yadrolari, OPL sinapslari, INL (bipolyar, gorizontal, amakrin, Myuller yadrolari), IPL,
+  GCL (ganglionar + siljigan amakrin), NFL (aksonlar diskka qarab), ILM; **Myuller hujayrasi** OLM dan ILM gacha;
+  NFL/GCL da qon tomir.
+- Har bir qavat `sid` (r01…r10) bilan bosiladi; har bir hujayra turi alohida `sid`. "Qavatlarga ajratish"
+  (explode). Yorug'lik yo'nalishi strelkasi (to'r parda invertirlangan — To'xtayev 410).
+- **Animatsiyalar:** (1) vertikal yo'l fotoretseptor → bipolyar → ganglionar → NFL; (2) lateral yo'l (gorizontal,
+  amakrin) va konvergensiya (15–20 tayoqcha → 1 bipolyar; kolbacha 1:1) — To'xtayev 406–408.
+- **Tegadigan fayllar:** `src/scenes/S2-retina/**`, `docs/qa/AG-1-*`, `docs/handoff/AG-1.md`.
+
+#### AG-2 — S2-fovea + S3-photoreceptor (seshanba)
+- Fovea: chuqurcha, ichki qavatlar chetga surilgan, markazda faqat uzun ingichka kolbachalar, tomirsiz zona.
+  Ko'r dog': fotoretseptor yo'q, NFL tolalari burilib ko'ruv nerviga, g'alvirsimon plastinka, markaziy arteriya/vena
+  (To'xtayev 410–411, rasm 11.11–11.12).
+- Fotoretseptor (To'xtayev rasm 11.9): tayoqcha va kolbacha yonma-yon: tashqi segment (to'liq disklar ↔ yarim
+  disklar/burmalar), bog'lovchi kiprikcha, ichki segment (ellipsoid: mitoxondriyalar, kolbachada lipid tomchisi),
+  perikarion, akson + sinaps (sferula/pedikula).
+- **Animatsiyalar:** (1) fototransduksiya 4 qadam (rasm 11.10: rodopsin o'zgaradi → Na⁺ kanallar yopiladi →
+  giperpolyarizatsiya → sinapsga uzatish); (2) disk yangilanishi + RPE fagotsitozi (kuniga ~80 disk, 9–12 kun;
+  To'xtayev 411–412); (3) kunduz/kechada melanosomalar migratsiyasi (409).
+- **Tegadigan fayllar:** `src/scenes/S2-fovea/**`, `src/scenes/S3-photoreceptor/**`, `docs/qa/AG-2-*`, `docs/handoff/AG-2.md`.
+
+#### AG-3 — Vizual QA (chorshanba)
+Brauzerda barcha sahnalar: har sahnada 3 screenshot (real/H&E/sxema), iPad va telefon o'lchamida, fps o'lchovi,
+bosib bo'lmaydigan mesh'lar ro'yxati, o'zbekcha matn xatolari. `docs/qa/REPORT.md`. Kodni tuzatmaydi — faqat
+hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/handoff/AG-3.md`.
+
+---
+
+## 8. Holat taxtasi (faqat CL yangilaydi)
+
+⏳ kutmoqda · 🔨 ishlanmoqda · 👀 tekshiruvda · 🔧 tuzatish kerak · ✅ birlashtirildi
+
+| Kun | CL (Claude Code) | CX (Codex) | AG (Antigravity) |
+|---|---|---|---|
+| Yak 6-dek kechqurun | ⏳ CL-0 skelet + engine | ⏳ CX-1 kontent + validator | ⏳ AG-0 barcha kesimlarni to'plash + o'lchamlar |
+| Dush 7-dek | ⏳ CL-1 H&E + kesimlar galereyasi; CX-1, AG-0 ni tekshirish | ⏳ CX-2 bulbus + cornea | ⏳ AG-0 tugatish (12:00 gacha) → AG-1 retina ⭐ |
+| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ⏳ CX-3 uvea + lens | ⏳ AG-2 fovea + fotoretseptor |
+| Chor 9-dek | ⏳ CL-3 audit + deploy | ⏳ CX-4 adnexa (+development) | ⏳ AG-3 vizual QA |
+
+Yuklama (taxminan): CL ~35% (engine + tekshiruv), CX ~35% (kontent + 4 sahna), AG ~30% (mikrofoto + 3 sahna + QA).
+Vaqt yetmasa qisqartirish tartibi: S0-development → S1-adnexa → animatsiyalar soni. **To'r parda, shox parda va
+H&E rejimi hech qachon qisqartirilmaydi.**
+
+**Jurnal:**
+- 2026-12-06 — Loyiha yaratildi: registry (95 id), kontrakt, To'xtayev matni (382–416), 12 rasm, promptlar.
+- 2026-12-06 — Himoyalangan manbalar repodan tashqariga ko'chirildi (`../organum-visus-sources`), atlas 59–62-betlar
+  qo'shildi; AG-0 "internetdagi barcha kesimlar" (embed + link) ga kengaytirildi; `Micrograph` turi kontraktga qo'shildi.
+
+---
+
+## 9. Bir martalik sozlash (foydalanuvchi)
+
+```bash
+cd ~/Documents/Loyihalar/organum-visus && bash setup.sh
+```
+Skript: git init → birinchi commit → GitHub repo (`gh` bo'lsa) → ikkita worktree (`-ag`, `-cx`) va boshlang'ich
+branchlar (`ag/AG-0`, `cx/CX-1`).

@@ -1,0 +1,1270 @@
+{
+ "_doc": "Yagona tuzilmalar ro'yxati. Har bir 3D mesh userData.sid = shu 'id'. Har bir kontent yozuvi (content/eye/*.json) shu 'id' bilan. Yangi id faqat Claude (supervisor) roziligi bilan qo'shiladi. tox = To'xtayev 2019 (lotin) betlari. scene = qaysi 3D modul ko'rsatadi. level: 0 a'zo, 1 to'qima qavati, 2 hujayra qavati, 3 hujayra ichi.",
+ "scenes": {
+  "S0-bulbus": {
+   "owner": "CX",
+   "uz": "Ko'z olmasi (umumiy kesma)",
+   "scale": "1 birlik = 1 mm"
+  },
+  "S1-cornea": {
+   "owner": "CX",
+   "uz": "Shox parda va limb",
+   "scale": "1 birlik = 10 mkm"
+  },
+  "S1-uvea": {
+   "owner": "CX",
+   "uz": "Rangdor parda, kiprikli tana, xorioideya",
+   "scale": "1 birlik = 10 mkm"
+  },
+  "S1-lens": {
+   "owner": "CX",
+   "uz": "Gavhar va kiprikli belbog'",
+   "scale": "1 birlik = 0.1 mm"
+  },
+  "S2-retina": {
+   "owner": "AG",
+   "uz": "To'r parda: 10 qavat",
+   "scale": "1 birlik = 1 mkm"
+  },
+  "S2-fovea": {
+   "owner": "AG",
+   "uz": "Sariq dog' va ko'r dog'",
+   "scale": "1 birlik = 10 mkm"
+  },
+  "S3-photoreceptor": {
+   "owner": "AG",
+   "uz": "Tayoqcha va kolbacha ultrastrukturasi",
+   "scale": "1 birlik = 0.1 mkm"
+  },
+  "S1-adnexa": {
+   "owner": "CX",
+   "uz": "Qovoq, kon'yunktiva, ko'z yoshi bezi",
+   "scale": "1 birlik = 0.1 mm"
+  },
+  "S0-development": {
+   "owner": "CX",
+   "uz": "Ko'z taraqqiyoti (ixtiyoriy, vaqt qolsa)",
+   "scale": "sxematik"
+  }
+ },
+ "structures": [
+  {
+   "id": "bulbus",
+   "parent": null,
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Ko'z olmasi",
+   "la": "bulbus oculi",
+   "en": "Eyeball",
+   "tox": [
+    386
+   ]
+  },
+  {
+   "id": "tunica-fibrosa",
+   "parent": "bulbus",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Fibroz parda",
+   "la": "tunica fibrosa bulbi",
+   "en": "Fibrous tunic",
+   "tox": [
+    386
+   ]
+  },
+  {
+   "id": "sclera",
+   "parent": "tunica-fibrosa",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Sklera (oqsil parda)",
+   "la": "sclera",
+   "en": "Sclera",
+   "tox": [
+    387
+   ]
+  },
+  {
+   "id": "cornea",
+   "parent": "tunica-fibrosa",
+   "level": 0,
+   "scene": "S1-cornea",
+   "uz": "Muguz (shox) parda",
+   "la": "cornea",
+   "en": "Cornea",
+   "tox": [
+    387,
+    388,
+    389,
+    390,
+    391
+   ]
+  },
+  {
+   "id": "cornea-epi",
+   "parent": "cornea",
+   "level": 1,
+   "scene": "S1-cornea",
+   "uz": "Oldingi epiteliy",
+   "la": "epithelium anterius corneae",
+   "en": "Corneal epithelium",
+   "tox": [
+    388
+   ]
+  },
+  {
+   "id": "cornea-epi-basal",
+   "parent": "cornea-epi",
+   "level": 2,
+   "scene": "S1-cornea",
+   "uz": "Bazal (germinativ) hujayralar",
+   "la": "cellulae basales",
+   "en": "Basal cells",
+   "tox": [
+    388
+   ]
+  },
+  {
+   "id": "cornea-epi-wing",
+   "parent": "cornea-epi",
+   "level": 2,
+   "scene": "S1-cornea",
+   "uz": "Qanotli (tikanakli) hujayralar",
+   "la": "cellulae alatae",
+   "en": "Wing cells",
+   "tox": [
+    388
+   ]
+  },
+  {
+   "id": "cornea-epi-squam",
+   "parent": "cornea-epi",
+   "level": 2,
+   "scene": "S1-cornea",
+   "uz": "Yuza yassi hujayralar",
+   "la": "cellulae squamosae",
+   "en": "Superficial squamous cells",
+   "tox": [
+    388
+   ]
+  },
+  {
+   "id": "bowman",
+   "parent": "cornea",
+   "level": 1,
+   "scene": "S1-cornea",
+   "uz": "Oldingi chegaralovchi membrana (Boumen)",
+   "la": "lamina limitans anterior",
+   "en": "Bowman's layer",
+   "tox": [
+    389
+   ]
+  },
+  {
+   "id": "cornea-stroma",
+   "parent": "cornea",
+   "level": 1,
+   "scene": "S1-cornea",
+   "uz": "Xususiy modda (stroma)",
+   "la": "substantia propria corneae",
+   "en": "Corneal stroma",
+   "tox": [
+    389
+   ]
+  },
+  {
+   "id": "keratocyte",
+   "parent": "cornea-stroma",
+   "level": 2,
+   "scene": "S1-cornea",
+   "uz": "Yassi o'simtali hujayra (keratosit)",
+   "la": "keratocytus",
+   "en": "Keratocyte",
+   "tox": [
+    389
+   ]
+  },
+  {
+   "id": "descemet",
+   "parent": "cornea",
+   "level": 1,
+   "scene": "S1-cornea",
+   "uz": "Orqa chegaralovchi membrana (Dessemet)",
+   "la": "lamina limitans posterior",
+   "en": "Descemet's membrane",
+   "tox": [
+    389,
+    390
+   ]
+  },
+  {
+   "id": "cornea-endo",
+   "parent": "cornea",
+   "level": 1,
+   "scene": "S1-cornea",
+   "uz": "Orqa epiteliy (\"endoteliy\")",
+   "la": "epithelium posterius corneae",
+   "en": "Corneal endothelium",
+   "tox": [
+    390
+   ]
+  },
+  {
+   "id": "limbus",
+   "parent": "tunica-fibrosa",
+   "level": 1,
+   "scene": "S1-cornea",
+   "uz": "Limb",
+   "la": "limbus corneae",
+   "en": "Limbus",
+   "tox": [
+    391
+   ]
+  },
+  {
+   "id": "trabecular-meshwork",
+   "parent": "limbus",
+   "level": 1,
+   "scene": "S1-cornea",
+   "uz": "Trabekulyar to'r",
+   "la": "reticulum trabeculare",
+   "en": "Trabecular meshwork",
+   "tox": [
+    390,
+    398
+   ]
+  },
+  {
+   "id": "schlemm",
+   "parent": "limbus",
+   "level": 1,
+   "scene": "S1-cornea",
+   "uz": "Shlemm kanali (skleraning venoz sinusi)",
+   "la": "sinus venosus sclerae",
+   "en": "Canal of Schlemm",
+   "tox": [
+    391,
+    398
+   ]
+  },
+  {
+   "id": "tunica-vasculosa",
+   "parent": "bulbus",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Tomirli parda",
+   "la": "tunica vasculosa bulbi",
+   "en": "Vascular tunic (uvea)",
+   "tox": [
+    386
+   ]
+  },
+  {
+   "id": "iris",
+   "parent": "tunica-vasculosa",
+   "level": 0,
+   "scene": "S1-uvea",
+   "uz": "Rangdor (Yoy) parda",
+   "la": "iris",
+   "en": "Iris",
+   "tox": [
+    395,
+    396
+   ]
+  },
+  {
+   "id": "pupilla",
+   "parent": "iris",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Ko'z qorachig'i",
+   "la": "pupilla",
+   "en": "Pupil",
+   "tox": [
+    395
+   ]
+  },
+  {
+   "id": "iris-ant-epi",
+   "parent": "iris",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Oldingi epiteliy",
+   "la": "epithelium anterius iridis",
+   "en": "Anterior border (epithelium)",
+   "tox": [
+    395
+   ]
+  },
+  {
+   "id": "iris-ext-limit",
+   "parent": "iris",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Tashqi chegaralovchi qavat",
+   "la": "stratum externum limitans",
+   "en": "Anterior border layer",
+   "tox": [
+    395
+   ]
+  },
+  {
+   "id": "iris-vasc",
+   "parent": "iris",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Tomirli qavat",
+   "la": "stratum vasculosum",
+   "en": "Vascular stroma",
+   "tox": [
+    395
+   ]
+  },
+  {
+   "id": "iris-int-limit",
+   "parent": "iris",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Ichki chegaralovchi qavat",
+   "la": "stratum internum limitans",
+   "en": "Posterior stromal layer",
+   "tox": [
+    395
+   ]
+  },
+  {
+   "id": "iris-pig-epi",
+   "parent": "iris",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Orqa pigmentli epiteliy",
+   "la": "epithelium posterius pigmentosum",
+   "en": "Posterior pigment epithelium",
+   "tox": [
+    396
+   ]
+  },
+  {
+   "id": "m-sphincter-pupillae",
+   "parent": "iris",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Qorachiqni toraytiruvchi mushak",
+   "la": "m. sphincter pupillae",
+   "en": "Sphincter pupillae",
+   "tox": [
+    385,
+    395,
+    396
+   ]
+  },
+  {
+   "id": "m-dilatator-pupillae",
+   "parent": "iris",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Qorachiqni kengaytiruvchi mushak",
+   "la": "m. dilatator pupillae",
+   "en": "Dilator pupillae",
+   "tox": [
+    385,
+    395,
+    396
+   ]
+  },
+  {
+   "id": "melanocyte-iris",
+   "parent": "iris",
+   "level": 2,
+   "scene": "S1-uvea",
+   "uz": "Pigment hujayra (melanotsit)",
+   "la": "melanocytus",
+   "en": "Stromal melanocyte",
+   "tox": [
+    396
+   ]
+  },
+  {
+   "id": "corpus-ciliare",
+   "parent": "tunica-vasculosa",
+   "level": 0,
+   "scene": "S1-uvea",
+   "uz": "Kiprikli (siliar) tana",
+   "la": "corpus ciliare",
+   "en": "Ciliary body",
+   "tox": [
+    396,
+    397,
+    398
+   ]
+  },
+  {
+   "id": "m-ciliaris",
+   "parent": "corpus-ciliare",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Kiprikli mushak (meridional, radial, sirkulyar)",
+   "la": "m. ciliaris",
+   "en": "Ciliary muscle",
+   "tox": [
+    397
+   ]
+  },
+  {
+   "id": "processus-ciliares",
+   "parent": "corpus-ciliare",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Siliar o'simtalar",
+   "la": "processus ciliares",
+   "en": "Ciliary processes",
+   "tox": [
+    397,
+    398
+   ]
+  },
+  {
+   "id": "ciliary-epi",
+   "parent": "corpus-ciliare",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Siliar epiteliy (pigmentli + pigmentsiz)",
+   "la": "pars ciliaris retinae",
+   "en": "Ciliary epithelium (bilayer)",
+   "tox": [
+    398
+   ]
+  },
+  {
+   "id": "zonula",
+   "parent": "corpus-ciliare",
+   "level": 1,
+   "scene": "S1-lens",
+   "uz": "Kiprikli belbog' (Sinn bog'lami)",
+   "la": "zonula ciliaris",
+   "en": "Zonular fibers",
+   "tox": [
+    393
+   ]
+  },
+  {
+   "id": "choroidea",
+   "parent": "tunica-vasculosa",
+   "level": 0,
+   "scene": "S1-uvea",
+   "uz": "Xususiy tomirli parda (xorioideya)",
+   "la": "choroidea",
+   "en": "Choroid",
+   "tox": [
+    398,
+    399
+   ]
+  },
+  {
+   "id": "suprachoroid",
+   "parent": "choroidea",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Tomirlar usti plastinka",
+   "la": "lamina suprachoroidea",
+   "en": "Suprachoroid lamina",
+   "tox": [
+    399
+   ]
+  },
+  {
+   "id": "lamina-vasculosa",
+   "parent": "choroidea",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Tomirli plastinka (Galler, Zattler)",
+   "la": "lamina vasculosa",
+   "en": "Vessel layer (Haller, Sattler)",
+   "tox": [
+    399
+   ]
+  },
+  {
+   "id": "choriocapillaris",
+   "parent": "choroidea",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Xoriokapillyar plastinka",
+   "la": "lamina choriocapillaris",
+   "en": "Choriocapillaris",
+   "tox": [
+    399
+   ]
+  },
+  {
+   "id": "bruch",
+   "parent": "choroidea",
+   "level": 1,
+   "scene": "S1-uvea",
+   "uz": "Bazal kompleks (Brux membranasi)",
+   "la": "complexus basalis / lamina vitrea",
+   "en": "Bruch's membrane",
+   "tox": [
+    399
+   ]
+  },
+  {
+   "id": "retina",
+   "parent": "bulbus",
+   "level": 0,
+   "scene": "S2-retina",
+   "uz": "To'r parda",
+   "la": "retina (tunica interna sensoria bulbi)",
+   "en": "Retina",
+   "tox": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412
+   ]
+  },
+  {
+   "id": "pars-optica",
+   "parent": "retina",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Ko'ruv qismi",
+   "la": "pars optica retinae",
+   "en": "Optic (neural) part",
+   "tox": [
+    400
+   ]
+  },
+  {
+   "id": "pars-caeca",
+   "parent": "retina",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "\"Ko'r\" qismi (siliar + yoy)",
+   "la": "pars caeca retinae",
+   "en": "Non-visual part",
+   "tox": [
+    400,
+    401
+   ]
+  },
+  {
+   "id": "ora-serrata",
+   "parent": "retina",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Tishsimon chiziq",
+   "la": "ora serrata",
+   "en": "Ora serrata",
+   "tox": [
+    383,
+    384
+   ]
+  },
+  {
+   "id": "r01-rpe",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "1. Pigmentli qavat",
+   "la": "stratum pigmentosum",
+   "en": "Retinal pigment epithelium",
+   "tox": [
+    402,
+    408,
+    409,
+    410
+   ]
+  },
+  {
+   "id": "r02-photoreceptor-layer",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "2. Tayoqcha va kolbachalar qavati",
+   "la": "stratum bacillorum et conorum",
+   "en": "Photoreceptor layer",
+   "tox": [
+    402
+   ]
+  },
+  {
+   "id": "r03-olm",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "3. Tashqi chegaralovchi membrana",
+   "la": "stratum limitans externum",
+   "en": "Outer limiting membrane",
+   "tox": [
+    402
+   ]
+  },
+  {
+   "id": "r04-onl",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "4. Tashqi donador (yadroli) qavat",
+   "la": "stratum nucleare externum",
+   "en": "Outer nuclear layer",
+   "tox": [
+    402
+   ]
+  },
+  {
+   "id": "r05-opl",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "5. Tashqi to'rsimon qavat",
+   "la": "stratum plexiforme externum",
+   "en": "Outer plexiform layer",
+   "tox": [
+    402
+   ]
+  },
+  {
+   "id": "r06-inl",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "6. Ichki donador (yadroli) qavat",
+   "la": "stratum nucleare internum",
+   "en": "Inner nuclear layer",
+   "tox": [
+    402,
+    403
+   ]
+  },
+  {
+   "id": "r07-ipl",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "7. Ichki to'rsimon qavat",
+   "la": "stratum plexiforme internum",
+   "en": "Inner plexiform layer",
+   "tox": [
+    403
+   ]
+  },
+  {
+   "id": "r08-gcl",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "8. Ganglionar qavat",
+   "la": "stratum ganglionare",
+   "en": "Ganglion cell layer",
+   "tox": [
+    403
+   ]
+  },
+  {
+   "id": "r09-nfl",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "9. Nerv tolalari qavati",
+   "la": "stratum neurofibrarum",
+   "en": "Nerve fiber layer",
+   "tox": [
+    403,
+    408
+   ]
+  },
+  {
+   "id": "r10-ilm",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "10. Ichki chegaralovchi membrana (Babuxin)",
+   "la": "stratum limitans internum",
+   "en": "Inner limiting membrane",
+   "tox": [
+    403
+   ]
+  },
+  {
+   "id": "rod",
+   "parent": "r02-photoreceptor-layer",
+   "level": 2,
+   "scene": "S2-retina",
+   "uz": "Tayoqchasimon neyrosensor hujayra",
+   "la": "neuronum sensorium bacilliferum",
+   "en": "Rod cell",
+   "tox": [
+    403,
+    404,
+    406
+   ]
+  },
+  {
+   "id": "cone",
+   "parent": "r02-photoreceptor-layer",
+   "level": 2,
+   "scene": "S2-retina",
+   "uz": "Kolbachasimon neyrosensor hujayra",
+   "la": "neuronum sensorium coniferum",
+   "en": "Cone cell",
+   "tox": [
+    403,
+    404,
+    405,
+    406
+   ]
+  },
+  {
+   "id": "bipolar",
+   "parent": "r06-inl",
+   "level": 2,
+   "scene": "S2-retina",
+   "uz": "Bipolyar neyron",
+   "la": "neuronum bipolare",
+   "en": "Bipolar cell",
+   "tox": [
+    406,
+    407
+   ]
+  },
+  {
+   "id": "horizontal",
+   "parent": "r06-inl",
+   "level": 2,
+   "scene": "S2-retina",
+   "uz": "Gorizontal neyron",
+   "la": "neuronum horizontale",
+   "en": "Horizontal cell",
+   "tox": [
+    406
+   ]
+  },
+  {
+   "id": "amacrine",
+   "parent": "r08-gcl",
+   "level": 2,
+   "scene": "S2-retina",
+   "uz": "Amakrin neyron",
+   "la": "neuronum amacrinum",
+   "en": "Amacrine cell",
+   "tox": [
+    403,
+    407
+   ]
+  },
+  {
+   "id": "ganglion",
+   "parent": "r08-gcl",
+   "level": 2,
+   "scene": "S2-retina",
+   "uz": "Ganglionar (multipolyar) neyron",
+   "la": "neuronum ganglionare",
+   "en": "Ganglion cell",
+   "tox": [
+    403,
+    407,
+    408
+   ]
+  },
+  {
+   "id": "muller",
+   "parent": "retina",
+   "level": 2,
+   "scene": "S2-retina",
+   "uz": "Myuller ustun-hujayrasi (radial gliotsit)",
+   "la": "gliocytus radialis",
+   "en": "Müller cell",
+   "tox": [
+    400,
+    402,
+    408
+   ]
+  },
+  {
+   "id": "rpe-cell",
+   "parent": "r01-rpe",
+   "level": 2,
+   "scene": "S2-retina",
+   "uz": "Pigment epiteliotsit",
+   "la": "epitheliocytus pigmentosus",
+   "en": "RPE cell",
+   "tox": [
+    408,
+    409,
+    410,
+    412
+   ]
+  },
+  {
+   "id": "retinal-vessels",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-retina",
+   "uz": "To'r parda qon tomirlari",
+   "la": "vasa retinae",
+   "en": "Retinal vessels",
+   "tox": [
+    401,
+    408,
+    412
+   ]
+  },
+  {
+   "id": "macula",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-fovea",
+   "uz": "Sariq dog'",
+   "la": "macula lutea",
+   "en": "Macula lutea",
+   "tox": [
+    410,
+    411
+   ]
+  },
+  {
+   "id": "fovea",
+   "parent": "macula",
+   "level": 1,
+   "scene": "S2-fovea",
+   "uz": "Markaziy chuqurcha",
+   "la": "fovea centralis",
+   "en": "Fovea centralis",
+   "tox": [
+    410,
+    411
+   ]
+  },
+  {
+   "id": "discus-n-optici",
+   "parent": "retina",
+   "level": 1,
+   "scene": "S2-fovea",
+   "uz": "Ko'ruv nervi diski (\"ko'r\" dog')",
+   "la": "discus nervi optici",
+   "en": "Optic disc (blind spot)",
+   "tox": [
+    411
+   ]
+  },
+  {
+   "id": "lamina-cribrosa",
+   "parent": "discus-n-optici",
+   "level": 1,
+   "scene": "S2-fovea",
+   "uz": "G'alvirsimon plastinka",
+   "la": "lamina cribrosa sclerae",
+   "en": "Lamina cribrosa",
+   "tox": [
+    411
+   ]
+  },
+  {
+   "id": "n-opticus",
+   "parent": "bulbus",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Ko'ruv nervi",
+   "la": "nervus opticus",
+   "en": "Optic nerve",
+   "tox": [
+    384,
+    408,
+    411
+   ]
+  },
+  {
+   "id": "rod-outer-segment",
+   "parent": "rod",
+   "level": 3,
+   "scene": "S3-photoreceptor",
+   "uz": "Tashqi segment (to'liq disklar)",
+   "la": "segmentum externum",
+   "en": "Outer segment (free discs)",
+   "tox": [
+    403,
+    404,
+    406
+   ]
+  },
+  {
+   "id": "cone-outer-segment",
+   "parent": "cone",
+   "level": 3,
+   "scene": "S3-photoreceptor",
+   "uz": "Tashqi segment (yarim disklar)",
+   "la": "segmentum externum",
+   "en": "Outer segment (membrane folds)",
+   "tox": [
+    403,
+    405
+   ]
+  },
+  {
+   "id": "connecting-cilium",
+   "parent": "rod",
+   "level": 3,
+   "scene": "S3-photoreceptor",
+   "uz": "Bog'lovchi qism (kiprikcha)",
+   "la": "cilium connectens",
+   "en": "Connecting cilium",
+   "tox": [
+    403,
+    404
+   ]
+  },
+  {
+   "id": "inner-segment",
+   "parent": "rod",
+   "level": 3,
+   "scene": "S3-photoreceptor",
+   "uz": "Ichki segment (mitoxondriyalar, ellipsoid)",
+   "la": "segmentum internum",
+   "en": "Inner segment (ellipsoid, myoid)",
+   "tox": [
+    404
+   ]
+  },
+  {
+   "id": "photoreceptor-perikaryon",
+   "parent": "rod",
+   "level": 3,
+   "scene": "S3-photoreceptor",
+   "uz": "Perikarion (yadro)",
+   "la": "perikaryon",
+   "en": "Cell body / nucleus",
+   "tox": [
+    404
+   ]
+  },
+  {
+   "id": "photoreceptor-synapse",
+   "parent": "rod",
+   "level": 3,
+   "scene": "S3-photoreceptor",
+   "uz": "Akson va sinaps",
+   "la": "axon, synapsis",
+   "en": "Axon terminal (spherule / pedicle)",
+   "tox": [
+    404
+   ]
+  },
+  {
+   "id": "lens",
+   "parent": "bulbus",
+   "level": 0,
+   "scene": "S1-lens",
+   "uz": "Ko'z gavhari",
+   "la": "lens crystallina",
+   "en": "Lens",
+   "tox": [
+    392,
+    393,
+    394
+   ]
+  },
+  {
+   "id": "lens-capsule",
+   "parent": "lens",
+   "level": 1,
+   "scene": "S1-lens",
+   "uz": "Gavhar kapsulasi",
+   "la": "capsula lentis",
+   "en": "Lens capsule",
+   "tox": [
+    392
+   ]
+  },
+  {
+   "id": "lens-epi",
+   "parent": "lens",
+   "level": 1,
+   "scene": "S1-lens",
+   "uz": "Subkapsulyar epiteliy",
+   "la": "epithelium lentis",
+   "en": "Subcapsular epithelium",
+   "tox": [
+    392
+   ]
+  },
+  {
+   "id": "lens-bow",
+   "parent": "lens",
+   "level": 1,
+   "scene": "S1-lens",
+   "uz": "O'sish zonasi (ekvator)",
+   "la": "zona germinativa",
+   "en": "Germinative zone (equator)",
+   "tox": [
+    392
+   ]
+  },
+  {
+   "id": "lens-fibers",
+   "parent": "lens",
+   "level": 1,
+   "scene": "S1-lens",
+   "uz": "Gavhar tolalari",
+   "la": "fibrae lentis",
+   "en": "Lens fibers",
+   "tox": [
+    392,
+    393
+   ]
+  },
+  {
+   "id": "lens-nucleus",
+   "parent": "lens",
+   "level": 1,
+   "scene": "S1-lens",
+   "uz": "Gavhar yadrosi",
+   "la": "nucleus lentis",
+   "en": "Lens nucleus",
+   "tox": [
+    393
+   ]
+  },
+  {
+   "id": "vitreous",
+   "parent": "bulbus",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Shishasimon tana",
+   "la": "corpus vitreum",
+   "en": "Vitreous body",
+   "tox": [
+    394
+   ]
+  },
+  {
+   "id": "canalis-hyaloideus",
+   "parent": "vitreous",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Shishasimon tana kanali",
+   "la": "canalis hyaloideus",
+   "en": "Hyaloid canal",
+   "tox": [
+    394
+   ]
+  },
+  {
+   "id": "camera-anterior",
+   "parent": "bulbus",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Oldingi kamera",
+   "la": "camera anterior bulbi",
+   "en": "Anterior chamber",
+   "tox": [
+    391
+   ]
+  },
+  {
+   "id": "camera-posterior",
+   "parent": "bulbus",
+   "level": 0,
+   "scene": "S0-bulbus",
+   "uz": "Orqa kamera",
+   "la": "camera posterior bulbi",
+   "en": "Posterior chamber",
+   "tox": [
+    384,
+    398
+   ]
+  },
+  {
+   "id": "adnexa",
+   "parent": null,
+   "level": 0,
+   "scene": "S1-adnexa",
+   "uz": "Ko'zning yordamchi apparati",
+   "la": "organa oculi accessoria",
+   "en": "Accessory structures",
+   "tox": [
+    412
+   ]
+  },
+  {
+   "id": "palpebra",
+   "parent": "adnexa",
+   "level": 0,
+   "scene": "S1-adnexa",
+   "uz": "Qovoq",
+   "la": "palpebra",
+   "en": "Eyelid",
+   "tox": [
+    412,
+    413,
+    414
+   ]
+  },
+  {
+   "id": "palpebra-skin",
+   "parent": "palpebra",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Qovoq terisi",
+   "la": "cutis palpebrae",
+   "en": "Eyelid skin",
+   "tox": [
+    413,
+    414
+   ]
+  },
+  {
+   "id": "m-orbicularis",
+   "parent": "palpebra",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Ko'zning aylana mushagi",
+   "la": "m. orbicularis oculi",
+   "en": "Orbicularis oculi",
+   "tox": [
+    412,
+    414
+   ]
+  },
+  {
+   "id": "m-levator",
+   "parent": "palpebra",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Qovoqni ko'taruvchi mushak",
+   "la": "m. levator palpebrae superioris",
+   "en": "Levator palpebrae superioris",
+   "tox": [
+    413,
+    414
+   ]
+  },
+  {
+   "id": "tarsus",
+   "parent": "palpebra",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Tarzal plastinka",
+   "la": "tarsus",
+   "en": "Tarsal plate",
+   "tox": [
+    412,
+    413
+   ]
+  },
+  {
+   "id": "meibomian",
+   "parent": "palpebra",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Meybomiy bezlar",
+   "la": "glandulae tarsales",
+   "en": "Meibomian glands",
+   "tox": [
+    413,
+    414
+   ]
+  },
+  {
+   "id": "zeis",
+   "parent": "palpebra",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Kiprik yog' bezlari (Seys)",
+   "la": "glandulae sebaceae ciliares",
+   "en": "Glands of Zeis",
+   "tox": [
+    413,
+    414
+   ]
+  },
+  {
+   "id": "moll",
+   "parent": "palpebra",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Apokrin ter bezlari (Moll)",
+   "la": "glandulae ciliares",
+   "en": "Glands of Moll",
+   "tox": [
+    413,
+    414
+   ]
+  },
+  {
+   "id": "cilia",
+   "parent": "palpebra",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Kipriklar",
+   "la": "cilia",
+   "en": "Eyelashes",
+   "tox": [
+    413,
+    414
+   ]
+  },
+  {
+   "id": "conjunctiva",
+   "parent": "adnexa",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Kon'yunktiva",
+   "la": "tunica conjunctiva",
+   "en": "Conjunctiva",
+   "tox": [
+    412,
+    414
+   ]
+  },
+  {
+   "id": "glandula-lacrimalis",
+   "parent": "adnexa",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Ko'z yoshi bezi",
+   "la": "glandula lacrimalis",
+   "en": "Lacrimal gland",
+   "tox": [
+    413,
+    415
+   ]
+  },
+  {
+   "id": "lacrimal-ducts",
+   "parent": "adnexa",
+   "level": 1,
+   "scene": "S1-adnexa",
+   "uz": "Ko'z yoshi yo'llari va qopchasi",
+   "la": "ductus lacrimales, saccus lacrimalis",
+   "en": "Lacrimal drainage",
+   "tox": [
+    415,
+    416
+   ]
+  },
+  {
+   "id": "development",
+   "parent": null,
+   "level": 0,
+   "scene": "S0-development",
+   "uz": "Ko'z taraqqiyoti",
+   "la": "ontogenesis oculi",
+   "en": "Development of the eye",
+   "tox": [
+    384,
+    385,
+    386
+   ]
+  }
+ ]
+}
