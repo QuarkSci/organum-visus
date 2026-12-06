@@ -23,7 +23,7 @@
 
 - `node scripts/validate-content.mjs` — 0 xato, 95/95 id, 95 savol.
 - `node /private/tmp/cx1-validator-probe.cjs` — vaqtinchalik nusxada normal holat hamda noto‘g‘ri iqtibos, yetishmaydigan id, Ross beti, noto‘g‘ri savol javobi va tartibi, noma’lum sid, ND/tashqariga yo‘naltirilgan embed sinovlari kutilgandek o‘tdi. Sinov skripti repoga kiritilmagan.
-- Kontent va viktorinadagi 470 ta To‘xtayev iqtibosi sahifadagi matn bilan bo‘shliqlarni birxillashtirib, belgilar bo‘yicha ham solishtirildi: 0 nomoslik. Bu fakt mazmuni iqtibos bilan isbotlanganini avtomatik tasdiqlamaydi.
+- Kontent va viktorinadagi 472 ta To‘xtayev iqtibosi sahifadagi matn bilan bo‘shliqlarni birxillashtirib, belgilar bo‘yicha ham solishtirildi: 0 nomoslik. Bu fakt mazmuni iqtibos bilan isbotlanganini avtomatik tasdiqlamaydi.
 - `git diff --check` — xato yo‘q. Ushbu worktree’da `package.json` va `tsconfig.app.json` yo‘qligi sabab skelet integratsiyasidan so‘ng tsc/build alohida bajariladi.
 
 ## Manbalar bo‘yicha eslatma (ikkilangan faktlar)

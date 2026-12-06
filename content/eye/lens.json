@@ -28,7 +28,7 @@
           {
             "book": "toxtayev",
             "page": 393,
-            "quote": "uchi bilan gavhar kapsulasiga, ikkinchi uchi bilan"
+            "quote": "Ular bir uchi bilan gavhar kapsulasiga, ikkinchi uchi bilan esa"
           }
         ]
       },
@@ -547,7 +547,7 @@
           {
             "book": "toxtayev",
             "page": 393,
-            "quote": "tolalar o‘z yadrolarini yo‘qotadi, kaltalashadi va bir-birining"
+            "quote": "tolalar o‘z yadrolarini yo‘qotadi, kaltalashadi va bir-birining ustiga o‘ralib,"
           }
         ]
       }
@@ -561,6 +561,11 @@
             "book": "toxtayev",
             "page": 387,
             "quote": "muguz. parda, ko‘z olmasining suyuqligi, ko‘z gavhari va"
+          },
+          {
+            "book": "toxtayev",
+            "page": 393,
+            "quote": "ustiga o‘ralib, gavhar yadrosini hosil qiladi. Gavhar tolalari"
           }
         ]
       }
