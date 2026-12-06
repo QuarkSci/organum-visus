@@ -2,40 +2,35 @@
 
 ## Nima qilindi
 
-- `content/eye/` ichida registrydagi barcha 95 `sid` uchun bitta `StructureContent` yozuvi yaratildi.
-- Har bir To‘xtayev manbali faktga 382–416 oralig‘idagi bet va shu betdan 4–12 so‘zli aynan iqtibos qo‘yildi.
-- H&E ko‘rinishlari atlasning 59–62-bet, 125–132-rasmlariga havolalar bilan berildi.
-- `docs/SOURCES.md` dagi yetti ma’lum farq tegishli yozuvlarning `diff[]` maydoniga kiritildi.
-- 95 savolli viktorina qo‘shildi; shundan 12 tasi `he-slide`.
-- Bog‘liqliksiz validator JSON sxemasi, 95/95 qamrov, manbalar formati, iqtibosning sahifada borligi hamda ixtiyoriy `micrographs.json` litsenziya/fayl qoidalarini tekshiradi.
+- To‘qqiz sahna faylida registrydagi 95 ta `sid` uchun kontent yozildi. Dastlabki `a89905e` commitidagi umumiy shablonlar qayta ishlandi; bu commitning o‘zi integratsiyaga tayyor emas.
+- 95 ta savol: 62 ta `mcq`, 29 ta `he-slide` va shox parda, retina, iris hamda xorioideya uchun 4 ta qavatlarni tartiblash savoli. Tanlovli savollarda javob indekslari 23/23/23/22 taqsimlangan.
+- Atlasning 59–62-betlari ko‘rib chiqildi, tasvirlarga aloqador 49 ta yozuvga `yushkantseva` bet/rasm havolasi kiritildi va asosiy qavatlarning H&E ranglari farqlandi.
+- `docs/SOURCES.md`dagi yetti mavzu `diff[]`da ajratildi. Dua bo‘yicha 2013-yilgi dastlabki tadqiqot alohida qayd etilgan; Rossga nisbatan atributsiya tekshirilmagan.
+- Bog‘liqliksiz validator qamrov, manbalar, savol variantlari, javob indekslari, talab qilingan qavat tartiblashlari va mavjud bo‘lsa mikrofoto ma’lumotlarini tekshiradi.
 
-## O‘zgargan fayllar (hammasi vazifaning “Tegadigan fayllar” ro‘yxatida)
+## O‘zgargan fayllar
 
 - `content/eye/{adnexa,bulbus,cornea,development,fovea,lens,photoreceptor,retina,uvea}.json`
-- `content/quiz.json`
-- `scripts/validate-content.mjs`
-- `docs/handoff/CX-1.md`
+- `content/quiz.json`, `scripts/validate-content.mjs`, `docs/handoff/CX-1.md`
 
 ## Tekshiruv
 
-```text
-for f in content/eye/*.json; do node scripts/validate-content.mjs; done
-node scripts/validate-content.mjs
-✅ Kontent valid: 95/95 id, 95 savol
-```
-
-Loyihada hali `package.json` va `tsconfig.app.json` yo‘q, shuning uchun `tsc` va build tekshiruvlari skelet kelgach CL tomonidan bajariladi.
+- `node scripts/validate-content.mjs` — 0 xato, 95/95 id, 95 savol.
+- `node /private/tmp/cx1-validator-probe.cjs` — vaqtinchalik nusxada normal holat hamda noto‘g‘ri iqtibos, yetishmaydigan id, Ross beti, noto‘g‘ri savol javobi va tartibi, noma’lum sid, ND/tashqariga yo‘naltirilgan embed sinovlari kutilgandek o‘tdi. Sinov skripti repoga kiritilmagan.
+- Kontent va viktorinadagi 424 ta To‘xtayev iqtibosi sahifadagi matn bilan bo‘shliqlarni birxillashtirib, belgilar bo‘yicha ham solishtirildi: 0 nomoslik. Bu fakt mazmuni iqtibos bilan isbotlanganini avtomatik tasdiqlamaydi.
+- `git diff --check` — xato yo‘q. Ushbu worktree’da `package.json` va `tsconfig.app.json` yo‘qligi sabab skelet integratsiyasidan so‘ng tsc/build alohida bajariladi.
 
 ## Manbalar bo‘yicha eslatma (ikkilangan faktlar)
 
-- Dua qavati To‘xtayevda alohida berilmagan; u faqat xalqaro manba bilan `extra`/`emphasis` sifatida qayd etildi.
-- Xorioideya qalinligi birligi, Boumen nomi, shox parda qalinligi, qizil kolbacha cho‘qqisi, RPE tabiati va iris oldingi yuzasi bo‘yicha darsliklar farqi `diff[]`da neytral ifodalandi.
-- Qo‘shimcha faktlar faqat RPE tight junctionlari, stromal proteoglikanlar va gavhar kristallinlari bilan cheklandi; noaniq xalqaro fakt kiritilmadi.
+- **Dua qavati:** 2013-yilgi [Dua va boshqalar tadqiqoti](https://pubmed.ncbi.nlm.nih.gov/23714320/) pre-Dessemet qatlamini tavsiflaydi; [keyingi muhokamada](https://pmc.ncbi.nlm.nih.gov/articles/PMC4985675/) uning alohida qavatligi bahsli ekani ko‘rsatilgan. Ross 8e 24-bobida ushbu tadqiqot muhokamasi borligi tasdiqlanmagan; `diff` izohida shu cheklov yozilgan. Imtihonda To‘xtayevning besh qavatli tasnifi qo‘llanadi.
+- **Xalqaro qo‘shimchalar:** Ross va Junqueira kitoblarining to‘liq matni mavjud emas; bob havolalari bilim asosida berilgan, sahifa to‘qilmagan. Aniq bob atributsiyasi CL tomonidan kitob nusxasida tekshirilishi kerak.
+- **Manbalar farqi:** xorioideya qalinligi birligi, Boumen nomi, shox parda qalinligi, L-kolbacha yutilishi, RPE tabiati va iris oldingi yuzasi neytral `diff[]`da berilgan. Tibbiy raqamlarni va yettita xalqaro talqinni CL alohida tekshirsin.
+- **H&E:** atlasdagi ko‘rinishlar bilan asosiy qatlamlar solishtirildi; ayrim subhujayraviy qismlar odatiy H&E da farqlanmasligi matnda aytilgan. Barcha rang va tavsiflar vizual auditdan o‘tgan deb hisoblanmasin.
 
 ## Ochiq savollar / qolgan ishlar
 
-- CL import yuklagichining JSON modul yo‘llari bilan `content/eye/` nomlari mosligini integratsiyada tekshirsin.
-- AG-0 `content/micrographs.json` qo‘shganda validator uning `embed` fayllari va ND bo‘lmagan litsenziyasini avtomatik tekshiradi.
+- CL Ross 8e 24-bobidagi da’volarni va manbalar farqlarini tekshirsin; zarur bo‘lsa Dua tadqiqoti uchun kontraktda maqola turidagi manba ko‘rsatish masalasini hal qilsin.
+- CL faktlarning iqtibos kontekstiga mosligi, atlas asosidagi tavsiflar hamda qavatlar bo‘yicha kamida ko‘rsatilgan namunaviy auditni bajarsin. Avtomatik tekshiruv ma’no va kitob atributsiyasini tasdiqlamaydi.
+- CL kontent yuklagichini integratsiyada tekshirib, tsc/build/validatorni qayta ishga tushirsin; AG-0 `micrographs.json` qo‘shganda u ham tekshirilsin.
 
 ## Ko‘rib chiqish (CL to‘ldiradi)
-

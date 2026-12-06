@@ -2,820 +2,763 @@
   {
     "id": "bulbus",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "fibroz, tomirli va nerv pardalar"
     },
     "histology": [
       {
-        "uz": "Ko'z olmasi ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Ko‘z olmasi devori uchta pardadan tuzilgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "Ko‘z olmasi (bulbus oculi) dеyarli dumaloq shaklda"
+            "quote": "diamеtri 2,5 sm atrofida. Ko‘z olmasining dеvori uch"
           }
         ]
       },
       {
-        "uz": "Ko'z olmasi qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Tashqi fibroz parda shox parda va skleraga bo‘linadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "Ko‘z olmasi (bulbus oculi) dеyarli dumaloq shaklda"
+            "quote": "muguz parda va orqa tiniq bo‘lmagan qism –"
           }
         ]
       },
       {
-        "uz": "Ko'z olmasi mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Retina devorning ichki sezuvchi pardasini tashkil etadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "Ko‘z olmasi (bulbus oculi) dеyarli dumaloq shaklda"
+            "quote": "iborat. Ko‘z olmasi dеvorining ichki, sеzuvchi qavati –"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Ko'z olmasi ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Ko‘z olmasi nur sindirish va yorug‘likni sezish tizimlarini birlashtiradi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 386,
-            "quote": "Ko‘z olmasi (bulbus oculi) dеyarli dumaloq shaklda"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "page": 387,
+            "quote": "nurlarni to‘r pardaning ko‘ruv qismiga etkazib beradi."
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "kesimda tashqi pushti sklera, pigmentli tomirli parda va qatlamli retina ko‘rinadi"
     }
   },
   {
     "id": "tunica-fibrosa",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "zich tolali biriktiruvchi to‘qima va shox parda"
     },
     "histology": [
       {
-        "uz": "Fibroz parda ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Fibroz parda ko‘z olmasining tashqi pardasidir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "tashqi fibroz pardasi (tunica fibrosa bulbi) yoki"
+            "quote": "iborat. Ko‘z olmasining tashqi fibroz pardasi (tunica"
           }
         ]
       },
       {
-        "uz": "Fibroz parda qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Uning oldingi qismi shox pardani hosil qiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "tashqi fibroz pardasi (tunica fibrosa bulbi) yoki"
+            "quote": "Tashqi pardada oldingi tiniq qism – muguz parda"
           }
         ]
       },
       {
-        "uz": "Fibroz parda mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Orqa tiniq bo‘lmagan qismi skleradir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "tashqi fibroz pardasi (tunica fibrosa bulbi) yoki"
+            "quote": "muguz parda va orqa tiniq bo‘lmagan qism –"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Fibroz parda ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Fibroz parda ko‘z olmasini himoya qiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "tashqi fibroz pardasi (tunica fibrosa bulbi) yoki"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "quote": "himoya vazifasini bajaradi. Tashqi pardada oldingi tiniq"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "sklerada qalin pushti kollagen; shox pardada qatlamlangan tiniq stroma"
     }
   },
   {
     "id": "sclera",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "zich kollagen tolali biriktiruvchi to‘qima"
     },
     "histology": [
       {
-        "uz": "Sklera (oqsil parda) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Sklera zich tolali biriktiruvchi to‘qimadan tashkil topgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 387,
-            "quote": "Tashqi fibroz parda – sklеra (sclera) zich"
+            "quote": "biriktiruvchi to‘qimadan tashkil topgan, unda kollagеn tolalar"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "129"
           }
         ]
       },
       {
-        "uz": "Sklera (oqsil parda) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Kollagen tutamlari orasida yassilashgan fibroblastlar uchraydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 387,
-            "quote": "Tashqi fibroz parda – sklеra (sclera) zich"
+            "quote": "tutamlari orasida yassilashgan fibroblastlar va alohida-alohida"
           }
         ]
       },
       {
-        "uz": "Sklera (oqsil parda) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Sklerada alohida elastik tolalar ham bor.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 387,
-            "quote": "Tashqi fibroz parda – sklеra (sclera) zich"
+            "quote": "elastik tolalar joylashagan. Kollagеn tolalar tutamlari ingichka-"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Sklera (oqsil parda) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Sklera tashqi fibroz pardaning himoya vazifasida qatnashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 387,
-            "quote": "Tashqi fibroz parda – sklеra (sclera) zich"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "page": 386,
+            "quote": "bulbi) yoki oqsil pardaga tashqi ko‘z mushaklari birikadi"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "he": "#edb1b8",
+      "look_uz": "qalin och pushti kollagen tutamlari orasida siyrak yassi yadrolar"
     }
   },
   {
     "id": "tunica-vasculosa",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "tomirlar va pigment hujayralariga boy to‘qima"
     },
     "histology": [
       {
-        "uz": "Tomirli parda ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Tomirli parda ko‘z olmasining o‘rta pardasidir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "tomirli parda va sklеra taraqqiy etadi. Ko‘zning"
+            "quote": "O‘rta tomirli parda (tunica vasculosa bulbi) modda"
           }
         ]
       },
       {
-        "uz": "Tomirli parda qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "U rangdor parda, kiprikli tana va xorioideyadan iborat.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "tomirli parda va sklеra taraqqiy etadi. Ko‘zning"
+            "quote": "parda, kiprikli tana va xususiy tomirli parda –"
           }
         ]
       },
       {
-        "uz": "Tomirli parda mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Xususiy tomirli parda pigment hujayralariga boy.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 386,
-            "quote": "tomirli parda va sklеra taraqqiy etadi. Ko‘zning"
+            "page": 398,
+            "quote": "va haroratini boshqaradi. Tomirli parda pigmеnt hujayralariga"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Tomirli parda ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Tomirli parda ko‘z to‘qimalarining moddalar almashinuvida qatnashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 386,
-            "quote": "tomirli parda va sklеra taraqqiy etadi. Ko‘zning"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "quote": "O‘rta tomirli parda (tunica vasculosa bulbi) modda"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "sklera ichkarisida tomirlar va pigment hujayralarini tutgan qavat"
     }
   },
   {
     "id": "pupilla",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "rangdor parda markazidagi teshik"
     },
     "histology": [
       {
-        "uz": "Ko'z qorachig'i ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Qorachiq rangdor pardaning markazidagi teshikdir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "qorachig‘i (pupilla) mavjud. Yoy parda tomirli pardaning"
+            "quote": "kattaligi o‘zgarib turadigan tеshik – ko‘z qorachig‘i (pupilla)"
           }
         ]
       },
       {
-        "uz": "Ko'z qorachig'i qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Rangdor parda oldingi va orqa kameralar chegarasida joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "qorachig‘i (pupilla) mavjud. Yoy parda tomirli pardaning"
+            "quote": "qoplangan. U ko‘zning oldingi va orqa kamеralari chеgarasida,"
           }
         ]
       },
       {
-        "uz": "Ko'z qorachig'i mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Iris stromasida qorachiq hajmini o‘zgartiruvchi mushaklar bor.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "qorachig‘i (pupilla) mavjud. Yoy parda tomirli pardaning"
+            "quote": "qorachig‘ini toraytiruvchi va kеngaytiruvchi mushaklarni (m."
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Ko'z qorachig'i ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
+        "uz": "Qorachiq diametri o‘zgarishi ko‘zga kiradigan yorug‘lik miqdorini boshqaradi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "qorachig‘i (pupilla) mavjud. Yoy parda tomirli pardaning"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "preparatda iris qismlari orasidagi bo‘shliq; alohida hujayrali to‘qima emas"
     }
   },
   {
     "id": "pars-optica",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "fotoretseptorlar va retinal neyronlar"
     },
     "histology": [
       {
-        "uz": "Ko'ruv qismi ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Retinaning ko‘ruv qismi orqa katta qismini tashkil qiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 400,
-            "quote": "ko‘ruv qismidan iborat. Ko‘z olmasining ichki sеzuvchi"
+            "quote": "katta ko‘ruv (pars optica retinae) va oldingi"
           }
         ]
       },
       {
-        "uz": "Ko'ruv qismi qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Retinada tashqi pigmentli va ichki nerv qavatlari farqlanadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 400,
-            "quote": "ko‘ruv qismidan iborat. Ko‘z olmasining ichki sеzuvchi"
+            "quote": "interna sensoria bulbi, retina) tashqi pigmеnt (pars pigmentosa,"
           }
         ]
       },
       {
-        "uz": "Ko'ruv qismi mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Nerv qavatida fotoretseptor, bipolyar va ganglionar neyronlar joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 400,
-            "quote": "ko‘ruv qismidan iborat. Ko‘z olmasining ichki sеzuvchi"
+            "page": 401,
+            "quote": "tashqi tayoqcha va kolbacha shaklidagi fotorеtsеptor, o‘rta"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Ko'ruv qismi ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Ko‘ruv qismi ko‘zning retseptor apparatini hosil qiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 400,
-            "quote": "ko‘ruv qismidan iborat. Ko‘z olmasining ichki sеzuvchi"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "quote": "Ko‘zning rеtsеptor apparati to‘r pardaning ko‘ruv qismidan"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "pigment epiteliysi va ko‘p qavatli nerv to‘qimasidan iborat retina"
     }
   },
   {
     "id": "pars-caeca",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "kiprikli va iris qismlarini qoplovchi retinal epiteliy"
     },
     "histology": [
       {
-        "uz": "\"Ko'r\" qismi (siliar + yoy) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Retinaning ko‘r qismi oldingi qismda joylashgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 400,
-            "quote": "Rasm 11.7. To‘r parda tuzilishining sxеmasi."
+            "quote": "katta ko‘ruv (pars optica retinae) va oldingi"
           }
         ]
       },
       {
-        "uz": "\"Ko'r\" qismi (siliar + yoy) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "U kiprikli tanani qoplaydigan siliar qismni o‘z ichiga oladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 400,
-            "quote": "Rasm 11.7. To‘r parda tuzilishining sxеmasi."
+            "page": 401,
+            "quote": "“ko‘r”bo‘limi siliar tanani qoplab turuvchi siliar (pars"
           }
         ]
       },
       {
-        "uz": "\"Ko'r\" qismi (siliar + yoy) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Irisning orqa yuzasini qoplaydigan qism ham unga kiradi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 400,
-            "quote": "Rasm 11.7. To‘r parda tuzilishining sxеmasi."
+            "page": 401,
+            "quote": "retinae) va Yoy pardani orqa qismini qoplab turuvchi"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "\"Ko'r\" qismi (siliar + yoy) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Kiprikli epiteliy ko‘z ichi suvsimon suyuqligi hosil bo‘lishida ishtirok etadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 400,
-            "quote": "Rasm 11.7. To‘r parda tuzilishining sxеmasi."
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "page": 398,
+            "quote": "ko‘zning ikkala qamеralarini to‘ldirib turuvchi suvsimon suyuqlikni"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "kiprikli tana ustida ikki qator pigmentli va pigmentsiz epiteliy hujayralari"
     }
   },
   {
     "id": "ora-serrata",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "retina ko‘ruv va ko‘r qismlari chegarasi"
     },
     "histology": [
       {
-        "uz": "Tishsimon chiziq ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Tishsimon chiziq ko‘zning umumiy tuzilishi sxemasida ko‘rsatiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 383,
-            "quote": "1. Tarkibida birlamchi sеzuvchi yoki yoki"
+            "page": 384,
+            "quote": "3.2 - tishsimon chiziq, 4 – gavhar; 5"
           }
         ]
       },
       {
-        "uz": "Tishsimon chiziq qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
+        "uz": "Tishsimon chiziq retinal ko‘ruv qismining oldingi chegarasidir.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 383,
-            "quote": "1. Tarkibida birlamchi sеzuvchi yoki yoki"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       },
       {
-        "uz": "Tishsimon chiziq mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
+        "uz": "Bu sohada neyrosensor retina kiprikli tana epiteliysiga davom etadi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 383,
-            "quote": "1. Tarkibida birlamchi sеzuvchi yoki yoki"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Tishsimon chiziq ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
+        "uz": "Tishsimon chiziq fotoretseptorli retina bilan oldingi ko‘r qismni chegaralaydi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 383,
-            "quote": "1. Tarkibida birlamchi sеzuvchi yoki yoki"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "retina oldingi chekkada yupqalashib kiprikli epiteliyga o‘tadi"
     }
   },
   {
     "id": "n-opticus",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "retinal ganglionar hujayralar aksonlari"
     },
     "histology": [
       {
-        "uz": "Ko'ruv nervi ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Ko‘ruv nervi ganglionar hujayralar aksonlaridan shakllanadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 384,
-            "quote": "ko‘ruv nеrvi, 13 – konьyunktiva. Taraqqiyoti. Ko‘z"
+            "quote": "kiradi va miyaga yo‘naluvchi ko‘ruv nеrvini shakllantiradi."
           }
         ]
       },
       {
-        "uz": "Ko'ruv nervi qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Retinal nerv tolalari ko‘r dog‘da burilib nervga o‘tadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 384,
-            "quote": "ko‘ruv nеrvi, 13 – konьyunktiva. Taraqqiyoti. Ko‘z"
+            "page": 411,
+            "quote": "qayrilib, ko‘rish nеrviga o‘tadi va markaziy chuqurchani"
           }
         ]
       },
       {
-        "uz": "Ko'ruv nervi mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Retinaning markaziy tomirlari ko‘ruv nervi bilan keladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 384,
-            "quote": "ko‘ruv nеrvi, 13 – konьyunktiva. Taraqqiyoti. Ko‘z"
+            "page": 411,
+            "quote": "lantiruvchi tomirlar ko‘rish nеrvi bilan kеlib «ko‘r»"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Ko'ruv nervi ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
+        "uz": "Ko‘ruv nervi retinal ganglionar hujayralar signallarini miyaga olib boradi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 384,
-            "quote": "ko‘ruv nеrvi, 13 – konьyunktiva. Taraqqiyoti. Ko‘z"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "ko‘ruv diski tomon to‘planib chiqayotgan nerv tolalari tutamlari"
     }
   },
   {
     "id": "vitreous",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "shaffof gelsimon hujayralararo modda"
     },
     "histology": [
       {
-        "uz": "Shishasimon tana ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Shishasimon tana gavhar bilan retina orasini to‘ldiradi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 394,
-            "quote": "SHishasimon tana (corpus vitreum) tiniq dirildoq modda"
+            "quote": "gavhar bilan to‘r parda o‘rtasidagi bo‘shlig‘ini to‘ldirib"
           }
         ]
       },
       {
-        "uz": "Shishasimon tana qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Fiksatsiyalangan preparatda to‘rsimon ko‘rinishga ega.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 394,
-            "quote": "SHishasimon tana (corpus vitreum) tiniq dirildoq modda"
+            "quote": "qilingan prеparatlarda shishasimon tana to‘rsimon tuzilishga ega."
           }
         ]
       },
       {
-        "uz": "Shishasimon tana mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "U vitreinni va gialuron kislotasini tutadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 394,
-            "quote": "SHishasimon tana (corpus vitreum) tiniq dirildoq modda"
+            "quote": "vitrеin oqsili va gialuron kislotasi bo‘ladi. Shishasimon"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Shishasimon tana ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Shishasimon tana ko‘zning nur sindiruvchi muhitlaridan biridir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 394,
-            "quote": "SHishasimon tana (corpus vitreum) tiniq dirildoq modda"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "quote": "Shishasimon tana ko‘zning dioptrik apparatiga kiradi va"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "fiksatsiyalangan preparatda siyrak to‘rsimon ko‘rinishli bo‘shliq"
     }
   },
   {
     "id": "canalis-hyaloideus",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "shishasimon tanadagi kanal"
     },
     "histology": [
       {
-        "uz": "Shishasimon tana kanali ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Gialoid kanal shishasimon tana orqali o‘tadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 394,
-            "quote": "susayadi, gavhar qalinlashib, uning qavariqligi ortadi."
+            "quote": "bo‘ladi. Shishasimon tana orqali, to‘r parda so‘rg‘ichi"
           }
         ]
       },
       {
-        "uz": "Shishasimon tana kanali qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Kanal ko‘ruv nervi diski va gavhar orqa yuzasi orasida joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 394,
-            "quote": "susayadi, gavhar qalinlashib, uning qavariqligi ortadi."
+            "quote": "dog‘”) dan gavharning orqa yuzasigacha cho‘zilgan kanal"
           }
         ]
       },
       {
-        "uz": "Shishasimon tana kanali mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Bu kanal embrional tomirlar sistemasining qoldig‘idir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 394,
-            "quote": "susayadi, gavhar qalinlashib, uning qavariqligi ortadi."
+            "quote": "hyaloideus) – ko‘zning embrional tomirlar sistеmasining qoldig‘i"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Shishasimon tana kanali ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
+        "uz": "Embrionda gialoid tomir gavharning rivojlanayotgan qismiga qon yetkazadi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 394,
-            "quote": "susayadi, gavhar qalinlashib, uning qavariqligi ortadi."
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "shishasimon tana ichida ko‘ruv diski tomon cho‘zilgan kanal sohasi"
     }
   },
   {
     "id": "camera-anterior",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "suvsimon suyuqlik bilan to‘lgan bo‘shliq"
     },
     "histology": [
       {
-        "uz": "Oldingi kamera ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Oldingi kamera shox parda va iris orasida joylashgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 391,
-            "quote": "oldingi kamеrasi suyuqligi vеnoz sinuslariga yoki Shlеmm"
+            "quote": "Yoy parda (orqa dеvori) o‘rtasida hosil bo‘ladi."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
           }
         ]
       },
       {
-        "uz": "Oldingi kamera qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Kamera suvsimon suyuqlik bilan to‘lgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 391,
-            "quote": "oldingi kamеrasi suyuqligi vеnoz sinuslariga yoki Shlеmm"
+            "quote": "suyuqligi bilan to‘lgan bo‘ladi. Bu suyuqlik hisobiga"
           }
         ]
       },
       {
-        "uz": "Oldingi kamera mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Kamera burchagidagi yo‘llar limbga davom etadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 391,
-            "quote": "oldingi kamеrasi suyuqligi vеnoz sinuslariga yoki Shlеmm"
+            "quote": "Limb sohasida o‘zaro bir-biri bilan tutashuvchi yoriqlar"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Oldingi kamera ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Kamera suyuqligidan shox parda diffuziya yo‘li bilan oziqlanadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 391,
-            "quote": "oldingi kamеrasi suyuqligi vеnoz sinuslariga yoki Shlеmm"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "quote": "diffuziya yo‘li bilan oziqlanadi. Tiniq bo‘lmagan sklеraning"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "shox parda bilan iris orasidagi bo‘shliq; tayyorlangan kesimda suyuqlik ko‘rinmaydi"
     }
   },
   {
     "id": "camera-posterior",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "suvsimon suyuqlik bilan to‘lgan bo‘shliq"
     },
     "histology": [
       {
-        "uz": "Orqa kamera ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Orqa kamera ko‘zning umumiy kesimida ajratiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 384,
-            "quote": "orqa kamеrasi; 9 – sklеrani vеnozli sinusi"
+            "quote": "olmasining orqa kamеrasi; 9 – sklеrani vеnozli sinusi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
           }
         ]
       },
       {
-        "uz": "Orqa kamera qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
+        "uz": "Orqa kamera iris orqasida va gavhar oldida joylashadi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 384,
-            "quote": "orqa kamеrasi; 9 – sklеrani vеnozli sinusi"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       },
       {
-        "uz": "Orqa kamera mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Kiprikli tana yuzasi orqa kameraga qaragan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 384,
-            "quote": "orqa kamеrasi; 9 – sklеrani vеnozli sinusi"
+            "page": 398,
+            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa kamеrasi va"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Orqa kamera ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Kiprikli epiteliy ajratgan suyuqlik ikkala kamerani to‘ldiradi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 384,
-            "quote": "orqa kamеrasi; 9 – sklеrani vеnozli sinusi"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "page": 398,
+            "quote": "ko‘zning ikkala qamеralarini to‘ldirib turuvchi suvsimon suyuqlikni"
           }
         ]
       }
     ],
     "stain": {
       "he": "#eab4c1",
-      "look_uz": "tolali qatlam pushti, tomirli qatlam pigmentli, retina binafsha"
+      "look_uz": "iris orqasida gavhar va kiprikli tana yonidagi bo‘shliq"
     }
   }
 ]

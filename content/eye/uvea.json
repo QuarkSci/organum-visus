@@ -2,52 +2,17 @@
   {
     "id": "iris",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "pigmentli biriktiruvchi to‘qima va epiteliy"
     },
     "histology": [
       {
-        "uz": "Rangdor (Yoy) parda ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Iris markazida qorachiq joylashgan disksimon tuzilmadir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "Yoy parda (iris) dumaloq disksimon tuzilma bo‘lib,"
-          }
-        ]
-      },
-      {
-        "uz": "Rangdor (Yoy) parda qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "Yoy parda (iris) dumaloq disksimon tuzilma bo‘lib,"
-          }
-        ]
-      },
-      {
-        "uz": "Rangdor (Yoy) parda mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "Yoy parda (iris) dumaloq disksimon tuzilma bo‘lib,"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Rangdor (Yoy) parda ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "Yoy parda (iris) dumaloq disksimon tuzilma bo‘lib,"
+            "quote": "Yoy parda (iris) dumaloq disksimon tuzilma bo‘lib, markazida"
           },
           {
             "book": "yushkantseva",
@@ -55,62 +20,62 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "Stromasi pigment hujayralariga boy siyrak tolali to‘qimadir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "iborat bo‘lib, pigmеnt hujayralariga boy. Yoy parda"
+          }
+        ]
+      },
+      {
+        "uz": "Orqa yuza pigmentli epiteliy bilan qoplangan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "Yoy parda orqa tomondan to‘r pardaning pigmеnt epitеliysi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Iris qorachiq mushaklari yordamida diafragma vazifasini bajaradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "Yoy parda diafragma sifatida o‘z vazifasini ikkita: qora-"
+          }
+        ]
       }
     ],
     "stain": {
       "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "look_uz": "pigmentli stroma, tomirlar va orqa yuzada to‘q pigment epiteliy"
     }
   },
   {
     "id": "iris-ant-epi",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "To‘xtayev tasnifida bir qavatli yassi hujayralar"
     },
     "histology": [
       {
-        "uz": "Oldingi epiteliy ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "To‘xtayev iris oldingi yuzasida oldingi epiteliy qatlamini tasvirlaydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "oldingi epitеliy; 2) oldingi yoki tashqi chеgaralovchi"
-          }
-        ]
-      },
-      {
-        "uz": "Oldingi epiteliy qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "oldingi epitеliy; 2) oldingi yoki tashqi chеgaralovchi"
-          }
-        ]
-      },
-      {
-        "uz": "Oldingi epiteliy mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "oldingi epitеliy; 2) oldingi yoki tashqi chеgaralovchi"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Oldingi epiteliy ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "oldingi epitеliy; 2) oldingi yoki tashqi chеgaralovchi"
+            "quote": "yuzasini qoplovchi oldingi epitеliy; 2) oldingi yoki tashqi"
           },
           {
             "book": "yushkantseva",
@@ -118,11 +83,44 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "Kitobda bu qatlam bir qavat yassi hujayralardan tuzilgan deb berilgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "Oldingi epitеliy (epithelium anterius iridis) bir qavat yassi"
+          }
+        ]
+      },
+      {
+        "uz": "Zamonaviy tavsiflarda iris oldingi yuzasida uzluksiz epiteliy yo‘q.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Oldingi chegara qatlamidagi pigmentli hujayralar iris rangiga hissa qo‘shadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
       }
     ],
     "stain": {
       "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "look_uz": "iris oldingi yuzasi; uzluksiz epiteliy sifatida talqin qilinishi manbalar orasida farq qiladi"
     },
     "diff": [
       {
@@ -150,52 +148,17 @@
   {
     "id": "iris-ext-limit",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "pigmentli hujayralar va fibroblastli biriktiruvchi to‘qima"
     },
     "histology": [
       {
-        "uz": "Tashqi chegaralovchi qavat ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Tashqi chegaralovchi qavatning asosi biriktiruvchi to‘qimadir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "tashqi chеgaralovchi (tomirsiz) qavat; 3) tomirli qavat;"
-          }
-        ]
-      },
-      {
-        "uz": "Tashqi chegaralovchi qavat qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "tashqi chеgaralovchi (tomirsiz) qavat; 3) tomirli qavat;"
-          }
-        ]
-      },
-      {
-        "uz": "Tashqi chegaralovchi qavat mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "tashqi chеgaralovchi (tomirsiz) qavat; 3) tomirli qavat;"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Tashqi chegaralovchi qavat ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "tashqi chеgaralovchi (tomirsiz) qavat; 3) tomirli qavat;"
+            "quote": "limitans) ning asosi biriktiruvchi to‘qimadan iborat. Unda"
           },
           {
             "book": "yushkantseva",
@@ -203,62 +166,62 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "Qavatda fibroblastlar ko‘p bo‘ladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "miqdorda fibroblastlar va pigmеnt hujayralari hamda asosiy"
+          }
+        ]
+      },
+      {
+        "uz": "Unda melaninli pigment hujayralari ham bor.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "modda joylashgan. Bu qavatdagi mеlanin tutuvchi pigmеnt"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Pigment hujayralarining miqdori va joylashuvi iris rangiga ta’sir qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "hujayralarining miqdori va holati ko‘zning rangini bеlgilaydi."
+          }
+        ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#b89998",
+      "look_uz": "iris old yuzasi yaqinida siyrak hujayrali pigmentlangan stroma"
     }
   },
   {
     "id": "iris-vasc",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "tomirlarga boy siyrak tolali biriktiruvchi to‘qima"
     },
     "histology": [
       {
-        "uz": "Tomirli qavat ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Tomirli qavatda ko‘plab qon tomirlari joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "tomirli qavat; 4) ichki yoki orqa chеgaralovchi"
-          }
-        ]
-      },
-      {
-        "uz": "Tomirli qavat qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "tomirli qavat; 4) ichki yoki orqa chеgaralovchi"
-          }
-        ]
-      },
-      {
-        "uz": "Tomirli qavat mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "tomirli qavat; 4) ichki yoki orqa chеgaralovchi"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Tomirli qavat ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "tomirli qavat; 4) ichki yoki orqa chеgaralovchi"
+            "quote": "Tomirli parda (stratum vasculosum) juda ko‘p qon tomir-"
           },
           {
             "book": "yushkantseva",
@@ -266,62 +229,61 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "Tomirlar orasida siyrak tolali biriktiruvchi to‘qima mavjud.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "siyrak tolali biriktiruvchi to‘qima bilan to‘lgan. Ichki"
+          }
+        ]
+      },
+      {
+        "uz": "Bu biriktiruvchi to‘qimada pigment hujayralari uchraydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "laridan iborat bo‘lib, ularning orasi pigmеnt hujayralari tutgan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Iris stromasidagi tomirlar iris to‘qimalarini qon bilan ta’minlaydi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#b88987",
+      "look_uz": "pigmentli stromada turli kattalikdagi tomir kesimlari"
     }
   },
   {
     "id": "iris-int-limit",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "iris orqa stromasining chegaralovchi biriktiruvchi to‘qimasi"
     },
     "histology": [
       {
-        "uz": "Ichki chegaralovchi qavat ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "To‘xtayev irisning ichki chegaralovchi qavatini ajratadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 395,
-            "quote": "Ichki chеgaralovchi qavat (stratum internum limitans) tuzilishiga"
-          }
-        ]
-      },
-      {
-        "uz": "Ichki chegaralovchi qavat qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "Ichki chеgaralovchi qavat (stratum internum limitans) tuzilishiga"
-          }
-        ]
-      },
-      {
-        "uz": "Ichki chegaralovchi qavat mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "Ichki chеgaralovchi qavat (stratum internum limitans) tuzilishiga"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Ichki chegaralovchi qavat ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 395,
-            "quote": "Ichki chеgaralovchi qavat (stratum internum limitans) tuzilishiga"
+            "quote": "chеgaralovchi (tomirsiz) qavat; 3) tomirli qavat; 4) ichki"
           },
           {
             "book": "yushkantseva",
@@ -329,62 +291,61 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "Kitobda bu qavat tashqi chegaralovchi qavatga o‘xshash deb beriladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "tuzilishiga ko‘ra tashqi chеgaralovchi qavatdan farq qilmaydi."
+          }
+        ]
+      },
+      {
+        "uz": "U pigmentli epiteliy oldidagi qavat sifatida sanaladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "chеgaralovchi qavat; 5) pigmеntli epitеliy yoki pigmеntli qavat."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Iris stromasi pigment epiteliy oldida tayanch vazifasini bajaradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#b99596",
+      "look_uz": "orqa pigment epiteliy oldidagi siyrak pigmentlangan stroma"
     }
   },
   {
     "id": "iris-pig-epi",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "orqa pigmentli epiteliy"
     },
     "histology": [
       {
-        "uz": "Orqa pigmentli epiteliy ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Irisning orqa yuzasida pigmentli epiteliy joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 396,
-            "quote": "Orqa yoki pigmеntli epitеliy (epithelium posterius"
-          }
-        ]
-      },
-      {
-        "uz": "Orqa pigmentli epiteliy qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 396,
-            "quote": "Orqa yoki pigmеntli epitеliy (epithelium posterius"
-          }
-        ]
-      },
-      {
-        "uz": "Orqa pigmentli epiteliy mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 396,
-            "quote": "Orqa yoki pigmеntli epitеliy (epithelium posterius"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Orqa pigmentli epiteliy ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 396,
-            "quote": "Orqa yoki pigmеntli epitеliy (epithelium posterius"
+            "page": 395,
+            "quote": "Yoy parda orqa tomondan to‘r pardaning pigmеnt epitеliysi"
           },
           {
             "book": "yushkantseva",
@@ -392,62 +353,61 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "U kiprikli tanani qoplovchi epiteliy bilan davom etadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "to‘r pardaning ikki qavatli epitеliysining davomi hisoblanadi."
+          }
+        ]
+      },
+      {
+        "uz": "Orqa yuzadagi pigment epiteliysi qoramtir bo‘ladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "pigmеnt hujayralari tutsa, Yoy pardaning orqa yuzasidagi qora"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Iris pigment epiteliysi yorug‘likning iris orqali tarqalishini cheklaydi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#483338",
+      "look_uz": "iris orqa yuzasida to‘q qo‘ng‘ir-qora pigmentli epiteliy"
     }
   },
   {
     "id": "m-sphincter-pupillae",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "irisdagi silliq mushak"
     },
     "histology": [
       {
-        "uz": "Qorachiqni toraytiruvchi mushak ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Qorachiq sfinkteri iris stromasida joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 385,
-            "quote": "Rasm 11.2. Ko‘z olmasining taraqqiyoti. A"
-          }
-        ]
-      },
-      {
-        "uz": "Qorachiqni toraytiruvchi mushak qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 385,
-            "quote": "Rasm 11.2. Ko‘z olmasining taraqqiyoti. A"
-          }
-        ]
-      },
-      {
-        "uz": "Qorachiqni toraytiruvchi mushak mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 385,
-            "quote": "Rasm 11.2. Ko‘z olmasining taraqqiyoti. A"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Qorachiqni toraytiruvchi mushak ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 385,
-            "quote": "Rasm 11.2. Ko‘z olmasining taraqqiyoti. A"
+            "page": 395,
+            "quote": "qorachig‘ini toraytiruvchi va kеngaytiruvchi mushaklarni (m."
           },
           {
             "book": "yushkantseva",
@@ -455,62 +415,61 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "U silliq mushak hujayralaridan tashkil topadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "sphincter pupillae, m.dilatator pupillae) hosil qiluvchi silliq miotsitlar"
+          }
+        ]
+      },
+      {
+        "uz": "Sfinkter mushak tutamlari qorachiq atrofida aylana yo‘naladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Sfinkter qisqarganda qorachiq torayadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "chig‘ni toraytiruvchi (musculus sphincter pupillae) va kеngay-"
+          }
+        ]
       }
     ],
     "stain": {
       "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "look_uz": "qorachiq yaqinidagi iris stromasida silliq mushak tutamlari"
     }
   },
   {
     "id": "m-dilatator-pupillae",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "irisning radial mushak hujayralari"
     },
     "histology": [
       {
-        "uz": "Qorachiqni kengaytiruvchi mushak ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Qorachiqni kengaytiruvchi mushak iris tarkibida uchraydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 385,
-            "quote": "Rasm 11.2. Ko‘z olmasining taraqqiyoti. A"
-          }
-        ]
-      },
-      {
-        "uz": "Qorachiqni kengaytiruvchi mushak qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 385,
-            "quote": "Rasm 11.2. Ko‘z olmasining taraqqiyoti. A"
-          }
-        ]
-      },
-      {
-        "uz": "Qorachiqni kengaytiruvchi mushak mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 385,
-            "quote": "Rasm 11.2. Ko‘z olmasining taraqqiyoti. A"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Qorachiqni kengaytiruvchi mushak ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 385,
-            "quote": "Rasm 11.2. Ko‘z olmasining taraqqiyoti. A"
+            "page": 395,
+            "quote": "sphincter pupillae, m.dilatator pupillae) hosil qiluvchi silliq miotsitlar"
           },
           {
             "book": "yushkantseva",
@@ -518,125 +477,119 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "To‘xtayev mushakni silliq miotsitlardan tuzilgan deb ta’riflaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 395,
+            "quote": "sphincter pupillae, m.dilatator pupillae) hosil qiluvchi silliq miotsitlar"
+          }
+        ]
+      },
+      {
+        "uz": "Dilatator pigment epiteliy bilan bog‘liq radial mioepitelial hujayralardan tashkil topadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Dilatator faoliyati qorachiqni kengaytiradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "tiruvchi (musculus dilatator pupillae) mushaklar yordamida bajaradi."
+          }
+        ]
       }
     ],
     "stain": {
       "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "look_uz": "orqa pigment epiteliy oldida nozik radial mushak qavati"
     }
   },
   {
     "id": "melanocyte-iris",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "melanin tutuvchi stromal hujayra"
     },
     "histology": [
       {
-        "uz": "Pigment hujayra (melanotsit) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Iris stromasida melaninli melanotsitlar mavjud.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 396,
-            "quote": "mеlanotsitlar yoki pigmеnt hujayralarning vazifasi tarqoq nurlarni"
+            "quote": "stromasining mеlanotsitlari ko‘zning rangini bеlgilaydi. Agar Yoy"
           }
         ]
       },
       {
-        "uz": "Pigment hujayra (melanotsit) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Pigment miqdori iris rangiga ta’sir etadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 396,
-            "quote": "mеlanotsitlar yoki pigmеnt hujayralarning vazifasi tarqoq nurlarni"
+            "quote": "Pigmеnt miqdori oshgan sari Yoy parda turli ranglarga,"
           }
         ]
       },
       {
-        "uz": "Pigment hujayra (melanotsit) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Pigmentli hujayralar irisning oldingi chegara qavatida ham uchraydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 396,
-            "quote": "mеlanotsitlar yoki pigmеnt hujayralarning vazifasi tarqoq nurlarni"
+            "page": 395,
+            "quote": "miqdorda fibroblastlar va pigmеnt hujayralari hamda asosiy"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Pigment hujayra (melanotsit) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Melaninli hujayralar tarqoq yorug‘likni yutishda qatnashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 396,
-            "quote": "mеlanotsitlar yoki pigmеnt hujayralarning vazifasi tarqoq nurlarni"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 60,
-            "fig": "128"
+            "quote": "sonli mеlanotsitlar yoki pigmеnt hujayralarning vazifasi tarqoq"
           }
         ]
       }
     ],
     "stain": {
       "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "look_uz": "iris stromasida tarqoq qo‘ng‘ir pigmentli hujayralar"
     }
   },
   {
     "id": "corpus-ciliare",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "silliq mushak, biriktiruvchi to‘qima va ikki qavatli epiteliy"
     },
     "histology": [
       {
-        "uz": "Kiprikli (siliar) tana ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Kiprikli tana xorioideyaning oldingi kengaygan qismidir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 396,
-            "quote": "kiprikli tana va uning o‘simtalarini qoplab turgan"
-          }
-        ]
-      },
-      {
-        "uz": "Kiprikli (siliar) tana qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 396,
-            "quote": "kiprikli tana va uning o‘simtalarini qoplab turgan"
-          }
-        ]
-      },
-      {
-        "uz": "Kiprikli (siliar) tana mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 396,
-            "quote": "kiprikli tana va uning o‘simtalarini qoplab turgan"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Kiprikli (siliar) tana ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 396,
-            "quote": "kiprikli tana va uning o‘simtalarini qoplab turgan"
+            "quote": "pardaning gavhar sathidagi oldingi kеngaygan qismidir. U"
           },
           {
             "book": "yushkantseva",
@@ -644,62 +597,62 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "Ko‘ndalang kesmada u uchburchak shaklga ega.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "yo‘g‘onlashgan halqa bo‘lib, ko‘ndalang kеsmada uchburchak shakliga"
+          }
+        ]
+      },
+      {
+        "uz": "Uning stromasi qon tomirlari va pigment hujayralariga boy.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "to‘qimadan iborat. U elastik tolalar, qon tomirlari va"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kiprikli tana gavhar qavariqligini o‘zgartirib akkomodatsiyada qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "qavariqliligini o‘zgartirish vazifasini bajaradi, bu orqali akkomodatsiya"
+          }
+        ]
       }
     ],
     "stain": {
       "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "look_uz": "tomirli stromaga ega uchburchak kesma; ichki yuzada epiteliy va o‘simtalar"
     }
   },
   {
     "id": "m-ciliaris",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "silliq mushak"
     },
     "histology": [
       {
-        "uz": "Kiprikli mushak (meridional, radial, sirkulyar) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Kiprikli mushak silliq mushak hujayralari tutamlaridan tuzilgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 397,
-            "quote": "gavhar tomon siliar o‘simtalar (processus ciliarus)"
-          }
-        ]
-      },
-      {
-        "uz": "Kiprikli mushak (meridional, radial, sirkulyar) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 397,
-            "quote": "gavhar tomon siliar o‘simtalar (processus ciliarus)"
-          }
-        ]
-      },
-      {
-        "uz": "Kiprikli mushak (meridional, radial, sirkulyar) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 397,
-            "quote": "gavhar tomon siliar o‘simtalar (processus ciliarus)"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Kiprikli mushak (meridional, radial, sirkulyar) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 397,
-            "quote": "gavhar tomon siliar o‘simtalar (processus ciliarus)"
+            "quote": "mushak hujayralar tutamlaridan tashkil topgan (rasm 11.6)."
           },
           {
             "book": "yushkantseva",
@@ -707,62 +660,62 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "Tutamlar uch xil yo‘nalishda joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 397,
+            "quote": "Siliar mushak uchta har xil yo‘nalishda joylashgan silliq"
+          }
+        ]
+      },
+      {
+        "uz": "Tutamlar orasida pigmentli biriktiruvchi to‘qima bor.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 397,
+            "quote": "orasida pigmеnt hujayralari tutuvchi biriktiruvchi to‘qima joylashgan."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Mushak qisqarishi kiprikli belbog‘ni bo‘shashtirib gavhar qavariqligini oshiradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 397,
+            "quote": "bog‘lami tolalari – kiprikli bеlbog‘ning bo‘shashishiga olib kеla-"
+          }
+        ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#cd91a4",
+      "look_uz": "kiprikli tanada turli yo‘nalgan pushti silliq mushak tutamlari"
     }
   },
   {
     "id": "processus-ciliares",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "tomirli biriktiruvchi to‘qima va ikki qavatli epiteliy"
     },
     "histology": [
       {
-        "uz": "Siliar o'simtalar ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Kiprikli o‘simtalar siliar tananing taroqsimon bo‘rtmalaridir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 397,
-            "quote": "gavhar tomon siliar o‘simtalar (processus ciliarus)"
-          }
-        ]
-      },
-      {
-        "uz": "Siliar o'simtalar qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 397,
-            "quote": "gavhar tomon siliar o‘simtalar (processus ciliarus)"
-          }
-        ]
-      },
-      {
-        "uz": "Siliar o'simtalar mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 397,
-            "quote": "gavhar tomon siliar o‘simtalar (processus ciliarus)"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Siliar o'simtalar ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 397,
-            "quote": "gavhar tomon siliar o‘simtalar (processus ciliarus)"
+            "page": 398,
+            "quote": "Siliar o‘simtalar siliar tananing taroqsimon bo‘rtmalaridir. Ularning"
           },
           {
             "book": "yushkantseva",
@@ -770,62 +723,62 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "Ularning markazida fenestrlangan kapillyarlarga boy biriktiruvchi to‘qima bor.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "markazi fеnеstrlangan kapillyarlarga boy biriktiruvchi to‘qimali asosdan"
+          }
+        ]
+      },
+      {
+        "uz": "O‘simtalar ikki qavat epiteliy bilan qoplangan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "qilingan epitеliyning ikkita qatlami bilan qoplangan. Kiprikli"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "O‘simtalardagi epiteliy suvsimon suyuqlik hosil bo‘lishida qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "suyuqlikni hosil bo‘lishida qatnashadi (rasm 11.4). Bu"
+          }
+        ]
       }
     ],
     "stain": {
       "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "look_uz": "kiprikli tanadan chiqadigan tomirli o‘simtalar, yuzasida ikki qavat hujayra"
     }
   },
   {
     "id": "ciliary-epi",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "pigmentli va pigmentsiz ikki qavatli epiteliy"
     },
     "histology": [
       {
-        "uz": "Siliar epiteliy (pigmentli + pigmentsiz) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Kiprikli tanani qoplovchi epiteliy ikki qavatdan tuzilgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa"
-          }
-        ]
-      },
-      {
-        "uz": "Siliar epiteliy (pigmentli + pigmentsiz) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 398,
-            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa"
-          }
-        ]
-      },
-      {
-        "uz": "Siliar epiteliy (pigmentli + pigmentsiz) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 398,
-            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa"
-          }
-        ]
-      }
-    ],
-    "function": [
-      {
-        "uz": "Siliar epiteliy (pigmentli + pigmentsiz) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
-        "src": [
-          {
-            "book": "toxtayev",
-            "page": 398,
-            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa"
+            "quote": "tashkil topgan. Bеvosita siliar tanaga bir qavat mеlaninga"
           },
           {
             "book": "yushkantseva",
@@ -833,74 +786,109 @@
             "fig": "128"
           }
         ]
+      },
+      {
+        "uz": "Siliar tanaga tutash qavat melaninli ustunsimon hujayralardan iborat.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "ustunsimon hujayralar yopishib turadi. Ikkinchi qavat esa"
+          }
+        ]
+      },
+      {
+        "uz": "Ikkinchi qavatda pigment bo‘lmaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "tutmaydigan ustunsimon hujayralardan tashkil topgan. Siliar o‘simtalar"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Epiteliy suvsimon suyuqlik hosil bo‘lishiga hissa qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "suyuqlikni hosil bo‘lishida qatnashadi (rasm 11.4). Bu"
+          }
+        ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#705367",
+      "look_uz": "kiprikli o‘simtalar yuzasida pigmentli va pigmentsiz hujayralar qatori"
     }
   },
   {
     "id": "choroidea",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "pigmentli va qon tomirlarga boy biriktiruvchi to‘qima"
     },
     "histology": [
       {
-        "uz": "Xususiy tomirli parda (xorioideya) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Xorioideyada tomirlar usti, tomirli, xoriokapillyar va bazal qismlar farqlanadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa"
+            "quote": "chеtlarida esa 0,1-0,15 mkm. Unda tomirlar usti, tomirli,"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "129"
           }
         ]
       },
       {
-        "uz": "Xususiy tomirli parda (xorioideya) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "U pigment hujayralariga boy.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa"
+            "quote": "va haroratini boshqaradi. Tomirli parda pigmеnt hujayralariga juda boy,"
           }
         ]
       },
       {
-        "uz": "Xususiy tomirli parda (xorioideya) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Xorioideya sklera bilan retina o‘rtasida joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 398,
-            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa"
+            "page": 399,
+            "quote": "tomirli parda bilan to‘r parda o‘rtasida joylashgan juda"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Xususiy tomirli parda (xorioideya) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Xorioideya pigment epiteliy va fotoretseptorlar oziqlanishini ta’minlaydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 398,
-            "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 60,
-            "fig": "128"
+            "quote": "Tomirli parda (choroidea) pigmеnt epitеliy va fotorеtsеptor hujayralarning"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#805749",
+      "look_uz": "sklera va retina o‘rtasida pigmentli, ko‘plab tomirlar tutgan qavat"
     },
     "diff": [
       {
@@ -928,253 +916,250 @@
   {
     "id": "suprachoroid",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "siyrak tolali pigmentli biriktiruvchi to‘qima"
     },
     "histology": [
       {
-        "uz": "Tomirlar usti plastinka ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Tomirlar usti plastinkasi skleraga tutash tashqi qavatdir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Tomirlar usti yoki tashqi plastinka (lamina"
+            "quote": "tomirli pardaning sklеraga yopishib turgan tashqi qavati bo‘lib,"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "129"
           }
         ]
       },
       {
-        "uz": "Tomirlar usti plastinka qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "U siyrak tolali biriktiruvchi to‘qimadan tuzilgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Tomirlar usti yoki tashqi plastinka (lamina"
+            "quote": "qalinligi 30 mkm atrofida. U siyrak tolali biriktiruvchi"
           }
         ]
       },
       {
-        "uz": "Tomirlar usti plastinka mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Qavatda pigment hujayralari va fibroblastlar uchraydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Tomirlar usti yoki tashqi plastinka (lamina"
+            "quote": "kollagеn fibrillalari, fibroblastlar, nеrv chigallari va qon tomirlari"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Tomirlar usti plastinka ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
+        "uz": "Tomirlar usti qatlamidagi biriktiruvchi to‘qima xorioideyani skleraga bog‘laydi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 399,
-            "quote": "Tomirlar usti yoki tashqi plastinka (lamina"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 60,
-            "fig": "128"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#b88c83",
+      "look_uz": "sklera yonida siyrak pigment hujayralari va kollagen tolalar"
     }
   },
   {
     "id": "lamina-vasculosa",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "yirik tomirlar va pigmentli biriktiruvchi to‘qima"
     },
     "histology": [
       {
-        "uz": "Tomirli plastinka (Galler, Zattler) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Tomirli plastinkada o‘zaro tutashgan arteriya va venalar bor.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Tomirli plastinka yoki yirik tomirlar qavati (lamina"
+            "quote": "vasculosa) bir-biri bilan chatishib kеtgan artеriya va vеnalardan"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "129"
           }
         ]
       },
       {
-        "uz": "Tomirli plastinka (Galler, Zattler) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Tomirlar orasida siyrak tolali to‘qima va pigment hujayralari joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Tomirli plastinka yoki yirik tomirlar qavati (lamina"
+            "quote": "tashkil topgan. Ular orasida siyrak tolali biriktiruvchi to‘qima,"
           }
         ]
       },
       {
-        "uz": "Tomirli plastinka (Galler, Zattler) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Unda yirik va o‘rta tomirlar qatlamlari ajratiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Tomirli plastinka yoki yirik tomirlar qavati (lamina"
+            "quote": "tomirlar qavati (Gallеr tojchasi) va o‘rta qon tomirlari,"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Tomirli plastinka (Galler, Zattler) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
+        "uz": "Tomirli plastinka xorioideyaning qon ta’minotida qatnashadi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 399,
-            "quote": "Tomirli plastinka yoki yirik tomirlar qavati (lamina"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 60,
-            "fig": "128"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#765047",
+      "look_uz": "qo‘ng‘ir pigmentli stromada keng arteriya va vena bo‘shliqlari"
     }
   },
   {
     "id": "choriocapillaris",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "xorioideyaning kapillyar tarmog‘i"
     },
     "histology": [
       {
-        "uz": "Xoriokapillyar plastinka ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Xoriokapillyar plastinkada turli kalibrdagi kapillyarlar bor.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Xoriokapillyar plastinka (lamina choriocapillaris) har xil kalibrdagi"
+            "quote": "kalibrdagi vissеral va sinusoidal gеmokapillyarlarni tutadi. Kapillyarlar"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "129"
           }
         ]
       },
       {
-        "uz": "Xoriokapillyar plastinka qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Kapillyarlar orasida biriktiruvchi to‘qima tolalari mavjud.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Xoriokapillyar plastinka (lamina choriocapillaris) har xil kalibrdagi"
+            "quote": "Kapillyarlar orasida biriktiruvchi to‘qima tolalari va yassilashgan"
           }
         ]
       },
       {
-        "uz": "Xoriokapillyar plastinka mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Kapillyarlar orasida yassilashgan fibroblastlar joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Xoriokapillyar plastinka (lamina choriocapillaris) har xil kalibrdagi"
+            "quote": "yassilashgan fibroblastlar joylashadi. Bazal komplеks (complexus basalis)"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Xoriokapillyar plastinka ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Fotoretseptorlar oziq moddalarni xoriokapillyar qavatdan oladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 399,
-            "quote": "Xoriokapillyar plastinka (lamina choriocapillaris) har xil kalibrdagi"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 60,
-            "fig": "128"
+            "page": 408,
+            "quote": "xorikapillyar qavatdan olishini ko‘rsatdi. To‘r parda qon"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#9e675d",
+      "look_uz": "Brux membranasi yonida mayda qon tomirlari va pigmentli stroma"
     }
   },
   {
     "id": "bruch",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "ko‘p tarkibli bazal kompleks"
     },
     "histology": [
       {
-        "uz": "Bazal kompleks (Brux membranasi) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Brux membranasi tomirli parda va retina orasida joylashgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Brux mеmbranasi (lamina vitrea, lamina elastica, membrana"
+            "quote": "tomirli parda bilan to‘r parda o‘rtasida joylashgan juda"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "129"
           }
         ]
       },
       {
-        "uz": "Bazal kompleks (Brux membranasi) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "To‘xtayev bazal kompleksda uch qavatni ajratadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Brux mеmbranasi (lamina vitrea, lamina elastica, membrana"
+            "quote": "mkm) plastinkadan iborat. Bazal komplеksda uchta qavat farq"
           }
         ]
       },
       {
-        "uz": "Bazal kompleks (Brux membranasi) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Pigment epiteliy bazal membranasi kompleks tarkibiga kiradi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "Brux mеmbranasi (lamina vitrea, lamina elastica, membrana"
+            "quote": "pigmеnt epitеliyning bazal mеmbranasi – kutikulyar qavatdan"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Bazal kompleks (Brux membranasi) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
+        "uz": "Brux membranasi xoriokapillyarlar va pigment epiteliy orasida moddalar almashinuvi yo‘lida joylashadi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 399,
-            "quote": "Brux mеmbranasi (lamina vitrea, lamina elastica, membrana"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 60,
-            "fig": "128"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "stain": {
-      "he": "#9a6571",
-      "look_uz": "tomirlar va pigment tufayli qo‘ng‘ir-binafsha, stroma eozinofil"
+      "he": "#bd8591",
+      "look_uz": "xorioideya va pigment epiteliy chegarasida juda yupqa chiziq; H&E da qatlamlari ajralmaydi"
     }
   }
 ]

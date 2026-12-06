@@ -2,64 +2,59 @@
   {
     "id": "development",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "embrional neyroektoderma, yuza ektoderma va mezenxima"
     },
     "histology": [
       {
-        "uz": "Ko'z taraqqiyoti ko‘zning taraqqiyotida tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Ko‘z qismlari nerv nayi, teri ektodermasi va mezenximadan rivojlanadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 384,
-            "quote": "Taraqqiyoti. Ko‘z olmasining tarkibiy qismlari uchta man’badan:"
+            "quote": "man’badan: nеrv nayidan, tеri ektodеrmasidan va mеzеnximadan"
           }
         ]
       },
       {
-        "uz": "Ko'z taraqqiyoti qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Ko‘z pufakchasining botishi ikki qavatli ko‘z qadahini hosil qiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 384,
-            "quote": "Taraqqiyoti. Ko‘z olmasining tarkibiy qismlari uchta man’badan:"
+            "quote": "ko‘z pufakchasi dеvori ikki qavatli ko‘z qadahi (bokali)"
           }
         ]
       },
       {
-        "uz": "Ko'z taraqqiyoti mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Qadahning ichki devoridan xususiy to‘r parda rivojlanadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 384,
-            "quote": "Taraqqiyoti. Ko‘z olmasining tarkibiy qismlari uchta man’badan:"
+            "quote": "aylanadi. Qadahning ichki dеvoridan xususiy to‘r parda"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Ko'z taraqqiyoti ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Ko‘z qadahidagi retinal neyroblastlar fotoretseptor, assotsiativ va ganglionar hujayralarni hosil qiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 384,
-            "quote": "Taraqqiyoti. Ko‘z olmasining tarkibiy qismlari uchta man’badan:"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 59,
-            "fig": "125"
+            "quote": "fotorеtsеptor hujayralar, assotsiativ va ganglionar hujayralar hosil"
           }
         ]
       }
     ],
     "stain": {
       "he": "#b79ad2",
-      "look_uz": "hujayra qatlamlari bazofil ko‘rinadi"
+      "look_uz": "embrion kesimida ko‘z qadahining ikki hujayra qavati va unga yaqin gavhar kurtagi ko‘rinadi"
     }
   }
 ]

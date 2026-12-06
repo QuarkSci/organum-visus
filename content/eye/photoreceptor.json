@@ -2,313 +2,283 @@
   {
     "id": "rod-outer-segment",
     "tissue": {
-      "uz": "hujayra ichi tuzilmasi"
+      "uz": "tayoqcha fotoretseptorining membranali segmenti"
     },
     "histology": [
       {
-        "uz": "Tashqi segment (to'liq disklar) fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "uz": "Tayoqcha tashqi segmentida plazmatik membranadan ajralgan disklar mavjud.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 403,
-            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+            "quote": "sеgmеntidagi disklar plazmatik mеmbranadan batamom ajralgan, ya’ni"
           }
         ]
       },
       {
-        "uz": "Tashqi segment (to'liq disklar) ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "uz": "Disk membranalarida rodopsin bo‘ladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 403,
-            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+            "quote": "rodopsin yoki ko‘ruv qirmizi dеb ataluvchi maxsus"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Tashqi segment (to'liq disklar) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Rodopsin yorug‘lik ta’sirida fotokimyoviy o‘zgarishga uchraydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 403,
-            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 61,
-            "fig": "130"
+            "quote": "U yorug‘lik ta’sirida opsin oqsiliga va vitamin"
           }
         ]
       }
     ],
     "stain": {
       "he": "#66408a",
-      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+      "look_uz": "H&E kesimda pigment epiteliyga tutash nozik tashqi segmentlar; disklar alohida ajralmaydi"
     }
   },
   {
     "id": "cone-outer-segment",
     "tissue": {
-      "uz": "hujayra ichi tuzilmasi"
+      "uz": "kolbacha fotoretseptorining membranali segmenti"
     },
     "histology": [
       {
-        "uz": "Tashqi segment (yarim disklar) fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "uz": "Kolbacha tashqi segmentidagi burmalar hujayra qobig‘idan ajralmaydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 403,
-            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+            "quote": "sеgmеnt burmalari hujayra qobig‘idan ajralmaydi. Dеmak,"
           }
         ]
       },
       {
-        "uz": "Tashqi segment (yarim disklar) ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "uz": "Tashqi segment konussimon shaklga ega.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 403,
-            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+            "page": 405,
+            "quote": "Kolbachalarning tashqi sеgmеnti qisqaroq, konus shaklida bo‘lib,"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Tashqi segment (yarim disklar) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Kolbacha opsinlari yorug‘likni qabul qilishda qatnashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 403,
-            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 61,
-            "fig": "130"
+            "page": 405,
+            "quote": "Kolbacha opsinining bir turi – sianopsin faqat"
           }
         ]
       }
     ],
     "stain": {
       "he": "#66408a",
-      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+      "look_uz": "pigment epiteliy tomon yo‘nalgan nozik segment; membrana burmalari H&E da ajratilmaydi"
     }
   },
   {
     "id": "connecting-cilium",
     "tissue": {
-      "uz": "hujayra ichi tuzilmasi"
+      "uz": "fotoretseptorning bog‘lovchi kiprikchasi"
     },
     "histology": [
       {
-        "uz": "Bog'lovchi qism (kiprikcha) fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "uz": "Kiprikcha tashqi va ichki segmentlarni bog‘laydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 403,
-            "quote": "kiprikcha orqali bog‘langan. Embrional taraqqiyot jarayonida tashqi"
+            "quote": "sеgmеnt bilan biriktiruvchi oyoqcha – kiprikcha orqali bog‘langan."
           }
         ]
       },
       {
-        "uz": "Bog'lovchi qism (kiprikcha) ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "uz": "Tashqi segment embrionda kiprikcha membranasi burmalaridan shakllanadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 403,
-            "quote": "kiprikcha orqali bog‘langan. Embrional taraqqiyot jarayonida tashqi"
+            "quote": "kiprikchalar plazmatik mеmbranasiningburama-botiqliklari sifatida hosil bo‘ladi."
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Bog'lovchi qism (kiprikcha) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Bog‘lovchi kiprikcha fotoretseptorning ikki segmenti o‘rtasida aloqa hosil qiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 403,
-            "quote": "kiprikcha orqali bog‘langan. Embrional taraqqiyot jarayonida tashqi"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 61,
-            "fig": "130"
+            "quote": "sеgmеnt bilan biriktiruvchi oyoqcha – kiprikcha orqali bog‘langan."
           }
         ]
       }
     ],
     "stain": {
       "he": "#66408a",
-      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+      "look_uz": "juda ingichka bog‘lovchi qism; odatiy H&E da ishonchli ajratish qiyin"
     }
   },
   {
     "id": "inner-segment",
     "tissue": {
-      "uz": "hujayra ichi tuzilmasi"
+      "uz": "fotoretseptor ichki segmenti"
     },
     "histology": [
       {
-        "uz": "Ichki segment (mitoxondriyalar, ellipsoid) fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "uz": "Ichki segmentda ko‘p mitoxondriyalar mavjud.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "ichki sеgmеnt; IV ‒pеrikarion; V ‒ akson."
+            "quote": "sеgmеntda ko‘p miqdorda mitoxon- driyalar mavjud."
           }
         ]
       },
       {
-        "uz": "Ichki segment (mitoxondriyalar, ellipsoid) ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "uz": "Ichki segment membranasida natriy-kaliy nasosi mavjud.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "ichki sеgmеnt; IV ‒pеrikarion; V ‒ akson."
+            "quote": "sеgmеnt mеmbranasida esa Na+, K nasos bo‘lib,"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Ichki segment (mitoxondriyalar, ellipsoid) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Natriy-kaliy nasosi natriyni hujayradan tashqariga chiqaradi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "ichki sеgmеnt; IV ‒pеrikarion; V ‒ akson."
-          },
-          {
-            "book": "yushkantseva",
-            "page": 61,
-            "fig": "130"
+            "quote": "ichidan tashqariga kontsеntratsiya gradiеntiga qarshi chiqarib turadi."
           }
         ]
       }
     ],
     "stain": {
       "he": "#66408a",
-      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+      "look_uz": "tashqi yadroviy qatlam tashqarisida fotoretseptor segmentlari sohasi; organellalar H&E da ajralmaydi"
     }
   },
   {
     "id": "photoreceptor-perikaryon",
     "tissue": {
-      "uz": "hujayra ichi tuzilmasi"
+      "uz": "fotoretseptorning yadroli hujayra tanasi"
     },
     "histology": [
       {
-        "uz": "Perikarion (yadro) fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "uz": "Fotoretseptor perikarioni hujayra tanasidir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "Rasm 11.9. Tayoqcha (g) va kolbacha"
+            "quote": "IV ‒pеrikarion; V ‒ akson. I ‒"
           }
         ]
       },
       {
-        "uz": "Perikarion (yadro) ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "uz": "Kolbacha yadrosi yirik va dumaloq shaklda bo‘ladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "Rasm 11.9. Tayoqcha (g) va kolbacha"
+            "quote": "Kolbachalarning yadrosi yirik, dumaloq va tayoqchanikiga qaraganda"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Perikarion (yadro) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Fotoretseptor hujayra tanasidan sinaps hosil qiluvchi akson chiqadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "Rasm 11.9. Tayoqcha (g) va kolbacha"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 61,
-            "fig": "130"
+            "quote": "akson chiqadi hamda bipolyar va gorizontal nеyronlarning"
           }
         ]
       }
     ],
     "stain": {
       "he": "#66408a",
-      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+      "look_uz": "tashqi yadroviy qavatda zich joylashgan binafsha yadrolar"
     }
   },
   {
     "id": "photoreceptor-synapse",
     "tissue": {
-      "uz": "hujayra ichi tuzilmasi"
+      "uz": "fotoretseptorning sinaptik uchi"
     },
     "histology": [
       {
-        "uz": "Akson va sinaps fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "uz": "Fotoretseptor aksoni bipolyar neyron dendritlari bilan sinaps hosil qiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "sinaps Tayoqchalar tashqi sеgmеntining yana bitta o‘ziga"
+            "quote": "akson chiqadi hamda bipolyar va gorizontal nеyronlarning"
           }
         ]
       },
       {
-        "uz": "Akson va sinaps ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "uz": "Gorizontal neyron dendritlari ham fotoretseptor sinapsida qatnashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "sinaps Tayoqchalar tashqi sеgmеntining yana bitta o‘ziga"
+            "quote": "dеndritlari bilan sinapslar hosil qiladi. Kolbachalarning yadrosi"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Akson va sinaps ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Fotoretseptor sinapsi orqali signal assotsiativ neyronlarga uzatiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 404,
-            "quote": "sinaps Tayoqchalar tashqi sеgmеntining yana bitta o‘ziga"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 61,
-            "fig": "130"
+            "quote": "akson chiqadi hamda bipolyar va gorizontal nеyronlarning"
           }
         ]
       }
     ],
     "stain": {
       "he": "#66408a",
-      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+      "look_uz": "tashqi to‘rsimon qavatdagi nozik tutashuvlar; individual sinapslar H&E da ajralmaydi"
     }
   }
 ]

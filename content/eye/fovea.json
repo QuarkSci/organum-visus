@@ -2,74 +2,69 @@
   {
     "id": "macula",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "markaziy to‘r parda sohasi"
     },
     "histology": [
       {
-        "uz": "Sariq dog' ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Sariq dog‘ to‘r pardaning ichki yuzasidagi dumaloq yoki oval sohadir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 410,
-            "quote": "dog‘” (macula lutea) mavjud. Uning o‘rtasi bir"
+            "quote": "mm atrofida bo‘lgan dumaloq yoki oval shaklidagi"
           }
         ]
       },
       {
-        "uz": "Sariq dog' qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Uning o‘rtasida markaziy chuqurcha joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 410,
-            "quote": "dog‘” (macula lutea) mavjud. Uning o‘rtasi bir"
+            "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
           }
         ]
       },
       {
-        "uz": "Sariq dog' mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Markaziy chuqurchada retina yupqalashgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 410,
-            "quote": "dog‘” (macula lutea) mavjud. Uning o‘rtasi bir"
+            "quote": "o‘rtasida to‘r parda yupqalashgan bo‘ladi. Bunga sabab"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Sariq dog' ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Sariq dog‘ning markaziy qismi eng yuqori ko‘rish o‘tkirligi bilan ajraladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 410,
-            "quote": "dog‘” (macula lutea) mavjud. Uning o‘rtasi bir"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 61,
-            "fig": "129"
+            "quote": "Markaziy chuqurcha to‘r pardaning eng yaxshi ko‘radigan joyi"
           }
         ]
       }
     ],
     "stain": {
       "he": "#704b8d",
-      "look_uz": "qatlamlar markazda siljigan, yadrolar binafsha"
+      "look_uz": "retina markazida qavatlar markaziy botiqlik tomon yupqalashadi"
     }
   },
   {
     "id": "fovea",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "kolbachalar ustun bo‘lgan markaziy retina"
     },
     "histology": [
       {
-        "uz": "Markaziy chuqurcha ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Markaziy chuqurcha sariq dog‘ning o‘rtasida joylashgan.",
         "tier": "exam",
         "src": [
           {
@@ -80,175 +75,157 @@
         ]
       },
       {
-        "uz": "Markaziy chuqurcha qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Bipolyar va ganglionar hujayralar chuqurcha chetlariga surilgan.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 410,
-            "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
+            "quote": "va ganglionar hujayralar chеtga surilib chuqurchaning chеtlarida,"
           }
         ]
       },
       {
-        "uz": "Markaziy chuqurcha mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Markaziy qismda kolbachasimon hujayralar joylashadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 410,
-            "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
+            "quote": "markaziy qismida faqat kolbachasimon hujayralar joylashadi. Markaziy"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Markaziy chuqurcha ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Chuqurchadagi zich joylashgan kolbachalar yuqori ko‘rish o‘tkirligini ta’minlaydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
-            "page": 410,
-            "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
-          },
-          {
-            "book": "yushkantseva",
-            "page": 61,
-            "fig": "129"
+            "page": 411,
+            "quote": "ko‘rish o‘tkirligi oshadi. Ushbu sohada qon tomirlari"
           }
         ]
       }
     ],
     "stain": {
       "he": "#704b8d",
-      "look_uz": "qatlamlar markazda siljigan, yadrolar binafsha"
+      "look_uz": "markaziy botiqlikda ichki qatlamlar chetga surilib, retinal qatlam yupqalashgan"
     }
   },
   {
     "id": "discus-n-optici",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "retinal nerv tolalari va ko‘ruv nervi diski"
     },
     "histology": [
       {
-        "uz": "Ko'ruv nervi diski (\"ko'r\" dog') ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "Ko‘r dog‘ ko‘ruv nervining chiqish joyidir.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 411,
-            "quote": "Rasm 11.11. Sariq dog‘. Rasm 11.12."
+            "quote": "«Ko‘r» dog‘ - ko‘rish nеrvining chiqish joyidir."
           }
         ]
       },
       {
-        "uz": "Ko'ruv nervi diski (\"ko'r\" dog') qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "uz": "Unda retinal nerv tolalari ko‘ruv nerviga o‘tadi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 411,
-            "quote": "Rasm 11.11. Sariq dog‘. Rasm 11.12."
+            "quote": "qayrilib, ko‘rish nеrviga o‘tadi va markaziy chuqurchani"
           }
         ]
       },
       {
-        "uz": "Ko'ruv nervi diski (\"ko'r\" dog') mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "uz": "Ko‘r dog‘da fotoretseptor hujayralar bo‘lmaydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 411,
-            "quote": "Rasm 11.11. Sariq dog‘. Rasm 11.12."
+            "quote": "so‘rg‘ichi dеb ataladi. Fotorеtsеptor hujayralarning bo‘lmasligi"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "Ko'ruv nervi diski (\"ko'r\" dog') ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "uz": "Fotoretseptorlar yo‘qligi sababli disk yorug‘likni sezmaydi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 411,
-            "quote": "Rasm 11.11. Sariq dog‘. Rasm 11.12."
-          },
-          {
-            "book": "yushkantseva",
-            "page": 61,
-            "fig": "129"
+            "quote": "tufayli to‘r pardaning bu qismi yorug‘likni sеzish"
           }
         ]
       }
     ],
     "stain": {
       "he": "#704b8d",
-      "look_uz": "qatlamlar markazda siljigan, yadrolar binafsha"
+      "look_uz": "retinal qatlamlar nerv diski tomon yig‘iladi; fotoretseptor qavati diskda uziladi"
     }
   },
   {
     "id": "lamina-cribrosa",
     "tissue": {
-      "uz": "ko‘z to‘qimasi"
+      "uz": "skleraning teshikli biriktiruvchi to‘qimali sohasi"
     },
     "histology": [
       {
-        "uz": "G'alvirsimon plastinka ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "uz": "G‘alvirsimon plastinka ko‘ruv nervi diski kesimida ko‘rsatiladi.",
         "tier": "exam",
         "src": [
           {
             "book": "toxtayev",
             "page": 411,
-            "quote": "g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r parda."
+            "quote": "3- g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r"
           }
         ]
       },
       {
-        "uz": "G'alvirsimon plastinka qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
-        "tier": "exam",
+        "uz": "U sklera to‘qimasining teshikli qismidir.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 411,
-            "quote": "g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r parda."
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       },
       {
-        "uz": "G'alvirsimon plastinka mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
-        "tier": "exam",
+        "uz": "Ko‘ruv nervi aksonlari plastinkaning teshiklaridan o‘tadi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 411,
-            "quote": "g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r parda."
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "function": [
       {
-        "uz": "G'alvirsimon plastinka ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
-        "tier": "exam",
+        "uz": "Plastinka ko‘ruv nervi chiqadigan sohada to‘qima tayanchini hosil qiladi.",
+        "tier": "extra",
         "src": [
           {
-            "book": "toxtayev",
-            "page": 411,
-            "quote": "g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r parda."
-          },
-          {
-            "book": "yushkantseva",
-            "page": 61,
-            "fig": "129"
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
           }
         ]
       }
     ],
     "stain": {
       "he": "#704b8d",
-      "look_uz": "qatlamlar markazda siljigan, yadrolar binafsha"
+      "look_uz": "ko‘ruv nervi chiqishida tolali plastinka va undan o‘tuvchi nerv tutamlari"
     }
   }
 ]
