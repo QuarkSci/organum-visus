@@ -318,7 +318,7 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 
 | Kun | CL (Claude Code) | CX (Codex) | AG (Antigravity) |
 |---|---|---|---|
-| Yak 6-dek kechqurun | ⏳ CL-0 skelet + engine | ⏳ CX-1 kontent + validator | ⏳ AG-0 barcha kesimlarni to'plash + o'lchamlar |
+| Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ⏳ CX-1 kontent + validator | ⏳ AG-0 barcha kesimlarni to'plash + o'lchamlar |
 | Dush 7-dek | ⏳ CL-1 H&E + kesimlar galereyasi; CX-1, AG-0 ni tekshirish | ⏳ CX-2 bulbus + cornea | ⏳ AG-0 tugatish (12:00 gacha) → AG-1 retina ⭐ |
 | Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ⏳ CX-3 uvea + lens | ⏳ AG-2 fovea + fotoretseptor |
 | Chor 9-dek | ⏳ CL-3 audit + deploy | ⏳ CX-4 adnexa (+development) | ⏳ AG-3 vizual QA |
@@ -331,6 +331,11 @@ H&E rejimi hech qachon qisqartirilmaydi.**
 - 2026-12-06 — Loyiha yaratildi: registry (95 id), kontrakt, To'xtayev matni (382–416), 12 rasm, promptlar.
 - 2026-12-06 — Himoyalangan manbalar repodan tashqariga ko'chirildi (`../organum-visus-sources`), atlas 59–62-betlar
   qo'shildi; AG-0 "internetdagi barcha kesimlar" (embed + link) ga kengaytirildi; `Micrograph` turi kontraktga qo'shildi.
+- 2026-12-06 — ✅ CL-0 master'da: Vite + React 19 + Three + Zustand skeleti (port 3030), `src/engine/Engine.ts` (SceneCtx,
+  `material(sid)` 3 rejim, picking + kesim yuzasidan tanlash, stencil qopqoq, explode, `zoomTo`), Header/Inspector/ScaleBar/AnimationBar,
+  `src/scenes/_example` (namuna). **Sahnalar avtomatik ro'yxatga olinadi:** `src/scenes/<SceneId>/index.ts` default export
+  qilsa kifoya, `src/scenes/index.ts` ga tegmang. H&E standart ranglari atlas 59–62 dan o'lchangan (`src/engine/palette.ts`),
+  `stain.he` kelganda ustidan yoziladi. Screenshot: `docs/qa/CL-0-*.png`.
 
 ---
 
