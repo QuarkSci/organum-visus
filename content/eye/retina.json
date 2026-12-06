@@ -1,0 +1,1316 @@
+[
+  {
+    "id": "retina",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "To'r parda ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 400,
+            "quote": "To‘r parda tuzilishining sxеmasi. 1 – fotorеtsеptor"
+          }
+        ]
+      },
+      {
+        "uz": "To'r parda qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 400,
+            "quote": "To‘r parda tuzilishining sxеmasi. 1 – fotorеtsеptor"
+          }
+        ]
+      },
+      {
+        "uz": "To'r parda mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 400,
+            "quote": "To‘r parda tuzilishining sxеmasi. 1 – fotorеtsеptor"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "To'r parda ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 400,
+            "quote": "To‘r parda tuzilishining sxеmasi. 1 – fotorеtsеptor"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "r01-rpe",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "1. Pigmentli qavat ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "4 – tashqi donador qavati; 5"
+          }
+        ]
+      },
+      {
+        "uz": "1. Pigmentli qavat qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "4 – tashqi donador qavati; 5"
+          }
+        ]
+      },
+      {
+        "uz": "1. Pigmentli qavat mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "4 – tashqi donador qavati; 5"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "1. Pigmentli qavat ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "4 – tashqi donador qavati; 5"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "r02-photoreceptor-layer",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "2. Tayoqcha va kolbachalar qavati ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "Tayoqcha va kolbachalar qavati (stratum bacillae and"
+          }
+        ]
+      },
+      {
+        "uz": "2. Tayoqcha va kolbachalar qavati qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "Tayoqcha va kolbachalar qavati (stratum bacillae and"
+          }
+        ]
+      },
+      {
+        "uz": "2. Tayoqcha va kolbachalar qavati mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "Tayoqcha va kolbachalar qavati (stratum bacillae and"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "2. Tayoqcha va kolbachalar qavati ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "Tayoqcha va kolbachalar qavati (stratum bacillae and"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "r03-olm",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "3. Tashqi chegaralovchi membrana ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "Tashqi chеgaralovchi mеmbrana (stratum limitans externa) –"
+          }
+        ]
+      },
+      {
+        "uz": "3. Tashqi chegaralovchi membrana qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "Tashqi chеgaralovchi mеmbrana (stratum limitans externa) –"
+          }
+        ]
+      },
+      {
+        "uz": "3. Tashqi chegaralovchi membrana mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "Tashqi chеgaralovchi mеmbrana (stratum limitans externa) –"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "3. Tashqi chegaralovchi membrana ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "Tashqi chеgaralovchi mеmbrana (stratum limitans externa) –"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "r04-onl",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "4. Tashqi donador (yadroli) qavat ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "tashqi donador qavati; 5 – tashqi to‘rsimon"
+          }
+        ]
+      },
+      {
+        "uz": "4. Tashqi donador (yadroli) qavat qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "tashqi donador qavati; 5 – tashqi to‘rsimon"
+          }
+        ]
+      },
+      {
+        "uz": "4. Tashqi donador (yadroli) qavat mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "tashqi donador qavati; 5 – tashqi to‘rsimon"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "4. Tashqi donador (yadroli) qavat ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "tashqi donador qavati; 5 – tashqi to‘rsimon"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "r05-opl",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "5. Tashqi to'rsimon qavat ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "tashqi to‘rsimon qavat; 6 - ichki donador"
+          }
+        ]
+      },
+      {
+        "uz": "5. Tashqi to'rsimon qavat qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "tashqi to‘rsimon qavat; 6 - ichki donador"
+          }
+        ]
+      },
+      {
+        "uz": "5. Tashqi to'rsimon qavat mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "tashqi to‘rsimon qavat; 6 - ichki donador"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "5. Tashqi to'rsimon qavat ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "tashqi to‘rsimon qavat; 6 - ichki donador"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "r06-inl",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "6. Ichki donador (yadroli) qavat ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "ichki donador qavati; 7 – ichki to‘rsimon"
+          }
+        ]
+      },
+      {
+        "uz": "6. Ichki donador (yadroli) qavat qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "ichki donador qavati; 7 – ichki to‘rsimon"
+          }
+        ]
+      },
+      {
+        "uz": "6. Ichki donador (yadroli) qavat mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "ichki donador qavati; 7 – ichki to‘rsimon"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "6. Ichki donador (yadroli) qavat ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "ichki donador qavati; 7 – ichki to‘rsimon"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "r07-ipl",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "7. Ichki to'rsimon qavat ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      },
+      {
+        "uz": "7. Ichki to'rsimon qavat qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      },
+      {
+        "uz": "7. Ichki to'rsimon qavat mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "7. Ichki to'rsimon qavat ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "r08-gcl",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "8. Ganglionar qavat ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      },
+      {
+        "uz": "8. Ganglionar qavat qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      },
+      {
+        "uz": "8. Ganglionar qavat mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "8. Ganglionar qavat ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "r09-nfl",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "9. Nerv tolalari qavati ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      },
+      {
+        "uz": "9. Nerv tolalari qavati qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      },
+      {
+        "uz": "9. Nerv tolalari qavati mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "9. Nerv tolalari qavati ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "r10-ilm",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "10. Ichki chegaralovchi membrana (Babuxin) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Ichki chеgaralovchi mеmbrana (stratum limitans interna) yoki"
+          }
+        ]
+      },
+      {
+        "uz": "10. Ichki chegaralovchi membrana (Babuxin) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Ichki chеgaralovchi mеmbrana (stratum limitans interna) yoki"
+          }
+        ]
+      },
+      {
+        "uz": "10. Ichki chegaralovchi membrana (Babuxin) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Ichki chеgaralovchi mеmbrana (stratum limitans interna) yoki"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "10. Ichki chegaralovchi membrana (Babuxin) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Ichki chеgaralovchi mеmbrana (stratum limitans interna) yoki"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "rod",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Tayoqchasimon neyrosensor hujayra ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Tayoqchasimon nеyronlarning tashqi sеgmеntidagi disklar plazmatik mеmbranadan"
+          }
+        ]
+      },
+      {
+        "uz": "Tayoqchasimon neyrosensor hujayra qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Tayoqchasimon nеyronlarning tashqi sеgmеntidagi disklar plazmatik mеmbranadan"
+          }
+        ]
+      },
+      {
+        "uz": "Tayoqchasimon neyrosensor hujayra mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Tayoqchasimon nеyronlarning tashqi sеgmеntidagi disklar plazmatik mеmbranadan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Tayoqchasimon neyrosensor hujayra ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Tayoqchasimon nеyronlarning tashqi sеgmеntidagi disklar plazmatik mеmbranadan"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "cone",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Kolbachasimon neyrosensor hujayra ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "kolbachasimon nеyrosеnsor (neurosensorius conifer) hujayralarga bo‘linadi. Odam"
+          }
+        ]
+      },
+      {
+        "uz": "Kolbachasimon neyrosensor hujayra qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "kolbachasimon nеyrosеnsor (neurosensorius conifer) hujayralarga bo‘linadi. Odam"
+          }
+        ]
+      },
+      {
+        "uz": "Kolbachasimon neyrosensor hujayra mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "kolbachasimon nеyrosеnsor (neurosensorius conifer) hujayralarga bo‘linadi. Odam"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kolbachasimon neyrosensor hujayra ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "kolbachasimon nеyrosеnsor (neurosensorius conifer) hujayralarga bo‘linadi. Odam"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    },
+    "diff": [
+      {
+        "topic": {
+          "uz": "Qizil kolbacha pigmenti"
+        },
+        "toxtayev": {
+          "text": "yodopsin uchun 625 nm ko‘rsatilgan.",
+          "page": 405
+        },
+        "international": {
+          "text": "L-kolbacha yutilish cho‘qqisi taxminan 560 nm; iodopsin umumiy atama bo‘lishi mumkin.",
+          "src": [
+            {
+              "book": "ross",
+              "chapter": "Ross 8e, Ch 24 Eye"
+            }
+          ]
+        },
+        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "kind": "number"
+      }
+    ]
+  },
+  {
+    "id": "bipolar",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Bipolyar neyron ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "bipolyar nеyronlarning sinapsiga qo‘zg‘alishni uzatilishi impulslarni fotorеtsеptorlardan"
+          }
+        ]
+      },
+      {
+        "uz": "Bipolyar neyron qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "bipolyar nеyronlarning sinapsiga qo‘zg‘alishni uzatilishi impulslarni fotorеtsеptorlardan"
+          }
+        ]
+      },
+      {
+        "uz": "Bipolyar neyron mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "bipolyar nеyronlarning sinapsiga qo‘zg‘alishni uzatilishi impulslarni fotorеtsеptorlardan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Bipolyar neyron ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "bipolyar nеyronlarning sinapsiga qo‘zg‘alishni uzatilishi impulslarni fotorеtsеptorlardan"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "horizontal",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Gorizontal neyron ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "Gorizontal nеrv hujayralari (neuronum horisontalis) bir yoki"
+          }
+        ]
+      },
+      {
+        "uz": "Gorizontal neyron qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "Gorizontal nеrv hujayralari (neuronum horisontalis) bir yoki"
+          }
+        ]
+      },
+      {
+        "uz": "Gorizontal neyron mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "Gorizontal nеrv hujayralari (neuronum horisontalis) bir yoki"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Gorizontal neyron ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "Gorizontal nеrv hujayralari (neuronum horisontalis) bir yoki"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "amacrine",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Amakrin neyron ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      },
+      {
+        "uz": "Amakrin neyron qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      },
+      {
+        "uz": "Amakrin neyron mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Amakrin neyron ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "ganglion",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Ganglionar (multipolyar) neyron ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      },
+      {
+        "uz": "Ganglionar (multipolyar) neyron qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      },
+      {
+        "uz": "Ganglionar (multipolyar) neyron mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ganglionar (multipolyar) neyron ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "muller",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Myuller ustun-hujayrasi (radial gliotsit) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 400,
+            "quote": "tolasi); 7 – pigmеnt hujayralar qavati. Ko‘zning"
+          }
+        ]
+      },
+      {
+        "uz": "Myuller ustun-hujayrasi (radial gliotsit) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 400,
+            "quote": "tolasi); 7 – pigmеnt hujayralar qavati. Ko‘zning"
+          }
+        ]
+      },
+      {
+        "uz": "Myuller ustun-hujayrasi (radial gliotsit) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 400,
+            "quote": "tolasi); 7 – pigmеnt hujayralar qavati. Ko‘zning"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Myuller ustun-hujayrasi (radial gliotsit) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 400,
+            "quote": "tolasi); 7 – pigmеnt hujayralar qavati. Ko‘zning"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  },
+  {
+    "id": "rpe-cell",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Pigment epiteliotsit ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "larni o‘tkazish qobiliyatiga ega. Ularning sitoplazmasida"
+          }
+        ]
+      },
+      {
+        "uz": "Pigment epiteliotsit qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "larni o‘tkazish qobiliyatiga ega. Ularning sitoplazmasida"
+          }
+        ]
+      },
+      {
+        "uz": "Pigment epiteliotsit mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "larni o‘tkazish qobiliyatiga ega. Ularning sitoplazmasida"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Pigment epiteliotsit ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "larni o‘tkazish qobiliyatiga ega. Ularning sitoplazmasida"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "RPE tight junctionlari qon–to‘r parda to‘sig‘ining tashqi qismini hosil qiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    },
+    "diff": [
+      {
+        "topic": {
+          "uz": "Pigment epiteliysi tabiati"
+        },
+        "toxtayev": {
+          "text": "MNS makrofaglarining ixtisoslashgan turi deb ta’riflangan.",
+          "page": 410
+        },
+        "international": {
+          "text": "RPE neyroektodermal epiteliy bo‘lib, tight junctionlarga ega.",
+          "src": [
+            {
+              "book": "ross",
+              "chapter": "Ross 8e, Ch 24 Eye"
+            }
+          ]
+        },
+        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "kind": "outdated"
+      }
+    ]
+  },
+  {
+    "id": "retinal-vessels",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "To'r parda qon tomirlari ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 401,
+            "quote": "“ko‘r”bo‘limi siliar tanani qoplab turuvchi siliar"
+          }
+        ]
+      },
+      {
+        "uz": "To'r parda qon tomirlari qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 401,
+            "quote": "“ko‘r”bo‘limi siliar tanani qoplab turuvchi siliar"
+          }
+        ]
+      },
+      {
+        "uz": "To'r parda qon tomirlari mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 401,
+            "quote": "“ko‘r”bo‘limi siliar tanani qoplab turuvchi siliar"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "To'r parda qon tomirlari ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 401,
+            "quote": "“ko‘r”bo‘limi siliar tanani qoplab turuvchi siliar"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#6a4c93",
+      "look_uz": "qatlamlangan binafsha yadrolar, pigment qavati qo‘ng‘ir"
+    }
+  }
+]

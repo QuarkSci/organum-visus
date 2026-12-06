@@ -1,0 +1,65 @@
+[
+  {
+    "id": "development",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Ko'z taraqqiyoti ko‘zning taraqqiyotida tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 384,
+            "quote": "Taraqqiyoti. Ko‘z olmasining tarkibiy qismlari uchta man’badan:"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'z taraqqiyoti qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 384,
+            "quote": "Taraqqiyoti. Ko‘z olmasining tarkibiy qismlari uchta man’badan:"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'z taraqqiyoti mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 384,
+            "quote": "Taraqqiyoti. Ko‘z olmasining tarkibiy qismlari uchta man’badan:"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ko'z taraqqiyoti ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 384,
+            "quote": "Taraqqiyoti. Ko‘z olmasining tarkibiy qismlari uchta man’badan:"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#b79ad2",
+      "look_uz": "hujayra qatlamlari bazofil ko‘rinadi"
+    }
+  }
+]

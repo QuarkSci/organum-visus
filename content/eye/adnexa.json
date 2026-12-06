@@ -1,0 +1,821 @@
+[
+  {
+    "id": "adnexa",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Ko'zning yordamchi apparati ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "hujayrada kunduzi yoki kolbachasimon hujayrada kеchasi"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'zning yordamchi apparati qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "hujayrada kunduzi yoki kolbachasimon hujayrada kеchasi"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'zning yordamchi apparati mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "hujayrada kunduzi yoki kolbachasimon hujayrada kеchasi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ko'zning yordamchi apparati ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "hujayrada kunduzi yoki kolbachasimon hujayrada kеchasi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "palpebra",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Qovoq ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "qovoqlar va ko‘z yoshi apparati kiradi (rasm"
+          }
+        ]
+      },
+      {
+        "uz": "Qovoq qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "qovoqlar va ko‘z yoshi apparati kiradi (rasm"
+          }
+        ]
+      },
+      {
+        "uz": "Qovoq mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "qovoqlar va ko‘z yoshi apparati kiradi (rasm"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Qovoq ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "qovoqlar va ko‘z yoshi apparati kiradi (rasm"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "palpebra-skin",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Qovoq terisi ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "yuzasi); II – ichki yuzasi (kon’yunktiva); 1"
+          }
+        ]
+      },
+      {
+        "uz": "Qovoq terisi qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "yuzasi); II – ichki yuzasi (kon’yunktiva); 1"
+          }
+        ]
+      },
+      {
+        "uz": "Qovoq terisi mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "yuzasi); II – ichki yuzasi (kon’yunktiva); 1"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Qovoq terisi ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "yuzasi); II – ichki yuzasi (kon’yunktiva); 1"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "m-orbicularis",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Ko'zning aylana mushagi ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "hujayrada kunduzi yoki kolbachasimon hujayrada kеchasi"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'zning aylana mushagi qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "hujayrada kunduzi yoki kolbachasimon hujayrada kеchasi"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'zning aylana mushagi mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "hujayrada kunduzi yoki kolbachasimon hujayrada kеchasi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ko'zning aylana mushagi ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "hujayrada kunduzi yoki kolbachasimon hujayrada kеchasi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "m-levator",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Qovoqni ko'taruvchi mushak ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "ko‘taruvchi mushak, 6 – ko‘z yosh bеzlari,"
+          }
+        ]
+      },
+      {
+        "uz": "Qovoqni ko'taruvchi mushak qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "ko‘taruvchi mushak, 6 – ko‘z yosh bеzlari,"
+          }
+        ]
+      },
+      {
+        "uz": "Qovoqni ko'taruvchi mushak mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "ko‘taruvchi mushak, 6 – ko‘z yosh bеzlari,"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Qovoqni ko'taruvchi mushak ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "ko‘taruvchi mushak, 6 – ko‘z yosh bеzlari,"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "tarsus",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Tarzal plastinka ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "tarzal plastinka joylashadi. U qovoq- ning tayanch"
+          }
+        ]
+      },
+      {
+        "uz": "Tarzal plastinka qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "tarzal plastinka joylashadi. U qovoq- ning tayanch"
+          }
+        ]
+      },
+      {
+        "uz": "Tarzal plastinka mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "tarzal plastinka joylashadi. U qovoq- ning tayanch"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Tarzal plastinka ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "tarzal plastinka joylashadi. U qovoq- ning tayanch"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "meibomian",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Meybomiy bezlar ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      },
+      {
+        "uz": "Meybomiy bezlar qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      },
+      {
+        "uz": "Meybomiy bezlar mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Meybomiy bezlar ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "zeis",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Kiprik yog' bezlari (Seys) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      },
+      {
+        "uz": "Kiprik yog' bezlari (Seys) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      },
+      {
+        "uz": "Kiprik yog' bezlari (Seys) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kiprik yog' bezlari (Seys) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "moll",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Apokrin ter bezlari (Moll) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      },
+      {
+        "uz": "Apokrin ter bezlari (Moll) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      },
+      {
+        "uz": "Apokrin ter bezlari (Moll) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Apokrin ter bezlari (Moll) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "cilia",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Kipriklar ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      },
+      {
+        "uz": "Kipriklar qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      },
+      {
+        "uz": "Kipriklar mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kipriklar ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "conjunctiva",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Kon'yunktiva ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "kon’yunktivasida joylashadi, ko‘zning boshqa qismlarida limfa tomirlari"
+          }
+        ]
+      },
+      {
+        "uz": "Kon'yunktiva qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "kon’yunktivasida joylashadi, ko‘zning boshqa qismlarida limfa tomirlari"
+          }
+        ]
+      },
+      {
+        "uz": "Kon'yunktiva mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "kon’yunktivasida joylashadi, ko‘zning boshqa qismlarida limfa tomirlari"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kon'yunktiva ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "kon’yunktivasida joylashadi, ko‘zning boshqa qismlarida limfa tomirlari"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "glandula-lacrimalis",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Ko'z yoshi bezi ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'z yoshi bezi qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'z yoshi bezi mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ko'z yoshi bezi ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 413,
+            "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  },
+  {
+    "id": "lacrimal-ducts",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Ko'z yoshi yo'llari va qopchasi ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 415,
+            "quote": "Ko‘z yoshi apparati. U ko‘z yoshi"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'z yoshi yo'llari va qopchasi qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 415,
+            "quote": "Ko‘z yoshi apparati. U ko‘z yoshi"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'z yoshi yo'llari va qopchasi mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 415,
+            "quote": "Ko‘z yoshi apparati. U ko‘z yoshi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ko'z yoshi yo'llari va qopchasi ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 415,
+            "quote": "Ko‘z yoshi apparati. U ko‘z yoshi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "128"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e8a8b8",
+      "look_uz": "epiteliy va bez atsinuSlari binafsha-pushti"
+    }
+  }
+]

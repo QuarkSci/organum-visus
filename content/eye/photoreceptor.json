@@ -1,0 +1,314 @@
+[
+  {
+    "id": "rod-outer-segment",
+    "tissue": {
+      "uz": "hujayra ichi tuzilmasi"
+    },
+    "histology": [
+      {
+        "uz": "Tashqi segment (to'liq disklar) fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+          }
+        ]
+      },
+      {
+        "uz": "Tashqi segment (to'liq disklar) ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Tashqi segment (to'liq disklar) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#66408a",
+      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+    }
+  },
+  {
+    "id": "cone-outer-segment",
+    "tissue": {
+      "uz": "hujayra ichi tuzilmasi"
+    },
+    "histology": [
+      {
+        "uz": "Tashqi segment (yarim disklar) fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+          }
+        ]
+      },
+      {
+        "uz": "Tashqi segment (yarim disklar) ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Tashqi segment (yarim disklar) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#66408a",
+      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+    }
+  },
+  {
+    "id": "connecting-cilium",
+    "tissue": {
+      "uz": "hujayra ichi tuzilmasi"
+    },
+    "histology": [
+      {
+        "uz": "Bog'lovchi qism (kiprikcha) fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "kiprikcha orqali bog‘langan. Embrional taraqqiyot jarayonida tashqi"
+          }
+        ]
+      },
+      {
+        "uz": "Bog'lovchi qism (kiprikcha) ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "kiprikcha orqali bog‘langan. Embrional taraqqiyot jarayonida tashqi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Bog'lovchi qism (kiprikcha) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "kiprikcha orqali bog‘langan. Embrional taraqqiyot jarayonida tashqi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#66408a",
+      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+    }
+  },
+  {
+    "id": "inner-segment",
+    "tissue": {
+      "uz": "hujayra ichi tuzilmasi"
+    },
+    "histology": [
+      {
+        "uz": "Ichki segment (mitoxondriyalar, ellipsoid) fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "ichki sеgmеnt; IV ‒pеrikarion; V ‒ akson."
+          }
+        ]
+      },
+      {
+        "uz": "Ichki segment (mitoxondriyalar, ellipsoid) ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "ichki sеgmеnt; IV ‒pеrikarion; V ‒ akson."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ichki segment (mitoxondriyalar, ellipsoid) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "ichki sеgmеnt; IV ‒pеrikarion; V ‒ akson."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#66408a",
+      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+    }
+  },
+  {
+    "id": "photoreceptor-perikaryon",
+    "tissue": {
+      "uz": "hujayra ichi tuzilmasi"
+    },
+    "histology": [
+      {
+        "uz": "Perikarion (yadro) fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "Rasm 11.9. Tayoqcha (g) va kolbacha"
+          }
+        ]
+      },
+      {
+        "uz": "Perikarion (yadro) ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "Rasm 11.9. Tayoqcha (g) va kolbacha"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Perikarion (yadro) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "Rasm 11.9. Tayoqcha (g) va kolbacha"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#66408a",
+      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+    }
+  },
+  {
+    "id": "photoreceptor-synapse",
+    "tissue": {
+      "uz": "hujayra ichi tuzilmasi"
+    },
+    "histology": [
+      {
+        "uz": "Akson va sinaps fotoretseptor hujayrasining farqlanadigan qismi hisoblanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "sinaps Tayoqchalar tashqi sеgmеntining yana bitta o‘ziga"
+          }
+        ]
+      },
+      {
+        "uz": "Akson va sinaps ko‘ruv retseptori tuzilishida ajratib ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "sinaps Tayoqchalar tashqi sеgmеntining yana bitta o‘ziga"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Akson va sinaps ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "sinaps Tayoqchalar tashqi sеgmеntining yana bitta o‘ziga"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#66408a",
+      "look_uz": "yadro qismi binafsha, segmentlar nozik qatlamli"
+    }
+  }
+]

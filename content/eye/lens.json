@@ -1,0 +1,453 @@
+[
+  {
+    "id": "zonula",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Kiprikli belbog' (Sinn bog'lami) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 393,
+            "quote": "kiprikli bеlbog‘ (zonula ciliaris) yoki Sinn bog‘lami"
+          }
+        ]
+      },
+      {
+        "uz": "Kiprikli belbog' (Sinn bog'lami) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 393,
+            "quote": "kiprikli bеlbog‘ (zonula ciliaris) yoki Sinn bog‘lami"
+          }
+        ]
+      },
+      {
+        "uz": "Kiprikli belbog' (Sinn bog'lami) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 393,
+            "quote": "kiprikli bеlbog‘ (zonula ciliaris) yoki Sinn bog‘lami"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kiprikli belbog' (Sinn bog'lami) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 393,
+            "quote": "kiprikli bеlbog‘ (zonula ciliaris) yoki Sinn bog‘lami"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "127"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f6d9a9",
+      "look_uz": "gomogen och pushti tolalar; kapsula aniq eozinofil chiziq"
+    }
+  },
+  {
+    "id": "lens",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Ko'z gavhari ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "gavhari (lens) shaffof tiniq tana bo‘lib, uning"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'z gavhari qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "gavhari (lens) shaffof tiniq tana bo‘lib, uning"
+          }
+        ]
+      },
+      {
+        "uz": "Ko'z gavhari mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "gavhari (lens) shaffof tiniq tana bo‘lib, uning"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ko'z gavhari ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "gavhari (lens) shaffof tiniq tana bo‘lib, uning"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "127"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f6d9a9",
+      "look_uz": "gomogen och pushti tolalar; kapsula aniq eozinofil chiziq"
+    }
+  },
+  {
+    "id": "lens-capsule",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Gavhar kapsulasi ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          }
+        ]
+      },
+      {
+        "uz": "Gavhar kapsulasi qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          }
+        ]
+      },
+      {
+        "uz": "Gavhar kapsulasi mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Gavhar kapsulasi ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "127"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f6d9a9",
+      "look_uz": "gomogen och pushti tolalar; kapsula aniq eozinofil chiziq"
+    }
+  },
+  {
+    "id": "lens-epi",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Subkapsulyar epiteliy ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          }
+        ]
+      },
+      {
+        "uz": "Subkapsulyar epiteliy qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          }
+        ]
+      },
+      {
+        "uz": "Subkapsulyar epiteliy mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Subkapsulyar epiteliy ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "127"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f6d9a9",
+      "look_uz": "gomogen och pushti tolalar; kapsula aniq eozinofil chiziq"
+    }
+  },
+  {
+    "id": "lens-bow",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "O'sish zonasi (ekvator) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          }
+        ]
+      },
+      {
+        "uz": "O'sish zonasi (ekvator) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          }
+        ]
+      },
+      {
+        "uz": "O'sish zonasi (ekvator) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "O'sish zonasi (ekvator) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "127"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f6d9a9",
+      "look_uz": "gomogen och pushti tolalar; kapsula aniq eozinofil chiziq"
+    }
+  },
+  {
+    "id": "lens-fibers",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Gavhar tolalari ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "gavhar tolalaridan tashkil topgan. Ko‘z gavhari tashqaridan"
+          }
+        ]
+      },
+      {
+        "uz": "Gavhar tolalari qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "gavhar tolalaridan tashkil topgan. Ko‘z gavhari tashqaridan"
+          }
+        ]
+      },
+      {
+        "uz": "Gavhar tolalari mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "gavhar tolalaridan tashkil topgan. Ko‘z gavhari tashqaridan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Gavhar tolalari ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 392,
+            "quote": "gavhar tolalaridan tashkil topgan. Ko‘z gavhari tashqaridan"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "127"
+          }
+        ]
+      },
+      {
+        "uz": "Gavhar tolalarida kristallinlar yorug‘likning o‘tishini qo‘llab-quvvatlaydi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f6d9a9",
+      "look_uz": "gomogen och pushti tolalar; kapsula aniq eozinofil chiziq"
+    }
+  },
+  {
+    "id": "lens-nucleus",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Gavhar yadrosi ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 393,
+            "quote": "gavhar yadrosini hosil qiladi. Gavhar tolalari butun"
+          }
+        ]
+      },
+      {
+        "uz": "Gavhar yadrosi qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 393,
+            "quote": "gavhar yadrosini hosil qiladi. Gavhar tolalari butun"
+          }
+        ]
+      },
+      {
+        "uz": "Gavhar yadrosi mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 393,
+            "quote": "gavhar yadrosini hosil qiladi. Gavhar tolalari butun"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Gavhar yadrosi ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 393,
+            "quote": "gavhar yadrosini hosil qiladi. Gavhar tolalari butun"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 60,
+            "fig": "127"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f6d9a9",
+      "look_uz": "gomogen och pushti tolalar; kapsula aniq eozinofil chiziq"
+    }
+  }
+]

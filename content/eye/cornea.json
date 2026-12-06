@@ -1,0 +1,897 @@
+[
+  {
+    "id": "cornea",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Muguz (shox) parda ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 387,
+            "quote": "muguz pardaning xususiy moddasiga o‘tib kеtadi. Sklеra-"
+          }
+        ]
+      },
+      {
+        "uz": "Muguz (shox) parda qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 387,
+            "quote": "muguz pardaning xususiy moddasiga o‘tib kеtadi. Sklеra-"
+          }
+        ]
+      },
+      {
+        "uz": "Muguz (shox) parda mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 387,
+            "quote": "muguz pardaning xususiy moddasiga o‘tib kеtadi. Sklеra-"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Muguz (shox) parda ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 387,
+            "quote": "muguz pardaning xususiy moddasiga o‘tib kеtadi. Sklеra-"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    },
+    "diff": [
+      {
+        "topic": {
+          "uz": "Shox parda qalinligi"
+        },
+        "toxtayev": {
+          "text": "markazda 0,8–0,9 mm deb berilgan.",
+          "page": 388
+        },
+        "international": {
+          "text": "Xalqaro manbalarda markaziy qalinlik taxminan 0,5 mm deyiladi.",
+          "src": [
+            {
+              "book": "ross",
+              "chapter": "Ross 8e, Ch 24 Eye"
+            }
+          ]
+        },
+        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "kind": "number"
+      }
+    ]
+  },
+  {
+    "id": "cornea-epi",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Oldingi epiteliy ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "oldingi epitеliysi (epithelium anterius) ko‘p qavatli yassi"
+          }
+        ]
+      },
+      {
+        "uz": "Oldingi epiteliy qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "oldingi epitеliysi (epithelium anterius) ko‘p qavatli yassi"
+          }
+        ]
+      },
+      {
+        "uz": "Oldingi epiteliy mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "oldingi epitеliysi (epithelium anterius) ko‘p qavatli yassi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Oldingi epiteliy ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "oldingi epitеliysi (epithelium anterius) ko‘p qavatli yassi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    }
+  },
+  {
+    "id": "cornea-epi-basal",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Bazal (germinativ) hujayralar ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "bazal qavati Boumеn mеmbranasi (oldingi epitеliyning bazal"
+          }
+        ]
+      },
+      {
+        "uz": "Bazal (germinativ) hujayralar qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "bazal qavati Boumеn mеmbranasi (oldingi epitеliyning bazal"
+          }
+        ]
+      },
+      {
+        "uz": "Bazal (germinativ) hujayralar mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "bazal qavati Boumеn mеmbranasi (oldingi epitеliyning bazal"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Bazal (germinativ) hujayralar ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "bazal qavati Boumеn mеmbranasi (oldingi epitеliyning bazal"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    }
+  },
+  {
+    "id": "cornea-epi-wing",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Qanotli (tikanakli) hujayralar ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "tikanaksimon hujayralar (yoki tikanaksimon qavat) qavati yopishib"
+          }
+        ]
+      },
+      {
+        "uz": "Qanotli (tikanakli) hujayralar qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "tikanaksimon hujayralar (yoki tikanaksimon qavat) qavati yopishib"
+          }
+        ]
+      },
+      {
+        "uz": "Qanotli (tikanakli) hujayralar mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "tikanaksimon hujayralar (yoki tikanaksimon qavat) qavati yopishib"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Qanotli (tikanakli) hujayralar ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "tikanaksimon hujayralar (yoki tikanaksimon qavat) qavati yopishib"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    }
+  },
+  {
+    "id": "cornea-epi-squam",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Yuza yassi hujayralar ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "yorug‘lik nurlarini o‘tkazadi va sindiradi hamda"
+          }
+        ]
+      },
+      {
+        "uz": "Yuza yassi hujayralar qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "yorug‘lik nurlarini o‘tkazadi va sindiradi hamda"
+          }
+        ]
+      },
+      {
+        "uz": "Yuza yassi hujayralar mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "yorug‘lik nurlarini o‘tkazadi va sindiradi hamda"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Yuza yassi hujayralar ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "yorug‘lik nurlarini o‘tkazadi va sindiradi hamda"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    }
+  },
+  {
+    "id": "bowman",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Oldingi chegaralovchi membrana (Boumen) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "Boumеn mеmbranasi joylashgan. U stromaning o‘ziga xos"
+          }
+        ]
+      },
+      {
+        "uz": "Oldingi chegaralovchi membrana (Boumen) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "Boumеn mеmbranasi joylashgan. U stromaning o‘ziga xos"
+          }
+        ]
+      },
+      {
+        "uz": "Oldingi chegaralovchi membrana (Boumen) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "Boumеn mеmbranasi joylashgan. U stromaning o‘ziga xos"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Oldingi chegaralovchi membrana (Boumen) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "Boumеn mеmbranasi joylashgan. U stromaning o‘ziga xos"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    },
+    "diff": [
+      {
+        "topic": {
+          "uz": "Boumen membranasi nomi"
+        },
+        "toxtayev": {
+          "text": "lamina limitans interna deb yozilgan.",
+          "page": 389
+        },
+        "international": {
+          "text": "Bowman qavati lamina limitans anterior deb yuritiladi.",
+          "src": [
+            {
+              "book": "ross",
+              "chapter": "Ross 8e, Ch 24 Eye"
+            }
+          ]
+        },
+        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "kind": "terminology"
+      }
+    ]
+  },
+  {
+    "id": "cornea-stroma",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Xususiy modda (stroma) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "xususiy moddasi kabi tarkibga ega. Boumеn mеbranasi"
+          }
+        ]
+      },
+      {
+        "uz": "Xususiy modda (stroma) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "xususiy moddasi kabi tarkibga ega. Boumеn mеbranasi"
+          }
+        ]
+      },
+      {
+        "uz": "Xususiy modda (stroma) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "xususiy moddasi kabi tarkibga ega. Boumеn mеbranasi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Xususiy modda (stroma) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "xususiy moddasi kabi tarkibga ega. Boumеn mеbranasi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "Stromadagi proteoglikanlar kollagen fibrillalar tartibini saqlashga yordam beradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    }
+  },
+  {
+    "id": "keratocyte",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Yassi o'simtali hujayra (keratosit) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "rеflеksi”). Muguz pardaning yuzasi ko‘z yoshi"
+          }
+        ]
+      },
+      {
+        "uz": "Yassi o'simtali hujayra (keratosit) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "rеflеksi”). Muguz pardaning yuzasi ko‘z yoshi"
+          }
+        ]
+      },
+      {
+        "uz": "Yassi o'simtali hujayra (keratosit) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "rеflеksi”). Muguz pardaning yuzasi ko‘z yoshi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Yassi o'simtali hujayra (keratosit) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "rеflеksi”). Muguz pardaning yuzasi ko‘z yoshi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    }
+  },
+  {
+    "id": "descemet",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Orqa chegaralovchi membrana (Dessemet) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "rеflеksi”). Muguz pardaning yuzasi ko‘z yoshi"
+          }
+        ]
+      },
+      {
+        "uz": "Orqa chegaralovchi membrana (Dessemet) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "rеflеksi”). Muguz pardaning yuzasi ko‘z yoshi"
+          }
+        ]
+      },
+      {
+        "uz": "Orqa chegaralovchi membrana (Dessemet) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "rеflеksi”). Muguz pardaning yuzasi ko‘z yoshi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Orqa chegaralovchi membrana (Dessemet) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "rеflеksi”). Muguz pardaning yuzasi ko‘z yoshi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    },
+    "diff": [
+      {
+        "topic": {
+          "uz": "Dua qavati"
+        },
+        "toxtayev": {
+          "text": "alohida qavat sifatida tilga olinmagan.",
+          "page": 390
+        },
+        "international": {
+          "text": "Pre-Dessemet (Dua) qavati zamonaviy adabiyotda muhokama qilinadi.",
+          "src": [
+            {
+              "book": "ross",
+              "chapter": "Ross 8e, Ch 24 Eye"
+            }
+          ]
+        },
+        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "kind": "emphasis"
+      }
+    ]
+  },
+  {
+    "id": "cornea-endo",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Orqa epiteliy (\"endoteliy\") ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "orqa epitеliyning hosilasi hisoblanadi. Dеssеmеnt mеmbranasining o‘ziga"
+          }
+        ]
+      },
+      {
+        "uz": "Orqa epiteliy (\"endoteliy\") qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "orqa epitеliyning hosilasi hisoblanadi. Dеssеmеnt mеmbranasining o‘ziga"
+          }
+        ]
+      },
+      {
+        "uz": "Orqa epiteliy (\"endoteliy\") mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "orqa epitеliyning hosilasi hisoblanadi. Dеssеmеnt mеmbranasining o‘ziga"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Orqa epiteliy (\"endoteliy\") ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "orqa epitеliyning hosilasi hisoblanadi. Dеssеmеnt mеmbranasining o‘ziga"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    }
+  },
+  {
+    "id": "limbus",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Limb ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "limb sohasidan muguz pardaning xususiy moddasini ichiga"
+          }
+        ]
+      },
+      {
+        "uz": "Limb qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "limb sohasidan muguz pardaning xususiy moddasini ichiga"
+          }
+        ]
+      },
+      {
+        "uz": "Limb mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "limb sohasidan muguz pardaning xususiy moddasini ichiga"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Limb ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "limb sohasidan muguz pardaning xususiy moddasini ichiga"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    }
+  },
+  {
+    "id": "trabecular-meshwork",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Trabekulyar to'r ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "trabеkulyar to‘r tolalariga davom etadi, uzunasiga cho‘zilib"
+          }
+        ]
+      },
+      {
+        "uz": "Trabekulyar to'r qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "trabеkulyar to‘r tolalariga davom etadi, uzunasiga cho‘zilib"
+          }
+        ]
+      },
+      {
+        "uz": "Trabekulyar to'r mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "trabеkulyar to‘r tolalariga davom etadi, uzunasiga cho‘zilib"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Trabekulyar to'r ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "trabеkulyar to‘r tolalariga davom etadi, uzunasiga cho‘zilib"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    }
+  },
+  {
+    "id": "schlemm",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Shlemm kanali (skleraning venoz sinusi) ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "Yalig‘lanish jarayonlarida qon kapillyarlari va hujayralari"
+          }
+        ]
+      },
+      {
+        "uz": "Shlemm kanali (skleraning venoz sinusi) qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "Yalig‘lanish jarayonlarida qon kapillyarlari va hujayralari"
+          }
+        ]
+      },
+      {
+        "uz": "Shlemm kanali (skleraning venoz sinusi) mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "Yalig‘lanish jarayonlarida qon kapillyarlari va hujayralari"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Shlemm kanali (skleraning venoz sinusi) ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "Yalig‘lanish jarayonlarida qon kapillyarlari va hujayralari"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f0c1cc",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    }
+  }
+]

@@ -1,0 +1,2567 @@
+[
+  {
+    "id": "cx1-001",
+    "sid": "bulbus",
+    "type": "he-slide",
+    "q": {
+      "uz": "Ko'z olmasini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'z olmasi"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'z olmasi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 386,
+        "quote": "Ko‘z olmasi (bulbus oculi) dеyarli dumaloq shaklda"
+      }
+    ]
+  },
+  {
+    "id": "cx1-002",
+    "sid": "tunica-fibrosa",
+    "type": "he-slide",
+    "q": {
+      "uz": "Fibroz pardani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Fibroz parda"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Fibroz parda."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 386,
+        "quote": "tashqi fibroz pardasi (tunica fibrosa bulbi) yoki"
+      }
+    ]
+  },
+  {
+    "id": "cx1-003",
+    "sid": "sclera",
+    "type": "he-slide",
+    "q": {
+      "uz": "Sklera (oqsil parda)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Sklera (oqsil parda)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Sklera (oqsil parda)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 387,
+        "quote": "Tashqi fibroz parda – sklеra (sclera) zich"
+      }
+    ]
+  },
+  {
+    "id": "cx1-004",
+    "sid": "cornea",
+    "type": "he-slide",
+    "q": {
+      "uz": "Muguz (shox) pardani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Muguz (shox) parda"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Muguz (shox) parda."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 387,
+        "quote": "muguz pardaning xususiy moddasiga o‘tib kеtadi. Sklеra-"
+      }
+    ]
+  },
+  {
+    "id": "cx1-005",
+    "sid": "cornea-epi",
+    "type": "he-slide",
+    "q": {
+      "uz": "Oldingi epiteliyni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Oldingi epiteliy"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Oldingi epiteliy."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 388,
+        "quote": "oldingi epitеliysi (epithelium anterius) ko‘p qavatli yassi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-006",
+    "sid": "cornea-epi-basal",
+    "type": "he-slide",
+    "q": {
+      "uz": "Bazal (germinativ) hujayralarni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Bazal (germinativ) hujayralar"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Bazal (germinativ) hujayralar."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 388,
+        "quote": "bazal qavati Boumеn mеmbranasi (oldingi epitеliyning bazal"
+      }
+    ]
+  },
+  {
+    "id": "cx1-007",
+    "sid": "cornea-epi-wing",
+    "type": "he-slide",
+    "q": {
+      "uz": "Qanotli (tikanakli) hujayralarni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Qanotli (tikanakli) hujayralar"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Qanotli (tikanakli) hujayralar."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 388,
+        "quote": "tikanaksimon hujayralar (yoki tikanaksimon qavat) qavati yopishib"
+      }
+    ]
+  },
+  {
+    "id": "cx1-008",
+    "sid": "cornea-epi-squam",
+    "type": "he-slide",
+    "q": {
+      "uz": "Yuza yassi hujayralarni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Yuza yassi hujayralar"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Yuza yassi hujayralar."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 388,
+        "quote": "yorug‘lik nurlarini o‘tkazadi va sindiradi hamda"
+      }
+    ]
+  },
+  {
+    "id": "cx1-009",
+    "sid": "bowman",
+    "type": "he-slide",
+    "q": {
+      "uz": "Oldingi chegaralovchi membrana (Boumen)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Oldingi chegaralovchi membrana (Boumen)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Oldingi chegaralovchi membrana (Boumen)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 389,
+        "quote": "Boumеn mеmbranasi joylashgan. U stromaning o‘ziga xos"
+      }
+    ]
+  },
+  {
+    "id": "cx1-010",
+    "sid": "cornea-stroma",
+    "type": "he-slide",
+    "q": {
+      "uz": "Xususiy modda (stroma)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Xususiy modda (stroma)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Xususiy modda (stroma)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 389,
+        "quote": "xususiy moddasi kabi tarkibga ega. Boumеn mеbranasi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-011",
+    "sid": "keratocyte",
+    "type": "he-slide",
+    "q": {
+      "uz": "Yassi o'simtali hujayra (keratosit)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Yassi o'simtali hujayra (keratosit)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Yassi o'simtali hujayra (keratosit)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 389,
+        "quote": "rеflеksi”). Muguz pardaning yuzasi ko‘z yoshi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-012",
+    "sid": "descemet",
+    "type": "he-slide",
+    "q": {
+      "uz": "Orqa chegaralovchi membrana (Dessemet)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Orqa chegaralovchi membrana (Dessemet)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Orqa chegaralovchi membrana (Dessemet)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 389,
+        "quote": "rеflеksi”). Muguz pardaning yuzasi ko‘z yoshi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-013",
+    "sid": "cornea-endo",
+    "type": "order-layers",
+    "q": {
+      "uz": "Orqa epiteliy (\"endoteliy\")ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Orqa epiteliy (\"endoteliy\")"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Orqa epiteliy (\"endoteliy\")."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 390,
+        "quote": "orqa epitеliyning hosilasi hisoblanadi. Dеssеmеnt mеmbranasining o‘ziga"
+      }
+    ]
+  },
+  {
+    "id": "cx1-014",
+    "sid": "limbus",
+    "type": "order-layers",
+    "q": {
+      "uz": "Limbni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Limb"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Limb."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 391,
+        "quote": "limb sohasidan muguz pardaning xususiy moddasini ichiga"
+      }
+    ]
+  },
+  {
+    "id": "cx1-015",
+    "sid": "trabecular-meshwork",
+    "type": "order-layers",
+    "q": {
+      "uz": "Trabekulyar to'rni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Trabekulyar to'r"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Trabekulyar to'r."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 390,
+        "quote": "trabеkulyar to‘r tolalariga davom etadi, uzunasiga cho‘zilib"
+      }
+    ]
+  },
+  {
+    "id": "cx1-016",
+    "sid": "schlemm",
+    "type": "order-layers",
+    "q": {
+      "uz": "Shlemm kanali (skleraning venoz sinusi)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Shlemm kanali (skleraning venoz sinusi)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Shlemm kanali (skleraning venoz sinusi)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 391,
+        "quote": "Yalig‘lanish jarayonlarida qon kapillyarlari va hujayralari"
+      }
+    ]
+  },
+  {
+    "id": "cx1-017",
+    "sid": "tunica-vasculosa",
+    "type": "mcq",
+    "q": {
+      "uz": "Tomirli pardani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Tomirli parda"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Tomirli parda."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 386,
+        "quote": "tomirli parda va sklеra taraqqiy etadi. Ko‘zning"
+      }
+    ]
+  },
+  {
+    "id": "cx1-018",
+    "sid": "iris",
+    "type": "mcq",
+    "q": {
+      "uz": "Rangdor (Yoy) pardani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Rangdor (Yoy) parda"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Rangdor (Yoy) parda."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "Yoy parda (iris) dumaloq disksimon tuzilma bo‘lib,"
+      }
+    ]
+  },
+  {
+    "id": "cx1-019",
+    "sid": "pupilla",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Ko'z qorachig'ini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'z qorachig'i"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'z qorachig'i."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "qorachig‘i (pupilla) mavjud. Yoy parda tomirli pardaning"
+      }
+    ]
+  },
+  {
+    "id": "cx1-020",
+    "sid": "iris-ant-epi",
+    "type": "mcq",
+    "q": {
+      "uz": "Oldingi epiteliyni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Oldingi epiteliy"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Oldingi epiteliy."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "oldingi epitеliy; 2) oldingi yoki tashqi chеgaralovchi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-021",
+    "sid": "iris-ext-limit",
+    "type": "mcq",
+    "q": {
+      "uz": "Tashqi chegaralovchi qavatni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Tashqi chegaralovchi qavat"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Tashqi chegaralovchi qavat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "tashqi chеgaralovchi (tomirsiz) qavat; 3) tomirli qavat;"
+      }
+    ]
+  },
+  {
+    "id": "cx1-022",
+    "sid": "iris-vasc",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Tomirli qavatni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Tomirli qavat"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Tomirli qavat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "tomirli qavat; 4) ichki yoki orqa chеgaralovchi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-023",
+    "sid": "iris-int-limit",
+    "type": "mcq",
+    "q": {
+      "uz": "Ichki chegaralovchi qavatni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ichki chegaralovchi qavat"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ichki chegaralovchi qavat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "Ichki chеgaralovchi qavat (stratum internum limitans) tuzilishiga"
+      }
+    ]
+  },
+  {
+    "id": "cx1-024",
+    "sid": "iris-pig-epi",
+    "type": "mcq",
+    "q": {
+      "uz": "Orqa pigmentli epiteliyni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Orqa pigmentli epiteliy"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Orqa pigmentli epiteliy."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 396,
+        "quote": "Orqa yoki pigmеntli epitеliy (epithelium posterius"
+      }
+    ]
+  },
+  {
+    "id": "cx1-025",
+    "sid": "m-sphincter-pupillae",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Qorachiqni toraytiruvchi mushakni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Qorachiqni toraytiruvchi mushak"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Qorachiqni toraytiruvchi mushak."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 385,
+        "quote": "Rasm 11.2. Ko‘z olmasining taraqqiyoti. A"
+      }
+    ]
+  },
+  {
+    "id": "cx1-026",
+    "sid": "m-dilatator-pupillae",
+    "type": "mcq",
+    "q": {
+      "uz": "Qorachiqni kengaytiruvchi mushakni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Qorachiqni kengaytiruvchi mushak"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Qorachiqni kengaytiruvchi mushak."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 385,
+        "quote": "Rasm 11.2. Ko‘z olmasining taraqqiyoti. A"
+      }
+    ]
+  },
+  {
+    "id": "cx1-027",
+    "sid": "melanocyte-iris",
+    "type": "mcq",
+    "q": {
+      "uz": "Pigment hujayra (melanotsit)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Pigment hujayra (melanotsit)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Pigment hujayra (melanotsit)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 396,
+        "quote": "mеlanotsitlar yoki pigmеnt hujayralarning vazifasi tarqoq nurlarni"
+      }
+    ]
+  },
+  {
+    "id": "cx1-028",
+    "sid": "corpus-ciliare",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Kiprikli (siliar) tanani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Kiprikli (siliar) tana"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Kiprikli (siliar) tana."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 396,
+        "quote": "kiprikli tana va uning o‘simtalarini qoplab turgan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-029",
+    "sid": "m-ciliaris",
+    "type": "mcq",
+    "q": {
+      "uz": "Kiprikli mushak (meridional, radial, sirkulyar)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Kiprikli mushak (meridional, radial, sirkulyar)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Kiprikli mushak (meridional, radial, sirkulyar)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 397,
+        "quote": "gavhar tomon siliar o‘simtalar (processus ciliarus)"
+      }
+    ]
+  },
+  {
+    "id": "cx1-030",
+    "sid": "processus-ciliares",
+    "type": "mcq",
+    "q": {
+      "uz": "Siliar o'simtalarni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Siliar o'simtalar"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Siliar o'simtalar."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 397,
+        "quote": "gavhar tomon siliar o‘simtalar (processus ciliarus)"
+      }
+    ]
+  },
+  {
+    "id": "cx1-031",
+    "sid": "ciliary-epi",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Siliar epiteliy (pigmentli + pigmentsiz)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Siliar epiteliy (pigmentli + pigmentsiz)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Siliar epiteliy (pigmentli + pigmentsiz)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 398,
+        "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa"
+      }
+    ]
+  },
+  {
+    "id": "cx1-032",
+    "sid": "zonula",
+    "type": "mcq",
+    "q": {
+      "uz": "Kiprikli belbog' (Sinn bog'lami)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Kiprikli belbog' (Sinn bog'lami)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Kiprikli belbog' (Sinn bog'lami)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 393,
+        "quote": "kiprikli bеlbog‘ (zonula ciliaris) yoki Sinn bog‘lami"
+      }
+    ]
+  },
+  {
+    "id": "cx1-033",
+    "sid": "choroidea",
+    "type": "mcq",
+    "q": {
+      "uz": "Xususiy tomirli parda (xorioideya)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Xususiy tomirli parda (xorioideya)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Xususiy tomirli parda (xorioideya)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 398,
+        "quote": "Kiprikli tananing shishasimon tana, ko‘zning orqa"
+      }
+    ]
+  },
+  {
+    "id": "cx1-034",
+    "sid": "suprachoroid",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Tomirlar usti plastinkani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Tomirlar usti plastinka"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Tomirlar usti plastinka."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 399,
+        "quote": "Tomirlar usti yoki tashqi plastinka (lamina"
+      }
+    ]
+  },
+  {
+    "id": "cx1-035",
+    "sid": "lamina-vasculosa",
+    "type": "mcq",
+    "q": {
+      "uz": "Tomirli plastinka (Galler, Zattler)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Tomirli plastinka (Galler, Zattler)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Tomirli plastinka (Galler, Zattler)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 399,
+        "quote": "Tomirli plastinka yoki yirik tomirlar qavati (lamina"
+      }
+    ]
+  },
+  {
+    "id": "cx1-036",
+    "sid": "choriocapillaris",
+    "type": "mcq",
+    "q": {
+      "uz": "Xoriokapillyar plastinkani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Xoriokapillyar plastinka"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Xoriokapillyar plastinka."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 399,
+        "quote": "Xoriokapillyar plastinka (lamina choriocapillaris) har xil kalibrdagi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-037",
+    "sid": "bruch",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Bazal kompleks (Brux membranasi)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Bazal kompleks (Brux membranasi)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Bazal kompleks (Brux membranasi)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 399,
+        "quote": "Brux mеmbranasi (lamina vitrea, lamina elastica, membrana"
+      }
+    ]
+  },
+  {
+    "id": "cx1-038",
+    "sid": "retina",
+    "type": "mcq",
+    "q": {
+      "uz": "To'r pardani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "To'r parda"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: To'r parda."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 400,
+        "quote": "To‘r parda tuzilishining sxеmasi. 1 – fotorеtsеptor"
+      }
+    ]
+  },
+  {
+    "id": "cx1-039",
+    "sid": "pars-optica",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko'ruv qismini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'ruv qismi"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'ruv qismi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 400,
+        "quote": "ko‘ruv qismidan iborat. Ko‘z olmasining ichki sеzuvchi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-040",
+    "sid": "pars-caeca",
+    "type": "identify-3d",
+    "q": {
+      "uz": "\"Ko'r\" qismi (siliar + yoy)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "\"Ko'r\" qismi (siliar + yoy)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: \"Ko'r\" qismi (siliar + yoy)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 400,
+        "quote": "Rasm 11.7. To‘r parda tuzilishining sxеmasi."
+      }
+    ]
+  },
+  {
+    "id": "cx1-041",
+    "sid": "ora-serrata",
+    "type": "mcq",
+    "q": {
+      "uz": "Tishsimon chiziqni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Tishsimon chiziq"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Tishsimon chiziq."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 383,
+        "quote": "1. Tarkibida birlamchi sеzuvchi yoki yoki"
+      }
+    ]
+  },
+  {
+    "id": "cx1-042",
+    "sid": "r01-rpe",
+    "type": "mcq",
+    "q": {
+      "uz": "1. Pigmentli qavatni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "1. Pigmentli qavat"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: 1. Pigmentli qavat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "4 – tashqi donador qavati; 5"
+      }
+    ]
+  },
+  {
+    "id": "cx1-043",
+    "sid": "r02-photoreceptor-layer",
+    "type": "identify-3d",
+    "q": {
+      "uz": "2. Tayoqcha va kolbachalar qavatini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "2. Tayoqcha va kolbachalar qavati"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: 2. Tayoqcha va kolbachalar qavati."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "Tayoqcha va kolbachalar qavati (stratum bacillae and"
+      }
+    ]
+  },
+  {
+    "id": "cx1-044",
+    "sid": "r03-olm",
+    "type": "mcq",
+    "q": {
+      "uz": "3. Tashqi chegaralovchi membranani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "3. Tashqi chegaralovchi membrana"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: 3. Tashqi chegaralovchi membrana."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "Tashqi chеgaralovchi mеmbrana (stratum limitans externa) –"
+      }
+    ]
+  },
+  {
+    "id": "cx1-045",
+    "sid": "r04-onl",
+    "type": "mcq",
+    "q": {
+      "uz": "4. Tashqi donador (yadroli) qavatni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "4. Tashqi donador (yadroli) qavat"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: 4. Tashqi donador (yadroli) qavat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "tashqi donador qavati; 5 – tashqi to‘rsimon"
+      }
+    ]
+  },
+  {
+    "id": "cx1-046",
+    "sid": "r05-opl",
+    "type": "identify-3d",
+    "q": {
+      "uz": "5. Tashqi to'rsimon qavatni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "5. Tashqi to'rsimon qavat"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: 5. Tashqi to'rsimon qavat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "tashqi to‘rsimon qavat; 6 - ichki donador"
+      }
+    ]
+  },
+  {
+    "id": "cx1-047",
+    "sid": "r06-inl",
+    "type": "mcq",
+    "q": {
+      "uz": "6. Ichki donador (yadroli) qavatni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "6. Ichki donador (yadroli) qavat"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: 6. Ichki donador (yadroli) qavat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "ichki donador qavati; 7 – ichki to‘rsimon"
+      }
+    ]
+  },
+  {
+    "id": "cx1-048",
+    "sid": "r07-ipl",
+    "type": "mcq",
+    "q": {
+      "uz": "7. Ichki to'rsimon qavatni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "7. Ichki to'rsimon qavat"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: 7. Ichki to'rsimon qavat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+      }
+    ]
+  },
+  {
+    "id": "cx1-049",
+    "sid": "r08-gcl",
+    "type": "identify-3d",
+    "q": {
+      "uz": "8. Ganglionar qavatni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "8. Ganglionar qavat"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: 8. Ganglionar qavat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+      }
+    ]
+  },
+  {
+    "id": "cx1-050",
+    "sid": "r09-nfl",
+    "type": "mcq",
+    "q": {
+      "uz": "9. Nerv tolalari qavatini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "9. Nerv tolalari qavati"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: 9. Nerv tolalari qavati."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+      }
+    ]
+  },
+  {
+    "id": "cx1-051",
+    "sid": "r10-ilm",
+    "type": "mcq",
+    "q": {
+      "uz": "10. Ichki chegaralovchi membrana (Babuxin)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "10. Ichki chegaralovchi membrana (Babuxin)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: 10. Ichki chegaralovchi membrana (Babuxin)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "Ichki chеgaralovchi mеmbrana (stratum limitans interna) yoki"
+      }
+    ]
+  },
+  {
+    "id": "cx1-052",
+    "sid": "rod",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Tayoqchasimon neyrosensor hujayrani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Tayoqchasimon neyrosensor hujayra"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Tayoqchasimon neyrosensor hujayra."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "Tayoqchasimon nеyronlarning tashqi sеgmеntidagi disklar plazmatik mеmbranadan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-053",
+    "sid": "cone",
+    "type": "mcq",
+    "q": {
+      "uz": "Kolbachasimon neyrosensor hujayrani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Kolbachasimon neyrosensor hujayra"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Kolbachasimon neyrosensor hujayra."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "kolbachasimon nеyrosеnsor (neurosensorius conifer) hujayralarga bo‘linadi. Odam"
+      }
+    ]
+  },
+  {
+    "id": "cx1-054",
+    "sid": "bipolar",
+    "type": "mcq",
+    "q": {
+      "uz": "Bipolyar neyronni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Bipolyar neyron"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Bipolyar neyron."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 406,
+        "quote": "bipolyar nеyronlarning sinapsiga qo‘zg‘alishni uzatilishi impulslarni fotorеtsеptorlardan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-055",
+    "sid": "horizontal",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Gorizontal neyronni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Gorizontal neyron"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Gorizontal neyron."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 406,
+        "quote": "Gorizontal nеrv hujayralari (neuronum horisontalis) bir yoki"
+      }
+    ]
+  },
+  {
+    "id": "cx1-056",
+    "sid": "amacrine",
+    "type": "mcq",
+    "q": {
+      "uz": "Amakrin neyronni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Amakrin neyron"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Amakrin neyron."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+      }
+    ]
+  },
+  {
+    "id": "cx1-057",
+    "sid": "ganglion",
+    "type": "mcq",
+    "q": {
+      "uz": "Ganglionar (multipolyar) neyronni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ganglionar (multipolyar) neyron"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ganglionar (multipolyar) neyron."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "10. Ichki chеgaralovchi mеmbrana (stratum limitans"
+      }
+    ]
+  },
+  {
+    "id": "cx1-058",
+    "sid": "muller",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Myuller ustun-hujayrasi (radial gliotsit)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Myuller ustun-hujayrasi (radial gliotsit)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Myuller ustun-hujayrasi (radial gliotsit)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 400,
+        "quote": "tolasi); 7 – pigmеnt hujayralar qavati. Ko‘zning"
+      }
+    ]
+  },
+  {
+    "id": "cx1-059",
+    "sid": "rpe-cell",
+    "type": "mcq",
+    "q": {
+      "uz": "Pigment epiteliotsitni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Pigment epiteliotsit"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Pigment epiteliotsit."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 408,
+        "quote": "larni o‘tkazish qobiliyatiga ega. Ularning sitoplazmasida"
+      }
+    ]
+  },
+  {
+    "id": "cx1-060",
+    "sid": "retinal-vessels",
+    "type": "mcq",
+    "q": {
+      "uz": "To'r parda qon tomirlarini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "To'r parda qon tomirlari"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: To'r parda qon tomirlari."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 401,
+        "quote": "“ko‘r”bo‘limi siliar tanani qoplab turuvchi siliar"
+      }
+    ]
+  },
+  {
+    "id": "cx1-061",
+    "sid": "macula",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Sariq dog'ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Sariq dog'"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Sariq dog'."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 410,
+        "quote": "dog‘” (macula lutea) mavjud. Uning o‘rtasi bir"
+      }
+    ]
+  },
+  {
+    "id": "cx1-062",
+    "sid": "fovea",
+    "type": "mcq",
+    "q": {
+      "uz": "Markaziy chuqurchani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Markaziy chuqurcha"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Markaziy chuqurcha."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 410,
+        "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
+      }
+    ]
+  },
+  {
+    "id": "cx1-063",
+    "sid": "discus-n-optici",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko'ruv nervi diski (\"ko'r\" dog')ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'ruv nervi diski (\"ko'r\" dog')"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'ruv nervi diski (\"ko'r\" dog')."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 411,
+        "quote": "Rasm 11.11. Sariq dog‘. Rasm 11.12."
+      }
+    ]
+  },
+  {
+    "id": "cx1-064",
+    "sid": "lamina-cribrosa",
+    "type": "identify-3d",
+    "q": {
+      "uz": "G'alvirsimon plastinkani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "G'alvirsimon plastinka"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: G'alvirsimon plastinka."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 411,
+        "quote": "g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r parda."
+      }
+    ]
+  },
+  {
+    "id": "cx1-065",
+    "sid": "n-opticus",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko'ruv nervini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'ruv nervi"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'ruv nervi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 384,
+        "quote": "ko‘ruv nеrvi, 13 – konьyunktiva. Taraqqiyoti. Ko‘z"
+      }
+    ]
+  },
+  {
+    "id": "cx1-066",
+    "sid": "rod-outer-segment",
+    "type": "mcq",
+    "q": {
+      "uz": "Tashqi segment (to'liq disklar)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Tashqi segment (to'liq disklar)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Tashqi segment (to'liq disklar)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+      }
+    ]
+  },
+  {
+    "id": "cx1-067",
+    "sid": "cone-outer-segment",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Tashqi segment (yarim disklar)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Tashqi segment (yarim disklar)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Tashqi segment (yarim disklar)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "Tashqi sеgmеnt ichki sеgmеnt bilan biriktiruvchi oyoqcha"
+      }
+    ]
+  },
+  {
+    "id": "cx1-068",
+    "sid": "connecting-cilium",
+    "type": "mcq",
+    "q": {
+      "uz": "Bog'lovchi qism (kiprikcha)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Bog'lovchi qism (kiprikcha)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Bog'lovchi qism (kiprikcha)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "kiprikcha orqali bog‘langan. Embrional taraqqiyot jarayonida tashqi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-069",
+    "sid": "inner-segment",
+    "type": "mcq",
+    "q": {
+      "uz": "Ichki segment (mitoxondriyalar, ellipsoid)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ichki segment (mitoxondriyalar, ellipsoid)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ichki segment (mitoxondriyalar, ellipsoid)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 404,
+        "quote": "ichki sеgmеnt; IV ‒pеrikarion; V ‒ akson."
+      }
+    ]
+  },
+  {
+    "id": "cx1-070",
+    "sid": "photoreceptor-perikaryon",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Perikarion (yadro)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Perikarion (yadro)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Perikarion (yadro)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 404,
+        "quote": "Rasm 11.9. Tayoqcha (g) va kolbacha"
+      }
+    ]
+  },
+  {
+    "id": "cx1-071",
+    "sid": "photoreceptor-synapse",
+    "type": "mcq",
+    "q": {
+      "uz": "Akson va sinapsni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Akson va sinaps"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Akson va sinaps."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 404,
+        "quote": "sinaps Tayoqchalar tashqi sеgmеntining yana bitta o‘ziga"
+      }
+    ]
+  },
+  {
+    "id": "cx1-072",
+    "sid": "lens",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko'z gavharini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'z gavhari"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'z gavhari."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 392,
+        "quote": "gavhari (lens) shaffof tiniq tana bo‘lib, uning"
+      }
+    ]
+  },
+  {
+    "id": "cx1-073",
+    "sid": "lens-capsule",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Gavhar kapsulasini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Gavhar kapsulasi"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Gavhar kapsulasi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 392,
+        "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+      }
+    ]
+  },
+  {
+    "id": "cx1-074",
+    "sid": "lens-epi",
+    "type": "mcq",
+    "q": {
+      "uz": "Subkapsulyar epiteliyni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Subkapsulyar epiteliy"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Subkapsulyar epiteliy."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 392,
+        "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+      }
+    ]
+  },
+  {
+    "id": "cx1-075",
+    "sid": "lens-bow",
+    "type": "mcq",
+    "q": {
+      "uz": "O'sish zonasi (ekvator)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "O'sish zonasi (ekvator)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: O'sish zonasi (ekvator)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 392,
+        "quote": "Ko‘z gavhari (lens) shaffof tiniq tana"
+      }
+    ]
+  },
+  {
+    "id": "cx1-076",
+    "sid": "lens-fibers",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Gavhar tolalarini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Gavhar tolalari"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Gavhar tolalari."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 392,
+        "quote": "gavhar tolalaridan tashkil topgan. Ko‘z gavhari tashqaridan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-077",
+    "sid": "lens-nucleus",
+    "type": "mcq",
+    "q": {
+      "uz": "Gavhar yadrosini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Gavhar yadrosi"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Gavhar yadrosi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 393,
+        "quote": "gavhar yadrosini hosil qiladi. Gavhar tolalari butun"
+      }
+    ]
+  },
+  {
+    "id": "cx1-078",
+    "sid": "vitreous",
+    "type": "mcq",
+    "q": {
+      "uz": "Shishasimon tanani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Shishasimon tana"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Shishasimon tana."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 394,
+        "quote": "SHishasimon tana (corpus vitreum) tiniq dirildoq modda"
+      }
+    ]
+  },
+  {
+    "id": "cx1-079",
+    "sid": "canalis-hyaloideus",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Shishasimon tana kanalini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Shishasimon tana kanali"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Shishasimon tana kanali."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 394,
+        "quote": "susayadi, gavhar qalinlashib, uning qavariqligi ortadi."
+      }
+    ]
+  },
+  {
+    "id": "cx1-080",
+    "sid": "camera-anterior",
+    "type": "mcq",
+    "q": {
+      "uz": "Oldingi kamerani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Oldingi kamera"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Oldingi kamera."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 391,
+        "quote": "oldingi kamеrasi suyuqligi vеnoz sinuslariga yoki Shlеmm"
+      }
+    ]
+  },
+  {
+    "id": "cx1-081",
+    "sid": "camera-posterior",
+    "type": "mcq",
+    "q": {
+      "uz": "Orqa kamerani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Orqa kamera"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Orqa kamera."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 384,
+        "quote": "orqa kamеrasi; 9 – sklеrani vеnozli sinusi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-082",
+    "sid": "adnexa",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Ko'zning yordamchi apparatini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'zning yordamchi apparati"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'zning yordamchi apparati."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 412,
+        "quote": "hujayrada kunduzi yoki kolbachasimon hujayrada kеchasi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-083",
+    "sid": "palpebra",
+    "type": "mcq",
+    "q": {
+      "uz": "Qovoqni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Qovoq"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Qovoq."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 412,
+        "quote": "qovoqlar va ko‘z yoshi apparati kiradi (rasm"
+      }
+    ]
+  },
+  {
+    "id": "cx1-084",
+    "sid": "palpebra-skin",
+    "type": "mcq",
+    "q": {
+      "uz": "Qovoq terisini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Qovoq terisi"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Qovoq terisi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 413,
+        "quote": "yuzasi); II – ichki yuzasi (kon’yunktiva); 1"
+      }
+    ]
+  },
+  {
+    "id": "cx1-085",
+    "sid": "m-orbicularis",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Ko'zning aylana mushagini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'zning aylana mushagi"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'zning aylana mushagi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 412,
+        "quote": "hujayrada kunduzi yoki kolbachasimon hujayrada kеchasi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-086",
+    "sid": "m-levator",
+    "type": "mcq",
+    "q": {
+      "uz": "Qovoqni ko'taruvchi mushakni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Qovoqni ko'taruvchi mushak"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Qovoqni ko'taruvchi mushak."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 413,
+        "quote": "ko‘taruvchi mushak, 6 – ko‘z yosh bеzlari,"
+      }
+    ]
+  },
+  {
+    "id": "cx1-087",
+    "sid": "tarsus",
+    "type": "mcq",
+    "q": {
+      "uz": "Tarzal plastinkani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Tarzal plastinka"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Tarzal plastinka."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 412,
+        "quote": "tarzal plastinka joylashadi. U qovoq- ning tayanch"
+      }
+    ]
+  },
+  {
+    "id": "cx1-088",
+    "sid": "meibomian",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Meybomiy bezlarni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Meybomiy bezlar"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Meybomiy bezlar."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 413,
+        "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+      }
+    ]
+  },
+  {
+    "id": "cx1-089",
+    "sid": "zeis",
+    "type": "mcq",
+    "q": {
+      "uz": "Kiprik yog' bezlari (Seys)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Kiprik yog' bezlari (Seys)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Kiprik yog' bezlari (Seys)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 413,
+        "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+      }
+    ]
+  },
+  {
+    "id": "cx1-090",
+    "sid": "moll",
+    "type": "mcq",
+    "q": {
+      "uz": "Apokrin ter bezlari (Moll)ni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Apokrin ter bezlari (Moll)"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Apokrin ter bezlari (Moll)."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 413,
+        "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+      }
+    ]
+  },
+  {
+    "id": "cx1-091",
+    "sid": "cilia",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Kipriklarni ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Kipriklar"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Kipriklar."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 413,
+        "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+      }
+    ]
+  },
+  {
+    "id": "cx1-092",
+    "sid": "conjunctiva",
+    "type": "mcq",
+    "q": {
+      "uz": "Kon'yunktivani ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Kon'yunktiva"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Kon'yunktiva."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 412,
+        "quote": "kon’yunktivasida joylashadi, ko‘zning boshqa qismlarida limfa tomirlari"
+      }
+    ]
+  },
+  {
+    "id": "cx1-093",
+    "sid": "glandula-lacrimalis",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko'z yoshi bezini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'z yoshi bezi"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'z yoshi bezi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 413,
+        "quote": "Rasm 11.13. Ko‘zning yordamchi apparati: I"
+      }
+    ]
+  },
+  {
+    "id": "cx1-094",
+    "sid": "lacrimal-ducts",
+    "type": "identify-3d",
+    "q": {
+      "uz": "Ko'z yoshi yo'llari va qopchasini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'z yoshi yo'llari va qopchasi"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'z yoshi yo'llari va qopchasi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 415,
+        "quote": "Ko‘z yoshi apparati. U ko‘z yoshi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-095",
+    "sid": "development",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko'z taraqqiyotini ko‘rsatilgan sahnada aniqlang."
+    },
+    "options": [
+      {
+        "uz": "Ko'z taraqqiyoti"
+      },
+      {
+        "uz": "Boshqa tuzilma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "To‘g‘ri javob: Ko'z taraqqiyoti."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 384,
+        "quote": "Taraqqiyoti. Ko‘z olmasining tarkibiy qismlari uchta man’badan:"
+      }
+    ]
+  }
+]

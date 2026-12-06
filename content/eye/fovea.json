@@ -1,0 +1,254 @@
+[
+  {
+    "id": "macula",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Sariq dog' ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "dog‘” (macula lutea) mavjud. Uning o‘rtasi bir"
+          }
+        ]
+      },
+      {
+        "uz": "Sariq dog' qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "dog‘” (macula lutea) mavjud. Uning o‘rtasi bir"
+          }
+        ]
+      },
+      {
+        "uz": "Sariq dog' mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "dog‘” (macula lutea) mavjud. Uning o‘rtasi bir"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Sariq dog' ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "dog‘” (macula lutea) mavjud. Uning o‘rtasi bir"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "129"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#704b8d",
+      "look_uz": "qatlamlar markazda siljigan, yadrolar binafsha"
+    }
+  },
+  {
+    "id": "fovea",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Markaziy chuqurcha ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
+          }
+        ]
+      },
+      {
+        "uz": "Markaziy chuqurcha qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
+          }
+        ]
+      },
+      {
+        "uz": "Markaziy chuqurcha mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Markaziy chuqurcha ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "129"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#704b8d",
+      "look_uz": "qatlamlar markazda siljigan, yadrolar binafsha"
+    }
+  },
+  {
+    "id": "discus-n-optici",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Ko'ruv nervi diski (\"ko'r\" dog') ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "Rasm 11.11. Sariq dog‘. Rasm 11.12."
+          }
+        ]
+      },
+      {
+        "uz": "Ko'ruv nervi diski (\"ko'r\" dog') qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "Rasm 11.11. Sariq dog‘. Rasm 11.12."
+          }
+        ]
+      },
+      {
+        "uz": "Ko'ruv nervi diski (\"ko'r\" dog') mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "Rasm 11.11. Sariq dog‘. Rasm 11.12."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ko'ruv nervi diski (\"ko'r\" dog') ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "Rasm 11.11. Sariq dog‘. Rasm 11.12."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "129"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#704b8d",
+      "look_uz": "qatlamlar markazda siljigan, yadrolar binafsha"
+    }
+  },
+  {
+    "id": "lamina-cribrosa",
+    "tissue": {
+      "uz": "ko‘z to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "G'alvirsimon plastinka ko‘zning tegishli anatomik-histologik tuzilmasi sifatida ko‘rsatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r parda."
+          }
+        ]
+      },
+      {
+        "uz": "G'alvirsimon plastinka qo‘shni tuzilmalar bilan birga ko‘zning qatlamli tashkilini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r parda."
+          }
+        ]
+      },
+      {
+        "uz": "G'alvirsimon plastinka mikroskopik kesimda o‘z joylashuvi bilan farqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r parda."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "G'alvirsimon plastinka ko‘rish apparatining ishlashiga o‘z hissasini qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "g‘alvirsimon plastinka; 4-ko‘ruv nеrvi; 5- to‘r parda."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "129"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#704b8d",
+      "look_uz": "qatlamlar markazda siljigan, yadrolar binafsha"
+    }
+  }
+]
