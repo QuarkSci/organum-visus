@@ -1,5 +1,7 @@
 # CX-1 — Kontent bazasi va validator (agent: CX, branch: cx/CX-1, sana: 2026-12-06)
 
+> **2026-12-10 tekshiruvi:** Validator iqtibosning boshlanishi va oxiri manbadagi so‘z chegaralariga mosligini ham tekshiradi. Retina funksiyasiga oid 403-bet iqtibosida tushib qolgan `u` tiklandi. Validator sahna fayli bilan registry mosligini va ixtiyoriy maydonlarning turlarini tekshiradi. Vaqtinchalik nusxada 2 to‘g‘ri holat va 9 xatoli namuna kutilgan natijani berdi. Asosiy validator 95/95 ID va 95 savol uchun 0 xato qaytardi.
+
 > **Foydalanuvchi tuzatishlari:** faktlar, `numbers` va savollardagi To‘xtayev iqtiboslari global sanaladi; bir iqtibos ko‘pi bilan ikki marta ishlatiladi. Validator 0 xato qaytaradi, aniqlangan rasm-izoh oraliqlaridan iqtiboslarni rad etadi va yangi qoidalar buzilgan namunalar bilan sinaldi. Barcha 95 ta `stain.he` qiymati `origin/master:src/engine/palette.ts` dagi ID-sinf palitrasiga mos; palitra sinf bo‘yicha taxminiy qiymat, har bir ID uchun mustaqil o‘lchov emas.
 
 > **Atlas qamrovi:** 72 ta tuzilma 125–132-rasmlarga bog‘langan; 125/132 sxematik, 130 elektron mikroskopik tasvir. Qovoq va boshqa ayrim tuzilmalar atlasning 59–62-betlarida alohida H&E tasviriga ega emas. Bu cheklov tegishli `look_uz` tavsiflarida yozilgan; ularga soxta atlas rasmi yoki alohida o‘lchov biriktirilmagan.
