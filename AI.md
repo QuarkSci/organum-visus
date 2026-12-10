@@ -319,8 +319,8 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 | Kun | CL (Claude Code) | CX (Codex) | AG (Antigravity) |
 |---|---|---|---|
 | Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | 🔧 AG-0 barcha kesimlarni to'plash + o'lchamlar (`docs/handoff/AG-0-review.md`) |
-| Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ⏳ CL-1b kesimlar galereyasi + solishtirish (AG-0 dan keyin); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ⏳ CX-2 bulbus + cornea | ⏳ AG-0 tugatish (12:00 gacha) → AG-1 retina ⭐ |
-| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ⏳ CX-3 uvea + lens | ⏳ AG-2 fovea + fotoretseptor |
+| Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ⏳ CL-1b kesimlar galereyasi + solishtirish (AG-0 dan keyin); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → AG-1 retina ⭐ |
+| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ⏳ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) | ⏳ AG-2 fovea + fotoretseptor |
 | Chor 9-dek | ⏳ CL-3 audit + deploy | ⏳ CX-4 adnexa (+development) | ⏳ AG-3 vizual QA |
 
 Yuklama (taxminan): CL ~35% (engine + tekshiruv), CX ~35% (kontent + 4 sahna), AG ~30% (mikrofoto + 3 sahna + QA).
@@ -346,6 +346,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   tolalari, zich yadrolar, pigment, eritrotsitlar va h.k.; `src/ui/SlidePanel.tsx`: bosib tanlash, hover nomi, µm masshtab). H&E ranglari atlas
   129-rasmidan qayta o'lchandi (`palette.ts`). **CX/AG uchun:** `stain.he` dagi CL-0 standart ranglari "sinf rangi" deb o'qiladi; boshqa rang
   kerak bo'lsagina o'z hex'ingizni yozing. Sahnada qavatlar yopiq (watertight) bo'lsa, preparat to'g'ri chiqadi. Screenshot: `docs/qa/CL-1-*`.
+- 2026-12-10 — ✅ CX-2 master'da (`460bb65`, merge --no-ff): `S0-bulbus` (meridional kesma, 23,7 mm, o'lchamlar etalonga mos) va `S1-cornea`
+  (5 qavat 535 mkm, limb, suvsimon suyuqlik va glaukoma animatsiyalari). tsc + build + validator 0 xato. **CX-3 boshida majburiy:** limb/burchak
+  sxemasi aralash masshtabda (rangdor parda, kiprikli tana, periferik shox parda 3–8 baravar kichik) va CX-1 dagi 4 ta kontent ishi: `docs/handoff/CX-2.md`.
+  CX: CX-3 branchiga `git merge origin/master` qiling.
 
 ---
 
