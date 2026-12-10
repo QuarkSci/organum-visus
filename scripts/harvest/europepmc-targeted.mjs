@@ -27,6 +27,8 @@ const FAST_QUERIES = [
   'TITLE:"lacrimal gland" AND "hematoxylin" AND OPEN_ACCESS:y AND LICENSE:"cc by"',
   'TITLE:"lacrimal sac" AND "hematoxylin" AND OPEN_ACCESS:y AND LICENSE:"cc by"',
   'TITLE:"conjunctiva" AND "goblet" AND "hematoxylin" AND OPEN_ACCESS:y AND LICENSE:"cc by"',
+  'PMCID:PMC13238145',
+  'PMCID:PMC12184332',
 ];
 
 function stripXml(xml = '') {

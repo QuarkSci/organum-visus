@@ -17,6 +17,11 @@ const OUT_FILE = path.join(SCRATCH, 'raw-openverse.json');
 const API = 'https://api.openverse.org/v1/images/';
 
 const QUERIES = [
+  { q: 'eye', creator: 'bccoer' },
+  { q: 'retina', creator: 'bccoer' },
+  { q: 'cornea', creator: 'bccoer' },
+  { q: 'lens', creator: 'bccoer' },
+  { q: 'Bioscience Image Library histology' },
   { q: 'eye', creator: 'berkshirecommunitycollege' },
   { q: 'retina', creator: 'berkshirecommunitycollege' },
   { q: 'cornea', creator: 'berkshirecommunitycollege' },
