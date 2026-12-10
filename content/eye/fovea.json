@@ -1,0 +1,256 @@
+[
+  {
+    "id": "macula",
+    "tissue": {
+      "uz": "markaziy to‘r parda sohasi"
+    },
+    "histology": [
+      {
+        "uz": "Sariq dog‘ to‘r pardaning ichki yuzasidagi dumaloq yoki oval sohadir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "diamеtri 2 mm atrofida bo‘lgan dumaloq yoki oval shaklidagi “sariq dog‘”"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
+          }
+        ]
+      },
+      {
+        "uz": "Uning o‘rtasida markaziy chuqurcha joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "Uning o‘rtasi bir oz botiq bo‘lib, markaziy chuqurcha"
+          }
+        ]
+      },
+      {
+        "uz": "Markaziy chuqurchada retina yupqalashgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "o‘rtasida to‘r parda yupqalashgan bo‘ladi. Bunga sabab"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Sariq dog‘ning markaziy qismi eng yuqori ko‘rish o‘tkirligi bilan ajraladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "Markaziy chuqurcha to‘r pardaning eng yaxshi ko‘radigan joyi"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "retina markazida qavatlar markaziy botiqlik tomon yupqalashadi. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Sariq dog‘ diametri"
+        },
+        "value": "taxminan 2",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "o‘qining orqa uchida, to‘r pardaning ichki yuzasida diamеtri 2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fovea",
+    "tissue": {
+      "uz": "kolbachalar ustun bo‘lgan markaziy retina"
+    },
+    "histology": [
+      {
+        "uz": "Markaziy chuqurcha sariq dog‘ning o‘rtasida joylashgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
+          }
+        ]
+      },
+      {
+        "uz": "Bipolyar va ganglionar hujayralar chuqurcha chetlariga surilgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "bipolyar va ganglionar hujayralar chеtga surilib chuqurchaning chеtlarida,"
+          }
+        ]
+      },
+      {
+        "uz": "Markaziy qismda kolbachasimon hujayralar joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "markaziy qismida faqat kolbachasimon hujayralar joylashadi. Markaziy"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Chuqurchadagi zich joylashgan kolbachalar yuqori ko‘rish o‘tkirligini ta’minlaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "kolbachasimon hujayralar ancha zich joylashadi va, shunga ko‘ra, ko‘rish o‘tkirligi oshadi."
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "markaziy botiqlikda ichki qatlamlar chetga surilib, retinal qatlam yupqalashgan"
+    }
+  },
+  {
+    "id": "discus-n-optici",
+    "tissue": {
+      "uz": "retinal nerv tolalari va ko‘ruv nervi diski"
+    },
+    "histology": [
+      {
+        "uz": "Ko‘r dog‘ ko‘ruv nervining chiqish joyidir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "«Ko‘r» dog‘ - ko‘rish nеrvining chiqish joyidir."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
+          }
+        ]
+      },
+      {
+        "uz": "Unda retinal nerv tolalari ko‘ruv nerviga o‘tadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "Bu tolalar to‘r pardaning tolali qavatidan qayrilib, ko‘rish nеrviga o‘tadi"
+          }
+        ]
+      },
+      {
+        "uz": "Ko‘r dog‘da fotoretseptor hujayralar bo‘lmaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "Fotorеtsеptor hujayralarning bo‘lmasligi tufayli to‘r pardaning bu qismi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Fotoretseptorlar yo‘qligi sababli disk yorug‘likni sezmaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "Fotorеtsеptor hujayralarning bo‘lmasligi tufayli to‘r pardaning bu qismi yorug‘likni sеzish"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#a98ac6",
+      "look_uz": "retinal qatlamlar nerv diski tomon yig‘iladi; fotoretseptor qavati diskda uziladi. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+    }
+  },
+  {
+    "id": "lamina-cribrosa",
+    "tissue": {
+      "uz": "skleraning teshikli biriktiruvchi to‘qimali sohasi"
+    },
+    "histology": [
+      {
+        "uz": "G‘alvirsimon plastinka ko‘ruv nervi chiqish joyida joylashgan.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "U sklera to‘qimasining teshikli qismidir.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "Ko‘ruv nervi aksonlari plastinkaning teshiklaridan o‘tadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Plastinka ko‘ruv nervi chiqadigan sohada to‘qima tayanchini hosil qiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#ec7c7d",
+      "look_uz": "ko‘ruv nervi chiqishida tolali plastinka va undan o‘tuvchi nerv tutamlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+    }
+  }
+]

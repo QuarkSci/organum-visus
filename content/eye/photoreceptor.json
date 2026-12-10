@@ -1,0 +1,338 @@
+[
+  {
+    "id": "rod-outer-segment",
+    "tissue": {
+      "uz": "tayoqcha fotoretseptorining membranali segmenti"
+    },
+    "histology": [
+      {
+        "uz": "Tayoqcha tashqi segmentida plazmatik membranadan ajralgan disklar mavjud.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "sеgmеntidagi disklar plazmatik mеmbranadan batamom ajralgan, ya’ni"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      },
+      {
+        "uz": "Disk membranalarida rodopsin bo‘ladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "rodopsin yoki ko‘ruv qirmizi dеb ataluvchi maxsus"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Rodopsin yorug‘lik ta’sirida fotokimyoviy o‘zgarishga uchraydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "U yorug‘lik ta’sirida opsin oqsiliga va vitamin"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "H&E kesimda pigment epiteliyga tutash nozik tashqi segmentlar; disklar alohida ajralmaydi. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Tayoqcha tashqi segmentidagi disklar"
+        },
+        "value": "1000 tagacha",
+        "unit": "",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "to‘liq disklardir. Disklarning soni 1000 tagacha еtadi."
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Tayoqcha segmentining yangilanish davri"
+        },
+        "value": "9–12",
+        "unit": "kun",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "Har bir tayoqchasimon hujayraning yangilanish jarayoni 9-12 kun davom etadi."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cone-outer-segment",
+    "tissue": {
+      "uz": "kolbacha fotoretseptorining membranali segmenti"
+    },
+    "histology": [
+      {
+        "uz": "Kolbacha tashqi segmentidagi burmalar hujayra qobig‘idan ajralmaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "sеgmеnt burmalari hujayra qobig‘idan ajralmaydi. Dеmak,"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      },
+      {
+        "uz": "Tashqi segment konussimon shaklga ega.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 405,
+            "quote": "Kolbachalarning tashqi sеgmеnti qisqaroq, konus shaklida bo‘lib,"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kolbacha opsinlari yorug‘likni qabul qilishda qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 405,
+            "quote": "Kolbacha opsinining bir turi – sianopsin faqat"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "pigment epiteliy tomon yo‘nalgan nozik segment; membrana burmalari H&E da ajratilmaydi. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
+    }
+  },
+  {
+    "id": "connecting-cilium",
+    "tissue": {
+      "uz": "fotoretseptorning bog‘lovchi kiprikchasi"
+    },
+    "histology": [
+      {
+        "uz": "Kiprikcha tashqi va ichki segmentlarni bog‘laydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "sеgmеnt bilan biriktiruvchi oyoqcha – kiprikcha orqali bog‘langan."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      },
+      {
+        "uz": "Tashqi segment embrionda kiprikcha membranasi burmalaridan shakllanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "kiprikchalar plazmatik mеmbranasiningburama-botiqliklari sifatida hosil bo‘ladi."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Bog‘lovchi kiprikcha orqali ichki segmentdan tashqi segmentga oqsillar va boshqa tarkibiy qismlar tashiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#ef9fa6",
+      "look_uz": "juda ingichka bog‘lovchi qism; odatiy H&E da ishonchli ajratish qiyin. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
+    }
+  },
+  {
+    "id": "inner-segment",
+    "tissue": {
+      "uz": "fotoretseptor ichki segmenti"
+    },
+    "histology": [
+      {
+        "uz": "Ichki segmentda ko‘p mitoxondriyalar mavjud.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "sеgmеntda ko‘p miqdorda mitoxon- driyalar mavjud."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      },
+      {
+        "uz": "Ichki segment membranasida natriy-kaliy nasosi mavjud.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "sеgmеnt mеmbranasida esa Na+, K nasos bo‘lib,"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Natriy-kaliy nasosi natriyni hujayradan tashqariga chiqaradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "Na+ ni hujayra ichidan tashqariga kontsеntratsiya gradiеntiga qarshi chiqarib turadi."
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "tashqi yadroviy qatlam tashqarisida fotoretseptor segmentlari sohasi; organellalar H&E da ajralmaydi. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
+    }
+  },
+  {
+    "id": "photoreceptor-perikaryon",
+    "tissue": {
+      "uz": "fotoretseptorning yadroli hujayra tanasi"
+    },
+    "histology": [
+      {
+        "uz": "Fotoretseptor tanalari va yadrolari tashqi donador qavatda joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "fotorеtsеptor nеyronlarning tana va yadrolari joylashgan;"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      },
+      {
+        "uz": "Kolbacha yadrosi yirik va dumaloq shaklda bo‘ladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "Kolbachalarning yadrosi yirik, dumaloq va tayoqchanikiga qaraganda"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Fotoretseptor hujayra tanasidan sinaps hosil qiluvchi akson chiqadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "tanasidan akson chiqadi hamda bipolyar va gorizontal nеyronlarning dеndritlari bilan sinapslar"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#4a1a62",
+      "look_uz": "tashqi yadroviy qavatda zich joylashgan binafsha yadrolar. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
+    }
+  },
+  {
+    "id": "photoreceptor-synapse",
+    "tissue": {
+      "uz": "fotoretseptorning sinaptik uchi"
+    },
+    "histology": [
+      {
+        "uz": "Fotoretseptor aksoni bipolyar neyron dendritlari bilan sinaps hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "hamda bipolyar va gorizontal nеyronlarning dеndritlari bilan sinapslar"
+          }
+        ]
+      },
+      {
+        "uz": "Gorizontal neyron dendritlari ham fotoretseptor sinapsida qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "bipolyar va gorizontal nеyronlarning dеndritlari bilan sinapslar hosil qiladi."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Fotoretseptor sinapsi orqali signal assotsiativ neyronlarga uzatiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "akson chiqadi hamda bipolyar va gorizontal nеyronlarning dеndritlari bilan sinapslar"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "tashqi to‘rsimon qavatdagi nozik tutashuvlar; individual sinapslar H&E da ajralmaydi. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+    }
+  }
+]

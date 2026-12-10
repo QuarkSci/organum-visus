@@ -1,0 +1,3183 @@
+[
+  {
+    "id": "cx1-001",
+    "sid": "bulbus",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko‘z olmasi devori nechta asosiy pardadan tuzilgan?"
+    },
+    "options": [
+      {
+        "uz": "Uchta"
+      },
+      {
+        "uz": "Bitta"
+      },
+      {
+        "uz": "Ikkita"
+      },
+      {
+        "uz": "Beshta"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Ko‘z olmasi devorida tashqi, o‘rta va ichki pardalar bor."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 386,
+        "quote": "Ko‘z olmasining dеvori uch qavatdan iborat. Ko‘z olmasining"
+      }
+    ]
+  },
+  {
+    "id": "cx1-002",
+    "sid": "tunica-fibrosa",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko‘z olmasining tashqi fibroz pardasi qaysi ikki qismdan iborat?"
+    },
+    "options": [
+      {
+        "uz": "Retina va xorioideya"
+      },
+      {
+        "uz": "Shox parda va sklera"
+      },
+      {
+        "uz": "Gavhar va shishasimon tana"
+      },
+      {
+        "uz": "Iris va kiprikli tana"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Tashqi fibroz pardaning tiniq qismi shox parda, orqa qismi skleradir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 386,
+        "quote": "Tashqi pardada oldingi tiniq qism – muguz parda va orqa tiniq"
+      }
+    ]
+  },
+  {
+    "id": "cx1-003",
+    "sid": "sclera",
+    "type": "he-slide",
+    "q": {
+      "uz": "Pushti kollagen tutamlari orasida yassi fibroblastlar ko‘rinadigan tashqi parda qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Retina"
+      },
+      {
+        "uz": "Iris epiteliysi"
+      },
+      {
+        "uz": "Sklera"
+      },
+      {
+        "uz": "Gavhar kapsulasi"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Sklera zich tolali biriktiruvchi to‘qimadan iborat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 387,
+        "quote": "tutamlari orasida yassilashgan fibroblastlar va alohida-alohida"
+      }
+    ]
+  },
+  {
+    "id": "cx1-004",
+    "sid": "cornea",
+    "type": "order-layers",
+    "q": {
+      "uz": "Shox parda qavatlarini oldindan orqaga tartiblang."
+    },
+    "options": [
+      {
+        "uz": "Stroma"
+      },
+      {
+        "uz": "Orqa epiteliy"
+      },
+      {
+        "uz": "Boumen membranasi"
+      },
+      {
+        "uz": "Oldingi epiteliy"
+      },
+      {
+        "uz": "Dessemet membranasi"
+      }
+    ],
+    "answer": [
+      3,
+      2,
+      0,
+      4,
+      1
+    ],
+    "explain": {
+      "uz": "Oldingi epiteliy → Boumen membranasi → stroma → Dessemet membranasi → orqa epiteliy."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 388,
+        "quote": "mikroskopida muguz pardada 5 qavat farqlanadi: 1)"
+      }
+    ]
+  },
+  {
+    "id": "cx1-005",
+    "sid": "cornea-epi",
+    "type": "he-slide",
+    "q": {
+      "uz": "Shox pardaning oldingi yuzasida ko‘p qator hujayralardan iborat qaysi tuzilma ko‘rinadi?"
+    },
+    "options": [
+      {
+        "uz": "Dessemet membranasi"
+      },
+      {
+        "uz": "Orqa epiteliy"
+      },
+      {
+        "uz": "Shlemm kanali"
+      },
+      {
+        "uz": "Oldingi epiteliy"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Oldingi epiteliy ko‘p qavatli yassi muguzlanmaydigan epiteliydir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 388,
+        "quote": "oldingi epitеliysi (epithelium anterius) ko‘p qavatli yassi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-006",
+    "sid": "cornea-epi-basal",
+    "type": "he-slide",
+    "q": {
+      "uz": "Oldingi epiteliyda Boumen membranasiga tutashgan prizmatik hujayralar qaysi qavatga kiradi?"
+    },
+    "options": [
+      {
+        "uz": "Bazal qavat"
+      },
+      {
+        "uz": "Yuza qavat"
+      },
+      {
+        "uz": "Orqa epiteliy"
+      },
+      {
+        "uz": "Stroma"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Bazal qavat hujayralari prizmatik shaklda."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 388,
+        "quote": "kurtak qavat) hujayralari prizmatik shaklda bo‘lib, oval"
+      }
+    ]
+  },
+  {
+    "id": "cx1-007",
+    "sid": "cornea-epi-wing",
+    "type": "mcq",
+    "q": {
+      "uz": "Bazal qavat ustida o‘simtalari qo‘shni hujayralar orasiga kiruvchi hujayralar qaysilar?"
+    },
+    "options": [
+      {
+        "uz": "Orqa epiteliy hujayralari"
+      },
+      {
+        "uz": "Qanotli hujayralar"
+      },
+      {
+        "uz": "Melanotsitlar"
+      },
+      {
+        "uz": "Eritrotsitlar"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Qanotli hujayralar bazal qavat ustida bir necha qatorda joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 388,
+        "quote": "tikanaksimon hujayralar (yoki tikanaksimon qavat) qavati yopishib"
+      }
+    ]
+  },
+  {
+    "id": "cx1-008",
+    "sid": "cornea-epi-squam",
+    "type": "he-slide",
+    "q": {
+      "uz": "Oldingi epiteliy yuzasida yassilashgan va muguzlanmagan hujayralar qaysi qavatga tegishli?"
+    },
+    "options": [
+      {
+        "uz": "Bazal qavatga"
+      },
+      {
+        "uz": "Stromaga"
+      },
+      {
+        "uz": "Yuza qavatga"
+      },
+      {
+        "uz": "Endoteliyga"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Yuza qavatdagi hujayralar yassi va muguzlanmaydi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 388,
+        "quote": "Epitеliyning ikkita yuza qavatlari o‘ta yassilashgan hujayralardan iborat, ularda muguzlanish"
+      }
+    ]
+  },
+  {
+    "id": "cx1-009",
+    "sid": "bowman",
+    "type": "he-slide",
+    "q": {
+      "uz": "Shox parda kesimida oldingi epiteliy bilan stroma orasidagi gomogen tasma nima?"
+    },
+    "options": [
+      {
+        "uz": "Dessemet membranasi"
+      },
+      {
+        "uz": "Orqa epiteliy"
+      },
+      {
+        "uz": "Shlemm kanali"
+      },
+      {
+        "uz": "Boumen membranasi"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Boumen membranasi oldingi epiteliy ostida joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 389,
+        "quote": "gomogеn holdagi oldingi chеgaralovchi mеmbrana (lamina limitans interna) yoki Boumеn"
+      }
+    ]
+  },
+  {
+    "id": "cx1-010",
+    "sid": "cornea-stroma",
+    "type": "he-slide",
+    "q": {
+      "uz": "Shox parda kesimida keng, tomirsiz kollagen plastinkali o‘rta qavat qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Stroma"
+      },
+      {
+        "uz": "Oldingi epiteliy"
+      },
+      {
+        "uz": "Orqa epiteliy"
+      },
+      {
+        "uz": "Pigment epiteliysi"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Stroma zich tolali biriktiruvchi to‘qima plastinkalaridan iborat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 389,
+        "quote": "Muguz pardaning xususiy moddasida qon tomirlari bo‘lmaydi, shu sababli"
+      }
+    ]
+  },
+  {
+    "id": "cx1-011",
+    "sid": "keratocyte",
+    "type": "he-slide",
+    "q": {
+      "uz": "Stroma plastinkalari orasidagi yassi o‘simtali fibroblastlar qanday ataladi?"
+    },
+    "options": [
+      {
+        "uz": "Ganglionar hujayralar"
+      },
+      {
+        "uz": "Keratositlar"
+      },
+      {
+        "uz": "Fotoretseptorlar"
+      },
+      {
+        "uz": "Eritrotsitlar"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Keratositlar stromaning yassi o‘simtali fibroblastlaridir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 389,
+        "quote": "Plastinkalarda va ular orasida fibroblastlarning bir turi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-012",
+    "sid": "descemet",
+    "type": "he-slide",
+    "q": {
+      "uz": "Orqa epiteliy oldidagi gomogen bazal membrana qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Boumen membranasi"
+      },
+      {
+        "uz": "Pigment epiteliy"
+      },
+      {
+        "uz": "Dessemet membranasi"
+      },
+      {
+        "uz": "Sinn bog‘lami"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Dessemet membranasi orqa epiteliyning bazal membranasidir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 389,
+        "quote": "dеssеmеt mеmbranasi (orqa epitеliyning bazal mеmbranasi)"
+      }
+    ]
+  },
+  {
+    "id": "cx1-013",
+    "sid": "cornea-endo",
+    "type": "he-slide",
+    "q": {
+      "uz": "Shox pardaning oldingi kameraga qaragan yuzasini qaysi bir qavatli hujayralar qoplaydi?"
+    },
+    "options": [
+      {
+        "uz": "Oldingi epiteliy"
+      },
+      {
+        "uz": "Stromal fibroblastlar"
+      },
+      {
+        "uz": "Ko‘p qavatli pigment epiteliy"
+      },
+      {
+        "uz": "Orqa epiteliy"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Orqa epiteliy yassi yoki past prizmatik hujayralardan iborat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 390,
+        "quote": "kamеrasining “endotеliysi” bir qavat poligonal shakldagi yassi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-014",
+    "sid": "limbus",
+    "type": "mcq",
+    "q": {
+      "uz": "Skleraning tiniq shox pardaga o‘tish joyi qanday ataladi?"
+    },
+    "options": [
+      {
+        "uz": "Limb"
+      },
+      {
+        "uz": "Fovea"
+      },
+      {
+        "uz": "Makula"
+      },
+      {
+        "uz": "Gavhar ekvatori"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Limb sklera va shox parda chegarasidir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 391,
+        "quote": "Tiniq bo‘lmagan sklеraning tiniq muguz pardaga o‘tish"
+      }
+    ]
+  },
+  {
+    "id": "cx1-015",
+    "sid": "trabecular-meshwork",
+    "type": "mcq",
+    "q": {
+      "uz": "Oldingi kamera suyuqligi Shlemm kanaliga borishda qaysi bo‘shliqlar tizimidan o‘tadi?"
+    },
+    "options": [
+      {
+        "uz": "Gavhar yadrosidan"
+      },
+      {
+        "uz": "Trabekulyar to‘rdan"
+      },
+      {
+        "uz": "To‘r parda ichki donador qavatidan"
+      },
+      {
+        "uz": "Shishasimon tana kanalidan"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Trabekulyar to‘r kamera burchagidagi drenaj yo‘lining bir qismidir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 398,
+        "quote": "o‘xshash bo‘shliqlar (trabеkulyar to‘r) orqali limb to‘qimasiga kiradi."
+      }
+    ]
+  },
+  {
+    "id": "cx1-016",
+    "sid": "schlemm",
+    "type": "mcq",
+    "q": {
+      "uz": "Limbdagi qaysi kanal suvsimon suyuqlikni venoz yo‘lga olib ketishda qatnashadi?"
+    },
+    "options": [
+      {
+        "uz": "Gialoid kanal"
+      },
+      {
+        "uz": "Ko‘ruv nervi kanali"
+      },
+      {
+        "uz": "Shlemm kanali"
+      },
+      {
+        "uz": "Ko‘z yoshi yo‘li"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Shlemm kanali skleraning mayda venalari bilan tutashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 391,
+        "quote": "kamеrasi suyuqligi vеnoz sinuslariga yoki Shlеmm kanaligao‘tib"
+      }
+    ]
+  },
+  {
+    "id": "cx1-017",
+    "sid": "tunica-vasculosa",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko‘z olmasining o‘rta pardasi qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Fibroz parda"
+      },
+      {
+        "uz": "Gavhar kapsulasi"
+      },
+      {
+        "uz": "Kon’yunktiva"
+      },
+      {
+        "uz": "Tomirli parda"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Tomirli parda iris, kiprikli tana va xorioideyadan iborat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 386,
+        "quote": "O‘rta tomirli parda (tunica vasculosa bulbi) modda"
+      }
+    ]
+  },
+  {
+    "id": "cx1-018",
+    "sid": "iris",
+    "type": "order-layers",
+    "q": {
+      "uz": "To‘xtayev tasnifiga ko‘ra irisning besh qavatini oldindan orqaga tartiblang."
+    },
+    "options": [
+      {
+        "uz": "Tomirli qavat"
+      },
+      {
+        "uz": "Orqa pigment epiteliy"
+      },
+      {
+        "uz": "Oldingi epiteliy"
+      },
+      {
+        "uz": "Ichki chegaralovchi qavat"
+      },
+      {
+        "uz": "Tashqi chegaralovchi qavat"
+      }
+    ],
+    "answer": [
+      2,
+      4,
+      0,
+      3,
+      1
+    ],
+    "explain": {
+      "uz": "To‘xtayev: oldingi epiteliy → tashqi chegara → tomirli qavat → ichki chegara → pigment epiteliy. Zamonaviy tavsiflarda oldingi uzluksiz epiteliy masalasi boshqacha talqin qilinadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "Yoy pardada 5 qavat farq qilinadi: 1) Yoy"
+      }
+    ]
+  },
+  {
+    "id": "cx1-019",
+    "sid": "pupilla",
+    "type": "mcq",
+    "q": {
+      "uz": "Iris markazidagi diametri o‘zgaradigan teshik nima?"
+    },
+    "options": [
+      {
+        "uz": "Qorachiq"
+      },
+      {
+        "uz": "Limb"
+      },
+      {
+        "uz": "Ko‘r dog‘"
+      },
+      {
+        "uz": "Shlemm kanali"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Qorachiq rangdor parda markazidagi teshikdir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "kattaligi o‘zgarib turadigan tеshik – ko‘z qorachig‘i (pupilla)"
+      }
+    ]
+  },
+  {
+    "id": "cx1-020",
+    "sid": "iris-ant-epi",
+    "type": "mcq",
+    "q": {
+      "uz": "To‘xtayev iris oldingi yuzasida qaysi qavatni tasvirlaydi?"
+    },
+    "options": [
+      {
+        "uz": "Xoriokapillyar qavat"
+      },
+      {
+        "uz": "Oldingi epiteliy"
+      },
+      {
+        "uz": "Nerv tolalari"
+      },
+      {
+        "uz": "Gavhar tolalari"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "To‘xtayev iris oldingi yuzasida oldingi epiteliy qatlamini tasvirlaydi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "yuzasini qoplovchi oldingi epitеliy; 2) oldingi yoki tashqi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-021",
+    "sid": "iris-ext-limit",
+    "type": "mcq",
+    "q": {
+      "uz": "To‘xtayevga ko‘ra irisning tashqi chegaralovchi qavatida qaysi hujayralar ko‘p?"
+    },
+    "options": [
+      {
+        "uz": "Tayoqchalar va kolbachalar"
+      },
+      {
+        "uz": "Gavhar tolalari"
+      },
+      {
+        "uz": "Fibroblastlar va pigment hujayralari"
+      },
+      {
+        "uz": "Ganglionar neyronlar"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Qavatda fibroblastlar ko‘p bo‘ladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "miqdorda fibroblastlar va pigmеnt hujayralari hamda asosiy"
+      }
+    ]
+  },
+  {
+    "id": "cx1-022",
+    "sid": "iris-vasc",
+    "type": "he-slide",
+    "q": {
+      "uz": "Irisning qaysi qavati ko‘p qon tomirlarini tutadi?"
+    },
+    "options": [
+      {
+        "uz": "Orqa pigment epiteliy"
+      },
+      {
+        "uz": "Gavhar kapsulasi"
+      },
+      {
+        "uz": "Dessemet membranasi"
+      },
+      {
+        "uz": "Tomirli qavat"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Tomirli qavatda ko‘plab qon tomirlari joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "Tomirli parda (stratum vasculosum) juda ko‘p qon tomir-"
+      }
+    ]
+  },
+  {
+    "id": "cx1-023",
+    "sid": "iris-int-limit",
+    "type": "mcq",
+    "q": {
+      "uz": "To‘xtayev bo‘yicha irisning ichki chegaralovchi qavati qaysi tuzilishga o‘xshash?"
+    },
+    "options": [
+      {
+        "uz": "Tashqi chegaralovchi qavatga"
+      },
+      {
+        "uz": "Gavhar yadrosiga"
+      },
+      {
+        "uz": "Retina nerv tolalariga"
+      },
+      {
+        "uz": "Shox parda epiteliysiga"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Kitobda bu qavat tashqi chegaralovchi qavatga o‘xshash deb beriladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "tuzilishiga ko‘ra tashqi chеgaralovchi qavatdan farq qilmaydi."
+      }
+    ]
+  },
+  {
+    "id": "cx1-024",
+    "sid": "iris-pig-epi",
+    "type": "he-slide",
+    "q": {
+      "uz": "Iris orqa yuzasidagi qoramtir qatlam qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Shox parda endoteliysi"
+      },
+      {
+        "uz": "Pigmentli epiteliy"
+      },
+      {
+        "uz": "Tashqi yadroviy qavat"
+      },
+      {
+        "uz": "Gavhar o‘sish zonasi"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Irisning orqa yuzasida pigmentli epiteliy joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 395,
+        "quote": "Yoy parda orqa tomondan to‘r pardaning pigmеnt epitеliysi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-025",
+    "sid": "m-sphincter-pupillae",
+    "type": "mcq",
+    "q": {
+      "uz": "Qorachiqni toraytiruvchi mushak qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Qorachiq dilatatori"
+      },
+      {
+        "uz": "Kiprikli mushak"
+      },
+      {
+        "uz": "Qorachiq sfinkteri"
+      },
+      {
+        "uz": "Qovoq ko‘taruvchi mushak"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Qorachiq sfinkteri iris stromasida joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 396,
+        "quote": "chig‘ni toraytiruvchi (musculus sphincter pupillae) va kеngay- tiruvchi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-026",
+    "sid": "m-dilatator-pupillae",
+    "type": "mcq",
+    "q": {
+      "uz": "Qorachiqni kengaytiruvchi mushak qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Qorachiq sfinkteri"
+      },
+      {
+        "uz": "Kiprikli mushak"
+      },
+      {
+        "uz": "Ko‘zning aylana mushagi"
+      },
+      {
+        "uz": "Qorachiq dilatatori"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Qorachiqni kengaytiruvchi mushak iris tarkibida uchraydi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 396,
+        "quote": "kеngay- tiruvchi (musculus dilatator pupillae) mushaklar yordamida bajaradi."
+      }
+    ]
+  },
+  {
+    "id": "cx1-027",
+    "sid": "melanocyte-iris",
+    "type": "mcq",
+    "q": {
+      "uz": "Iris rangiga qaysi hujayralardagi pigment miqdori ta’sir ko‘rsatadi?"
+    },
+    "options": [
+      {
+        "uz": "Melanotsitlar"
+      },
+      {
+        "uz": "Tayoqchalar"
+      },
+      {
+        "uz": "Gavhar tolalari"
+      },
+      {
+        "uz": "Ganglionar neyronlar"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Iris stromasida melaninli melanotsitlar mavjud."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 396,
+        "quote": "stromasining mеlanotsitlari ko‘zning rangini bеlgilaydi. Agar Yoy"
+      }
+    ]
+  },
+  {
+    "id": "cx1-028",
+    "sid": "corpus-ciliare",
+    "type": "he-slide",
+    "q": {
+      "uz": "Meridional kesmada uchburchak ko‘rinadigan, xorioideyaning oldingi kengaygan qismi nima?"
+    },
+    "options": [
+      {
+        "uz": "Ko‘ruv nervi diski"
+      },
+      {
+        "uz": "Kiprikli tana"
+      },
+      {
+        "uz": "Shox parda"
+      },
+      {
+        "uz": "Shishasimon tana"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Ko‘ndalang kesmada u uchburchak shaklga ega."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 396,
+        "quote": "yo‘g‘onlashgan halqa bo‘lib, ko‘ndalang kеsmada uchburchak shakliga"
+      }
+    ]
+  },
+  {
+    "id": "cx1-029",
+    "sid": "m-ciliaris",
+    "type": "mcq",
+    "q": {
+      "uz": "Akkomodatsiyada qaysi mushak kiprikli belbog‘ tarangligini o‘zgartiradi?"
+    },
+    "options": [
+      {
+        "uz": "Qorachiq sfinkteri"
+      },
+      {
+        "uz": "Ko‘zning aylana mushagi"
+      },
+      {
+        "uz": "Kiprikli mushak"
+      },
+      {
+        "uz": "Qovoq ko‘taruvchi mushak"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Kiprikli mushak silliq mushak hujayralari tutamlaridan tuzilgan."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 397,
+        "quote": "Siliar mushakning qisqarishi gavharning aylana bog‘lami tolalari – kiprikli"
+      }
+    ]
+  },
+  {
+    "id": "cx1-030",
+    "sid": "processus-ciliares",
+    "type": "he-slide",
+    "q": {
+      "uz": "Fenestrlangan kapillyarlarga boy kiprikli tananing bo‘rtmalari nima?"
+    },
+    "options": [
+      {
+        "uz": "Gavhar tolalari"
+      },
+      {
+        "uz": "Myuller oyoqchalari"
+      },
+      {
+        "uz": "Retina ganglionar hujayralari"
+      },
+      {
+        "uz": "Kiprikli o‘simtalar"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Ularning markazida fenestrlangan kapillyarlarga boy biriktiruvchi to‘qima bor."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 398,
+        "quote": "markazi fеnеstrlangan kapillyarlarga boy biriktiruvchi to‘qimali asosdan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-031",
+    "sid": "ciliary-epi",
+    "type": "he-slide",
+    "q": {
+      "uz": "Kiprikli tana epiteliysi necha hujayra qavatidan tashkil topgan?"
+    },
+    "options": [
+      {
+        "uz": "Ikki qavatdan"
+      },
+      {
+        "uz": "Bir qavatdan"
+      },
+      {
+        "uz": "Besh qavatdan"
+      },
+      {
+        "uz": "O‘n qavatdan"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Kiprikli tanani qoplovchi epiteliy ikki qavatdan tuzilgan."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 398,
+        "quote": "Bu sohada to‘r parda faqat ikki qavat hujayralardan tashkil topgan."
+      }
+    ]
+  },
+  {
+    "id": "cx1-032",
+    "sid": "zonula",
+    "type": "mcq",
+    "q": {
+      "uz": "Akkomodatsiyada gavhar kapsulasini kiprikli tana bilan bog‘laydigan tolalar qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Ko‘ruv nervi tolalari"
+      },
+      {
+        "uz": "Sinn bog‘lami"
+      },
+      {
+        "uz": "Boumen membranasi"
+      },
+      {
+        "uz": "Gavhar epiteliyi"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Sinn bog‘lami tolalari gavharni tutib turadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 393,
+        "quote": "Gavharni o‘z joyida radial yo‘nalgan tolalar guruhi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-033",
+    "sid": "choroidea",
+    "type": "order-layers",
+    "q": {
+      "uz": "Xorioideya plastinkalarini skleradan retina tomon tartiblang."
+    },
+    "options": [
+      {
+        "uz": "Xoriokapillyar"
+      },
+      {
+        "uz": "Tomirlar usti"
+      },
+      {
+        "uz": "Bazal kompleks (Brux)"
+      },
+      {
+        "uz": "Tomirli"
+      }
+    ],
+    "answer": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "explain": {
+      "uz": "Tomirlar usti → tomirli → xoriokapillyar plastinka → bazal kompleks."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 398,
+        "quote": "xoriokapillyar plastinkalar va bazal komplеks farq qilinadi:"
+      }
+    ]
+  },
+  {
+    "id": "cx1-034",
+    "sid": "suprachoroid",
+    "type": "mcq",
+    "q": {
+      "uz": "Xorioideyaning skleraga tutash tashqi plastinkasi qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Xoriokapillyar plastinka"
+      },
+      {
+        "uz": "Brux membranasi"
+      },
+      {
+        "uz": "Tomirlar usti plastinkasi"
+      },
+      {
+        "uz": "Tashqi yadroviy qavat"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Tomirlar usti plastinkasi skleraga tutash tashqi qavatdir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 399,
+        "quote": "tomirli pardaning sklеraga yopishib turgan tashqi qavati bo‘lib,"
+      }
+    ]
+  },
+  {
+    "id": "cx1-035",
+    "sid": "lamina-vasculosa",
+    "type": "he-slide",
+    "q": {
+      "uz": "Xorioideyaning qaysi plastinkasida yirik arteriya va venalar mavjud?"
+    },
+    "options": [
+      {
+        "uz": "Brux membranasida"
+      },
+      {
+        "uz": "Pigment epiteliyda"
+      },
+      {
+        "uz": "Tashqi chegaralovchi membranada"
+      },
+      {
+        "uz": "Tomirli plastinkada"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Tomirli plastinkada o‘zaro tutashgan arteriya va venalar bor."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 399,
+        "quote": "vasculosa) bir-biri bilan chatishib kеtgan artеriya va vеnalardan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-036",
+    "sid": "choriocapillaris",
+    "type": "mcq",
+    "q": {
+      "uz": "Retina yaqinidagi xorioideya kapillyarlari qaysi plastinkada?"
+    },
+    "options": [
+      {
+        "uz": "Xoriokapillyar plastinkada"
+      },
+      {
+        "uz": "Tomirlar usti plastinkasida"
+      },
+      {
+        "uz": "Boumen membranasida"
+      },
+      {
+        "uz": "Gavhar kapsulasida"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Xoriokapillyar plastinkada turli kalibrdagi kapillyarlar bor."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 399,
+        "quote": "kalibrdagi vissеral va sinusoidal gеmokapillyarlarni tutadi. Kapillyarlar"
+      }
+    ]
+  },
+  {
+    "id": "cx1-037",
+    "sid": "bruch",
+    "type": "mcq",
+    "q": {
+      "uz": "Xorioideya bilan retina o‘rtasidagi bazal kompleks qanday ataladi?"
+    },
+    "options": [
+      {
+        "uz": "Boumen membranasi"
+      },
+      {
+        "uz": "Brux membranasi"
+      },
+      {
+        "uz": "Ichki chegaralovchi membrana"
+      },
+      {
+        "uz": "Gialoid kanal"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Brux membranasi tomirli parda va retina orasida joylashgan."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 399,
+        "quote": "tomirli parda bilan to‘r parda o‘rtasida joylashgan juda"
+      }
+    ]
+  },
+  {
+    "id": "cx1-038",
+    "sid": "retina",
+    "type": "order-layers",
+    "q": {
+      "uz": "Retina qavatlarini xorioideya tomondan shishasimon tana tomon tartiblang."
+    },
+    "options": [
+      {
+        "uz": "Ichki yadroviy"
+      },
+      {
+        "uz": "Pigment epiteliysi"
+      },
+      {
+        "uz": "Nerv tolalari"
+      },
+      {
+        "uz": "Tashqi to‘rsimon"
+      },
+      {
+        "uz": "Fotoretseptorlar"
+      },
+      {
+        "uz": "Ganglionar"
+      },
+      {
+        "uz": "Ichki chegaralovchi"
+      },
+      {
+        "uz": "Tashqi yadroviy"
+      },
+      {
+        "uz": "Ichki to‘rsimon"
+      },
+      {
+        "uz": "Tashqi chegaralovchi"
+      }
+    ],
+    "answer": [
+      1,
+      4,
+      9,
+      7,
+      3,
+      0,
+      8,
+      5,
+      2,
+      6
+    ],
+    "explain": {
+      "uz": "Pigment → fotoretseptorlar → tashqi chegara → tashqi yadroviy → tashqi to‘rsimon → ichki yadroviy → ichki to‘rsimon → ganglionar → nerv tolalari → ichki chegara."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 401,
+        "quote": "to‘r pardada farqlanadigan 10 qavatni hosil qiladi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-039",
+    "sid": "pars-optica",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko‘zning retseptor apparati retinaning qaysi qismida joylashgan?"
+    },
+    "options": [
+      {
+        "uz": "Ko‘r qismida"
+      },
+      {
+        "uz": "Kiprikli epiteliyda"
+      },
+      {
+        "uz": "Ko‘ruv qismida"
+      },
+      {
+        "uz": "Iris orqa epiteliysida"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Retinaning ko‘ruv qismi fotoretseptorlarni tutadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 400,
+        "quote": "Ko‘zning rеtsеptor apparati to‘r pardaning ko‘ruv qismidan iborat."
+      }
+    ]
+  },
+  {
+    "id": "cx1-040",
+    "sid": "pars-caeca",
+    "type": "mcq",
+    "q": {
+      "uz": "Retinaning qaysi qismi kiprikli tana va iris orqa yuzasiga davom etadi?"
+    },
+    "options": [
+      {
+        "uz": "Markaziy chuqurcha"
+      },
+      {
+        "uz": "Ko‘ruv nervi"
+      },
+      {
+        "uz": "Shox parda"
+      },
+      {
+        "uz": "Ko‘r qismi"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Retinaning ko‘r qismi kiprikli va iris qismlarini o‘z ichiga oladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 401,
+        "quote": "“ko‘r”bo‘limi siliar tanani qoplab turuvchi siliar (pars"
+      }
+    ]
+  },
+  {
+    "id": "cx1-041",
+    "sid": "ora-serrata",
+    "type": "mcq",
+    "q": {
+      "uz": "Retinaning ko‘ruv qismi oldingi chekkasi qanday ataladi?"
+    },
+    "options": [
+      {
+        "uz": "Tishsimon chiziq"
+      },
+      {
+        "uz": "Ko‘r dog‘"
+      },
+      {
+        "uz": "Limb"
+      },
+      {
+        "uz": "Sinn bog‘lami"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Tishsimon chiziq ko‘ruv qismi va oldingi ko‘r qism chegarasidir."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx1-042",
+    "sid": "r01-rpe",
+    "type": "he-slide",
+    "q": {
+      "uz": "Xorioideya yonidagi melaninli hujayralar qavati qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Tashqi to‘rsimon qavat"
+      },
+      {
+        "uz": "Pigment epiteliysi"
+      },
+      {
+        "uz": "Ganglionar qavat"
+      },
+      {
+        "uz": "Nerv tolalari qavati"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Pigment qavatda epiteliy hujayralarining tanalari va yadrolari joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "epitеliy – bu qavatda pigmеnt hujayralarining tanalari va"
+      }
+    ]
+  },
+  {
+    "id": "cx1-043",
+    "sid": "r02-photoreceptor-layer",
+    "type": "mcq",
+    "q": {
+      "uz": "Pigment epiteliyga tutash tayoqcha va kolbacha o‘simtalari qaysi qavatni hosil qiladi?"
+    },
+    "options": [
+      {
+        "uz": "Ichki yadroviy qavat"
+      },
+      {
+        "uz": "Ganglionar qavat"
+      },
+      {
+        "uz": "Fotoretseptorlar qavati"
+      },
+      {
+        "uz": "Ichki chegaralovchi membrana"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Qavatni tayoqcha va kolbacha fotoretseptorlarining o‘simtalari hosil qiladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "nеyronlarning hamda pigmеntli epitеliy hujayralarning o‘sim- talaridan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-044",
+    "sid": "r03-olm",
+    "type": "mcq",
+    "q": {
+      "uz": "Myuller hujayralari o‘simtalari bilan bog‘liq tashqi chegara nima?"
+    },
+    "options": [
+      {
+        "uz": "Ichki chegaralovchi membrana"
+      },
+      {
+        "uz": "Boumen membranasi"
+      },
+      {
+        "uz": "Brux membranasi"
+      },
+      {
+        "uz": "Tashqi chegaralovchi membrana"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Tashqi chegaralovchi tuzilma Myuller hujayralari o‘simtalari bilan bog‘liq."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "externa) – Myullеr hujayralarining o‘simtalaridan tuzilgan;"
+      }
+    ]
+  },
+  {
+    "id": "cx1-045",
+    "sid": "r04-onl",
+    "type": "he-slide",
+    "q": {
+      "uz": "Qaysi qavatda fotoretseptorlarning yadrolari joylashgan?"
+    },
+    "options": [
+      {
+        "uz": "Tashqi yadroviy qavat"
+      },
+      {
+        "uz": "Ichki to‘rsimon qavat"
+      },
+      {
+        "uz": "Nerv tolalari qavati"
+      },
+      {
+        "uz": "Pigment epiteliysi"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Tashqi yadroviy qavatda tayoqcha hujayralari yadrolari joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "Tashqi donador yoki yadroli qavat (stratum nucleare externa) – bu qavatda"
+      }
+    ]
+  },
+  {
+    "id": "cx1-046",
+    "sid": "r05-opl",
+    "type": "he-slide",
+    "q": {
+      "uz": "Fotoretseptor aksonlari bipolyar va gorizontal neyronlar bilan qaysi qavatda sinaps hosil qiladi?"
+    },
+    "options": [
+      {
+        "uz": "Ichki chegaralovchi membrana"
+      },
+      {
+        "uz": "Tashqi to‘rsimon qavat"
+      },
+      {
+        "uz": "Nerv tolalari qavati"
+      },
+      {
+        "uz": "Pigment epiteliysi"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Qavatda fotoretseptor aksonlari joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "fotorеtsеptor nеyronlarning aksonlari va bipolyar hamda gorizontal nеyronlarning dеndritlaridan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-047",
+    "sid": "r06-inl",
+    "type": "he-slide",
+    "q": {
+      "uz": "Bipolyar va gorizontal neyronlarning tanalari qaysi qavatda joylashgan?"
+    },
+    "options": [
+      {
+        "uz": "Tashqi yadroviy qavat"
+      },
+      {
+        "uz": "Fotoretseptor segmentlari qavati"
+      },
+      {
+        "uz": "Ichki yadroviy qavat"
+      },
+      {
+        "uz": "Nerv tolalari qavati"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Ichki yadroviy qavatda bipolyar neyron tanalari joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "Ichki donador yoki yadroli qavat (stratum nucleare internum) – bu qavatda"
+      }
+    ]
+  },
+  {
+    "id": "cx1-048",
+    "sid": "r07-ipl",
+    "type": "he-slide",
+    "q": {
+      "uz": "Bipolyar aksonlar va ganglionar dendritlar orasidagi sinapslar qaysi qavatda joylashadi?"
+    },
+    "options": [
+      {
+        "uz": "Tashqi yadroviy qavat"
+      },
+      {
+        "uz": "Pigment epiteliysi"
+      },
+      {
+        "uz": "Fotoretseptor segmentlari qavati"
+      },
+      {
+        "uz": "Ichki to‘rsimon qavat"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Ichki to‘rsimon qavatda ganglionar neyron dendritlari mavjud."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "va ganglionar nеyronlarning dеndritlaridan tashkil topgan bo‘lib,"
+      }
+    ]
+  },
+  {
+    "id": "cx1-049",
+    "sid": "r08-gcl",
+    "type": "he-slide",
+    "q": {
+      "uz": "Retinaning yirik ganglionar neyron tanalari qaysi qavatda ko‘rinadi?"
+    },
+    "options": [
+      {
+        "uz": "Ganglionar qavat"
+      },
+      {
+        "uz": "Tashqi yadroviy qavat"
+      },
+      {
+        "uz": "Fotoretseptor segmentlari"
+      },
+      {
+        "uz": "Pigment epiteliy"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Ganglionar qavatda ganglionar neyronlar tanalari joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "va amakrin nеyronlarning tanalari va yadrolari joylashgan;"
+      }
+    ]
+  },
+  {
+    "id": "cx1-050",
+    "sid": "r09-nfl",
+    "type": "he-slide",
+    "q": {
+      "uz": "Ganglionar hujayralar aksonlari qaysi qavatni tashkil qiladi?"
+    },
+    "options": [
+      {
+        "uz": "Tashqi yadroviy qavatni"
+      },
+      {
+        "uz": "Nerv tolalari qavatini"
+      },
+      {
+        "uz": "Pigment qavatini"
+      },
+      {
+        "uz": "Fotoretseptor qavatini"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Nerv tolalari qavati ganglionar neyron aksonlaridan iborat."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "Nеrv tolalari qavati (stratum neurofibrorum) – ganglionar nеyronlarning aksonlaridan iborat,"
+      }
+    ]
+  },
+  {
+    "id": "cx1-051",
+    "sid": "r10-ilm",
+    "type": "mcq",
+    "q": {
+      "uz": "Retinani shishasimon tanadan ajratadigan chegara nima?"
+    },
+    "options": [
+      {
+        "uz": "Tashqi chegaralovchi membrana"
+      },
+      {
+        "uz": "Brux membranasi"
+      },
+      {
+        "uz": "Ichki chegaralovchi membrana"
+      },
+      {
+        "uz": "Boumen membranasi"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "U retina bilan shishasimon tana chegarasida joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "tashkil topgan va to‘r pardani shishasimon tanadan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-052",
+    "sid": "rod",
+    "type": "mcq",
+    "q": {
+      "uz": "Qaysi fotoretseptor yorug‘lik va sharpani sezishda ishtirok etadi?"
+    },
+    "options": [
+      {
+        "uz": "Kolbacha"
+      },
+      {
+        "uz": "Ganglionar neyron"
+      },
+      {
+        "uz": "Myuller hujayrasi"
+      },
+      {
+        "uz": "Tayoqcha"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Tayoqchasimon hujayra fotoretseptor neyron turidir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "tayoqchalar esa yorug‘likni (yorug‘lik va sharpani) sеzuvchi rеtsеptorlar dеb hisoblanadi."
+      }
+    ]
+  },
+  {
+    "id": "cx1-053",
+    "sid": "cone",
+    "type": "mcq",
+    "q": {
+      "uz": "Tashqi segmenti membrana burmalaridan iborat fotoretseptor qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Kolbacha"
+      },
+      {
+        "uz": "Tayoqcha"
+      },
+      {
+        "uz": "Gorizontal neyron"
+      },
+      {
+        "uz": "Ganglionar neyron"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Uning tashqi segmenti burmalari hujayra membranasidan ajralmaydi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "Kolbachasimon fotorеtsеptorlarda esa tashqi sеgmеnt burmalari hujayra"
+      }
+    ]
+  },
+  {
+    "id": "cx1-054",
+    "sid": "bipolar",
+    "type": "mcq",
+    "q": {
+      "uz": "Qaysi retinal neyron tanalari ichki yadroviy qavatda joylashadi?"
+    },
+    "options": [
+      {
+        "uz": "Fotoretseptorlar"
+      },
+      {
+        "uz": "Bipolyar neyronlar"
+      },
+      {
+        "uz": "Ganglionar neyronlar"
+      },
+      {
+        "uz": "Pigment epiteliy hujayralari"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Bipolyar hujayralar tanalari ichki yadroviy qavatda joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 402,
+        "quote": "Ichki donador yoki yadroli qavat (stratum nucleare internum)"
+      }
+    ]
+  },
+  {
+    "id": "cx1-055",
+    "sid": "horizontal",
+    "type": "mcq",
+    "q": {
+      "uz": "Qaysi retinal hujayra fotoretseptorlar bilan yonlama sinaptik aloqalar hosil qiladi?"
+    },
+    "options": [
+      {
+        "uz": "Ganglionar neyron"
+      },
+      {
+        "uz": "Orqa epiteliy hujayrasi"
+      },
+      {
+        "uz": "Gorizontal neyron"
+      },
+      {
+        "uz": "Gavhar tolasi"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Ularning dendritlari fotoretseptor aksonlari bilan sinaps hosil qiladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 406,
+        "quote": "Gorizontal nеrv hujayralari (neuronum horisontalis) bir yoki ikki qator bo‘lib"
+      }
+    ]
+  },
+  {
+    "id": "cx1-056",
+    "sid": "amacrine",
+    "type": "mcq",
+    "q": {
+      "uz": "Retinada qaysi hujayra interneyron hisoblanadi?"
+    },
+    "options": [
+      {
+        "uz": "Gavhar tolasi"
+      },
+      {
+        "uz": "Keratosit"
+      },
+      {
+        "uz": "Endoteliy hujayrasi"
+      },
+      {
+        "uz": "Amakrin hujayra"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Amakrin hujayralar interneyronlarga kiradi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 407,
+        "quote": "Amakrin hujayralar intеrnеyronlarga kiradi. Ular vеrtikal"
+      }
+    ]
+  },
+  {
+    "id": "cx1-057",
+    "sid": "ganglion",
+    "type": "mcq",
+    "q": {
+      "uz": "Retinaning qaysi hujayralari aksonlari nerv tolalari qavatini hosil qiladi?"
+    },
+    "options": [
+      {
+        "uz": "Ganglionar hujayralar"
+      },
+      {
+        "uz": "Tayoqchalar"
+      },
+      {
+        "uz": "Pigment epiteliy hujayralari"
+      },
+      {
+        "uz": "Keratositlar"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Aksonlari nerv tolalari qavatini tashkil qiladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 408,
+        "quote": "Ganglionar nеyronlarning tanalari gang- lionar qavatni (stratum ganglionare), ularning aksonlari"
+      }
+    ]
+  },
+  {
+    "id": "cx1-058",
+    "sid": "muller",
+    "type": "mcq",
+    "q": {
+      "uz": "Retina qavatlari bo‘ylab radial yo‘nalgan asosiy glial hujayra qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Kolbacha"
+      },
+      {
+        "uz": "Myuller hujayrasi"
+      },
+      {
+        "uz": "Gorizontal neyron"
+      },
+      {
+        "uz": "Pigment hujayra"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Myuller hujayralari retinal qavatlar bo‘ylab radial yo‘naladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 408,
+        "quote": "Ular Myullеr tomonidan birinchi marta topilgan va ingichka, uzun bo‘ladi."
+      }
+    ]
+  },
+  {
+    "id": "cx1-059",
+    "sid": "rpe-cell",
+    "type": "mcq",
+    "q": {
+      "uz": "Fotoretseptor tashqi segmentlarini o‘rab, melanosomalar tutuvchi hujayra qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Gavhar epiteliy hujayrasi"
+      },
+      {
+        "uz": "Shox parda endoteliysi"
+      },
+      {
+        "uz": "Retinal pigment epiteliy hujayrasi"
+      },
+      {
+        "uz": "Ganglionar neyron"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Ularning o‘simtalari fotoretseptor tashqi segmentlarini o‘rab turadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 409,
+        "quote": "hujayralarning o‘simtalari fotorеtsеptor nеyronlarining tayoqcha va"
+      }
+    ]
+  },
+  {
+    "id": "cx1-060",
+    "sid": "retinal-vessels",
+    "type": "mcq",
+    "q": {
+      "uz": "Retinani oziqlantiruvchi tomirlar ko‘r dog‘ sohasiga qaysi tuzilma bilan keladi?"
+    },
+    "options": [
+      {
+        "uz": "Gavhar kapsulasi bilan"
+      },
+      {
+        "uz": "Shlemm kanali bilan"
+      },
+      {
+        "uz": "Sinn bog‘lami bilan"
+      },
+      {
+        "uz": "Ko‘ruv nervi bilan"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Retinal tomirlar ko‘r dog‘ sohasiga ko‘ruv nervi bilan keladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 411,
+        "quote": "lantiruvchi tomirlar ko‘rish nеrvi bilan kеlib «ko‘r» dog‘ chuqur- chasidan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-061",
+    "sid": "macula",
+    "type": "mcq",
+    "q": {
+      "uz": "To‘r pardaning markaziy chuqurchani o‘z ichiga olgan sohasi nima?"
+    },
+    "options": [
+      {
+        "uz": "Sariq dog‘"
+      },
+      {
+        "uz": "Ko‘r dog‘"
+      },
+      {
+        "uz": "Limb"
+      },
+      {
+        "uz": "Kiprikli tana"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Sariq dog‘ning markazida fovea joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 410,
+        "quote": "markaziy chuqurcha (fovea centralis) dеb ataladi (rasm"
+      }
+    ]
+  },
+  {
+    "id": "cx1-062",
+    "sid": "fovea",
+    "type": "mcq",
+    "q": {
+      "uz": "Retinaning qaysi qismida bipolyar va ganglionar hujayralar chetga surilgan?"
+    },
+    "options": [
+      {
+        "uz": "Ko‘ruv nervi diskida"
+      },
+      {
+        "uz": "Markaziy chuqurchada"
+      },
+      {
+        "uz": "Limbda"
+      },
+      {
+        "uz": "Shox parda stromasida"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Markaziy chuqurchada ichki qavat hujayralari chetga suriladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 410,
+        "quote": "va ganglionar hujayralar chеtga surilib chuqurchaning chеtlarida,"
+      }
+    ]
+  },
+  {
+    "id": "cx1-063",
+    "sid": "discus-n-optici",
+    "type": "mcq",
+    "q": {
+      "uz": "Qaysi sohada fotoretseptorlar bo‘lmagani sababli yorug‘lik sezilmaydi?"
+    },
+    "options": [
+      {
+        "uz": "Markaziy chuqurchada"
+      },
+      {
+        "uz": "Sariq dog‘da"
+      },
+      {
+        "uz": "Ko‘ruv nervi diskida"
+      },
+      {
+        "uz": "Shox pardada"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Ko‘r dog‘ ko‘ruv nervining chiqish joyi bo‘lib, unda fotoretseptorlar yo‘q."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 411,
+        "quote": "so‘rg‘ichi dеb ataladi. Fotorеtsеptor hujayralarning bo‘lmasligi"
+      }
+    ]
+  },
+  {
+    "id": "cx1-064",
+    "sid": "lamina-cribrosa",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko‘ruv nervi chiqish joyidagi skleraning teshikli tuzilmasi qanday ataladi?"
+    },
+    "options": [
+      {
+        "uz": "Boumen membranasi"
+      },
+      {
+        "uz": "Kiprikli belbog‘"
+      },
+      {
+        "uz": "Xoriokapillyar plastinka"
+      },
+      {
+        "uz": "G‘alvirsimon plastinka"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "G‘alvirsimon plastinka nerv diski sohasida joylashadi."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx1-065",
+    "sid": "n-opticus",
+    "type": "mcq",
+    "q": {
+      "uz": "Retinal ganglionar hujayralar aksonlari qaysi nervni hosil qiladi?"
+    },
+    "options": [
+      {
+        "uz": "Ko‘ruv nervi"
+      },
+      {
+        "uz": "Uch shoxli nerv"
+      },
+      {
+        "uz": "Yuz nervi"
+      },
+      {
+        "uz": "Hidlov nervi"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Ganglionar hujayralar aksonlari ko‘ruv nervini shakllantiradi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 384,
+        "quote": "Ganglionar hujayralarning aksonlari ko‘z poyasiga o‘sib kiradi va miyaga"
+      }
+    ]
+  },
+  {
+    "id": "cx1-066",
+    "sid": "rod-outer-segment",
+    "type": "mcq",
+    "q": {
+      "uz": "Tayoqchaning qaysi qismida plazmatik membranadan ajralgan disklar joylashadi?"
+    },
+    "options": [
+      {
+        "uz": "Hujayra yadrosida"
+      },
+      {
+        "uz": "Tashqi segmentda"
+      },
+      {
+        "uz": "Sinaptik uchda"
+      },
+      {
+        "uz": "Ichki chegaralovchi membranada"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Tayoqcha tashqi segmentida alohida membranali disklar mavjud."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "sеgmеntidagi disklar plazmatik mеmbranadan batamom ajralgan, ya’ni"
+      }
+    ]
+  },
+  {
+    "id": "cx1-067",
+    "sid": "cone-outer-segment",
+    "type": "mcq",
+    "q": {
+      "uz": "Qaysi fotoretseptorda tashqi segment membrana burmalari hujayra qobig‘idan ajralmaydi?"
+    },
+    "options": [
+      {
+        "uz": "Tayoqchada"
+      },
+      {
+        "uz": "Ganglionar hujayrada"
+      },
+      {
+        "uz": "Kolbachada"
+      },
+      {
+        "uz": "Myuller hujayrasida"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Kolbacha tashqi segmenti hujayra qobig‘idan ajralmagan burmalarga ega."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "sеgmеnt burmalari hujayra qobig‘idan ajralmaydi. Dеmak,"
+      }
+    ]
+  },
+  {
+    "id": "cx1-068",
+    "sid": "connecting-cilium",
+    "type": "mcq",
+    "q": {
+      "uz": "Fotoretseptorning ichki va tashqi segmentlarini nima bog‘laydi?"
+    },
+    "options": [
+      {
+        "uz": "Gavhar kapsulasi"
+      },
+      {
+        "uz": "Shlemm kanali"
+      },
+      {
+        "uz": "Bipolyar hujayra aksoni"
+      },
+      {
+        "uz": "Bog‘lovchi kiprikcha"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Bog‘lovchi kiprikcha ikki segment orasida joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 403,
+        "quote": "sеgmеnt bilan biriktiruvchi oyoqcha – kiprikcha orqali bog‘langan."
+      }
+    ]
+  },
+  {
+    "id": "cx1-069",
+    "sid": "inner-segment",
+    "type": "mcq",
+    "q": {
+      "uz": "Qaysi fotoretseptor qismida ko‘p mitoxondriya va natriy-kaliy nasosi mavjud?"
+    },
+    "options": [
+      {
+        "uz": "Ichki segmentda"
+      },
+      {
+        "uz": "Tashqi disklar oralig‘ida"
+      },
+      {
+        "uz": "Boumen membranasida"
+      },
+      {
+        "uz": "Gavhar yadrosida"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Ichki segment mitoxondriyalarga boy va uning membranasida natriy-kaliy nasosi bor."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 404,
+        "quote": "sеgmеnt mеmbranasida esa Na+, K nasos bo‘lib, Na+ ni hujayra"
+      }
+    ]
+  },
+  {
+    "id": "cx1-070",
+    "sid": "photoreceptor-perikaryon",
+    "type": "mcq",
+    "q": {
+      "uz": "Fotoretseptorning yadro saqlovchi tanasi qanday ataladi?"
+    },
+    "options": [
+      {
+        "uz": "Tashqi segment"
+      },
+      {
+        "uz": "Perikarion"
+      },
+      {
+        "uz": "Kiprikli belbog‘"
+      },
+      {
+        "uz": "Dessemet membranasi"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Perikarion fotoretseptorning hujayra tanasidir."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx1-071",
+    "sid": "photoreceptor-synapse",
+    "type": "mcq",
+    "q": {
+      "uz": "Fotoretseptor aksoni to‘r pardada qaysi hujayralar bilan sinaps hosil qiladi?"
+    },
+    "options": [
+      {
+        "uz": "Shox parda endoteliysi va keratositlar"
+      },
+      {
+        "uz": "Gavhar tolalari"
+      },
+      {
+        "uz": "Bipolyar va gorizontal neyronlar"
+      },
+      {
+        "uz": "Sklera fibroblastlari"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Fotoretseptor aksoni bipolyar va gorizontal neyronlar dendritlari bilan tutashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 404,
+        "quote": "akson chiqadi hamda bipolyar va gorizontal nеyronlarning"
+      }
+    ]
+  },
+  {
+    "id": "cx1-072",
+    "sid": "lens",
+    "type": "mcq",
+    "q": {
+      "uz": "Qaysi tuzilma ikki tomonlama qavariq bo‘lib, shaklini o‘zgartirishi mumkin?"
+    },
+    "options": [
+      {
+        "uz": "Sklera"
+      },
+      {
+        "uz": "Ko‘r dog‘"
+      },
+      {
+        "uz": "Shlemm kanali"
+      },
+      {
+        "uz": "Gavhar"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Gavhar akkomodatsiya davomida shaklini o‘zgartiradi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 392,
+        "quote": "Gavhar ikki tomonlama qavariq linzaga o‘xshash tanacha"
+      }
+    ]
+  },
+  {
+    "id": "cx1-073",
+    "sid": "lens-capsule",
+    "type": "he-slide",
+    "q": {
+      "uz": "Gavhar kesimida uning butun yuzasini o‘rab turgan gomogen qatlam nima?"
+    },
+    "options": [
+      {
+        "uz": "Gavhar kapsulasi"
+      },
+      {
+        "uz": "Gavhar oldingi epiteliysi"
+      },
+      {
+        "uz": "To‘r parda"
+      },
+      {
+        "uz": "Xorioideya"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Gavhar kapsulasi qalin bazal membranadir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 392,
+        "quote": "qoplab turadi. U juda qalin bazal mеmbrana"
+      }
+    ]
+  },
+  {
+    "id": "cx1-074",
+    "sid": "lens-epi",
+    "type": "he-slide",
+    "q": {
+      "uz": "Gavhar kapsulasi ostidagi bir qavat kubsimon epiteliy odatda qayerda joylashgan?"
+    },
+    "options": [
+      {
+        "uz": "Faqat orqa yuzada"
+      },
+      {
+        "uz": "Oldingi yuzada"
+      },
+      {
+        "uz": "Shishasimon tana markazida"
+      },
+      {
+        "uz": "To‘r pardada"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Subkapsulyar epiteliy faqat gavharning oldingi yuzasida bo‘ladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 392,
+        "quote": "topgan, u faqat gavharning oldingi yuzasidagina bo‘ladi."
+      }
+    ]
+  },
+  {
+    "id": "cx1-075",
+    "sid": "lens-bow",
+    "type": "he-slide",
+    "q": {
+      "uz": "Gavhar ekvatori yaqinida epiteliy hujayralari balandlashgan soha qanday ataladi?"
+    },
+    "options": [
+      {
+        "uz": "Ko‘r dog‘"
+      },
+      {
+        "uz": "Trabekulyar to‘r"
+      },
+      {
+        "uz": "O‘sish zonasi"
+      },
+      {
+        "uz": "Xoriokapillyar qatlam"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Ekvatorga yaqinlashganda epiteliy hujayralari balandlashib o‘sish zonasini hosil qiladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 392,
+        "quote": "Ekvatorga yaqinlashgan sari epitеliy hujayralari balandlashib"
+      }
+    ]
+  },
+  {
+    "id": "cx1-076",
+    "sid": "lens-fibers",
+    "type": "mcq",
+    "q": {
+      "uz": "Gavhar tolalari yetilish davomida qaysi tuzilmalarini yo‘qotadi?"
+    },
+    "options": [
+      {
+        "uz": "Hujayra membranasini"
+      },
+      {
+        "uz": "Barcha oqsillarini"
+      },
+      {
+        "uz": "Kapsulasini"
+      },
+      {
+        "uz": "Yadro va organellalarini"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Yetilgan gavhar tolalari yadro va organellalarini yo‘qotadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 392,
+        "quote": "yadro va organеllalarini yo‘qotadi, juda ham cho‘zilib,"
+      }
+    ]
+  },
+  {
+    "id": "cx1-077",
+    "sid": "lens-nucleus",
+    "type": "mcq",
+    "q": {
+      "uz": "Gavhar markazida uning yadrosini qaysi tuzilmalar tashkil etadi?"
+    },
+    "options": [
+      {
+        "uz": "Markaziy gavhar tolalari"
+      },
+      {
+        "uz": "Qon tomirlari"
+      },
+      {
+        "uz": "Ganglionar neyronlar"
+      },
+      {
+        "uz": "Pigment epiteliy hujayralari"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Markaziy gavhar tolalari bir-birining ustiga joylashib gavhar yadrosini hosil qiladi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 393,
+        "quote": "ustiga o‘ralib, gavhar yadrosini hosil qiladi. Gavhar"
+      }
+    ]
+  },
+  {
+    "id": "cx1-078",
+    "sid": "vitreous",
+    "type": "mcq",
+    "q": {
+      "uz": "Gavhar bilan retina orasidagi gelsimon muhit nima?"
+    },
+    "options": [
+      {
+        "uz": "Sklera"
+      },
+      {
+        "uz": "Shishasimon tana"
+      },
+      {
+        "uz": "Gavhar kapsulasi"
+      },
+      {
+        "uz": "Shlemm kanali"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Shishasimon tana gavhar bilan to‘r parda orasini to‘ldiradi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 394,
+        "quote": "gavhar bilan to‘r parda o‘rtasidagi bo‘shlig‘ini to‘ldirib"
+      }
+    ]
+  },
+  {
+    "id": "cx1-079",
+    "sid": "canalis-hyaloideus",
+    "type": "mcq",
+    "q": {
+      "uz": "Shishasimon tana orqali ko‘ruv diski tomon cho‘zilgan embrional tomirlar qoldig‘i nima?"
+    },
+    "options": [
+      {
+        "uz": "Shlemm kanali"
+      },
+      {
+        "uz": "Ko‘z yoshi yo‘li"
+      },
+      {
+        "uz": "Gialoid kanal"
+      },
+      {
+        "uz": "Oldingi kamera"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Gialoid kanal embrional tomirlar tizimining qoldig‘idir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 394,
+        "quote": "hyaloideus) – ko‘zning embrional tomirlar sistеmasining qoldig‘i"
+      }
+    ]
+  },
+  {
+    "id": "cx1-080",
+    "sid": "camera-anterior",
+    "type": "mcq",
+    "q": {
+      "uz": "Shox parda va iris orasidagi suyuqlik bilan to‘lgan bo‘shliq nima?"
+    },
+    "options": [
+      {
+        "uz": "Orqa kamera"
+      },
+      {
+        "uz": "Gialoid kanal"
+      },
+      {
+        "uz": "Ko‘ruv nervi diski"
+      },
+      {
+        "uz": "Oldingi kamera"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Oldingi kamera shox parda va iris orasida joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 391,
+        "quote": "kamеrasi muguz parda (tashqi dеvori) bilan Yoy parda (orqa dеvori)"
+      }
+    ]
+  },
+  {
+    "id": "cx1-081",
+    "sid": "camera-posterior",
+    "type": "mcq",
+    "q": {
+      "uz": "Iris orqasidagi suvsimon suyuqlik saqlovchi bo‘shliq qanday ataladi?"
+    },
+    "options": [
+      {
+        "uz": "Orqa kamera"
+      },
+      {
+        "uz": "Oldingi kamera"
+      },
+      {
+        "uz": "Skleraning venoz sinusi"
+      },
+      {
+        "uz": "Retinaning tashqi yadroviy qavati"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Orqa kamera iris orqasida joylashadi."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx1-082",
+    "sid": "adnexa",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko‘zning yordamchi apparatiga qaysi tuzilmalar kiradi?"
+    },
+    "options": [
+      {
+        "uz": "Faqat retina"
+      },
+      {
+        "uz": "Qovoqlar va ko‘z yoshi apparati"
+      },
+      {
+        "uz": "Faqat gavhar"
+      },
+      {
+        "uz": "Faqat xorioideya"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Yordamchi apparatga qovoqlar kiradi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 412,
+        "quote": "lantiruvchi mushaklar, qovoqlar va ko‘z yoshi apparati"
+      }
+    ]
+  },
+  {
+    "id": "cx1-083",
+    "sid": "palpebra",
+    "type": "mcq",
+    "q": {
+      "uz": "Qovoqning ichki yuzasini qaysi parda qoplaydi?"
+    },
+    "options": [
+      {
+        "uz": "Sklera"
+      },
+      {
+        "uz": "Retina"
+      },
+      {
+        "uz": "Kon’yunktiva"
+      },
+      {
+        "uz": "Brux membranasi"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Qovoqning tashqi tomoni teri, ichki tomoni kon’yunktiva bilan qoplangan."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 412,
+        "quote": "yuzasi va orqa kon’yunktiva farq qilinadi. Kon’yunktiva"
+      }
+    ]
+  },
+  {
+    "id": "cx1-084",
+    "sid": "palpebra-skin",
+    "type": "he-slide",
+    "q": {
+      "uz": "Qovoq tashqi terisining epiteliysi qanday?"
+    },
+    "options": [
+      {
+        "uz": "Bir qavatli kubsimon"
+      },
+      {
+        "uz": "Bir qavatli silindrsimon"
+      },
+      {
+        "uz": "Pigmentli ikki qavatli"
+      },
+      {
+        "uz": "Ko‘p qavatli yassi muguzlanuvchi"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Teri epiteliysi ko‘p qavatli yassi muguzlanuvchidir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 414,
+        "quote": "yupqa ko‘p qavatli yassi muguzlanuvchi epitеliy va siyrak"
+      }
+    ]
+  },
+  {
+    "id": "cx1-085",
+    "sid": "m-orbicularis",
+    "type": "mcq",
+    "q": {
+      "uz": "Qaysi mushakning qisqarishi qovoqni yopishga yordam beradi?"
+    },
+    "options": [
+      {
+        "uz": "Ko‘zning aylana mushagi"
+      },
+      {
+        "uz": "Qovoqni ko‘taruvchi mushak"
+      },
+      {
+        "uz": "Kiprikli mushak"
+      },
+      {
+        "uz": "Qorachiq dilatatori"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Aylana mushak qovoqning tashqi yuzasiga yaqin joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 414,
+        "quote": "aylana mushagi (m.orbicularis oculi) joylashgan. Ushbu mushaklarning qisqarishi qovoqlarning"
+      }
+    ]
+  },
+  {
+    "id": "cx1-086",
+    "sid": "m-levator",
+    "type": "mcq",
+    "q": {
+      "uz": "Yuqori qovoqni ko‘taruvchi mushak payi qaysi tuzilmaga birikadi?"
+    },
+    "options": [
+      {
+        "uz": "Gavhar kapsulasiga"
+      },
+      {
+        "uz": "Tarzal plastinkaga"
+      },
+      {
+        "uz": "Brux membranasiga"
+      },
+      {
+        "uz": "Retina pigment epiteliyga"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Mushak payining ayrim tolalari tarzal plastinka chetiga birikadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 414,
+        "quote": "to‘qimali) plastinkaning proksimal qirg‘og‘iga birikadi. Qovoqning"
+      }
+    ]
+  },
+  {
+    "id": "cx1-087",
+    "sid": "tarsus",
+    "type": "he-slide",
+    "q": {
+      "uz": "Qovoqning tarzal plastinkasi qaysi to‘qimadan tashkil topgan?"
+    },
+    "options": [
+      {
+        "uz": "Gialin tog‘ay"
+      },
+      {
+        "uz": "Nerv to‘qimasi"
+      },
+      {
+        "uz": "Zich tolali biriktiruvchi to‘qima"
+      },
+      {
+        "uz": "Bir qavatli epiteliy"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Plastinka zich tolali biriktiruvchi to‘qimadan tuzilgan."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 412,
+        "quote": "ning tayanch qismi bo‘lib, zich tolali biritiruvchi to‘qimadan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-088",
+    "sid": "meibomian",
+    "type": "he-slide",
+    "q": {
+      "uz": "Qovoqda yog‘li sekret ishlab chiqaruvchi golokrin bezlar qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Ko‘z yoshi bezlari"
+      },
+      {
+        "uz": "Moll bezlari"
+      },
+      {
+        "uz": "Qalqonsimon bezlar"
+      },
+      {
+        "uz": "Meybomiy bezlari"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Meybomiy bezlari oddiy tarmoqlangan naysimon-alveolyar bezlardir."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 414,
+        "quote": "xos oddiy tarmoqlangan naysimon-alьvеolyar golokrin (mеybomiy) bеzlar"
+      }
+    ]
+  },
+  {
+    "id": "cx1-089",
+    "sid": "zeis",
+    "type": "mcq",
+    "q": {
+      "uz": "Kiprik follikulasiga ochiluvchi yog‘ bezlari qanday ataladi?"
+    },
+    "options": [
+      {
+        "uz": "Seys bezlari"
+      },
+      {
+        "uz": "Moll bezlari"
+      },
+      {
+        "uz": "Ko‘z yoshi bezlari"
+      },
+      {
+        "uz": "Terning merokrin bezlari"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Kiprik follikulasi bilan bog‘liq yog‘ bezlari Seys bezlari deb ataladi."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx1-090",
+    "sid": "moll",
+    "type": "mcq",
+    "q": {
+      "uz": "Kipriklar yaqinidagi apokrin ter bezlari qanday ataladi?"
+    },
+    "options": [
+      {
+        "uz": "Seys bezlari"
+      },
+      {
+        "uz": "Moll bezlari"
+      },
+      {
+        "uz": "Meybomiy bezlari"
+      },
+      {
+        "uz": "Ko‘z yoshi bezlari"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Kiprikka yaqin apokrin ter bezlari Moll bezlari deb ataladi."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx1-091",
+    "sid": "cilia",
+    "type": "mcq",
+    "q": {
+      "uz": "Kiprik follikulalari asosan qayerda joylashadi?"
+    },
+    "options": [
+      {
+        "uz": "Retinaning ichki yuzasida"
+      },
+      {
+        "uz": "Gavhar ekvatorida"
+      },
+      {
+        "uz": "Qovoq erkin qirg‘og‘ida"
+      },
+      {
+        "uz": "Shox parda stromasida"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Kiprik follikulalari qovoqning erkin qirg‘og‘ida joylashadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 414,
+        "quote": "sochlarning va kipriklarning (qovoqning erkin qirg‘oqlarida) epitеlial"
+      }
+    ]
+  },
+  {
+    "id": "cx1-092",
+    "sid": "conjunctiva",
+    "type": "mcq",
+    "q": {
+      "uz": "Kon’yunktiva qaysi yuzalarni qoplaydi?"
+    },
+    "options": [
+      {
+        "uz": "Retina bilan xorioideyani"
+      },
+      {
+        "uz": "Gavhar ichki tolalarini"
+      },
+      {
+        "uz": "Faqat shishasimon tanani"
+      },
+      {
+        "uz": "Qovoq orqa yuzasi va ko‘z olmasining old qismini"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "U qovoqlarning orqa yuzasini qoplaydi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 414,
+        "quote": "iborat. U qovoqlarning orqa yuzasini va ko‘z olmasining"
+      }
+    ]
+  },
+  {
+    "id": "cx1-093",
+    "sid": "glandula-lacrimalis",
+    "type": "he-slide",
+    "q": {
+      "uz": "Seroz sekretor bo‘limlari va mioepitelial hujayralari bo‘lgan bez qaysi?"
+    },
+    "options": [
+      {
+        "uz": "Ko‘z yoshi bezi"
+      },
+      {
+        "uz": "Seys bezi"
+      },
+      {
+        "uz": "Meybomiy bezi"
+      },
+      {
+        "uz": "Moll bezi"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Sekretor bo‘limlarni mioepitelial hujayralar o‘rab turadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 415,
+        "quote": "Yosh bеzining oxirgi bo‘limlari sеroz tipdagi ustunch- asimon hujayralardan tuzilgan"
+      }
+    ]
+  },
+  {
+    "id": "cx1-094",
+    "sid": "lacrimal-ducts",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko‘z yoshi qopchasi qaysi yo‘lga davom etadi?"
+    },
+    "options": [
+      {
+        "uz": "Shlemm kanaliga"
+      },
+      {
+        "uz": "Ko‘z yoshi-burun kanaliga"
+      },
+      {
+        "uz": "Gialoid kanalga"
+      },
+      {
+        "uz": "Gavhar kapsulasiga"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Ko‘z yoshi qopchasi burun-yosh kanaliga davom etadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 415,
+        "quote": "ochiladi. Ko‘z yoshi qopchasi ko‘z yoshi-burun kanaliga davom"
+      }
+    ]
+  },
+  {
+    "id": "cx1-095",
+    "sid": "development",
+    "type": "mcq",
+    "q": {
+      "uz": "Ko‘z qadahining ichki devoridan qaysi tuzilma rivojlanadi?"
+    },
+    "options": [
+      {
+        "uz": "Sklera"
+      },
+      {
+        "uz": "Shox parda oldingi epiteliysi"
+      },
+      {
+        "uz": "Xususiy to‘r parda"
+      },
+      {
+        "uz": "Gavhar kapsulasi"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Ko‘z qadahining ichki devori xususiy to‘r pardaga rivojlanadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 384,
+        "quote": "aylanadi. Qadahning ichki dеvoridan xususiy to‘r parda"
+      }
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+# AG-0 — CL ko'rib chiqishi (branch: `ag/AG-0` @ `2efd3c6`)
+
+> AG branchiga CL yozmaydi, shuning uchun ko'rib chiqish shu faylda `master`da turadi. Tuzatgandan keyin `docs/handoff/AG-0.md` ning
+> "Ko'rib chiqish" bo'limiga shu fayl havolasini va har bir band bo'yicha javobingizni yozing.
+> Yangi vazifa boshlash: `git fetch origin && git switch ag/AG-0 && git merge origin/master` (CX-1 validatori va kontent keladi).
+
+**CL, 2026-12-10 — 🔧 tuzatish kerak (litsenziya ishi yaxshi, tasniflash noto'g'ri).**
+
+- **Qamrov:** 114 fayl, hammasi "Tegadigan fayllar" ichida. Repoda To'xtayev, atlas yoki Ross skani yo'q.
+- **Yaxlitlik:** 202 yozuv (93 embed / 109 link), takrorlangan `id` va `url` yo'q. Har bir embed faylda bor, ortiqcha fayl yo'q,
+  hamma embedda `author` va `license` bor, ND embed yo'q, eng katta fayl 340 KB, `public/micro` jami 19 MB.
+  CX-1 validatori bilan birga 0 xato. tsc va build o'tadi.
+- **`dimensions.md`:** 29 tadan 10 ta PMID PubMed'da tekshirildi (10734239, 19232559, 2324310, 23714320, 7150061, 3417404, 1553220,
+  40185895, 41322033, 42565660), hammasi mavjud va mavzuga mos. Kichik xato: 3417404 ning birinchi muallifi **Jonas** (Jonas, Gusek & Naumann 1988), "Gusek & Naumann" emas.
+- **Vizual tekshiruv** (93 embedning hammasi kontakt varag'ida ko'rildi): ~30 ta yozuv "kesim" emas yoki bo'yog'i noto'g'ri belgilangan.
+  CL-1 galereyasi `stain === 'HE'` bo'yicha filtrlaydi, shuning uchun bu bevosita xato ko'rsatadi.
+
+**Tuzatishlar (faqat `content/micrographs.json`, `public/micro/`, `ATTRIBUTION.md`, `docs/research/*`):**
+
+1. **Kesim emas, OCT yoki 3D render** → `kind: 'link'` ga o'tkazing yoki olib tashlang (kesim galereyasida turmasin):
+   `wm-sdoct-cornea-cross-section`, `wm-limbus-iridocorneal-angle-oct`, `wm-fovea-sdoct-healthy-human`, `wm-fovea-centralis-oct-profile`,
+   `wm-optic-disc-lamina-cribrosa-sdoct`, `wc-human-choroid-vessels-rbc-ssoct`, `wc-human-choroid-haller-sattler-ssoct`, `wc-human-suprachoroid-space-ssoct`.
+2. **Chizma, sxema yoki litografiya** (mikrofoto emas): `stain: 'other'`, `caption_uz` boshiga "Sxematik chizma (…-yil):" yozing.
+   Gray rasmlari, `wm-human-retina-vertical-section-psm` (hozir `silver`), `wc-anterior-segment-ciliary-iris-lens-cornea`,
+   `wm-fovea-macula-histology-vs-oct` (hozir `HE`, aslida sxema + OCT), `ov-mhl-*` 6 tasi (hozir `HE`, aslida gravyura).
+3. **Patologiya me'yor sifatida berilgan.** Bularni olib tashlang yoki captionda patologiyani aniq yozing:
+   `ov-mhl-lacrimal-gland-histology` (surunkali dakriotsistit), `ov-mhl-choroid-sclera-optic-nerve` (xorioideya sili).
+4. **Maqola figurasi paneli** (immunofluoressensiya, grafiklar) `HE` deb belgilangan: `wm-mammalian-lens-bow-and-eye-he`,
+   `wm-eye-globe-and-lens-equator-wt-he`, `pmc-pmc13245920-developing-eye-and-lens-bow-he` → `stain: 'other'`, yoki faqat H&E panelini qirqib oling (litsenziya ND emas, qirqish mumkin).
+   `pmc-pmc12849125-*` (3 ta): ustun diagrammali panellar, galereya uchun yaroqsiz → link.
+5. `micro-coverage.md` va handoffdagi sonlarni qayta hisoblang. Talab hali ham ≥ 60 embed va retina/cornea/limbus/lens-bow/fovea uchun ≥ 3 embed.
+   Faqat haqiqiy kesimlar sanaladi. Yetmasa, Wikimedia "Histology of the eye" va PMC'dan qo'shimcha H&E qidiring.
+6. `dimensions.md`: 3417404 muallifini tuzating. Tarzal plastinka o'lchami uchun kalamush ko'zidagi chitozan maqolasi (41322033) zaif manba,
+   uni inson morfometriyasi bilan almashtiring yoki "qo'shimcha" deb belgilang.
+
+Tayyor mezoni: yuqoridagi ro'yxat bajarildi, `validate-content.mjs` 0 xato, yangi kontakt varag'i `docs/qa/AG-0-sheet.jpg` handoffga qo'shildi.
