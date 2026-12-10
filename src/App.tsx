@@ -1,0 +1,61 @@
+import { useEffect } from 'react'
+import { sceneOrder } from '@/content/load'
+import { hasScene, type SceneKey } from '@/scenes'
+import { useOV } from '@/store/useOV'
+import { BottomDock } from '@/ui/BottomDock'
+import { Header } from '@/ui/Header'
+import { Inspector } from '@/ui/Inspector'
+import { ScaleBar } from '@/ui/ScaleBar'
+import { SceneView } from '@/ui/SceneView'
+import { t } from '@/ui/strings'
+
+/** First scene: #<SceneId> in the URL, else the first built registry scene, else the template. */
+function initialScene(): SceneKey {
+  const h = decodeURIComponent(location.hash.slice(1))
+  if (h && hasScene(h)) return h
+  return sceneOrder.find((k) => hasScene(k)) ?? '_example'
+}
+
+export default function App() {
+  const mode = useOV((s) => s.mode)
+  const loading = useOV((s) => s.loading)
+  const error = useOV((s) => s.error)
+  const toast = useOV((s) => s.toast)
+  const lang = useOV((s) => s.lang)
+
+  useEffect(() => {
+    useOV.getState().openScene(initialScene(), { push: false })
+    const onHash = () => {
+      const h = decodeURIComponent(location.hash.slice(1))
+      if (h && hasScene(h)) useOV.getState().openScene(h, { push: false })
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  useEffect(() => {
+    if (!toast) return
+    const id = setTimeout(() => useOV.getState().showToast(null), 2600)
+    return () => clearTimeout(id)
+  }, [toast])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') useOV.getState().select(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  return (
+    <div className="studio dark" data-mode={mode}>
+      <SceneView />
+      {(loading || error) && <div className="status">{error ?? t(lang).loading}</div>}
+      <Header />
+      <Inspector />
+      <BottomDock />
+      <ScaleBar />
+      {toast && <div className="toast glass dense">{toast}</div>}
+    </div>
+  )
+}

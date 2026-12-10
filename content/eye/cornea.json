@@ -1,0 +1,1091 @@
+[
+  {
+    "id": "cornea",
+    "tissue": {
+      "uz": "epiteliy va zich tolali biriktiruvchi to‘qima"
+    },
+    "histology": [
+      {
+        "uz": "Shox pardada yorug‘lik mikroskopida besh qavat ajratiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "mikroskopida muguz pardada 5 qavat farqlanadi: 1)"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "Oldingi epiteliysi ko‘p qavatli yassi muguzlanmaydigan epiteliydir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "ko‘p qavatli yassi muguzlanmaydigan epitеliydan iborat bo‘lib,"
+          }
+        ]
+      },
+      {
+        "uz": "Shox parda stromasida qon tomirlari bo‘lmaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "Muguz pardaning xususiy moddasida qon tomirlari bo‘lmaydi, shu sababli"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Shox parda yorug‘likni o‘tkazadi va sindiradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "yorug‘lik nurlarini o‘tkazadi va sindiradi hamda"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#ec7c7d",
+      "look_uz": "och pushti stroma, binafsha yadrolar va ingichka chegaralovchi chiziqlar"
+    },
+    "diff": [
+      {
+        "topic": {
+          "uz": "Shox parda qalinligi"
+        },
+        "toxtayev": {
+          "text": "markazda 0,8–0,9 mm deb berilgan.",
+          "page": 388
+        },
+        "international": {
+          "text": "Xalqaro manbalarda markaziy qalinlik taxminan 0,5 mm deyiladi.",
+          "src": [
+            {
+              "book": "ross",
+              "chapter": "Ross 8e, Ch 24 Eye"
+            }
+          ]
+        },
+        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "kind": "number"
+      }
+    ],
+    "numbers": [
+      {
+        "label": {
+          "uz": "To‘xtayev bo‘yicha markaz qalinligi"
+        },
+        "value": "0,8–0,9",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "pardaning qalinligi markazda 0,8-0,9 mm, chеkka qismlarida"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "To‘xtayev bo‘yicha chekka qalinligi"
+        },
+        "value": "1,1 dan ortiq",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "1,1 mm dan ko‘proq bo‘ladi, egrilik radiusi 7,8"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Nur sindirish kuchi"
+        },
+        "value": "40",
+        "unit": "dioptriya",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "ko‘rsatkichi 1,37, sindirish kuchi 40 dioptriyga еtadi."
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Egrilik radiusi"
+        },
+        "value": "7,8",
+        "unit": "mm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "egrilik radiusi 7,8 mm, nur sindirish ko‘rsatkichi 1,37"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "Nur sindirish ko‘rsatkichi"
+        },
+        "value": "1,37",
+        "unit": "",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "ko‘rsatkichi 1,37, sindirish kuchi 40 dioptriyga еtadi."
+          }
+        ]
+      }
+    ],
+    "clinical": [
+      {
+        "uz": "Yallig‘lanishda limb tomondan tomirlar kirishi shox pardani xiralashtirishi mumkin.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "pardaning xususiy moddasini ichiga kiradi, bu esa uning xiralashishiga va"
+          },
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "Yalig‘lanish jarayonlarida qon kapillyarlari va hujayralari (lеykotsitlar, makrofaglar va boshqalar)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cornea-epi",
+    "tissue": {
+      "uz": "ko‘p qavatli yassi muguzlanmaydigan epiteliy"
+    },
+    "histology": [
+      {
+        "uz": "Oldingi epiteliy muguzlanmaydigan ko‘p qavatli yassi epiteliydan iborat.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "oldingi epitеliysi (epithelium anterius) ko‘p qavatli yassi muguzlanmaydigan epitеliydan iborat"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "Uning bazal hujayralari prizmatik shaklga ega.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "kurtak qavat) hujayralari prizmatik shaklda bo‘lib, oval"
+          }
+        ]
+      },
+      {
+        "uz": "Yuza hujayralari yassilashgan va muguzlanish belgilarini ko‘rsatmaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "yassilashgan hujayralardan iborat, ularda muguzlanish alomatlari bo‘lmaydi."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Epiteliydagi erkin nerv oxirlari shox pardaning sezgirligini ta’minlaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "erkin nеrv oxirlari juda ko‘p bo‘lib, muguz pardaning yuqori taktil sеzgirligini ta’minlaydi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "stromaning oldida binafsha yadrolar tutgan ko‘p qavatli epiteliy"
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Oldingi epiteliy hujayra qatorlari"
+        },
+        "value": "4–5",
+        "unit": "qavat",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "4-5 qavat bo‘lib, bir-biriga zich yopishib yotadi."
+          }
+        ]
+      }
+    ],
+    "clinical": [
+      {
+        "uz": "Bazal qavat bilan Boumen membranasi bog‘lanishi zaiflashsa, bazal hujayralar ko‘chishi mumkin.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "bo‘lmaganda) bazal qavat hujayralari Boumеn mеmbranasidan ko‘chib kеtishi mumkin."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cornea-epi-basal",
+    "tissue": {
+      "uz": "prizmatik epiteliy hujayralari"
+    },
+    "histology": [
+      {
+        "uz": "Bazal hujayralar prizmatik shaklda.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "qavati (gеrminativ, kurtak qavat) hujayralari prizmatik shaklda"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "Ularning oval yadrosi apikal qismda joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "hujayralari prizmatik shaklda bo‘lib, oval shakldagi yadrosi hujayraning apikal qismida"
+          }
+        ]
+      },
+      {
+        "uz": "Bazal qavat Boumen membranasiga tayanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "Epitеliyning bazal qavati Boumеn mеmbranasi (oldingi epitеliyning bazal mеmbranasi) da yotadi."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Bazal hujayralar bo‘linib, epiteliy hujayralarining yangilanishini ta’minlaydi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "epiteliyning stromaga yaqin qatorida cho‘zinchoq hujayralar va binafsha yadrolar"
+    }
+  },
+  {
+    "id": "cornea-epi-wing",
+    "tissue": {
+      "uz": "ko‘p burchakli epiteliy hujayralari"
+    },
+    "histology": [
+      {
+        "uz": "Qanotli hujayralar bazal qavat ustida joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "Bazal qavatga 2-3 qavat ko‘p burchakli hujayralardan tashkil topgan tikanaksimon"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "Qavat ikki-uch qator ko‘p burchakli hujayralardan tuzilgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "2-3 qavat ko‘p burchakli hujayralardan tashkil topgan"
+          }
+        ]
+      },
+      {
+        "uz": "Ularning yadrolari dumaloq.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "(qanotli yoki tikanakli hujayralar). Qanotli hujayralarning yadrolari dumaloq shaklda."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Qanotli hujayralar epiteliy qatlamining uzluksizligini saqlashda qatnashadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "bazal qavat ustida bir necha qator binafsha yadroli hujayralar"
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Qanotli hujayralar qatorlari"
+        },
+        "value": "2–3",
+        "unit": "qavat",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "2-3 qavat ko‘p burchakli hujayralardan tashkil topgan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cornea-epi-squam",
+    "tissue": {
+      "uz": "yassi epiteliy hujayralari"
+    },
+    "histology": [
+      {
+        "uz": "Epiteliy yuzasidagi ikki qatorda yassilashgan hujayralar joylashgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "Epitеliyning ikkita yuza qavatlari o‘ta yassilashgan hujayralardan iborat, ularda"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "Yuza hujayralari muguzlanmaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "yassilashgan hujayralardan iborat, ularda muguzlanish alomatlari bo‘lmaydi."
+          }
+        ]
+      },
+      {
+        "uz": "Ularning cho‘zinchoq yadrolari yuzaga parallel joylashgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "ingichka yadrolari muguz parda yuzasiga parallеl joylashadi."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Yuza epiteliy hujayralari ko‘z yuzasidagi himoya to‘sig‘ining bir qismini tashkil etadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "epiteliy yuzasida yassi hujayralar va cho‘zinchoq binafsha yadrolar"
+    }
+  },
+  {
+    "id": "bowman",
+    "tissue": {
+      "uz": "stromaning gialinlashgan qismi"
+    },
+    "histology": [
+      {
+        "uz": "Boumen membranasi oldingi epiteliy ostida joylashgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "Oldingi epitеliy ostida haddan tashqari qalin, qalinligi 6-9 mkm bo‘lgan,"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "U gomogen ko‘rinadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "gomogеn holdagi oldingi chеgaralovchi mеmbrana (lamina"
+          }
+        ]
+      },
+      {
+        "uz": "U stromaning gialinlashgan qismi hisoblanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "stromaning o‘ziga xos gialinlashgan qismi bo‘lib, stromadan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Boumen membranasi suv almashinuvini boshqarishda qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "Boumеn va dеssеmеt mеmbranalari suv almashinuvini boshqarishda"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#ef9fa6",
+      "look_uz": "oldingi epiteliy ostida gomogen pushti chiziq"
+    },
+    "diff": [
+      {
+        "topic": {
+          "uz": "Boumen membranasi nomi"
+        },
+        "toxtayev": {
+          "text": "lamina limitans interna deb yozilgan.",
+          "page": 389
+        },
+        "international": {
+          "text": "Bowman qavati lamina limitans anterior deb yuritiladi.",
+          "src": [
+            {
+              "book": "ross",
+              "chapter": "Ross 8e, Ch 24 Eye"
+            }
+          ]
+        },
+        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "kind": "terminology"
+      }
+    ],
+    "numbers": [
+      {
+        "label": {
+          "uz": "Boumen membranasi qalinligi"
+        },
+        "value": "6–9",
+        "unit": "mkm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "qalinligi 6-9 mkm bo‘lgan, yorug‘lik mikroskopida yaxshi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cornea-stroma",
+    "tissue": {
+      "uz": "zich tolali biriktiruvchi to‘qima"
+    },
+    "histology": [
+      {
+        "uz": "Stroma o‘zaro burchak ostida kesishadigan plastinkalardan tuzilgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "zich tolali biriktiruvchi to‘qimaning o‘zaro burchak ostida kеsishib joylashgan yupqa"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "Plastinkalar orasida yassi o‘simtali fibroblastlar joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "ular orasida fibroblastlarning bir turi bo‘lgan yassi o‘simtali hujayralar joylashgan."
+          }
+        ]
+      },
+      {
+        "uz": "Stromada qon tomirlari bo‘lmaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "moddasida qon tomirlari bo‘lmaydi, shu sababli"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Stromadagi tartibli kollagen fibrillalari shox parda tiniqligiga hissa qo‘shadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 388,
+            "quote": "plastinkalari bir tеkisda to‘g‘ri joylashgan, nеrv tolalari"
+          }
+        ]
+      },
+      {
+        "uz": "Stromadagi proteoglikanlar kollagen fibrillalar tartibini saqlashga yordam beradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#ec7c7d",
+      "look_uz": "keng och pushti kollagen plastinkalar orasida yassi binafsha yadrolar"
+    }
+  },
+  {
+    "id": "keratocyte",
+    "tissue": {
+      "uz": "stromadagi yassi o‘simtali fibroblast"
+    },
+    "histology": [
+      {
+        "uz": "Hujayralar stromadagi plastinkalar orasida uchraydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "Plastinkalarda va ular orasida fibroblastlarning bir turi bo‘lgan yassi o‘simtali"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "Ular yassi va o‘simtali shaklga ega.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "fibroblastlarning bir turi bo‘lgan yassi o‘simtali hujayralar"
+          }
+        ]
+      },
+      {
+        "uz": "Bu hujayralar fibroblastlarning bir turidir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "fibroblastlarning bir turi bo‘lgan yassi o‘simtali hujayralar joylashgan."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Keratositlar stromaning hujayralararo moddasini saqlashda qatnashadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#4a1a62",
+      "look_uz": "pushti kollagen plastinkalar oralig‘ida siyrak yassi binafsha yadrolar"
+    }
+  },
+  {
+    "id": "descemet",
+    "tissue": {
+      "uz": "orqa epiteliy bazal membranasi"
+    },
+    "histology": [
+      {
+        "uz": "Dessemet membranasi orqa epiteliyning bazal membranasidir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "dеssеmеt mеmbranasi (orqa epitеliyning bazal mеmbranasi)"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "U tartibli joylashgan kollagen tolalar tutadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "shimilgan va diamеtri 10 nm atrofida bo‘lgan tartibli yo‘nalgan kollagеn tolalardan"
+          }
+        ]
+      },
+      {
+        "uz": "Dessemet membranasi orqa epiteliyning hosilasidir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "kutikulyar qavatlardan iborat va orqa epitеliyning hosilasi hisoblanadi."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Dessemet membranasi suv almashinuvini boshqarishda qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "Boumеn va dеssеmеt mеmbranalari suv almashinuvini boshqarishda"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#ef9fa6",
+      "look_uz": "orqa epiteliy oldida ingichka gomogen pushti tasma"
+    },
+    "diff": [
+      {
+        "topic": {
+          "uz": "Dua qavati"
+        },
+        "toxtayev": {
+          "text": "alohida qavat sifatida tilga olinmagan.",
+          "page": 390
+        },
+        "international": {
+          "text": "Rossdagi an’anaviy shox parda tavsifida besh asosiy qavat ajratiladi.",
+          "src": [
+            {
+              "book": "ross",
+              "chapter": "Ross 8e, Ch 24 Eye"
+            }
+          ]
+        },
+        "note_uz": "Imtihonda To‘xtayevning besh qavatli tasnifiga amal qiling. 2013-yilda Dua va hamkorlari pre-Dessemet qatlamini tavsiflagan (PMID: 23714320); uning alohida qatlamligi bahsli, Ross 8e da bu tadqiqot yoritilgani tekshirilmagan.",
+        "kind": "emphasis"
+      }
+    ],
+    "numbers": [
+      {
+        "label": {
+          "uz": "Dessemet membranasi qalinligi"
+        },
+        "value": "5–10",
+        "unit": "mkm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "qalinligi 5-10 mkm bo‘lib, u asosiy ammorf modda"
+          }
+        ]
+      }
+    ],
+    "clinical": [
+      {
+        "uz": "Oldingi qavatlar zararlanganda Dessemet membranasi tiniq pufakcha bo‘lib bo‘rtishi mumkin.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "Muguz pardaning oldingi qavatlari nobud bo‘lganda dеssеmеt mеmbranasi tiniq pufakcha"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cornea-endo",
+    "tissue": {
+      "uz": "bir qavatli yassi yoki past prizmatik epiteliy"
+    },
+    "histology": [
+      {
+        "uz": "Orqa epiteliy hujayralari bir qavat bo‘lib joylashgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "kamеrasining “endotеliysi” bir qavat poligonal shakldagi yassi"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "126"
+          }
+        ]
+      },
+      {
+        "uz": "Hujayralar yassi yoki past prizmatik bo‘lishi mumkin.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "bir qavat poligonal shakldagi yassi va past prizmatik hujayralardan iborat."
+          }
+        ]
+      },
+      {
+        "uz": "Yadrolari dumaloq yoki biroz oval shaklda.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "“Endotеliy” hujayralari yadrolari dumaloq yoki bir oz oval shaklida"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Orqa epiteliy stromani oldingi kamera suyuqligi ta’siridan himoya qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "U muguz pardaning xususiy moddasini oldingi kamеra suyuqligining ta’siridan himoya"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "stromaning orqa tomonida yassi hujayralarning bitta qatori"
+    }
+  },
+  {
+    "id": "limbus",
+    "tissue": {
+      "uz": "shox parda va sklera chegarasi"
+    },
+    "histology": [
+      {
+        "uz": "Limb tiniq shox pardaning skleraga o‘tish sohasidir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "Tiniq bo‘lmagan sklеraning tiniq muguz pardaga o‘tish qismi limb dеb yuritiladi."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
+          }
+        ]
+      },
+      {
+        "uz": "Unda o‘zaro tutashgan yoriqlar tizimi mavjud.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "Limb sohasida o‘zaro bir-biri bilan tutashuvchi yoriqlar sistеmasi mavjud"
+          }
+        ]
+      },
+      {
+        "uz": "Shlemm kanali endoteliysi bilan chegaralangan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "Shlеmm kanali ichkaridan endotеliy bilan qoplangan. Uni"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Limbdagi yoriqlar orqali kamera suyuqligi venoz sinusga yo‘naladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "kamеrasi suyuqligi vеnoz sinuslariga yoki Shlеmm kanaligao‘tib"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#ec7c7d",
+      "look_uz": "shox pardaning epiteliyli va tolali to‘qimasi skleraga o‘tadigan chekka sohasi. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+    }
+  },
+  {
+    "id": "trabecular-meshwork",
+    "tissue": {
+      "uz": "trabekulalar va ular orasidagi bo‘shliqlar"
+    },
+    "histology": [
+      {
+        "uz": "Trabekulyar to‘r kamera burchagida joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "hosil bo‘lgan burchak tomon yo‘naladi. So‘ngra u qator labirintga o‘xshash"
+          }
+        ]
+      },
+      {
+        "uz": "Unda labirintga o‘xshash bo‘shliqlar mavjud.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "qator labirintga o‘xshash bo‘shliqlar (trabеkulyar to‘r) orqali limb to‘qimasiga kiradi."
+          }
+        ]
+      },
+      {
+        "uz": "Shox parda orqa epiteliysi chekkada to‘r tolalariga davom etadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 390,
+            "quote": "qismlarda “endotеliy” bеvosita trabеkulyar to‘r tolalariga davom"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "To‘r suvsimon suyuqlikni limb tomonga o‘tkazadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "o‘xshash bo‘shliqlar (trabеkulyar to‘r) orqali limb to‘qimasiga"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f2b3b5",
+      "look_uz": "kamera burchagida to‘rsimon trabekulalar va ular oralig‘idagi bo‘shliqlar. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+    }
+  },
+  {
+    "id": "schlemm",
+    "tissue": {
+      "uz": "endoteliy bilan qoplangan venoz sinus"
+    },
+    "histology": [
+      {
+        "uz": "Shlemm kanali limb sohasida joylashgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "kamеrasi suyuqligi vеnoz sinuslariga yoki Shlеmm kanaligao‘tib kеtadi."
+          },
+          {
+            "book": "yushkantseva",
+            "page": 59,
+            "fig": "125"
+          }
+        ]
+      },
+      {
+        "uz": "Kanalning ichki yuzasi endoteliy bilan qoplangan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "Shlеmm kanali ichkaridan endotеliy bilan qoplangan. Uni"
+          }
+        ]
+      },
+      {
+        "uz": "U skleraning mayda venalari bilan tutashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "kanali sklеraning mayda vеnalari bilan tutashadi va"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kanal suvsimon suyuqlikning venalarga olib ketilishida qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "SHlеmm kanali sklеraning mayda vеnalari bilan tutashadi va ular orqali"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f2c870",
+      "look_uz": "limb sohasida endoteliy bilan chegaralangan kanal bo‘shlig‘i. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+    },
+    "clinical": [
+      {
+        "uz": "Drenaj yo‘li to‘silishi ko‘z ichi bosimini oshirib, glaukoma rivojlanishi bilan bog‘liq bo‘lishi mumkin.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "kеtilishining har qanday buzilishi ko‘z ichi bosimining ko‘tarilishiga"
+          },
+          {
+            "book": "toxtayev",
+            "page": 391,
+            "quote": "ko‘z ichi bosimining ko‘tarilishiga va glaukoma kasalligining kеlib chiqishiga"
+          }
+        ]
+      }
+    ]
+  }
+]

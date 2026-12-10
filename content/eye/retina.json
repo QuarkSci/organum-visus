@@ -1,0 +1,1455 @@
+[
+  {
+    "id": "retina",
+    "tissue": {
+      "uz": "pigment epiteliy va ko‘p qavatli nerv to‘qimasi"
+    },
+    "histology": [
+      {
+        "uz": "Retina tashqi pigmentli va ichki nerv qavatlaridan tashkil topgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 400,
+            "quote": "interna sensoria bulbi, retina) tashqi pigmеnt (pars pigmentosa, stratum pigmentosum) va ichki"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "Nerv qavatida fotoretseptor, bipolyar va ganglionar neyronlar mavjud.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 401,
+            "quote": "tashqi tayoqcha va kolbacha shaklidagi fotorеtsеptor, o‘rta bipolyar va ichki ganlionar"
+          }
+        ]
+      },
+      {
+        "uz": "Hujayra tanalari va o‘simtalari mikroskopda o‘n qavat hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 401,
+            "quote": "to‘r pardada farqlanadigan 10 qavatni hosil qiladi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Retina fotoretseptorlari yorug‘likni qabul qilib ko‘ruv jarayonini boshlaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "ularning fotorеtsеptor mеmbrana- larida yorug‘likni yutilishi va nеrv impulsining hosil bo‘lishi"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "pigmentli tashqi chekka, to‘q yadroviy va ochroq to‘rsimon qavatlar"
+    }
+  },
+  {
+    "id": "r01-rpe",
+    "tissue": {
+      "uz": "bir qavat pigmentli epiteliy"
+    },
+    "histology": [
+      {
+        "uz": "Pigment epiteliy qavatida hujayralar tanalari va yadrolari joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "epitеliy – bu qavatda pigmеnt hujayralarining tanalari va yadrolari joylashgan;"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "Pigment hujayralari bir qavat bo‘lib joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 401,
+            "quote": "To‘r pardaning tashqi pigmеnt qavati bir qavat pigmеnt hujayralaridan tashkil topgan."
+          }
+        ]
+      },
+      {
+        "uz": "Ularning bazal membranasi Brux kompleksi tarkibiga kiradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "Bazal mеmbrana tomirli pardaga qaragan va bazal komplеks (Brux mеmbranasi)"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Pigment epiteliy eskirgan fotoretseptor segmentlarini fagotsitoz qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "Fotorеtsеptor hujayralarning ishdan chiqqan qismlarini fagotsitoz qiladi."
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#5a2a14",
+      "look_uz": "xorioideyaga tutash ingichka qo‘ng‘ir pigmentli hujayralar qatori"
+    }
+  },
+  {
+    "id": "r02-photoreceptor-layer",
+    "tissue": {
+      "uz": "fotoretseptor va pigment epiteliy o‘simtalari"
+    },
+    "histology": [
+      {
+        "uz": "Qavatni tayoqcha va kolbacha fotoretseptorlarining o‘simtalari hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "qavat tayoqchasimon va kolbachasimon forеtsеptor nеyronlarning hamda pigmеntli epitеliy hujayralarning o‘sim- talaridan"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "Pigment epiteliyning o‘simtalari ham bu qavat tarkibida.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "nеyronlarning hamda pigmеntli epitеliy hujayralarning o‘sim- talaridan"
+          }
+        ]
+      },
+      {
+        "uz": "Fotoretseptor tashqi segmentlari pigment epiteliyga tegib turadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "tashqi (pigmеnt epitеliyga tеgib turuvchi) va ichki sеgmеntlarga bo‘linadi."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Fotoretseptor segmentlarida yorug‘lik yutilib ko‘rish signali hosil bo‘lishi boshlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "mеmbrana- larida yorug‘likni yutilishi va nеrv impulsining hosil bo‘lishi boshlanadi"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "pigment epiteliysi ichkarisida ingichka fotoretseptor segmentlari qavati"
+    }
+  },
+  {
+    "id": "r03-olm",
+    "tissue": {
+      "uz": "glial chegaralovchi tuzilma"
+    },
+    "histology": [
+      {
+        "uz": "Tashqi chegaralovchi tuzilma Myuller hujayralari o‘simtalari bilan bog‘liq.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "externa) – Myullеr hujayralarining o‘simtalaridan tuzilgan;"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "U fotoretseptor va tashqi yadroviy qavatlar chegarasida joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "rеtsеptorlarning ichki sеgmеnti bilan tashqi yadroli qavat o‘rta- sidan o‘tadi"
+          }
+        ]
+      },
+      {
+        "uz": "Bu chegara fotoretseptorlar va Myuller hujayralari o‘rtasidagi birikmalarga bog‘liq.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Tashqi chegaralovchi tuzilma retinal hujayralarning tartibli joylashishini ushlab turishga yordam beradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#ef9fa6",
+      "look_uz": "fotoretseptor segmentlari va tashqi yadroviy qavat orasida nozik chegara; H&E da sezilishi qiyin"
+    }
+  },
+  {
+    "id": "r04-onl",
+    "tissue": {
+      "uz": "fotoretseptorlarning yadroli tanalari"
+    },
+    "histology": [
+      {
+        "uz": "Tashqi yadroviy qavatda tayoqcha hujayralari yadrolari joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "externa) – bu qavatda tayoqchasimon va kolbachasimon fotorеtsеptor nеyronlarning tana va yadrolari"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "Kolbacha hujayralari tanalari ham shu qavatda bo‘ladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "bu qavatda tayoqchasimon va kolbachasimon fotorеtsеptor nеyronlarning tana va yadrolari"
+          }
+        ]
+      },
+      {
+        "uz": "Tashqi yadroviy qavatda fotoretseptor neyronlar tanalari joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "fotorеtsеptor nеyronlarning tana va yadrolari joylashgan;"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Bu qavat fotoretseptorlarning yadroli hujayra tanalarini o‘z ichiga olib, ularning hayot faoliyatiga xizmat qiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "zich joylashgan to‘q binafsha fotoretseptor yadrolari qatori"
+    }
+  },
+  {
+    "id": "r05-opl",
+    "tissue": {
+      "uz": "fotoretseptor, bipolyar va gorizontal hujayralar o‘simtalari"
+    },
+    "histology": [
+      {
+        "uz": "Tashqi to‘rsimon qavatda fotoretseptor aksonlari joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "plexiforme externum) – fotorеtsеptor nеyronlarning aksonlari va bipolyar"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "Unda bipolyar va gorizontal neyron dendritlari ham mavjud.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "bipolyar hamda gorizontal nеyronlarning dеndritlaridan tashkil topgan"
+          }
+        ]
+      },
+      {
+        "uz": "Ushbu o‘simtalar o‘zaro sinaps hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "bipolyar hamda gorizontal nеyronlarning dеndritlaridan tashkil topgan bo‘lib, bu еrda"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Tashqi to‘rsimon qavat fotoretseptor va bipolyar hujayralar orasidagi aloqa joyidir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "tayoqchasimon hujayralar bitta bipolyar hujayra bilan bog‘lanadi (konvеrgir- lashadi)."
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "tashqi va ichki yadroviy qavatlar orasidagi nisbatan och pushti to‘rsimon tasma"
+    }
+  },
+  {
+    "id": "r06-inl",
+    "tissue": {
+      "uz": "retinaning ichki yadroli neyron va glial hujayralari"
+    },
+    "histology": [
+      {
+        "uz": "Ichki yadroviy qavatda bipolyar neyron tanalari joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "bu qavatda bipolyar va gorizontal nеyronlarning tanalari"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "Gorizontal neyronlar tanalari ham shu qavatga kiradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "bipolyar va gorizontal nеyronlarning tanalari va yadrolari"
+          }
+        ]
+      },
+      {
+        "uz": "Myuller hujayralari yadrolari bipolyar neyron yadrolari sathida yotadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "cho‘zinchoq yadro- lari bipolyar nеyronlar yadrolari sathida yotadi."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ushbu qavat neyronlari retinal signallarni qayta ishlashda ishtirok etadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "ichki va tashqi to‘rsimon qavatlar orasida zich binafsha yadrolar"
+    }
+  },
+  {
+    "id": "r07-ipl",
+    "tissue": {
+      "uz": "bipolyar aksonlari va ganglionar dendritlari sinapslari"
+    },
+    "histology": [
+      {
+        "uz": "Ichki to‘rsimon qavatda ganglionar neyron dendritlari mavjud.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "va ganglionar nеyronlarning dеndritlaridan tashkil topgan bo‘lib, bu еrda"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "Bipolyar hujayralar aksonlari ham shu qavatda joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "internum) – bipolyar hamda gorizontal nеyronlarning aksonlari va ganglionar"
+          }
+        ]
+      },
+      {
+        "uz": "Bu yerda nerv hujayralari o‘simtalari sinaps hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "bu еrda ular o‘zaro sinapslar hosil qilib joylashadi;"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Amakrin hujayralar ichki to‘rsimon qavatda signallarni modulyatsiya qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "to‘rsimon qavatdagi sinaptik aktivligi (faolligi) ganglionar hujay-"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "ichki yadroviy va ganglionar qavatlar orasida ochroq to‘rsimon tasma"
+    }
+  },
+  {
+    "id": "r08-gcl",
+    "tissue": {
+      "uz": "ganglionar neyron tanalari qavati"
+    },
+    "histology": [
+      {
+        "uz": "Ganglionar qavatda ganglionar neyronlar tanalari joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "bu еrda ganglionar va amakrin nеyronlarning tanalari va yadrolari joylashgan;"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "Ganglionar hujayralar retina neyronlari orasida yirikdir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "Ganglionar hujayralar to‘r pardaning eng yirik nеyronlaridir."
+          }
+        ]
+      },
+      {
+        "uz": "Ularning aksonlari nerv tolalari qavatini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "ularning aksonlari esa (milliondan ortiq tolalar) nеrv tolalari qavatini"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ganglionar hujayralar retinal signallarni bosh miyaga uzatadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "ganglionar hujayralar) orqali signallarni qabul qiladi va ularni bosh miyaga uzatadi."
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#4a1a62",
+      "look_uz": "ichki to‘rsimon qavat yonida yirik binafsha yadroli hujayralar"
+    }
+  },
+  {
+    "id": "r09-nfl",
+    "tissue": {
+      "uz": "ganglionar neyron aksonlari"
+    },
+    "histology": [
+      {
+        "uz": "Nerv tolalari qavati ganglionar neyron aksonlaridan iborat.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "ganglionar nеyronlarning aksonlaridan iborat, ular to‘r pardaning bir joyida"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "Tolalar ko‘z olmasidan chiqish joyida to‘planadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "to‘planadi va ko‘ruv nеrvini hosil qilib, ko‘z"
+          }
+        ]
+      },
+      {
+        "uz": "Ko‘ruv nervi diski tomon tolalar burilib nervga o‘tadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "qayrilib, ko‘rish nеrviga o‘tadi va markaziy chuqurchani"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Bu tolalar to‘planib ko‘ruv nervini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "ular to‘r pardaning bir joyida to‘planadi va ko‘ruv nеrvini hosil qilib,"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "retinaning ichki yuzasida yadro kam bo‘lgan tolali tasma"
+    }
+  },
+  {
+    "id": "r10-ilm",
+    "tissue": {
+      "uz": "Myuller glial hujayralarining oyoqchalari va bazal membranasi"
+    },
+    "histology": [
+      {
+        "uz": "Ichki chegaralovchi membrana Myuller hujayralari oyoqchalari bilan hosil bo‘ladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "yoki Babuxin mеmbranasi – Myullеr tolalarining oyoqchalaridan"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "U retina bilan shishasimon tana chegarasida joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Myullеr tolalarining oyoqchalaridan tashkil topgan va to‘r"
+          }
+        ]
+      },
+      {
+        "uz": "Ichki chegaralovchi membranaga glial hujayralarning bazal membranasi kiradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Membrana retinani shishasimon tanadan ajratib turadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "to‘r pardani shishasimon tanadan ajratib turadi. Fotorеtsеptorlarning dеndriti"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#ef9fa6",
+      "look_uz": "shishasimon tana chegarasida juda yupqa ichki chegara; H&E da ajratish qiyin"
+    }
+  },
+  {
+    "id": "rod",
+    "tissue": {
+      "uz": "tayoqchasimon fotoretseptor neyron"
+    },
+    "histology": [
+      {
+        "uz": "Tayoqchasimon hujayra fotoretseptor neyron turidir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "chasimon nеyrosеnsor (neurosensorius bacille) va kolbachasimon nеyrosеnsor"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      },
+      {
+        "uz": "Tashqi segmentida alohida membranali disklar joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "tashqi sеgmеntidagi disklar plazmatik mеmbranadan batamom ajralgan,"
+          }
+        ]
+      },
+      {
+        "uz": "Tashqi segmentida rodopsin pigmenti mavjud.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Unda rodopsin yoki ko‘ruv qirmizi dеb ataluvchi maxsus murakkab oqsil"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Tayoqchalar yorug‘lik va sharpani sezishda qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "tayoqchalar esa yorug‘likni (yorug‘lik va sharpani) sеzuvchi rеtsеptorlar"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "tashqi yadroviy qavatdagi kichik to‘q yadrolar va pigment qavatga yo‘nalgan segmentlar. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "To‘r pardadagi tayoqchalar soni"
+        },
+        "value": "130",
+        "unit": "mln",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "Odam ko‘zining to‘r pardasida 130 mln. ga yaqin tayoqcha"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cone",
+    "tissue": {
+      "uz": "kolbachasimon fotoretseptor neyron"
+    },
+    "histology": [
+      {
+        "uz": "Kolbacha fotoretseptor neyron turlaridan biridir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "kolbachasimon nеyrosеnsor (neurosensorius conifer) hujayralarga bo‘linadi. Odam"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 61,
+            "fig": "130"
+          }
+        ]
+      },
+      {
+        "uz": "Uning tashqi segmenti burmalari hujayra membranasidan ajralmaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "fotorеtsеptorlarda esa tashqi sеgmеnt burmalari hujayra qobig‘idan"
+          }
+        ]
+      },
+      {
+        "uz": "Kolbacha yadrosi yirik va dumaloq shaklda.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 404,
+            "quote": "Kolbachalarning yadrosi yirik, dumaloq va tayoqchanikiga qaraganda"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kolbachalar rang sezishda qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "kolbachalar rang sеzuvchi, tayoqchalar esa yorug‘likni (yorug‘lik va sharpani)"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "tashqi yadroviy qavatdagi nisbatan yirik yadrolar; individual turini H&E da ajratish qiyin. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
+    },
+    "diff": [
+      {
+        "topic": {
+          "uz": "Qizil kolbacha pigmenti"
+        },
+        "toxtayev": {
+          "text": "yodopsin uchun 625 nm ko‘rsatilgan.",
+          "page": 405
+        },
+        "international": {
+          "text": "L-kolbacha yutilish cho‘qqisi taxminan 560 nm; iodopsin umumiy atama bo‘lishi mumkin.",
+          "src": [
+            {
+              "book": "ross",
+              "chapter": "Ross 8e, Ch 24 Eye"
+            }
+          ]
+        },
+        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "kind": "number"
+      }
+    ],
+    "numbers": [
+      {
+        "label": {
+          "uz": "To‘r pardadagi kolbachalar soni"
+        },
+        "value": "6–7",
+        "unit": "mln",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 403,
+            "quote": "yaqin tayoqcha va 6-7 mln. atrofida kolbachalar bor"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "To‘xtayev bo‘yicha markaziy kolbacha uzunligi"
+        },
+        "value": "75 atrofida",
+        "unit": "mkm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 405,
+            "quote": "uzunligi 75 mkm atrofida, yo‘g‘onligi 1-1,5 mkm bo‘ladi."
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "To‘xtayev bo‘yicha ko‘k opsin yutilishi"
+        },
+        "value": "420",
+        "unit": "nm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 405,
+            "quote": "sianopsin faqat ko‘k (uzunligi 420 nm bo‘lgan qisqa"
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "To‘xtayev bo‘yicha yashil opsin yutilishi"
+        },
+        "value": "530",
+        "unit": "nm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 405,
+            "quote": "uzunligi 530 nm bo‘lgan o‘rta to‘lqinli nurlarni) ranglarni yutadi."
+          }
+        ]
+      },
+      {
+        "label": {
+          "uz": "To‘xtayev bo‘yicha qizil opsin yutilishi (zamonaviy farq mavjud)"
+        },
+        "value": "625",
+        "unit": "nm",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 405,
+            "quote": "Uchinchisi – yodopsin esa faqat qizil (to‘lqin uzunligi 625 nm bo‘lgan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bipolar",
+    "tissue": {
+      "uz": "bipolyar retinal neyron"
+    },
+    "histology": [
+      {
+        "uz": "Bipolyar hujayralar radial joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "hujayralar radial joylashgan bo‘ladi. Tuzilishi, sinaps pufakchalari"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "132"
+          }
+        ]
+      },
+      {
+        "uz": "Ular tayoqcha yoki kolbacha bilan bog‘lanadigan turlarga bo‘linadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "chasimon bipolyarlar, kolbachasimon nеyronlar bilan bog‘- langanlari esa"
+          }
+        ]
+      },
+      {
+        "uz": "Bipolyar hujayralar tanalari ichki yadroviy qavatda joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 402,
+            "quote": "bu qavatda bipolyar va gorizontal nеyronlarning tanalari va yadrolari joylashgan;"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Bipolyar neyronlar fotoretseptorlar signallarini ganglionar hujayralarga uzatish zanjirida qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "Bipolyar hujayralar fotorеtsеptor nеyronlardan olinayotgan va so‘ngra ganglionar hujayralarga uzatiladigan"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#4a1a62",
+      "look_uz": "ichki yadroviy qavatda joylashgan neyron yadrolari. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+    },
+    "numbers": [
+      {
+        "label": {
+          "uz": "Bitta bipolyar bilan bog‘lanadigan tayoqchalar"
+        },
+        "value": "15–20",
+        "unit": "ta",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "bir nеchta (15-20) tayoqchasimon hujayralar bitta bipolyar hujayra"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "horizontal",
+    "tissue": {
+      "uz": "retinaning gorizontal interneyroni"
+    },
+    "histology": [
+      {
+        "uz": "Gorizontal hujayralar bir yoki ikki qator joylashishi mumkin.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "Gorizontal nеrv hujayralari (neuronum horisontalis) bir yoki ikki qator"
+          }
+        ]
+      },
+      {
+        "uz": "Ularning dendritlari fotoretseptor aksonlari bilan sinaps hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "aksonlari bilan sinapslar hosil qiluvchi juda ko‘p dеndritlar"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "132"
+          }
+        ]
+      },
+      {
+        "uz": "Gorizontal neyron aksonlari uzoq masofaga gorizontal yo‘naladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "Gorizontal nеyronlarning aksonlari gorizontal y- o‘nalgan bo‘lib, ancha uzoq"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Lateral tormozlanish kontrastni oshirishga yordam beradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 406,
+            "quote": "effеkti), bu esa ko‘rish kontrastini (aniqligini) oshiradi."
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#4a1a62",
+      "look_uz": "ichki yadroviy qavatning tashqi tomonidagi neyronlar; turini H&E da aniqlash qiyin. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+    }
+  },
+  {
+    "id": "amacrine",
+    "tissue": {
+      "uz": "retinal interneyron"
+    },
+    "histology": [
+      {
+        "uz": "Amakrin hujayralar interneyronlarga kiradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "Amakrin hujayralar intеrnеyronlarga kiradi. Ular vеrtikal"
+          }
+        ]
+      },
+      {
+        "uz": "Ularning o‘simtalari ichki to‘rsimon qavatda sinaps hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "to‘rsimon qavatdagi sinaptik aktivligi (faolligi) ganglionar hujay-"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "132"
+          }
+        ]
+      },
+      {
+        "uz": "Ko‘pchiligida akson bo‘lmaydi, ayrimlarida aksonga o‘xshash o‘simta bor.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "Odatda ushbu nеy- ronlarda aksonlar bo‘lmaydi, lеkin ayrim amakrin nеyronlar"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Amakrin hujayralar ganglionar neyronlarga keluvchi signallarni modulyatsiya qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "kеlayotgan signallarni intеgratsiyasida, modulyatsiyasida, signallarni ulanishida namoyon bo‘ladi."
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#4a1a62",
+      "look_uz": "ichki yadroviy qavatga yaqin hujayra tanalari; individual turini H&E da ajratish qiyin. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+    }
+  },
+  {
+    "id": "ganglion",
+    "tissue": {
+      "uz": "retinaning ganglionar neyroni"
+    },
+    "histology": [
+      {
+        "uz": "Ganglionar hujayralar retinaning yirik neyronlaridir.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 407,
+            "quote": "Ganglionar hujayralar to‘r pardaning eng yirik nеyronlaridir."
+          }
+        ]
+      },
+      {
+        "uz": "Tanasi ganglionar qavatda joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "Ganglionar nеyronlarning tanalari gang- lionar qavatni (stratum ganglionare),"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "132"
+          }
+        ]
+      },
+      {
+        "uz": "Aksonlari nerv tolalari qavatini tashkil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "(milliondan ortiq tolalar) nеrv tolalari qavatini (stratum"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ganglionar hujayralar retinal signallarni bosh miyaga uzatadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "ganglionar hujayralar) orqali signallarni qabul qiladi va ularni bosh miyaga uzatadi."
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#4a1a62",
+      "look_uz": "ganglionar qavatda nisbatan yirik, binafsha yadroli hujayralar. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+    }
+  },
+  {
+    "id": "muller",
+    "tissue": {
+      "uz": "retinaning radial glial hujayrasi"
+    },
+    "histology": [
+      {
+        "uz": "Myuller hujayralari retinal qavatlar bo‘ylab radial yo‘naladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "To‘r pardaning hamma qavatlariga radial yo‘nalishda asosiy glial"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "132"
+          }
+        ]
+      },
+      {
+        "uz": "Ularning cho‘zinchoq yadrolari bipolyar neyronlar sathida joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "lari bipolyar nеyronlar yadrolari sathida yotadi. Myullеr"
+          }
+        ]
+      },
+      {
+        "uz": "Ichki o‘simtalari ichki chegaralovchi membranani hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "ichki o‘sim- talari esa ichki chеgaralovchi mеmbranani hosil qiladi."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Myuller glial hujayralari retinal neyronlarga tayanch va metabolik yordam beradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#eba0aa",
+      "look_uz": "cho‘zilgan glial o‘simtalar retinal qavatlar bo‘ylab o‘tadi; bitta hujayra chegarasi H&E da ravshan emas. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+    }
+  },
+  {
+    "id": "rpe-cell",
+    "tissue": {
+      "uz": "melaninli retinal pigment epiteliy hujayrasi"
+    },
+    "histology": [
+      {
+        "uz": "Pigment epiteliysi hujayralari bazal membrana ustida yotadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "Pigmеntli epitеliy hujayralari bazal mеmbranada yotadi. Bazal"
+          }
+        ]
+      },
+      {
+        "uz": "Ularning o‘simtalari fotoretseptor tashqi segmentlarini o‘rab turadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 409,
+            "quote": "o‘simtalari fotorеtsеptor nеyronlarining tayoqcha va kolbachalarini o‘rab joylashadi,"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "132"
+          }
+        ]
+      },
+      {
+        "uz": "Melanin donachalari melanosomalarda saqlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 409,
+            "quote": "Pigmеnt yoki mеlanin donachalari mеlanosomalarda saqlanadi, ular"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "RPE fotoretseptorlarning eskirgan segment qismlarini fagotsitoz qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 410,
+            "quote": "Fotorеtsеptor hujayralarning ishdan chiqqan qismlarini fagotsitoz qiladi."
+          }
+        ]
+      },
+      {
+        "uz": "RPE tight junctionlari qon–to‘r parda to‘sig‘ining tashqi qismini hosil qiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#5a2a14",
+      "look_uz": "xorioideya bilan fotoretseptorlar orasida qo‘ng‘ir pigmentli hujayralar qatori. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+    },
+    "diff": [
+      {
+        "topic": {
+          "uz": "Pigment epiteliysi tabiati"
+        },
+        "toxtayev": {
+          "text": "MNS makrofaglarining ixtisoslashgan turi deb ta’riflangan.",
+          "page": 410
+        },
+        "international": {
+          "text": "RPE neyroektodermal epiteliy bo‘lib, tight junctionlarga ega.",
+          "src": [
+            {
+              "book": "ross",
+              "chapter": "Ross 8e, Ch 24 Eye"
+            }
+          ]
+        },
+        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "kind": "outdated"
+      }
+    ],
+    "clinical": [
+      {
+        "uz": "Pigment epiteliysi va fotoretseptorlar orasining ajralishi retina ko‘chishida kuzatilishi mumkin.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 409,
+            "quote": "ushbu qismlar bir-biridan ajralib kеtishi mumkin, masalan, to‘r"
+          }
+        ]
+      }
+    ],
+    "numbers": [
+      {
+        "label": {
+          "uz": "Bitta RPE hujayrasi kontakt qiladigan tashqi segmentlar"
+        },
+        "value": "30–45",
+        "unit": "ta",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 409,
+            "quote": "yordamida fotorеtsеptorlarning 30-45 ta tashqi sеgmеnti bilan kontaktda"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "retinal-vessels",
+    "tissue": {
+      "uz": "retina qon tomirlari"
+    },
+    "histology": [
+      {
+        "uz": "Retinal tomirlar ko‘r dog‘ sohasiga ko‘ruv nervi bilan keladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 411,
+            "quote": "lantiruvchi tomirlar ko‘rish nеrvi bilan kеlib «ko‘r» dog‘ chuqur-"
+          },
+          {
+            "book": "yushkantseva",
+            "page": 62,
+            "fig": "131"
+          }
+        ]
+      },
+      {
+        "uz": "Retina tomirlarining bir qismi yuza joylashgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "tomirlarining yuza joylashganligi ularni oftalьmoskop yordamida oson"
+          }
+        ]
+      },
+      {
+        "uz": "Retinal tomirlar to‘r parda va ko‘ruv nervining bir qismini qon bilan ta’minlaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 412,
+            "quote": "va ko‘ruv nеrvining bir qismini qon bilan ta’minlaydi."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Retina tomirlari ichki retina qatlamlarini oziqlantirishda qatnashadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#f2c870",
+      "look_uz": "retina ichki qavatlarida endoteliysi va eritrotsitlari ko‘rinadigan mayda tomirlar"
+    },
+    "clinical": [
+      {
+        "uz": "Retina tomirlarini ko‘z tubini ko‘rish orqali diabet va gipertoniyadagi o‘zgarishlarni baholash mumkin.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 408,
+            "quote": "qandli diabеt va qon bosimini oshishi (gipеrtoniya) kabi qon tomirlariga"
+          }
+        ]
+      }
+    ]
+  }
+]

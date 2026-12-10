@@ -1,0 +1,89 @@
+import { FlipVertical2, Play, Scissors, Square, UnfoldVertical } from 'lucide-react'
+import { Slider } from '@/components/ui/slider'
+import { l10n } from '@/content/load'
+import { useOV, type ClipAxis } from '@/store/useOV'
+import { t } from './strings'
+
+/** One strip under the model: cut plane, explode, scene animations; the playing animation's caption card above it. */
+export function BottomDock() {
+  const info = useOV((s) => s.info)
+  const clip = useOV((s) => s.clip)
+  const explode = useOV((s) => s.explode)
+  const lang = useOV((s) => s.lang)
+  const S = t(lang)
+  if (!info) return null
+  const st = useOV.getState()
+  return (
+    <div className="bottom-dock">
+      <AnimationCard />
+      <div className="tool-strip glass lens">
+        <div className="tool-group">
+          <button className={`strip-btn ${clip.on ? 'active' : ''}`} onClick={() => st.setClip({ on: !clip.on })}>
+            <Scissors size={16} /> {S.cut}
+          </button>
+          {clip.on && (
+            <>
+              <div className="seg">
+                {(['x', 'y', 'z'] as ClipAxis[]).map((a) => (
+                  <button key={a} className={a === clip.axis ? 'active' : ''} onClick={() => st.setClip({ axis: a })}>
+                    {a.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+              <Slider className="tool-slider" min={-1} max={1} step={0.005} value={[clip.pos]} onValueChange={([v]) => st.setClip({ pos: v })} />
+              <button className="icon-button" title={S.flip} onClick={() => st.setClip({ flip: !clip.flip })}>
+                <FlipVertical2 size={16} />
+              </button>
+            </>
+          )}
+        </div>
+        {info.hasExplode && (
+          <>
+            <span className="tool-sep" />
+            <div className="tool-group">
+              <UnfoldVertical size={16} />
+              <span className="tool-label">{S.explode}</span>
+              <Slider className="tool-slider" min={0} max={1} step={0.01} value={[explode]} onValueChange={([v]) => st.setExplode(v)} />
+            </div>
+          </>
+        )}
+        {info.animations.length > 0 && <span className="tool-sep" />}
+        {info.animations.map((a) => (
+          <AnimButton key={a.id} id={a.id} title={l10n(a.title, lang)} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function AnimButton({ id, title }: { id: string; title: string }) {
+  const playing = useOV((s) => s.anim?.id === id)
+  return (
+    <button className={`strip-btn ${playing ? 'active' : ''}`} onClick={() => useOV.getState().playAnim(playing ? null : id)}>
+      {playing ? <Square size={14} /> : <Play size={14} />} {title}
+    </button>
+  )
+}
+
+/** Caption of the current step + step ticks + progress. */
+function AnimationCard() {
+  const anim = useOV((s) => s.anim)
+  const info = useOV((s) => s.info)
+  const lang = useOV((s) => s.lang)
+  const a = anim && info?.animations.find((x) => x.id === anim.id)
+  if (!anim || !a) return null
+  const step = a.steps[anim.step]
+  return (
+    <div className="anim-card glass dense">
+      <div className="anim-caption">{l10n(step?.caption, lang)}</div>
+      <div className="anim-steps">
+        {a.steps.map((_, i) => (
+          <span key={i} className={i <= anim.step ? 'done' : ''} />
+        ))}
+      </div>
+      <div className="anim-bar">
+        <i style={{ width: `${anim.progress * 100}%` }} />
+      </div>
+    </div>
+  )
+}

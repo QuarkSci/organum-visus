@@ -318,8 +318,8 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 
 | Kun | CL (Claude Code) | CX (Codex) | AG (Antigravity) |
 |---|---|---|---|
-| Yak 6-dek kechqurun | ⏳ CL-0 skelet + engine | ⏳ CX-1 kontent + validator | ⏳ AG-0 barcha kesimlarni to'plash + o'lchamlar |
-| Dush 7-dek | ⏳ CL-1 H&E + kesimlar galereyasi; CX-1, AG-0 ni tekshirish | ⏳ CX-2 bulbus + cornea | ⏳ AG-0 tugatish (12:00 gacha) → AG-1 retina ⭐ |
+| Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | 🔧 AG-0 barcha kesimlarni to'plash + o'lchamlar (`docs/handoff/AG-0-review.md`) |
+| Dush 7-dek | ⏳ CL-1 H&E + kesimlar galereyasi; ✅ CX-1 va AG-0 tekshirildi (10-dek) | ⏳ CX-2 bulbus + cornea | ⏳ AG-0 tugatish (12:00 gacha) → AG-1 retina ⭐ |
 | Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ⏳ CX-3 uvea + lens | ⏳ AG-2 fovea + fotoretseptor |
 | Chor 9-dek | ⏳ CL-3 audit + deploy | ⏳ CX-4 adnexa (+development) | ⏳ AG-3 vizual QA |
 
@@ -331,6 +331,16 @@ H&E rejimi hech qachon qisqartirilmaydi.**
 - 2026-12-06 — Loyiha yaratildi: registry (95 id), kontrakt, To'xtayev matni (382–416), 12 rasm, promptlar.
 - 2026-12-06 — Himoyalangan manbalar repodan tashqariga ko'chirildi (`../organum-visus-sources`), atlas 59–62-betlar
   qo'shildi; AG-0 "internetdagi barcha kesimlar" (embed + link) ga kengaytirildi; `Micrograph` turi kontraktga qo'shildi.
+- 2026-12-06 — ✅ CL-0 master'da: Vite + React 19 + Three + Zustand skeleti (port 3030), `src/engine/Engine.ts` (SceneCtx,
+  `material(sid)` 3 rejim, picking + kesim yuzasidan tanlash, stencil qopqoq, explode, `zoomTo`), Header/Inspector/ScaleBar/AnimationBar,
+  `src/scenes/_example` (namuna). **Sahnalar avtomatik ro'yxatga olinadi:** `src/scenes/<SceneId>/index.ts` default export
+  qilsa kifoya, `src/scenes/index.ts` ga tegmang. H&E standart ranglari atlas 59–62 dan o'lchangan (`src/engine/palette.ts`),
+  `stain.he` kelganda ustidan yoziladi. Screenshot: `docs/qa/CL-0-*.png`.
+- 2026-12-10 — ✅ CX-1 master'da (`f6be7f0`, merge --no-ff): 9 ta `content/eye/*.json` (95/95 id, 386 fakt), `quiz.json` (95 savol),
+  `scripts/validate-content.mjs`. tsc + build + validator 0 xato. To'xtayevdan 5/5 va xalqaro 3/3 fakt to'g'ri, 7 ta `diff` To'xtayev betida
+  tasdiqlandi. Kichik keyingi ishlar (xorioideya `diff` soni, shablon `note_uz`, umumiy `extra` faktlar) CX-2 bilan birga: `docs/handoff/CX-1.md`.
+- 2026-12-10 — 🔧 AG-0 qaytarildi (`2efd3c6`): litsenziya va yaxlitlik toza (93 embed / 109 link, ND embed yo'q), lekin ~30 embed kesim emas
+  (OCT/render, chizmalar `HE` deb belgilangan, 2 patologiya me'yor sifatida, grafikli figura panellari). Aniq `id` ro'yxati: `docs/handoff/AG-0-review.md`.
 
 ---
 

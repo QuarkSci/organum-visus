@@ -1,0 +1,115 @@
+// App state (zustand). Exposed as window.__ov in dev for scripts/shot.mjs and agents.
+// Keep per-frame data (camera, pointer position) OUT of here: only discrete state that the UI renders.
+
+import { create } from 'zustand'
+import type { Lang, L10n, SceneId, ViewMode } from '@/contract'
+import type { SceneKey } from '@/scenes'
+
+export type ClipAxis = 'x' | 'y' | 'z'
+
+export interface SceneInfo {
+  key: SceneKey
+  title: L10n
+  scale: string
+  zoomTo: Partial<Record<string, SceneId>>
+  hasExplode: boolean
+  animations: { id: string; title: L10n; duration: number; steps: { t: number; caption: L10n; sid?: string }[] }[]
+  /** sids that have at least one pickable mesh in the built scene. */
+  sids: string[]
+}
+
+export interface AnimState {
+  id: string
+  step: number
+  /** 0..1 */
+  progress: number
+}
+
+interface OVState {
+  scene: SceneKey | null
+  /** Navigation trail for the breadcrumb (zoom-in path). */
+  trail: SceneKey[]
+  info: SceneInfo | null
+  ready: boolean
+  loading: boolean
+  error: string | null
+  selected: string | null
+  hovered: string | null
+  mode: ViewMode
+  lang: Lang
+  clip: { on: boolean; axis: ClipAxis; pos: number; flip: boolean }
+  explode: number
+  anim: AnimState | null
+  toast: string | null
+
+  openScene(key: SceneKey, opts?: { push?: boolean }): void
+  back(index: number): void
+  select(sid: string | null): void
+  setMode(m: ViewMode): void
+  setLang(l: Lang): void
+  setClip(c: Partial<OVState['clip']>): void
+  setExplode(v: number): void
+  playAnim(id: string | null): void
+  showToast(t: string | null): void
+}
+
+const saved = (k: string) => {
+  try {
+    return localStorage.getItem(`ov:${k}`)
+  } catch {
+    return null
+  }
+}
+const save = (k: string, v: string) => {
+  try {
+    localStorage.setItem(`ov:${k}`, v)
+  } catch {
+    /* private mode */
+  }
+}
+
+export const useOV = create<OVState>((set, get) => ({
+  scene: null,
+  trail: [],
+  info: null,
+  ready: false,
+  loading: false,
+  error: null,
+  selected: null,
+  hovered: null,
+  mode: (saved('mode') as ViewMode) || 'real',
+  lang: (saved('lang') as Lang) || 'uz',
+  clip: { on: false, axis: 'z', pos: 0, flip: false },
+  explode: 0,
+  anim: null,
+  toast: null,
+
+  openScene(key, opts) {
+    const { trail, scene } = get()
+    if (key === scene) return
+    const push = opts?.push ?? true
+    const i = trail.indexOf(key)
+    const next = i >= 0 ? trail.slice(0, i + 1) : push ? [...trail, key] : [key]
+    set({ scene: key, trail: next, selected: null, hovered: null, anim: null, explode: 0, ready: false, error: null })
+  },
+  back(index) {
+    const { trail } = get()
+    const key = trail[index]
+    if (key) get().openScene(key)
+  },
+  select: (sid) => set({ selected: sid }),
+  setMode(m) {
+    save('mode', m)
+    set({ mode: m })
+  },
+  setLang(l) {
+    save('lang', l)
+    set({ lang: l })
+  },
+  setClip: (c) => set({ clip: { ...get().clip, ...c } }),
+  setExplode: (v) => set({ explode: Math.max(0, Math.min(1, v)) }),
+  playAnim: (id) => set({ anim: id ? { id, step: 0, progress: 0 } : null }),
+  showToast: (t) => set({ toast: t }),
+}))
+
+if (import.meta.env.DEV) (window as unknown as { __ov: typeof useOV }).__ov = useOV

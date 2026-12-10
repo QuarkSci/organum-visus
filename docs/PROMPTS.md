@@ -108,3 +108,57 @@ bo'yicha 10 qatorlik reja ko'rsat. Men tasdiqlagach bajar.
 Organum Visus. docs/handoff/<ID>.md "Ko'rib chiqish" bo'limidagi tuzatishlarni o'sha branchda (<cx|ag>/<ID>) bajar,
 qayta tekshir, push qil va qisqa xulosa ber.
 ```
+
+---
+
+## Davom ettirish — yangi chatlar (holat: 2026-12-10)
+Holat: CL-0 ✅ master'da (a58405f). CX-1 (`origin/cx/CX-1`, 3ca29a9) CL tekshiruvidan o'tdi (tsc/build/validator 0 xato,
+5/5 To'xtayev + 3/3 xalqaro fakt to'g'ri), birlashtirish uchun foydalanuvchi "ha"sini kutyapti. AG-0 (`origin/ag/AG-0`,
+2efd3c6) push qilingan, hali tekshirilmagan. Muddat (9-dek) o'tdi — kerak bo'lsa AI.md qisqartirish tartibi bo'yicha.
+
+### CL (Claude Code, papka: ~/Documents/Loyihalar/organum-visus)
+```
+Organum Visus. CLAUDE.md ning sessiya boshi ro'yxatini bajar, AI.md (0–5, 8) va docs/PROMPTS.md "Davom ettirish" bo'limini o'qi.
+Sen — CL. Holat: CX-1 (origin/cx/CX-1) oldingi chatda to'liq tekshirilgan va birlashtirish tavsiya qilingan; mayda qoldiqlar:
+numbers[].value ichida izoh so'zlari ("75 atrofida", "1,1 dan ortiq"), Brux 1–4 mkm iqtibosi sonni qamramaydi, asosiy chunk
+1.30 MB (kontent eager yuklanadi — CL yuklagichni lazy qiladi). Navbat:
+1) Men "ha" desam CX-1 ni master'ga --no-ff bilan birlashtir, push, taxta ✅ + jurnal qatori.
+2) AG-0 ni AI.md 4-bo'lim bo'yicha tekshir (qamrov, tsc+build+validator micrographs qismi, 5 ta embed litsenziya sahifasi,
+   dimensions.md'dan 3 ta DOI/PMID, o'z screenshotlaring), xulosa ber va "ha"ni kut.
+3) Keyin CL-1 bo'yicha 10 qatorlik reja (H&E rejimi + kesimlar galereyasi + solishtirish + lazy kontent).
+Javoblar o'zbekcha.
+```
+
+### CX (Codex, papka: ~/Documents/Loyihalar/organum-visus-cx)
+```
+Organum Visus. AI.md ni qaytadan o'qi (8-bo'lim taxtasi va 6-bo'lim). CX-1 tugadi va CL tekshiruvidan o'tdi.
+Navbatdagi vazifang: CX-2 (S0-bulbus + S1-cornea).
+git fetch origin && git switch -c cx/CX-2 origin/master && npm i
+(Agar origin/master'da hali content/ va scripts/validate-content.mjs bo'lmasa — CL CX-1 ni birlashtirgach `git merge origin/master`.)
+Kontrakt: src/contract.ts. Namunaviy sahna: src/scenes/_example (nusxa ol, id ni SceneId ga almashtir).
+Sahnalar avtomatik topiladi: faqat src/scenes/S0-bulbus/ va src/scenes/S1-cornea/ ni yoz, src/scenes/index.ts ga tegma.
+Dev: npm run dev -- --port 3032 --strictPort.
+Screenshot: OV_URL=http://localhost:3032/ node scripts/shot.mjs docs/qa/CX-2-x.png --setup "__ov.getState().openScene('S1-cornea')"
+Gistologiya: content/eye/*.json. Proporsiyalar: docs/research/dimensions.md (AG-0 birlashgach `git merge origin/master`).
+Vizual etalon: ../organum-visus-sources/toxtayev/figs va atlas-yushkantseva (repoga ko'chirma).
+Ixtiyoriy kichik tuzatish (CX-1 qoldig'i, alohida commit): numbers[].value faqat son bo'lsin, "atrofida/dan ortiq" kabi so'zlar
+label yoki note'ga o'tsin; bruch 1–4 mkm iqtibosi sonni qamrasin. Bu content/eye/** — CX-2 branchida qilsang handoff'da ayt.
+Tugagach: tsc + build + validator, 2–4 screenshot docs/qa/CX-2-*.png, docs/handoff/CX-2.md, push, 5 qatorlik xulosa. Javoblar o'zbekcha.
+```
+
+### AG (Antigravity, papka: ~/Documents/Loyihalar/organum-visus-ag)
+```
+Organum Visus. AI.md ni qaytadan o'qi (8-bo'lim taxtasi va 7-bo'lim). AG-0 push qilingan, CL tekshiruvini kutyapti.
+1) Avval: git fetch origin; docs/handoff/AG-0.md da "Ko'rib chiqish" bo'limi to'ldirilgan bo'lsa — o'sha tuzatishlarni ag/AG-0
+   branchida bajar, push qil, qisqa xulosa ber va to'xta.
+2) Aks holda navbatdagi vazifang: AG-1 (S2-retina ⭐).
+   git switch -c ag/AG-1 origin/master && npm i
+   (AG-0 hali master'da bo'lmasa: dimensions.md va micrographs'ni origin/ag/AG-0 dan faqat o'qib foydalan; CL birlashtirgach
+   `git merge origin/master`.)
+   Kontrakt: src/contract.ts. Namunaviy sahna: src/scenes/_example. Faqat src/scenes/S2-retina/** ni yoz, index.ts ga tegma.
+   Dev: npm run dev -- --port 3031 --strictPort.
+   Screenshot: OV_URL=http://localhost:3031/ node scripts/shot.mjs docs/qa/AG-1-x.png --setup "__ov.getState().openScene('S2-retina')"
+   Vizual etalon: atlas 61–62-betlar (129, 131, 132-rasmlar), To'xtayev rasm 11.7–11.8 (../organum-visus-sources, repoga ko'chirma).
+   Tugagach: tsc + build + validator, 2–4 screenshot docs/qa/AG-1-*.png, docs/handoff/AG-1.md, push, 5 qatorlik xulosa.
+Javoblar o'zbekcha.
+```

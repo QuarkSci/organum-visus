@@ -1,0 +1,60 @@
+[
+  {
+    "id": "development",
+    "tissue": {
+      "uz": "embrional neyroektoderma, yuza ektoderma va mezenxima"
+    },
+    "histology": [
+      {
+        "uz": "Ko‘z qismlari nerv nayi, teri ektodermasi va mezenximadan rivojlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 384,
+            "quote": "man’badan: nеrv nayidan, tеri ektodеrmasidan va mеzеnximadan"
+          }
+        ]
+      },
+      {
+        "uz": "Ko‘z pufakchasining botishi ikki qavatli ko‘z qadahini hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 384,
+            "quote": "ko‘z pufakchasi dеvori ikki qavatli ko‘z qadahi (bokali)"
+          }
+        ]
+      },
+      {
+        "uz": "Qadahning ichki devoridan xususiy to‘r parda rivojlanadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 384,
+            "quote": "Qadahning ichki dеvoridan xususiy to‘r parda rivojlanadi: ichki dеvorning"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ko‘z qadahidagi retinal neyroblastlar fotoretseptor, assotsiativ va ganglionar hujayralarni hosil qiladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 384,
+            "quote": "fotorеtsеptor hujayralar, assotsiativ va ganglionar hujayralar hosil"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#8e508d",
+      "look_uz": "embrion kesimida ko‘z qadahining ikki hujayra qavati va unga yaqin gavhar kurtagi ko‘rinadi. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+    }
+  }
+]
