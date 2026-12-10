@@ -92,20 +92,12 @@ const WM_EMBEDS = [
   {
     wmTitle: 'File:Vertical section human cornea-Gray871.png',
     slug: 'gray871-cornea-vertical',
+    isDrawing: true,
     sids: ['cornea', 'cornea-epi', 'cornea-epi-basal', 'cornea-epi-wing', 'cornea-epi-squam', 'bowman', 'cornea-stroma', 'keratocyte', 'descemet', 'cornea-endo'],
     stain: 'other',
     magnification: 'x150',
     species: 'human',
-    caption_uz: "Inson shox pardasining klassik vertikal gistologik kesimi (Gray's Anatomy, 871-rasm): epiteliy hujayra qavatlari, Boumen va Dessemet membranalari hamda stroma keratositlari.",
-  },
-  {
-    wmTitle: 'File:SD-OCT Corneal Cross-Section.png',
-    slug: 'sdoct-cornea-cross-section',
-    sids: ['cornea', 'cornea-epi', 'bowman', 'cornea-stroma', 'descemet', 'cornea-endo'],
-    stain: 'other',
-    magnification: 'SD-OCT',
-    species: 'human',
-    caption_uz: "Tirik inson shox pardasining yuqori aniqlikdagi optik kogerent tomografiya (SD-OCT) kesimi: markazda ~535 mkm qalinlik va periferiyaga tomon qalinlashish nisbati yaqqol ko'rinadi.",
+    caption_uz: "Sxematik chizma (1918-yil, Gray's Anatomy, 871-rasm): inson shox pardasining vertikal kesimida oldingi epiteliy hujayra qavatlari, Boumen va Dessemet membranalari hamda stroma keratositlari.",
   },
   {
     wmTitle: 'File:Human corneal epithelium. SEM-BSE.jpg',
@@ -206,15 +198,6 @@ const WM_EMBEDS = [
     species: 'human',
     caption_uz: "Inson shox pardasi chekka (perilimbal) o'tish zonasi: orqa endoteliy hujayralarining limb va trabekulyar to'r chegarasidagi o'zak hujayra tokchasi.",
   },
-  {
-    wmTitle: 'File:SD OCT - Anterior Chamber Angle Cross-Section.png',
-    slug: 'limbus-iridocorneal-angle-oct',
-    sids: ['limbus', 'camera-anterior', 'trabecular-meshwork', 'schlemm', 'sclera', 'cornea', 'iris'],
-    stain: 'other',
-    magnification: 'SD-OCT',
-    species: 'human',
-    caption_uz: "Inson ko'zi oldingi kamera burchagi va limb kesimi (SD-OCT): shox parda, sklera, rangdor parda ildizi, trabekulyar to'r va Shlemm kanali o'zaro joylashuvi.",
-  },
 
   // --- RETINA, MACULA, FOVEA, OPTIC DISC & NERVE ---
   {
@@ -256,11 +239,12 @@ const WM_EMBEDS = [
   {
     wmTitle: 'File:PSM V71 D118 Section of the human retina.png',
     slug: 'human-retina-vertical-section-psm',
+    isDrawing: true,
     sids: ['retina', 'r01-rpe', 'r02-photoreceptor-layer', 'r04-onl', 'r05-opl', 'r06-inl', 'r07-ipl', 'r08-gcl', 'r09-nfl', 'r10-ilm', 'muller'],
-    stain: 'silver',
+    stain: 'other',
     magnification: 'x400',
     species: 'human',
-    caption_uz: "Inson to'r pardasining vertikal gistologik kesimi: 10 qavat ketma-ketligi va OLM dan ILM (Babuxin membranasi) gacha cho'zilgan radial Myuller tolalari.",
+    caption_uz: "Sxematik chizma (1907-yil, Popular Science Monthly): inson to'r pardasining vertikal kesimida 10 qavat ketma-ketligi va OLM dan ILM (Babuxin membranasi) gacha cho'zilgan radial Myuller tolalari.",
   },
   {
     wmTitle: 'File:Сетчатка под микроскопом.jpg',
@@ -274,65 +258,42 @@ const WM_EMBEDS = [
   {
     wmTitle: 'File:Cajal Retina.jpg',
     slug: 'cajal-golgi-mammalian-retina',
+    isDrawing: true,
     sids: ['retina', 'rod', 'cone', 'bipolar', 'horizontal', 'amacrine', 'ganglion', 'muller'],
-    stain: 'silver',
+    stain: 'other',
     magnification: 'x400',
     species: 'other',
-    caption_uz: "Ramon-i-Kaxal tomonidan Golji kumush usulida bo'yalgan sutemizuvchi to'r pardasi neyronlari: tayoqcha va kolbachalar, bipolyar, gorizontal, amakrin, ganglionar hujayralar va Myuller gliyasi.",
+    caption_uz: "Sxematik chizma (1900-yil, S. Ramon-i-Kaxal Golji preparati asosida): sutemizuvchi to'r pardasi neyronlari — tayoqcha va kolbachalar, bipolyar, gorizontal, amakrin, ganglionar hujayralar va Myuller gliyasi.",
   },
   {
     wmTitle: 'File:Gray881.png',
     slug: 'gray881-retina-layers-histology',
+    isDrawing: true,
     sids: ['retina', 'r01-rpe', 'r02-photoreceptor-layer', 'r03-olm', 'r04-onl', 'r05-opl', 'r06-inl', 'r07-ipl', 'r08-gcl', 'r09-nfl', 'r10-ilm'],
     stain: 'other',
     magnification: 'x400',
     species: 'human',
-    caption_uz: "Inson to'r pardasi qavatlarining mikroskopik kesimi (Gray's Anatomy, 881-rasm): pigment epiteliydan ichki chegaralovchi membranagacha barcha 10 qavat.",
+    caption_uz: "Sxematik chizma (1918-yil, Gray's Anatomy, 881-rasm): inson to'r pardasi qavatlarining pigment epiteliydan ichki chegaralovchi membranagacha barcha 10 qavati.",
   },
   {
     wmTitle: 'File:Macula Histology OCT.jpg',
     slug: 'fovea-macula-histology-vs-oct',
+    isDrawing: true,
     sids: ['fovea', 'macula', 'retina', 'r01-rpe', 'r02-photoreceptor-layer', 'r04-onl', 'r06-inl', 'r08-gcl', 'choroidea'],
-    stain: 'HE',
+    stain: 'other',
     magnification: 'x100',
     species: 'human',
-    caption_uz: "Inson sariq dog'i (macula lutea) va markaziy chuqurchasi (fovea centralis): gistologik H&E kesim va OCT tasvirining qavatma-qavat solishtirmasi; markazda ichki qavatlar chetga surilgan.",
-  },
-  {
-    wmTitle: 'File:SD-OCT Macula Cross-Section.png',
-    slug: 'fovea-sdoct-healthy-human',
-    sids: ['fovea', 'macula', 'r01-rpe', 'r02-photoreceptor-layer', 'r03-olm', 'r04-onl', 'r05-opl', 'r06-inl', 'r07-ipl', 'r08-gcl', 'r09-nfl', 'choroidea'],
-    stain: 'other',
-    magnification: 'SD-OCT',
-    species: 'human',
-    caption_uz: "24 yoshli sog'lom inson sariq dog'i va fovea centralis kesimi (SD-OCT): foveola tubida faqat kolbachalar va ONL qolishi, parafoveal valda esa GCL va INL qalinlashishi.",
-  },
-  {
-    wmTitle: 'File:HealthyMacula OCT.jpg',
-    slug: 'fovea-centralis-oct-profile',
-    sids: ['fovea', 'macula', 'r01-rpe', 'r02-photoreceptor-layer', 'r04-onl'],
-    stain: 'other',
-    magnification: 'OCT',
-    species: 'human',
-    caption_uz: "Sog'lom inson to'r pardasining markaziy chuqurchasi (fovea centralis) optik kesimi: tomirsiz markaziy botiqlik va fotoretseptor tashqi segmentlarining uzayishi.",
+    caption_uz: "Sxematik chizma (2020-yil, gistologik kesim va OCT taqqoslama sxemasi): inson sariq dog'i (macula lutea) va markaziy chuqurchasida (fovea centralis) ichki qavatlarning chetga surilishi va Genle tolalari.",
   },
   {
     wmTitle: 'File:Gray880.png',
     slug: 'gray880-optic-nerve-head-cribrosa',
+    isDrawing: true,
     sids: ['discus-n-optici', 'lamina-cribrosa', 'n-opticus', 'retinal-vessels', 'sclera', 'choroidea', 'retina'],
     stain: 'other',
     magnification: 'x25',
     species: 'human',
-    caption_uz: "Inson ko'ruv nervi diski bo'ylama kesimi (Gray's Anatomy, 880-rasm): NFL tolalarining burilib skleraning g'alvirsimon plastinkasi (lamina cribrosa) teshiklaridan o'tishi va markaziy tomirlar.",
-  },
-  {
-    wmTitle: 'File:SD-OCT Optic Disc Cross-Sections.png',
-    slug: 'optic-disc-lamina-cribrosa-sdoct',
-    sids: ['discus-n-optici', 'lamina-cribrosa', 'r09-nfl', 'retina', 'choroidea'],
-    stain: 'other',
-    magnification: 'SD-OCT',
-    species: 'human',
-    caption_uz: "Inson ko'ruv nervi so'rg'ichi (ko'r dog') ko'ndalang kesimi (SD-OCT): fiziologik ekskavatsiya, qalin nerv tolalari qavati (NFL) va g'alvirsimon plastinka.",
+    caption_uz: "Sxematik chizma (1918-yil, Gray's Anatomy, 880-rasm): inson ko'ruv nervi diski bo'ylama kesimida NFL tolalarining g'alvirsimon plastinka (lamina cribrosa) teshiklaridan o'tishi va markaziy tomirlar.",
   },
   {
     wmTitle: 'File:Bergmeisters papilla x 6.jpg',
@@ -420,11 +381,12 @@ const WM_EMBEDS = [
   {
     wmTitle: 'File:Rod terminals of horizontal cell-ablated mice lack ON bipolar cell invaginations.jpg',
     slug: 'rod-spherule-synapse-tem',
+    cropBox: [0.0, 0.0, 0.34, 0.49],
     sids: ['photoreceptor-synapse', 'rod', 'bipolar', 'horizontal', 'r05-opl'],
     stain: 'EM',
     magnification: 'TEM',
     species: 'rodent',
-    caption_uz: "Tayoqcha aksonining sinaptik sferulasi (TEM): normal triada sinapsida sinaptik tasma (ribbon), gorizontal hujayra o'simtalari va bipolyar dendrit invaginatsiyasi (chap ustun — nazorat).",
+    caption_uz: "Tayoqcha aksonining sinaptik sferulasi (TEM, yovvoyi tip nazorati qirqib olingan): triada sinapsida sinaptik tasma (ribbon), gorizontal hujayra o'simtalari va bipolyar dendrit invaginatsiyasi.",
   },
   {
     wmTitle: 'File:Five types of OFF bipolar cells in macaque (A) and mouse (B).jpg',
@@ -494,29 +456,32 @@ const WM_EMBEDS = [
   {
     wmTitle: 'File:Gray887.png',
     slug: 'gray887-lens-equator-bow-zone',
+    isDrawing: true,
     sids: ['lens-bow', 'lens', 'lens-capsule', 'lens-epi', 'lens-fibers'],
     stain: 'other',
     magnification: 'x250',
     species: 'human',
-    caption_uz: "Inson ko'z gavharining ekvatorial o'sish zonasi (lens bow, Gray's Anatomy, 887-rasm): oldingi kubsimon subkapsulyar epiteliy hujayralarining cho'zilib yadroli gavhar tolalariga aylanishi.",
+    caption_uz: "Sxematik chizma (1918-yil, Gray's Anatomy, 887-rasm): inson ko'z gavharining ekvatorial o'sish zonasida (lens bow) kubsimon subkapsulyar epiteliy hujayralarining cho'zilib yadroli gavhar tolalariga aylanishi.",
   },
   {
     wmTitle: 'File:Histological analysis in the wild-type and miak-miak mice at embryonic stages.png',
     slug: 'mammalian-lens-bow-and-eye-he',
+    cropBox: [0.03, 0.01, 0.99, 0.27],
     sids: ['lens-bow', 'lens', 'lens-epi', 'lens-fibers', 'lens-nucleus', 'cornea', 'retina', 'development'],
     stain: 'HE',
     magnification: 'x100',
     species: 'rodent',
-    caption_uz: "Sutemizuvchi ko'z va gavharining H&E gistologik kesimi (chap ustun WT — me'yor): oldingi epiteliy, ekvatordagi yadrolar kamoni (o'sish zonasi, lens-bow) va eozinofil gavhar tolalari.",
+    caption_uz: "Sutemizuvchi ko'z va gavharining H&E gistologik kesimi (faqat yovvoyi tip WT H&E qatori qirqib olingan): oldingi epiteliy, ekvatordagi yadrolar kamoni (o'sish zonasi, lens-bow) va eozinofil gavhar tolalari.",
   },
   {
     wmTitle: 'File:Varying degrees of microphthalmia were observed in Smad4-cKO mutants. (A-C, E-G).tiff',
     slug: 'eye-globe-and-lens-equator-wt-he',
+    cropBox: [0.06, 0.08, 0.80, 0.36],
     sids: ['lens-bow', 'bulbus', 'lens', 'lens-epi', 'lens-fibers', 'cornea', 'iris', 'retina', 'camera-anterior'],
     stain: 'HE',
     magnification: 'x40',
     species: 'rodent',
-    caption_uz: "Ko'z olmasining meridional H&E kesimi (A — yovvoyi tip me'yoriy ko'z): shox parda, oldingi kamera, rangdor parda, gavhar ekvatoridagi o'sish zonasi (lens-bow), gavhar yadrosi va to'r parda.",
+    caption_uz: "Ko'z olmasining meridional H&E kesimi (faqat me'yoriy nazorat A–D H&E qatori qirqib olingan): shox parda, oldingi kamera, rangdor parda, gavhar ekvatoridagi o'sish zonasi (lens-bow), gavhar yadrosi va to'r parda.",
   },
   {
     wmTitle: 'File:Wrinkled lens fibers.jpg',
@@ -584,11 +549,12 @@ const WM_EMBEDS = [
   {
     wmTitle: 'File:Gray893.png',
     slug: 'gray893-upper-eyelid-sagittal',
+    isDrawing: true,
     sids: ['palpebra', 'palpebra-skin', 'm-orbicularis', 'm-levator', 'tarsus', 'meibomian', 'zeis', 'moll', 'cilia', 'conjunctiva', 'adnexa'],
     stain: 'other',
     magnification: 'x15',
     species: 'human',
-    caption_uz: "Inson yuqori qovog'ining sagittal gistologik kesimi (Waldeyer / Gray's Anatomy, 893-rasm): yupqa teri, kipriklar, Seys va Moll bezlari, m. orbicularis oculi, tarzal plastinka ichidagi Meybomiy bezlari, levator payi va kon'yunktiva.",
+    caption_uz: "Sxematik chizma (1918-yil, Waldeyer / Gray's Anatomy, 893-rasm): inson yuqori qovog'ining sagittal kesimida teri, kipriklar, Seys va Moll bezlari, m. orbicularis oculi, tarzal plastinka va Meybomiy bezlari, levator payi va kon'yunktiva.",
   },
   {
     wmTitle: 'File:Слёзная железа.jpg',
@@ -666,33 +632,6 @@ const WELLCOME_EMBEDS = [
     caption_uz: "To'r parda tayoqcha fotoretseptorlarining skanerlovchi elektron mikrofotosi (Dr. David Furness, Wellcome Collection): zich joylashgan silindrsimon tashqi va ichki segmentlar.",
   },
   {
-    wcId: 'zh4z3vnh',
-    slug: 'human-choroid-vessels-rbc-ssoct',
-    sids: ['choroidea', 'lamina-vasculosa', 'choriocapillaris'],
-    stain: 'other',
-    magnification: 'SS-OCT',
-    species: 'human',
-    caption_uz: "Tirik inson xorioideyasi tomirli plastinkasi va qon tomirlaridagi eritrotsitlar (Peter Maloca, 3D Swept-Source OCT kesimi, Wellcome Collection).",
-  },
-  {
-    wcId: 'qtj37sgh',
-    slug: 'human-choroid-haller-sattler-ssoct',
-    sids: ['lamina-vasculosa', 'choroidea', 'choriocapillaris', 'suprachoroid'],
-    stain: 'other',
-    magnification: 'SS-OCT',
-    species: 'human',
-    caption_uz: "Inson xorioideyasining yirik tomirlar qavati (Galler va Zattler qavatlari, Peter Maloca, Wellcome Collection).",
-  },
-  {
-    wcId: 'fy2mdaxf',
-    slug: 'human-suprachoroid-space-ssoct',
-    sids: ['suprachoroid', 'choroidea', 'sclera'],
-    stain: 'other',
-    magnification: 'SS-OCT',
-    species: 'human',
-    caption_uz: "Inson ko'zida xorioideya va sklera chegarasidagi tomirlar usti bo'shlig'i — lamina suprachoroidea (Peter Maloca, Wellcome Collection).",
-  },
-  {
     wcId: 'j4cpt5s4',
     slug: 'cornea-stroma-collagen-lamellae-tem',
     sids: ['cornea-stroma', 'cornea'],
@@ -749,11 +688,12 @@ const WELLCOME_EMBEDS = [
   {
     wcId: 'cyhbvwc7',
     slug: 'anterior-segment-ciliary-iris-lens-cornea',
+    isDrawing: true,
     sids: ['corpus-ciliare', 'iris', 'pupilla', 'iris-vasc', 'iris-pig-epi', 'm-sphincter-pupillae', 'm-dilatator-pupillae', 'lens', 'lens-bow', 'cornea', 'limbus', 'zonula', 'camera-anterior', 'camera-posterior', 'processus-ciliares', 'ciliary-epi', 'm-ciliaris'],
     stain: 'other',
     magnification: 'x15',
     species: 'human',
-    caption_uz: "Ko'z oldingi segmenti meridional kesimi (F. Foedisch, Wellcome Collection): shox parda, limb, rangdor parda qavatlari (sfinkter, dilatator, orqa pigment epiteliy) va qorachiq, kiprikli tana mushagi va o'simtalari, Sinn bog'lami hamda gavhar ekvatori.",
+    caption_uz: "Sxematik chizma (1910-yil, F. Foedisch litografiyasi, Wellcome Collection): ko'z oldingi segmenti meridional kesimida shox parda, limb, rangdor parda qavatlari va qorachiq, kiprikli tana, Sinn bog'lami hamda gavhar ekvatori.",
   },
   {
     wcId: 'kgz765mj',
@@ -777,40 +717,61 @@ const WELLCOME_EMBEDS = [
 
 const PMC_EMBEDS = [
   {
-    pmcKey: 'PMC12849125:Fig6',
-    slug: 'pmc12849125-human-fovea-macula',
-    sids: ['fovea', 'macula', 'cone', 'rod', 'r02-photoreceptor-layer', 'r04-onl'],
-    stain: 'other',
-    magnification: 'x200',
+    pmcKey: 'PMC11236602:fig3',
+    slug: 'pmc11236602-human-fovea-layers-muller-tem',
+    sids: ['fovea', 'macula', 'muller', 'cone', 'photoreceptor-synapse', 'r04-onl', 'r05-opl', 'r06-inl', 'r07-ipl', 'r08-gcl'],
+    stain: 'EM',
+    magnification: 'TEM',
     species: 'human',
-    caption_uz: "Inson sariq dog'i (macula) va markaziy chuqurchasi (fovea centralis) gistologik kesimi (rodopsin va kolbacha-arrestin immunobelanishi): fovea markazida tayoqchalar bo'lmay, faqat zich kolbachalar joylashishi.",
+    caption_uz: "Inson markaziy chuqurchasi (fovea centralis) qavatlarining vertikal va transmisson elektron mikrofotolari (TEM): foveola tubi, GCL, IPL, INL, Genle tolalari (HFL), kolbacha yadrolari (ONL), Myuller gliyasi va OPL dagi kolbacha pedikulalari.",
   },
   {
-    pmcKey: 'PMC12849125:Fig4',
-    slug: 'pmc12849125-human-macaque-retina-layers',
-    sids: ['retina', 'r02-photoreceptor-layer', 'r04-onl', 'r06-inl', 'r08-gcl', 'rod', 'cone'],
+    pmcKey: 'PMC12220943:F4',
+    slug: 'pmc12220943-macaque-fovea-control-section',
+    cropBox: [0.0, 0.03, 0.49, 0.24],
+    sids: ['fovea', 'macula', 'retina', 'r01-rpe', 'r02-photoreceptor-layer', 'r04-onl', 'r05-opl', 'r06-inl', 'r08-gcl'],
     stain: 'other',
     magnification: 'x200',
-    species: 'human',
-    caption_uz: "Inson va makaka to'r pardasi eksplantlarining ko'ndalang mikroskopik kesimi: fotoretseptor segmentlari, qalin tashqi donador qavat (ONL) va ichki neyron qavatlari.",
+    species: 'monkey',
+    caption_uz: "Makaka to'r pardasi markaziy chuqurchasining (fovea centralis) me'yoriy vertikal kesimi (nazorat paneli qirqib olingan: yorug'lik mikroskopiyasi va DAPI/avtoflyuoressensiya): fovea chuqurchasi, chetga surilgan ichki qavatlar, ONL va RPE.",
   },
   {
-    pmcKey: 'PMC12849125:Fig7',
-    slug: 'pmc12849125-human-retina-muller-bipolar-ganglion',
-    sids: ['bipolar', 'muller', 'ganglion', 'amacrine', 'r06-inl', 'r08-gcl', 'retina'],
-    stain: 'other',
+    pmcKey: 'PMC13504205:ame270277-fig-0002',
+    slug: 'pmc13504205-macaque-eyeball-sagittal-he',
+    cropBox: [0.01, 0.51, 0.49, 0.99],
+    sids: ['bulbus', 'lens-bow', 'lens', 'cornea', 'limbus', 'iris', 'corpus-ciliare', 'retina', 'choroidea', 'sclera', 'n-opticus', 'camera-anterior', 'vitreous'],
+    stain: 'HE',
+    magnification: 'x10',
+    species: 'monkey',
+    caption_uz: "Me'yoriy rezus-makaka ko'z olmasining to'liq sagittal H&E kesimi va to'r parda qo'shimcha kesimi (yovvoyi tip B paneli qirqib olingan): shox parda, limb, rangdor parda, kiprikli tana, gavhar va uning ekvatorial kamoni, to'r parda, xorioideya, sklera hamda ko'ruv nervi.",
+  },
+  {
+    pmcKey: 'PMC12846661:vetsci-13-00109-f001',
+    slug: 'pmc12846661-primate-cornea-epi-bowman-stroma-he',
+    sids: ['cornea', 'cornea-epi', 'cornea-epi-basal', 'cornea-epi-wing', 'cornea-epi-squam', 'bowman', 'cornea-stroma', 'keratocyte'],
+    stain: 'HE',
+    magnification: 'x400',
+    species: 'monkey',
+    caption_uz: "Primatlar shox pardasining markaziy H&E gistologik kesimlari: ko'p qavatli yassi muguzlanmaydigan oldingi epiteliy (ace), eozinofil gomogen Boumen membranasi (alm) va keratositli kollagen stroma (psc).",
+  },
+  {
+    pmcKey: 'PMC12846661:vetsci-13-00109-f003',
+    slug: 'pmc12846661-primate-limbus-palisades-vogt-he',
+    sids: ['limbus', 'cornea-epi', 'conjunctiva', 'sclera'],
+    stain: 'HE',
     magnification: 'x200',
-    species: 'human',
-    caption_uz: "Inson va makaka to'r pardasidagi asosiy hujayra turlari (immunogistokimyo): PKCα+ bipolyar neyronlar, Myuller glial tolalari, kalretinin+ amakrin va ganglionar hujayralar.",
+    species: 'monkey',
+    caption_uz: "Primatlar korneoskleral limbi va Vogt palisadalarining H&E gistologik kesimlari: shox parda epiteliysining (cre) limbal o'zak hujayra tokchasi (le, pV) orqali kon'yunktiva epiteliysiga (cne) o'tishi va melanotsitlar.",
   },
   {
     pmcKey: 'PMC13245920:DEV205143F2',
     slug: 'pmc13245920-developing-eye-and-lens-bow-he',
+    cropBox: [0.0, 0.04, 0.33, 0.55],
     sids: ['lens-bow', 'development', 'bulbus', 'lens', 'lens-epi', 'lens-fibers', 'cornea', 'retina'],
     stain: 'HE',
     magnification: 'x100',
     species: 'rodent',
-    caption_uz: "Rivojlanayotgan sutemizuvchi ko'z olmasining H&E gistologik kesimi (A — nazorat): shox parda, oldingi subkapsulyar epiteliy, gavhar ekvatorial o'sish kamoni (lens-bow), birlamchi tolalar va to'r parda.",
+    caption_uz: "Rivojlanayotgan sutemizuvchi ko'z olmasining H&E gistologik kesimi (faqat A me'yoriy nazorat paneli qirqib olingan): shox parda, oldingi subkapsulyar epiteliy, gavhar ekvatorial o'sish kamoni (lens-bow), birlamchi tolalar va to'r parda.",
   },
   {
     pmcKey: 'PMC12847380:F2',
@@ -861,46 +822,46 @@ const PMC_EMBEDS = [
     pmcKey: 'PMC13238145:Fig3',
     slug: 'pmc13238145-cornea-limbus-schlemm-conjunctiva',
     sids: ['cornea', 'cornea-epi', 'cornea-epi-basal', 'cornea-epi-wing', 'cornea-epi-squam', 'cornea-stroma', 'descemet', 'cornea-endo', 'limbus', 'schlemm', 'sclera', 'conjunctiva'],
-    stain: 'HE',
+    stain: 'other',
     magnification: 'x200',
     species: 'other',
-    caption_uz: "Sutemizuvchi ko'z fibroz pardasi va kon'yunktivasi kesimlari (H&E, PAS, Masson): sklera, bulbar kon'yunktiva, shox parda qavatlari (oldingi epiteliy, stroma, PAS-musbat to'q pushti Dessemet membranasi, orqa endoteliy), limb Vogt palisadalari va Shlemm venoz sinusi.",
+    caption_uz: "Sutemizuvchi ko'z fibroz pardasi va kon'yunktivasi ko'p bo'yoqli kesimlari (H&E, PAS, Masson): sklera, bulbar kon'yunktiva, shox parda qavatlari (oldingi epiteliy, stroma, PAS-musbat Dessemet membranasi, orqa endoteliy), limb Vogt palisadalari va Shlemm venoz sinusi.",
   },
   {
     pmcKey: 'PMC13238145:Fig5',
     slug: 'pmc13238145-uvea-iris-ciliary-choroid-retina',
     sids: ['iris', 'iris-ant-epi', 'iris-ext-limit', 'iris-vasc', 'iris-int-limit', 'iris-pig-epi', 'm-sphincter-pupillae', 'm-dilatator-pupillae', 'melanocyte-iris', 'm-ciliaris', 'choroidea', 'suprachoroid', 'lamina-vasculosa', 'choriocapillaris', 'bruch', 'retina', 'r03-olm', 'r04-onl', 'r05-opl', 'r06-inl', 'r07-ipl', 'r08-gcl', 'r09-nfl', 'r10-ilm'],
-    stain: 'HE',
+    stain: 'other',
     magnification: 'x200',
     species: 'other',
-    caption_uz: "Tomirli parda (uvea) va to'r parda gistologik kesimlari (H&E va trixrom): xorioideya plastinkalari, kiprikli mushak (cm), rangdor pardaning oldingi chegarasi (aie), tomirli stromasi va melanotsitlari, qorachiq sfinkteri (sp), dilatatori (dp) va orqa pigment epiteliysi (irpl) hamda to'r pardaning 10 qavati.",
+    caption_uz: "Tomirli parda (uvea) va to'r parda ko'p bo'yoqli gistologik kesimlari (H&E va Masson trixromi): xorioideya plastinkalari, kiprikli mushak (cm), rangdor pardaning oldingi chegarasi (aie), stromasi, sfinkteri (sp), dilatatori (dp) va orqa pigment epiteliysi (irpl) hamda to'r pardaning 10 qavati.",
   },
   {
     pmcKey: 'PMC13238145:Fig7',
     slug: 'pmc13238145-eyelid-skin-zeis-moll-cilia',
     sids: ['zeis', 'moll', 'cilia', 'palpebra-skin', 'palpebra', 'adnexa'],
-    stain: 'HE',
+    stain: 'other',
     magnification: 'x200',
     species: 'other',
-    caption_uz: "Qovoq qirg'og'i va bezlari mikroskopiyasi (H&E va Masson): qovoq terisi epidermisi, kiprik follikulalari, kiprik yog' bezlari — Seys bezlari (sbg) hamda apokrin ter bezlari — Moll bezlari (cg).",
+    caption_uz: "Qovoq qirg'og'i va bezlari ko'p bo'yoqli mikroskopiyasi (H&E va Masson): qovoq terisi epidermisi, kiprik follikulalari, kiprik yog' bezlari — Seys bezlari (sbg) hamda apokrin ter bezlari — Moll bezlari (cg).",
   },
   {
     pmcKey: 'PMC13238145:Fig8',
     slug: 'pmc13238145-tarsus-meibomian-conjunctiva',
     sids: ['meibomian', 'tarsus', 'm-orbicularis', 'conjunctiva', 'palpebra', 'adnexa'],
-    stain: 'HE',
+    stain: 'other',
     magnification: 'x100',
     species: 'other',
-    caption_uz: "Qovoq tarzal plastinkasi (tp) va uning ichidagi ko'p bo'lakchali golokrin Meybomiy bezlari (tg), mushak tolalari hamda qadahsimon hujayrali (gc) qovoq kon'yunktivasi kesimlari.",
+    caption_uz: "Qovoq tarzal plastinkasi (tp) va uning ichidagi ko'p bo'lakchali golokrin Meybomiy bezlari (tg), mushak tolalari hamda qadahsimon hujayrali (gc) qovoq kon'yunktivasi kesimlari (H&E va Masson).",
   },
   {
     pmcKey: 'PMC13238145:Fig15',
     slug: 'pmc13238145-lacrimal-gland-acini-ducts',
     sids: ['glandula-lacrimalis', 'lacrimal-ducts', 'adnexa'],
-    stain: 'HE',
+    stain: 'other',
     magnification: 'x200',
     species: 'other',
-    caption_uz: "Ko'z yoshi bezi (glandula lacrimalis) gistologik kesimlari (H&E va Masson): seroz sekretor atsinuslar (a), bo'lakchalararo biriktiruvchi to'qima to'siqlari, qon tomirlar hamda bo'lakcha ichi (id) va chiqaruv yo'llari (ed).",
+    caption_uz: "Ko'z yoshi bezi (glandula lacrimalis) ko'p bo'yoqli gistologik kesimlari (H&E va Masson): seroz sekretor atsinuslar (a), bo'lakchalararo to'siqlar, qon tomirlar hamda bo'lakcha ichi (id) va chiqaruv yo'llari (ed).",
   },
 ];
 
@@ -908,56 +869,42 @@ const OV_MHL_EMBEDS = [
   {
     ovUrl: 'https://www.flickr.com/photos/144329121@N08/32024585877',
     slug: 'mhl-human-fovea-centralis-p11',
+    isDrawing: true,
     sids: ['fovea', 'macula', 'r01-rpe', 'r02-photoreceptor-layer', 'r04-onl', 'r05-opl'],
-    stain: 'HE',
+    stain: 'other',
     magnification: 'x200',
     species: 'human',
-    caption_uz: "Inson markaziy chuqurchasi (fovea centralis) gistologik kesimi (Medical Heritage Library): ichki qavatlarning chetga siljishi va foveola markazidagi nozik kolbachalar qavati.",
+    caption_uz: "Sxematik chizma (1897-yil, litografiya, Medical Heritage Library): inson markaziy chuqurchasida (fovea centralis) ichki qavatlarning chetga siljishi va foveola markazidagi kolbachalar qavati.",
   },
   {
     ovUrl: 'https://www.flickr.com/photos/144329121@N08/40001037893',
     slug: 'mhl-human-fovea-centralis-p5',
+    isDrawing: true,
     sids: ['fovea', 'macula', 'retina', 'r04-onl', 'r06-inl', 'r08-gcl'],
-    stain: 'HE',
+    stain: 'other',
     magnification: 'x150',
     species: 'human',
-    caption_uz: "Inson ko'zi fovea centralis va parafoveal qalinlashma (foveal val) gistologik plastinkasi: parafoveada ko'p qatorli ganglionar qavat (GCL) va chuqurcha tubida yupqalashuv.",
+    caption_uz: "Sxematik chizma (1897-yil, gravyura, Medical Heritage Library): inson ko'zi fovea centralis va parafoveal val qavatlari — parafoveada ko'p qatorli ganglionar qavat (GCL) va chuqurcha tubida yupqalashuv.",
   },
   {
     ovUrl: 'https://www.flickr.com/photos/144329121@N08/33090185658',
     slug: 'mhl-human-macula-olm-johnson-p455',
+    isDrawing: true,
     sids: ['macula', 'r03-olm', 'r02-photoreceptor-layer', 'r04-onl', 'r01-rpe'],
     stain: 'other',
     magnification: 'x400',
     species: 'human',
-    caption_uz: "Inson sariq dog'i (macula lutea) va tashqi chegaralovchi membrana (OLM) gistologiyasi (G.L. Johnson, UCL / Medical Heritage Library).",
+    caption_uz: "Sxematik chizma (1896-yil, G.L. Johnson gravyurasi, Medical Heritage Library): inson sariq dog'i (macula lutea) va tashqi chegaralovchi membrana (OLM) qavatlari.",
   },
   {
     ovUrl: 'https://www.flickr.com/photos/144329121@N08/46913662122',
     slug: 'mhl-limbus-trabecular-schlemm-1',
+    isDrawing: true,
     sids: ['limbus', 'trabecular-meshwork', 'schlemm', 'camera-anterior', 'iris', 'm-ciliaris'],
-    stain: 'HE',
+    stain: 'other',
     magnification: 'x60',
     species: 'human',
-    caption_uz: "Inson ko'zi oldingi kamera burchagi, limb, trabekulyar to'r (ligamentum pectinatum) va Shlemm kanali mikrofotosi (Medical Heritage Library).",
-  },
-  {
-    ovUrl: 'https://www.flickr.com/photos/144329121@N08/48052534701',
-    slug: 'mhl-lacrimal-gland-histology',
-    sids: ['glandula-lacrimalis', 'lacrimal-ducts', 'adnexa'],
-    stain: 'HE',
-    magnification: 'x200',
-    species: 'human',
-    caption_uz: "Inson ko'z yoshi bezi bo'lakchalari va markaziy chiqaruv yo'li gistologik kesimi (G.E. de Schweinitz, Medical Heritage Library).",
-  },
-  {
-    ovUrl: 'https://www.flickr.com/photos/144329121@N08/48052526386',
-    slug: 'mhl-choroid-sclera-optic-nerve',
-    sids: ['choroidea', 'sclera', 'n-opticus', 'retina'],
-    stain: 'HE',
-    magnification: 'x60',
-    species: 'human',
-    caption_uz: "Ko'z orqa devori (xorioideya, sklera va ko'ruv nervi chiqish sohasi) gistologik preparati (Medical Heritage Library).",
+    caption_uz: "Sxematik chizma (1900-yil, gravyura, Medical Heritage Library): inson ko'zi oldingi kamera burchagi, limb, trabekulyar to'r (ligamentum pectinatum) va Shlemm kanali.",
   },
 ];
 
@@ -1129,6 +1076,7 @@ function prepareAll() {
       rawPath: path.join(SCRATCH, 'downloads', `${id}.img`),
       downloadUrls: [raw.thumbUrl, raw.originalUrl].filter(Boolean),
       pageUrl: raw.pageUrl,
+      ...(spec.cropBox ? { cropBox: spec.cropBox } : {}),
     });
   }
 
@@ -1213,6 +1161,7 @@ function prepareAll() {
       rawPath: path.join(SCRATCH, 'downloads', `${id}.img`),
       downloadUrls: raw.imageUrlCandidates,
       pageUrl: raw.pmcArticleUrl,
+      ...(spec.cropBox ? { cropBox: spec.cropBox } : {}),
     });
   }
 
@@ -1449,6 +1398,141 @@ function prepareAll() {
     });
   }
 
+  // 2E. Non-section OCT / 3D renders and multi-panel bar-chart figures demoted to 'link' per CL review
+  const DEMOTED_TO_LINKS = [
+    {
+      id: 'link-wm-sdoct-cornea-cross-section',
+      sids: ['cornea', 'cornea-epi', 'bowman', 'cornea-stroma', 'descemet', 'cornea-endo'],
+      url: 'https://commons.wikimedia.org/wiki/File:SD-OCT_Corneal_Cross-Section.png',
+      site: 'Wikimedia Commons',
+      title: 'SD-OCT Corneal Cross-Section',
+      caption_uz: "Tirik inson shox pardasining optik kogerent tomografiya (SD-OCT) tasviri (gistologik kesim bo'lmagani uchun havola sifatida berildi).",
+      stain: 'other',
+      magnification: 'SD-OCT',
+      species: 'human',
+    },
+    {
+      id: 'link-wm-limbus-iridocorneal-angle-oct',
+      sids: ['limbus', 'camera-anterior', 'trabecular-meshwork', 'schlemm', 'sclera', 'cornea', 'iris'],
+      url: 'https://commons.wikimedia.org/wiki/File:SD_OCT_-_Anterior_Chamber_Angle_Cross-Section.png',
+      site: 'Wikimedia Commons',
+      title: 'SD-OCT Anterior Chamber Angle Cross-Section',
+      caption_uz: "Inson ko'zi oldingi kamera burchagi va limbning SD-OCT optik tasviri (gistologik preparat bo'lmagani uchun havola sifatida berildi).",
+      stain: 'other',
+      magnification: 'SD-OCT',
+      species: 'human',
+    },
+    {
+      id: 'link-wm-fovea-sdoct-healthy-human',
+      sids: ['fovea', 'macula', 'r01-rpe', 'r02-photoreceptor-layer', 'r03-olm', 'r04-onl', 'r05-opl', 'r06-inl', 'r07-ipl', 'r08-gcl', 'r09-nfl', 'choroidea'],
+      url: 'https://commons.wikimedia.org/wiki/File:SD-OCT_Macula_Cross-Section.png',
+      site: 'Wikimedia Commons',
+      title: 'SD-OCT Macula Cross-Section',
+      caption_uz: "Sog'lom inson sariq dog'i va fovea centralis sohasining SD-OCT optik kesimi (gistologik kesim emas, taqqoslash havolasi).",
+      stain: 'other',
+      magnification: 'SD-OCT',
+      species: 'human',
+    },
+    {
+      id: 'link-wm-fovea-centralis-oct-profile',
+      sids: ['fovea', 'macula', 'r01-rpe', 'r02-photoreceptor-layer', 'r04-onl'],
+      url: 'https://commons.wikimedia.org/wiki/File:HealthyMacula_OCT.jpg',
+      site: 'Wikimedia Commons',
+      title: 'Healthy Macula OCT',
+      caption_uz: "Sog'lom inson markaziy chuqurchasi (fovea centralis) OCT profili (gistologik kesim bo'lmagani uchun havola sifatida berildi).",
+      stain: 'other',
+      magnification: 'OCT',
+      species: 'human',
+    },
+    {
+      id: 'link-wm-optic-disc-lamina-cribrosa-sdoct',
+      sids: ['discus-n-optici', 'lamina-cribrosa', 'r09-nfl', 'retina', 'choroidea'],
+      url: 'https://commons.wikimedia.org/wiki/File:SD-OCT_Optic_Disc_Cross-Sections.png',
+      site: 'Wikimedia Commons',
+      title: 'SD-OCT Optic Disc Cross-Sections',
+      caption_uz: "Inson ko'ruv nervi diski va g'alvirsimon plastinka SD-OCT tasviri (gistologik kesim emas, taqqoslash havolasi).",
+      stain: 'other',
+      magnification: 'SD-OCT',
+      species: 'human',
+    },
+    {
+      id: 'link-wc-human-choroid-vessels-rbc-ssoct',
+      sids: ['choroidea', 'lamina-vasculosa', 'choriocapillaris'],
+      url: 'https://wellcomecollection.org/works/qqcq3pxq',
+      site: 'Wellcome Collection',
+      title: 'Choroidal vessels in the human eye with red blood cells (3D SS-OCT render)',
+      caption_uz: "Inson xorioideyasi tomirlarining 3D Swept-Source OCT rekonstruksiyasi (Peter Maloca, Wellcome Collection — 3D render bo'lgani uchun havola).",
+      stain: 'other',
+      magnification: '3D SS-OCT',
+      species: 'human',
+    },
+    {
+      id: 'link-wc-human-choroid-haller-sattler-ssoct',
+      sids: ['lamina-vasculosa', 'choroidea', 'choriocapillaris', 'suprachoroid'],
+      url: 'https://wellcomecollection.org/works/qtj37sgh',
+      site: 'Wellcome Collection',
+      title: 'Choroid, human eye. Zone of Haller (3D SS-OCT render)',
+      caption_uz: "Inson xorioideyasi Galler tomirli qavatining 3D SS-OCT rekonstruksiyasi (Peter Maloca, Wellcome Collection — 3D render bo'lgani uchun havola).",
+      stain: 'other',
+      magnification: '3D SS-OCT',
+      species: 'human',
+    },
+    {
+      id: 'link-wc-human-suprachoroid-space-ssoct',
+      sids: ['suprachoroid', 'choroidea', 'sclera'],
+      url: 'https://wellcomecollection.org/works/g9f6j47t',
+      site: 'Wellcome Collection',
+      title: 'Choroidal space, human eye (3D SS-OCT render)',
+      caption_uz: "Inson xorioideyasi tomirlar usti bo'shlig'ining 3D SS-OCT rekonstruksiyasi (Peter Maloca, Wellcome Collection — 3D render bo'lgani uchun havola).",
+      stain: 'other',
+      magnification: '3D SS-OCT',
+      species: 'human',
+    },
+    {
+      id: 'link-pmc12849125-human-fovea-macula',
+      sids: ['fovea', 'macula', 'cone', 'rod', 'r02-photoreceptor-layer', 'r04-onl'],
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12849125/#Fig6',
+      site: 'Europe PMC',
+      title: 'Human macula and fovea centralis immunostaining panel (PMC12849125, Fig. 6)',
+      caption_uz: "Inson sariq dog'i va fovea centralis eksplantlarida rodopsin hamda kolbacha-arrestin immunobelanishi (diagrammali ko'p panelli figura bo'lgani uchun havola).",
+      stain: 'other',
+      magnification: 'x200',
+      species: 'human',
+      doi: '10.1038/s41419-026-08389-z',
+    },
+    {
+      id: 'link-pmc12849125-human-macaque-retina-layers',
+      sids: ['retina', 'r02-photoreceptor-layer', 'r04-onl', 'r06-inl', 'r08-gcl', 'rod', 'cone'],
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12849125/#Fig4',
+      site: 'Europe PMC',
+      title: 'Monkey and human retinal explants cross-sections (PMC12849125, Fig. 4)',
+      caption_uz: "Makaka va inson to'r pardasi eksplantlari kesimlari va miqdoriy grafiklari (ko'p panelli maqola figurasi — havola).",
+      stain: 'other',
+      magnification: 'x200',
+      species: 'human',
+      doi: '10.1038/s41419-026-08389-z',
+    },
+    {
+      id: 'link-pmc12849125-human-retina-muller-bipolar-ganglion',
+      sids: ['bipolar', 'muller', 'ganglion', 'amacrine', 'r06-inl', 'r08-gcl', 'retina'],
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12849125/#Fig7',
+      site: 'Europe PMC',
+      title: 'Retinal cell types immunohistochemistry in macaque and human (PMC12849125, Fig. 7)',
+      caption_uz: "Inson va makaka to'r pardasida PKCα+ bipolyar, Myuller gliyasi, kalretinin+ amakrin va ganglionar hujayralar (ko'p panelli maqola figurasi — havola).",
+      stain: 'other',
+      magnification: 'x200',
+      species: 'human',
+      doi: '10.1038/s41419-026-08389-z',
+    },
+  ];
+
+  for (const d of DEMOTED_TO_LINKS) {
+    if (seenUrls.has(d.url)) continue;
+    seenUrls.add(d.url);
+    assertValidSids(d.id, d.sids);
+    links.push({ kind: 'link', ...d });
+  }
+
   fs.writeFileSync(path.join(SCRATCH, 'embed-manifest.json'), JSON.stringify(manifest, null, 2));
   fs.writeFileSync(path.join(SCRATCH, 'curated-all.json'), JSON.stringify({ embeds, links }, null, 2));
   fs.writeFileSync(path.join(SCRATCH, 'nd-demoted.json'), JSON.stringify(ndDemoted, null, 2));
@@ -1516,17 +1600,43 @@ function finalizeAll() {
   });
   fs.writeFileSync(path.join(REPO_ROOT, 'ATTRIBUTION.md'), attrLines.join('\n') + '\n');
 
-  // Compute coverage across all 95 registry structures
+  // Clean up any stale files in public/micro/ that are no longer in finalEmbeds
+  const microDir = path.join(REPO_ROOT, 'public/micro');
+  const keepFiles = new Set(finalEmbeds.map((e) => path.basename(e.file)));
+  if (fs.existsSync(microDir)) {
+    for (const f of fs.readdirSync(microDir)) {
+      if (!f.startsWith('.') && !keepFiles.has(f)) {
+        fs.unlinkSync(path.join(microDir, f));
+      }
+    }
+  }
+
+  // Compute coverage across all 95 registry structures (both total embed and genuine non-drawing micrographs)
+  const drawingEmbedIds = new Set(
+    [...WM_EMBEDS, ...WELLCOME_EMBEDS, ...PMC_EMBEDS, ...OV_MHL_EMBEDS]
+      .filter((s) => s.isDrawing)
+      .map((s) => {
+        if (s.wmTitle) return `wm-${s.slug}`;
+        if (s.wcId) return `wc-${s.slug}`;
+        if (s.pmcKey) return `pmc-${s.slug}`;
+        return `ov-${s.slug}`;
+      })
+  );
+  const genuineEmbedCount = finalEmbeds.filter((e) => !drawingEmbedIds.has(e.id)).length;
+  const drawingEmbedCount = finalEmbeds.length - genuineEmbedCount;
+
   const cov = new Map();
   for (const s of registry.structures) {
-    cov.set(s.id, { struct: s, embed: 0, embedPrimary: 0, link: 0 });
+    cov.set(s.id, { struct: s, embed: 0, genuineEmbed: 0, embedPrimary: 0, link: 0 });
   }
   for (const m of allMicrographs) {
+    const isDrawing = drawingEmbedIds.has(m.id);
     m.sids.forEach((sid, idx) => {
       const rec = cov.get(sid);
       if (!rec) return;
       if (m.kind === 'embed') {
         rec.embed++;
+        if (!isDrawing) rec.genuineEmbed++;
         if (idx === 0) rec.embedPrimary++;
       } else {
         rec.link++;
@@ -1561,22 +1671,23 @@ function finalizeAll() {
     '## Umumiy ko\'rsatkichlar va maqsadlar bajarilishi',
     '',
     `- **Jami yozuvlar (\`content/micrographs.json\`):** **${allMicrographs.length}** ta`,
-    `- **Ochiq litsenziyali yuklangan rasmlar (\`kind: 'embed'\`):** **${finalEmbeds.length}** ta *(minimal talab: ≥ 60)* ✅`,
+    `- **Haqiqiy mikrofoto / EM kesimlar (\`kind: 'embed'\`, chizmalarsiz):** **${genuineEmbedCount}** ta *(minimal talab: ≥ 60)* ✅`,
+    `- **Tarixiy sxematik chizmalar (\`kind: 'embed'\`, \`stain: 'other'\`, \`"Sxematik chizma ..."\`):** **${drawingEmbedCount}** ta (jami \`embed\`: **${finalEmbeds.length}** ta)`,
     `- **Tashqi atlas va virtual preparat havolalari (\`kind: 'link'\`):** **${finalLinks.length}** ta *(minimal talab: ≥ 40, shundan WSI: ${finalLinks.filter((x) => x.wsi).length} ta)* ✅`,
     `- **L0 (a'zo/bo'lim) qamrovi:** **${l0.length - l0.filter((s) => cov.get(s.id).embed + cov.get(s.id).link === 0).length} / ${l0.length}**`,
     `- **L1 (to'qima qavati) qamrovi:** **${l1.length - l1.filter((s) => cov.get(s.id).embed + cov.get(s.id).link === 0).length} / ${l1.length}** *(minimal talab: har bir L1 sid ≥ 1)* ${emptyL0L1.length === 0 ? '✅' : '⚠️'}`,
     `- **Barcha 95 ta \`sid\` (L0–L3) umumiy qamrovi:** **${registry.structures.length - emptyAll.length} / ${registry.structures.length}**`,
     '',
-    '### Maxsus sohalar bo\'yicha `embed` talabi (har biriga ≥ 3 embed)',
+    '### Maxsus sohalar bo\'yicha `embed` talabi (har biriga ≥ 3 haqiqiy mikrofoto embed)',
     '',
-    '| Tuzilma | `sid` | `embed` soni (jami ko\'rinadigan) | Asosiy `sids[0]` sifatida | `link` soni | Holat |',
-    '|---|---|---:|---:|---:|---|',
+    '| Tuzilma | `sid` | Haqiqiy kesim `embed` | Jami `embed` (+ chizma) | Asosiy `sids[0]` sifatida | `link` soni | Holat |',
+    '|---|---|---:|---:|---:|---:|---|',
   ];
 
   for (const t of specialTargets) {
     const r = cov.get(t.sid);
     covLines.push(
-      `| ${t.label} | \`${t.sid}\` | **${r.embed}** | ${r.embedPrimary} | ${r.link} | ${r.embed >= 3 ? '✅ ≥ 3' : '❌ < 3'} |`
+      `| ${t.label} | \`${t.sid}\` | **${r.genuineEmbed}** | ${r.embed} | ${r.embedPrimary} | ${r.link} | ${r.genuineEmbed >= 3 ? '✅ ≥ 3' : '❌ < 3'} |`
     );
   }
 
@@ -1612,11 +1723,11 @@ function finalizeAll() {
   fs.mkdirSync(path.join(REPO_ROOT, 'docs/research'), { recursive: true });
   fs.writeFileSync(path.join(REPO_ROOT, 'docs/research/micro-coverage.md'), covLines.join('\n') + '\n');
 
-  console.log(`Finalized ${allMicrographs.length} micrographs: ${finalEmbeds.length} embed, ${finalLinks.length} link.`);
+  console.log(`Finalized ${allMicrographs.length} micrographs: ${finalEmbeds.length} embed (${genuineEmbedCount} genuine sections + ${drawingEmbedCount} drawings), ${finalLinks.length} link.`);
   console.log(`Empty L0/L1 sids: ${emptyL0L1.length}; Empty total sids: ${emptyAll.length}`);
   for (const t of specialTargets) {
     const r = cov.get(t.sid);
-    console.log(`  Target ${t.sid.padEnd(10)} -> embed=${r.embed} (primary=${r.embedPrimary}), link=${r.link}`);
+    console.log(`  Target ${t.sid.padEnd(10)} -> genuineEmbed=${r.genuineEmbed}, totalEmbed=${r.embed} (primary=${r.embedPrimary}), link=${r.link}`);
   }
 }
 

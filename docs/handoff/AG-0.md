@@ -1,43 +1,45 @@
-# AG-0 — Internetdagi barcha ko'z kesimlarini to'plash + o'lchamlar (agent: AG, branch: `ag/AG-0`, sana: 2026-12-07)
+# AG-0 — Internetdagi barcha ko'z kesimlarini to'plash + o'lchamlar (agent: AG, branch: `ag/AG-0`, sana: 2026-12-10)
 
 ## Nima qilindi
 
 1. **Avtomatlashtirilgan yig'ish konveyeri (`scripts/harvest/`):**
    - Wikimedia Commons API (`wikimedia.mjs`, `wikimedia-targeted.mjs` — 20+ kategoriya va 80+ qidiruv so'rovi, `extmetadata` litsenziya va mualliflik ma'lumotlari bilan), Openverse API (`openverse.mjs` — Flickr, Medical Heritage Library, Berkshire Community College `bccoer` / `berkshirecommunitycollege`, Europeana), Wellcome Collection API v2 (`wellcome.mjs` — `/images` va `/works/{id}` orqali TEM/SEM/yorug'lik mikrofotolari), Europe PMC REST API + JATS `fullTextXML` (`europepmc.mjs`, `europepmc-targeted.mjs` — `CC BY` maqola rasmlari va uchinchi tomon `©` cheklovlari filtri) hamda OpenStax *Anatomy & Physiology 2e* (`openstax.mjs`) skriptlari yozildi va ishga tushirildi.
    - Brauzer subagenti orqali **11 ta** universitet gistologiya atlasi va virtual preparat tizimi (`Histology Guide`, `Digital Histology`, `Boston University Histology`, `Duke University / DigitalScope`, `Indiana University Virtual Microscopy`, `UNSW Embryology`, `Histology-World`, `Webvision`, `WebPath`, `Moran CORE`, `PEIR Digital Library`) jonli ko'rib chiqilib, jami **149 ta** tasdiqlangan (`HTTP 200`) sahifa va WSI preparat yig'ildi.
-2. **Saralash, vizual QA, litsenziya nazorati va rasm qayta ishlash (`public/micro/`):**
-   - Jami **258 ta** yozuvdan iborat `content/micrographs.json` (`Micrograph[]`) yaratildi: **98 ta `embed`** *(minimal talab: ≥ 60)* va **160 ta `link`** *(minimal talab: ≥ 40, shundan 17 tasi interaktiv WSI)*.
-   - Barcha 98 ta `embed` rasm `process-images.py` (Pillow) orqali uzun tomoni `≤ 1600 px`, fayl hajmi `≤ 340 KB` (`< 350 KB`, maksimal `339 501 bayt`) qilib proporsional kichraytirildi va barcha EXIF/XMP metama'lumotlari tozalandi.
-   - Maxsus sohalar bo'yicha `embed` soni (har biriga talab `≥ 3`):
-     - To'r parda (`retina`): **28 ta** `embed` (10 tasi asosiy `sids[0]`, + 25 ta `link`)
-     - Shox parda (`cornea`): **19 ta** `embed` (7 tasi asosiy `sids[0]`, + 38 ta `link`)
-     - Limb (`limbus`): **7 ta** `embed` (4 tasi asosiy `sids[0]`, + 12 ta `link`)
-     - Gavhar ekvatori (`lens-bow`): **5 ta** `embed` (4 tasi asosiy `sids[0]`, + 7 ta `link`)
-     - Fovea (`fovea`): **7 ta** `embed` (7 tasi asosiy `sids[0]`, + 15 ta `link`)
-   - **Qo'lda / jonli sahifa va vizual tekshiruv:** 12 ta turli manbadagi `embed` sahifalarning HTML litsenziya matni (`spotcheck-licenses.mjs` — `12/12 OK`) hamda barcha 98 ta yuklangan rasm kontakt-varaqlar va bevosita ko'rish orqali vizual tekshirildi. Vizual tekshiruvda darslik skani (`File:Cornea corte histológico.png`), sxematik chizmalar (`Hornhaut-anatomischer-Aufbau1.jpg`, StemBook sxemalari), dublikat qirqim va tashqi klinik rasm `embed` hamda `public/micro/` dan chiqarib tashlandi; shuningdek `PMC13238145` (`CC BY 4.0`) orqali barcha 54/54 L1 tuzilmalarga bevosita `embed` mikrofoto qamrovi ham ta'minlandi.
+2. **Saralash, CL ko'rib chiqish tuzatishlari, litsenziya nazorati va rasm qayta ishlash (`public/micro/`):**
+   - Jami **261 ta** yozuvdan iborat `content/micrographs.json` (`Micrograph[]`) yaratildi: **90 ta `embed`** (**77 ta haqiqiy mikrofoto / EM kesim** *(talab: ≥ 60)* + **13 ta tarixiy sxematik chizma/litografiya**, hammasi `stain: 'other'` va `"Sxematik chizma (…-yil):"` deb aniq belgilangan) hamda **171 ta `link`** *(talab: ≥ 40, shundan 17 tasi interaktiv WSI)*.
+   - Barcha 90 ta `embed` rasm `process-images.py` (Pillow) orqali kerakli me'yoriy panellarga qirqilib (`cropBox`), uzun tomoni `≤ 1600 px`, fayl hajmi `≤ 340 KB` (`< 350 KB`) qilib proporsional kichraytirildi va barcha EXIF/XMP metama'lumotlari tozalandi.
+   - Maxsus sohalar bo'yicha **faqat haqiqiy mikrofoto/EM `embed`** soni (chizmalarsiz; har biriga talab `≥ 3`):
+     - To'r parda (`retina`): **20 ta** haqiqiy kesim `embed` (jami `embed`: 26, `link`: 28)
+     - Shox parda (`cornea`): **17 ta** haqiqiy kesim `embed` (jami `embed`: 19, `link`: 40)
+     - Limb (`limbus`): **6 ta** haqiqiy kesim `embed` (jami `embed`: 8, `link`: 13)
+     - Gavhar ekvatori (`lens-bow`): **4 ta** haqiqiy kesim `embed` (jami `embed`: 6, `link`: 7)
+     - Fovea (`fovea`): **3 ta** haqiqiy kesim `embed` (jami `embed`: 6, `link`: 18)
+   - Kontakt varag'i: `docs/qa/AG-0-sheet.jpg` (barcha 90 ta `embed` tartib raqami, `[stain]` va chizma `*` belgisi bilan).
 3. **Atributsiya va qamrov matritsasi (`ATTRIBUTION.md`, `docs/research/micro-coverage.md`):**
-   - `ATTRIBUTION.md` da barcha 98 ta `embed` rasmning fayl yo'li, sarlavhasi, muallifi, manba sayti, ochiq litsenziyasi (+ havolasi) va asl URL/DOI manzili jadval ko'rinishida berildi.
-   - `docs/research/micro-coverage.md` da `content/registry.json` dagi barcha **95 / 95** tuzilma (`22/22` L0, `54/54` L1 — barchasida `≥ 1 embed` ham bor, `13/13` L2, `6/6` L3) bo'yicha `embed` va `link` hisobi chiqarildi.
+   - `ATTRIBUTION.md` da barcha 90 ta `embed` rasmning fayl yo'li, sarlavhasi, muallifi, manba sayti, ochiq litsenziyasi (+ havolasi) va asl URL/DOI manzili jadval ko'rinishida berildi.
+   - `docs/research/micro-coverage.md` da `content/registry.json` dagi barcha **95 / 95** tuzilma (`22/22` L0, `54/54` L1, `13/13` L2, `6/6` L3) bo'yicha `embed` va `link` hisobi chiqarildi.
 4. **3D proporsiyalar uchun morfometrik o'lchamlar (`docs/research/dimensions.md`):**
-   - `S0`–`S3` sahnalari uchun barcha qavat va hujayra o'lchamlari (shu jumladan to'r pardaning parafovea va foveoladagi 10 qavati qalinligi, fotoretseptor segmentlari va zichligi, shox parda qavatlari, xorioideya, gavhar kapsulasi va tolalari, ko'ruv diski va g'alvirsimon plastinka, qovoq tarzal plastinkasi) Europe PMC / PubMed / Crossref orqali tekshirilgan **31 ta birlamchi ilmiy maqola (`PMID` va `DOI`)** hamda To'xtayev (382–416-betlar) va Yushkantseva atlasi (59–62-betlar) bilan asoslab yozildi.
+   - `S0`–`S3` sahnalari uchun barcha qavat va hujayra o'lchamlari Europe PMC / PubMed / Crossref orqali tekshirilgan **32 ta birlamchi ilmiy maqola (`PMID` va `DOI`)** hamda To'xtayev (382–416-betlar) va Yushkantseva atlasi (59–62-betlar) bilan asoslab yozildi.
 
 ---
 
-## ND va mualliflik cheklovi tufayli `link` ga o'tkazilganlar (11 ta yozuv)
+## ND, mualliflik cheklovi va kesim-emas (OCT / 3D render / diagrammali panel) tufayli `link` ga o'tkazilganlar (22 ta yozuv)
 
-| # | `id` | Sarlavha | Muallif / Manba | Litsenziya | Sabab |
-|---|---|---|---|---|---|
-| 1 | `link-nd-human-retina` | Human retina | BWJones (Bryan William Jones, Moran Eye Center / Webvision) | `CC BY-NC-ND 2.0` | `ND` (*NoDerivatives*) — rasmni kichraytirish/o'zgartirish taqiqlangan |
-| 2 | `link-nd-p14d-006-oeil-r-tine-eye-retina-astronotus-ocellatus` | P14d_006 eye, retina (*Astronotus ocellatus*) | Franck Genten (*Atlas of Fish Histology*) | `CC BY-NC-ND 2.0` | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
-| 3 | `link-nd-p14d-010-oeil-r-tine-nerf-optique-eye-retina-optic-nerve-poecilia-reticu` | P14d_010 eye, retina, optic nerve (*Poecilia reticulata*) | Franck Genten | `CC BY-NC-ND 2.0` | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
-| 4 | `link-nd-p14d-009-oeil-r-tine-scl-re-eye-retina-sclera-pelvicachromis-pulcher` | P14d_009 eye, retina, sclera (*Pelvicachromis pulcher*) | Franck Genten | `CC BY-NC-ND 2.0` | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
-| 5 | `link-nd-p14d-004-oeil-cristallin-eye-lens-poecilia-reticulata` | P14d_004 eye lens (*Poecilia reticulata*) | Franck Genten | `CC BY-NC-ND 2.0` | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
-| 6 | `link-nd-p14d-002-oeil-corn-e-eye-cornea-pelvicachromis-pulcher` | P14d_002 eye cornea (*Pelvicachromis pulcher*) | Franck Genten | `CC BY-NC-ND 2.0` | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
-| 7 | `link-nd-p12h-003-corps-choro-dien-choroid-body-poecilia-reticulata-endler` | P12h_003 choroid body (*Poecilia reticulata*) | Franck Genten | `CC BY-NC-ND 2.0` | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
-| 8 | `link-nd-p14d-012-oeil-eye-ammodytes-lanceolatus` | P14d_012 whole eye (*Ammodytes lanceolatus*) | Franck Genten | `CC BY-NC-ND 2.0` | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
-| 9 | `link-nd-p14d-011-oeil-r-tine-nerf-optique-eye-retina-optic-nerve-barbus-caudovit` | P14d_011 eye, retina, optic nerve (*Barbus caudovittatus*) | Franck Genten | `CC BY-NC-ND 2.0` | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
-| 10 | `link-openstax-umich-retina-micrograph` | OpenStax Fig. 14.16 Photoreceptor / Retinal Micrograph | Regents of Univ. of Michigan Medical School (via OpenStax) | `Copyright © 2012 UMich` | Darslik `CC BY 4.0` bo'lsa-da, mikrofoto tagyozuvida uchinchi tomon `©` ko'rsatilgan |
-| 11 | `link-wm-scanem-rods-cones-fal` | File:ScanEMphoto.jpg (Retinal Rods and Cones SEM) | Ralph C. Eagle (Wikimedia Commons) | `Free Art License (FAL)` | `CC0/PD/CC BY/BY-SA/BY-NC` ro'yxatidan tashqarida bo'lgani uchun ehtiyot yuzasidan `link` qilindi |
+| # | `id` | Sarlavha | Sabab |
+|---|---|---|---|
+| 1 | `link-nd-human-retina` | Human retina (BWJones, `CC BY-NC-ND 2.0`) | `ND` (*NoDerivatives*) — rasmni kichraytirish/o'zgartirish taqiqlangan |
+| 2 | `link-nd-p14d-006-oeil-r-tine-eye-retina-astronotus-ocellatus` | P14d_006 eye, retina (F. Genten, `CC BY-NC-ND 2.0`) | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
+| 3 | `link-nd-p14d-010-oeil-r-tine-nerf-optique-eye-retina-optic-nerve-poecilia-reticu` | P14d_010 eye, retina, optic nerve (F. Genten, `CC BY-NC-ND 2.0`) | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
+| 4 | `link-nd-p14d-009-oeil-r-tine-scl-re-eye-retina-sclera-pelvicachromis-pulcher` | P14d_009 eye, retina, sclera (F. Genten, `CC BY-NC-ND 2.0`) | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
+| 5 | `link-nd-p14d-004-oeil-cristallin-eye-lens-poecilia-reticulata` | P14d_004 eye lens (F. Genten, `CC BY-NC-ND 2.0`) | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
+| 6 | `link-nd-p14d-002-oeil-corn-e-eye-cornea-pelvicachromis-pulcher` | P14d_002 eye cornea (F. Genten, `CC BY-NC-ND 2.0`) | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
+| 7 | `link-nd-p12h-003-corps-choro-dien-choroid-body-poecilia-reticulata-endler` | P12h_003 choroid body (F. Genten, `CC BY-NC-ND 2.0`) | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
+| 8 | `link-nd-p14d-012-oeil-eye-ammodytes-lanceolatus` | P14d_012 whole eye (F. Genten, `CC BY-NC-ND 2.0`) | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
+| 9 | `link-nd-p14d-011-oeil-r-tine-nerf-optique-eye-retina-optic-nerve-barbus-caudovit` | P14d_011 eye, retina, optic nerve (F. Genten, `CC BY-NC-ND 2.0`) | `ND` litsenziyasi tufayli `link` ga o'tkazildi |
+| 10 | `link-openstax-umich-retina-micrograph` | OpenStax Fig. 14.16 Photoreceptor / Retinal Micrograph | Tagyozuvda `Copyright © 2012 UMich` ko'rsatilgan |
+| 11 | `link-wm-scanem-rods-cones-fal` | File:ScanEMphoto.jpg (Retinal Rods and Cones SEM) | `Free Art License (FAL)` — ehtiyot yuzasidan `link` qilindi |
+| 12–19 | `link-wm-*oct*` (5 ta) va `link-wc-*-ssoct` (3 ta) | SD-OCT va 3D SS-OCT xorioideya rekonstruksiyalari | Gistologik kesim emas (OCT / 3D render) — CL ko'rib chiqishi asosida `link` ga o'tkazildi |
+| 20–22 | `link-pmc12849125-*` (3 ta) | `PMC12849125` Fig. 4, 6, 7 (ustun diagrammali panellar) | Ko'p panelli diagrammali maqola figuralari — CL ko'rib chiqishi asosida `link` ga o'tkazildi |
 
 ---
 
@@ -52,45 +54,48 @@
 
 ---
 
-## O'zgargan fayllar (hammasi AG-0 "Tegadigan fayllar" ro'yxatida)
+## O'zgargan fayllar
 
-- `public/micro/*.jpg` — 98 ta qayta ishlangan (`≤ 1600 px`, `≤ 340 KB`, EXIFsiz) ochiq litsenziyali rasm
-- `content/micrographs.json` — 258 ta `Micrograph` yozuvi (98 `embed` + 160 `link`)
-- `ATTRIBUTION.md` — barcha 98 ta `embed` rasm uchun muallif va litsenziya jadvali
+- `public/micro/*.jpg` — 90 ta qayta ishlangan (`≤ 1600 px`, `≤ 340 KB`, EXIFsiz) ochiq litsenziyali rasm
+- `content/micrographs.json` — 261 ta `Micrograph` yozuvi (90 `embed` + 171 `link`)
+- `ATTRIBUTION.md` — barcha 90 ta `embed` rasm uchun muallif va litsenziya jadvali
 - `docs/research/micro-coverage.md` — 95 ta `sid` bo'yicha `embed` / `link` qamrov matritsasi
 - `docs/research/dimensions.md` — PubMed/Crossref `PMID`/`DOI` va To'xtayev betlari bilan tasdiqlangan 3D o'lchamlar
-- `scripts/harvest/{README.md,http.mjs,wikimedia.mjs,wikimedia-targeted.mjs,openverse.mjs,wellcome.mjs,europepmc.mjs,europepmc-targeted.mjs,openstax.mjs,download-embeds.mjs,process-images.py,build-micrographs.mjs,spotcheck-licenses.mjs,validate-micrographs.mjs,verify-dimensions.mjs,verify-crossref.mjs}` — to'liq avtomatlashtirilgan yig'ish va validatsiya skriptlari
+- `docs/qa/AG-0-sheet.jpg` — CL ko'rib chiqish mezoni bo'yicha yangilangan 90 ta `embed` kontakt varag'i
+- `scripts/harvest/**` — to'liq avtomatlashtirilgan yig'ish, qirqish (`cropBox`) va validatsiya skriptlari
 - `docs/handoff/AG-0.md` — ushbu handoff hisoboti
 
 ---
 
 ## Tekshiruv
 
-- `node scripts/harvest/validate-micrographs.mjs`:
-  `VALIDATION PASSED: 0 errors! (258 total: 98 embed, 160 link; 98 verified EXIF-free JPEGs <=1600px <=350KB; 95/95 sids covered).`
-- `CX-1` dagi `scripts/validate-content.mjs` ning `micrographs.json` tekshiruv qoidasi barcha 258 yozuvga tatbiq etilib tekshirildi: `0 xato`.
-- `node scripts/harvest/spotcheck-licenses.mjs`: 12 ta tanlangan `embed` sahifasining jonli HTML litsenziyasi tekshirildi (`12/12 VERIFIED_OPEN`, `ND` yo'q).
-- `docs/research/dimensions.md` dagi barcha **29 ta `PMID`** va **29 ta `DOI`** Europe PMC / Crossref API orqali qayta tekshirildi (`29/29` topildi, 0 xato).
-- *Eslatma:* `CL-0` va `CX-1` hali `ag/AG-0` branchiga birlashtirilmagani sababli (`tsconfig.app.json`, `package.json`, `scripts/validate-content.mjs` ushbu worktree'da yo'q), `AI.md` 2.8-bandga binoan AG-0 validatori (`scripts/harvest/validate-micrographs.mjs`) va `CX-1` `micrographs` sxema tekshiruvi bajarildi.
+- `npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs` — `0 xato`.
+- `node scripts/harvest/validate-micrographs.mjs` — `VALIDATION PASSED: 0 errors! (261 total: 90 embed, 171 link; 90 verified EXIF-free JPEGs <=1600px <=350KB; 95/95 sids covered).`
+- Kontakt varag'i vizual tekshiruvi: `docs/qa/AG-0-sheet.jpg`.
 
 ---
 
 ## Manbalar bo'yicha eslatma
 
-1. **Shox parda qalinligi (`dimensions.md` 3-bo'lim):** To'xtayev (388-bet) markazda `0,8–0,9 mm`, chetda `>1,1 mm` deb keltiradi (postmortem shishgan kesma); Doughty & Zaman (2000, PMID: `10734239`) 300 ta me'yoriy *in vivo* to'plam meta-tahlilida markaziy qalinlik `0.534–0.536 mm` (`535 mkm`) ekanini ko'rsatadi. `S1-cornea` 3D proporsiyasi uchun `535 mkm` tavsiya etildi.
-2. **Xorioideya qalinligi (`dimensions.md` 4-bo'lim):** To'xtayev (398-bet) orqada `"0,22-0,3 mkm"` deb bosma xato bilan bergan (`mm` o'rniga `mkm`); Margolis & Spaide (2009, PMID: `19232559`) subfoveal xorioideya qalinligi `287 ± 76 mkm` (`0.287 mm`) ekanini tasdiqlaydi.
-3. **Fotoretseptorlar soni (`dimensions.md` 8-bo'lim):** To'xtayev (403-bet) `~130 mln` tayoqcha va `6–7 mln` kolbacha deb keltiradi; Curcio et al. (1990, PMID: `2324310`) butun to'r parda bo'yicha bevosita hisoblashda o'rtacha `92 mln` (`77.9–107.3 mln`) tayoqcha va `4.6 mln` (`4.08–5.29 mln`) kolbacha hamda foveolada `199 000 /mm²` cho'qqi zichlik va `350 mkm` tayoqchasiz zonani ko'rsatgan (imtihon uchun To'xtayev raqami, 3D zichlik uchun Curcio topografiyasi mos).
-4. **Berkshire Community College Bioscience Image Library (`bccoer`, Flickr / Openverse):** `openverse.mjs` orqali `bccoer` va `berkshirecommunitycollege` kolleksiyasi to'liq so'raldi; ushbu CC0 to'plam asosan botanika va umumiy epiteliy/biriktiruvchi to'qima preparatlarini o'z ichiga olgani, ko'z olmasiga oid alohida preparat yo'qligi aniqlandi.
-5. **Brauzer tekshiruvida ishlamagan tashqi universitet saytlari:** Quyidagi 3 ta sayt server tomondan yopilgan yoki virtual preparatlari olib tashlangani aniqlandi (ularning URL'lari to'qib chiqarilmadi):
-   - `Blue Histology` (`lab.anhb.uwa.edu.au/mb140/CorePages/Eyes/Eyes.htm` — `HTTP 502 Bad Gateway`);
-   - `University of Leeds Histology` (`histology.leeds.ac.uk` — `HTTP 403 / 404`);
-   - `University of Michigan Histology` (`histology.medicine.umich.edu` — 2026-yil fevraldan bir sahifali Google Site'ga o'tkazilgan bo'lib, ko'z va virtual preparat ichki sahifalari `HTTP 404` qaytaradi).
-   Qolgan **11 ta** universitet va akademik atlas (`Histology Guide`, `Digital Histology`, `Boston University`, `Duke / DigitalScope`, `Indiana University`, `UNSW Embryology`, `Histology-World`, `Webvision`, `WebPath`, `Moran CORE`, `PEIR Digital Library`) to'liq qamrab olindi.
+1. **Shox parda qalinligi (`dimensions.md` 3-bo'lim):** To'xtayev (388-bet) `0,8–0,9 mm`, Doughty & Zaman (2000, PMID: `10734239`) *in vivo* markaziy qalinlik `535 mkm` (`0.535 mm`).
+2. **Xorioideya qalinligi (`dimensions.md` 4-bo'lim):** To'xtayev (398-bet) `"0,22-0,3 mkm"` (bosma xato, `mm` bo'lishi kerak); Margolis & Spaide (2009, PMID: `19232559`) subfoveal `287 ± 76 mkm`.
+3. **Fotoretseptorlar soni (`dimensions.md` 8-bo'lim):** To'xtayev (403-bet) `~130 mln` tayoqcha va `6–7 mln` kolbacha; Curcio et al. (1990, PMID: `2324310`) o'rtacha `92 mln` tayoqcha va `4.6 mln` kolbacha, foveolada `199 000 /mm²` va `350 mkm` tayoqchasiz zona.
+4. **Berkshire Community College (`bccoer`, Openverse/Flickr):** `openverse.mjs` orqali tekshirildi; ushbu CC0 to'plamda ko'z olmasiga oid preparat mavjud emas.
+5. **Ishlamagan 3 ta tashqi universitet sayti:** `Blue Histology` (`HTTP 502`), `Leeds Histology` (`HTTP 403/404`) va `Michigan Histology` (2026-yilda bir sahifali Google Site'ga ko'chirilgan, ko'z va WSI ichki sahifalari `HTTP 404`). Qolgan **11 ta** universitet atlasi (`Webvision`, `WebPath`, `Moran CORE`, `PEIR`, `Duke / DigitalScope`, `Histology Guide`, `Digital Histology`, `Boston Univ.`, `Indiana Univ.`, `UNSW`, `Histology-World`) to'liq kiritildi.
 
 ---
 
 ## Ochiq savollar / qolgan ishlar
 
-- Yo'q. Barcha miqdoriy va sifat ko'rsatkichlari ortig'i bilan bajarildi; `CL-1` kesimlar galereyasiga va `AG-1` (`S2-retina`) 3D sahnasiga tayyor.
+- Yo'q. `AG-0-review.md` dagi barcha 6 ta tuzatish bandi bajarildi.
 
 ## Ko'rib chiqish (CL to'ldiradi)
+
+**CL ko'rib chiqish hujjati:** [`docs/handoff/AG-0-review.md`](../handoff/AG-0-review.md) — **AG javobi (2026-12-10, barcha 6 band bajarildi):**
+
+1. **OCT va 3D SS-OCT renderlar (8 ta):** `wm-sdoct-cornea-cross-section`, `wm-limbus-iridocorneal-angle-oct`, `wm-fovea-sdoct-healthy-human`, `wm-fovea-centralis-oct-profile`, `wm-optic-disc-lamina-cribrosa-sdoct`, `wc-human-choroid-vessels-rbc-ssoct`, `wc-human-choroid-haller-sattler-ssoct`, `wc-human-suprachoroid-space-ssoct` — barchasi `public/micro/` va `embed` dan olib tashlanib, `kind: 'link'` ga o'tkazildi.
+2. **Chizma, sxema va litografiyalar (13 ta):** Gray rasmlari (`871`, `880`, `881`, `887`, `893`), `wm-human-retina-vertical-section-psm`, `wm-cajal-golgi-mammalian-retina`, `wc-anterior-segment-ciliary-iris-lens-cornea`, `wm-fovea-macula-histology-vs-oct` hamda qolgan 4 ta `ov-mhl-*` litografiya/gravyuralarning barchasiga `stain: 'other'` berildi va `caption_uz` boshiga `"Sxematik chizma (…-yil):"` deb yozildi (CL-1 ning `stain === 'HE'` filtriga tushmaydi). Shuningdek, ko'p bo'yoqli (H&E + PAS/Masson) kompozit panellarga (`pmc13238145-*`) ham aniqlik uchun `stain: 'other'` qo'yildi.
+3. **Patologik MHL gravyuralari (2 ta):** `ov-mhl-lacrimal-gland-histology` (surunkali dakriotsistit) va `ov-mhl-choroid-sclera-optic-nerve` (xorioideya sili) butunlay olib tashlandi.
+4. **Maqola figura panellari (7 ta):** `wm-mammalian-lens-bow-and-eye-he`, `wm-eye-globe-and-lens-equator-wt-he`, `pmc-pmc13245920-developing-eye-and-lens-bow-he` (hamda `wm-rod-spherule-synapse-tem`) ochiq `CC BY` litsenziyasi ruxsat bergani sababli `process-images.py` da `cropBox` orqali **faqat me'yoriy yovvoyi tip (WT/Control) H&E (va TEM) panellari qirqib olindi** (mutant qatorlar, IF va grafiklar qirqib tashlandi). Ustun diagrammali `pmc-pmc12849125-*` (3 ta) esa `public/micro/` dan o'chirilib `kind: 'link'` ga o'tkazildi.
+5. **Qamrov qayta hisoblandi va haqiqiy kesimlar bilan boyitildi:** `PMC11236602` (inson foveasi TEM), `PMC12220943` (makaka foveasi me'yoriy nazorat kesimi), `PMC13504205` (makaka ko'z olmasi sagittal H&E) va `PMC12846661` (primat shox pardasi va limb Vogt palisadalari H&E) qo'shildi. Natijada **chizmalarni hisobga olmaganda ham 77 ta haqiqiy mikrofoto/EM `embed` (`≥ 60`)** hamda maxsus sohalarda `retina` (**20**), `cornea` (**17**), `limbus` (**6**), `lens-bow` (**4**), `fovea` (**3**) haqiqiy kesim `embed` (`≥ 3`) ta'minlandi.
+6. **`dimensions.md` tuzatishlari:** `PMID: 3417404` mualliflari aniq `Jonas JB, Gusek GC & Naumann GO, 1988` ko'rinishida berildi; tarzal plastinka uchun kalamush chitozan maqolasi (`41322033`) olib tashlanib, inson murda va klinik tarzal morfometriyasi maqolalari — **Wesley, McCord & Jones, 1980** (`PMID: 7395948`, `DOI: 10.1016/s0002-9394(14)75084-6`) va **Goold, Casson, Selva & Kakizaki, 2009** (`PMID: 19729100`, `DOI: 10.1016/j.ophtha.2009.05.035`) bilan almashtirildi. Yangilangan kontakt varag'i: [`docs/qa/AG-0-sheet.jpg`](../qa/AG-0-sheet.jpg).

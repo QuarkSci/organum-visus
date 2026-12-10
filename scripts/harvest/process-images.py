@@ -19,7 +19,7 @@ MAX_DIM = 1600
 MAX_BYTES = 340_000
 
 
-def process_one(src_path: Path, dst_path: Path) -> dict:
+def process_one(src_path: Path, dst_path: Path, crop_box=None) -> dict:
     with Image.open(src_path) as im:
         im = ImageOps.exif_transpose(im)
         if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
@@ -29,6 +29,15 @@ def process_one(src_path: Path, dst_path: Path) -> dict:
             rgb = bg
         else:
             rgb = im.convert("RGB")
+
+        if crop_box and len(crop_box) == 4:
+            cw, ch = rgb.size
+            x0, y0, x1, y1 = crop_box
+            left = max(0, min(cw - 1, int(round(x0 * cw))))
+            top = max(0, min(ch - 1, int(round(y0 * ch))))
+            right = max(left + 1, min(cw, int(round(x1 * cw))))
+            bottom = max(top + 1, min(ch, int(round(y1 * ch))))
+            rgb = rgb.crop((left, top, right, bottom))
 
         w, h = rgb.size
         if max(w, h) > MAX_DIM:
@@ -95,7 +104,7 @@ def main():
             failed.append({"id": item["id"], "error": f"Missing or tiny raw file: {src}"})
             continue
         try:
-            stats = process_one(src, dst)
+            stats = process_one(src, dst, item.get("cropBox"))
             ok += 1
             results.append({"id": item["id"], "file": rel_file, **stats})
         except Exception as exc:
