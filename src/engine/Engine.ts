@@ -1,6 +1,7 @@
 // The 3D engine (CL-0): renderer, camera, controls, lights, SceneCtx for scene modules, material(sid) factory,
 // picking (userData.sid, InstancedMesh too), hover/selection highlight, clip plane + section caps, explode,
-// scene loading and zoom-in navigation, scene animations. Exposed as window.__engine in dev.
+// scene loading and zoom-in navigation, scene animations, the virtual H&E slide of the cut (CL-1, slide.ts).
+// Exposed as window.__engine in dev.
 
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -10,6 +11,7 @@ import { hasScene, loadScene, type AnyScene, type SceneKey } from '@/scenes'
 import { useOV, type SceneInfo } from '@/store/useOV'
 import { colorFor } from './palette'
 import { Caps } from './caps'
+import { SlideRenderer } from './slide'
 import { PointerTap } from './PointerTap'
 
 THREE.Mesh.prototype.raycast = acceleratedRaycast
@@ -57,6 +59,8 @@ export class Engine {
   private mats = new Map<string, THREE.MeshStandardMaterial>()
   private modeSubs = new Set<(m: ViewMode) => void>()
   private caps = new Caps(this.clipPlane, this.clipPlanes)
+  /** Virtual H&E slide of the current cut (side panel). */
+  readonly slide = new SlideRenderer()
   private pickables: THREE.Object3D[] = []
   private bounds = new THREE.Box3()
   private explodeBase = new Map<THREE.Object3D, { base: THREE.Vector3; off: THREE.Vector3 }>()
@@ -88,6 +92,7 @@ export class Engine {
     this.renderer.setClearColor(0x000000, 0)
     host.appendChild(this.renderer.domElement)
 
+    this.caps.slideMaterial = this.slide.material
     this.raycaster.firstHitOnly = false // clipped hits must be skippable
     this.probe.firstHitOnly = false // section parity needs every crossing
 
@@ -120,6 +125,7 @@ export class Engine {
       if (s.scene !== prev.scene && s.scene) void this.open(s.scene)
       if (s.mode !== prev.mode) this.applyMode(s.mode)
       if (s.selected !== prev.selected || s.hovered !== prev.hovered) this.applyHighlight()
+      if (s.selected !== prev.selected) this.slide.invalidate()
       if (s.clip !== prev.clip) this.applyClip()
       if (s.anim?.id !== prev.anim?.id) this.startAnim(s.anim?.id ?? null)
     })
@@ -249,6 +255,7 @@ export class Engine {
       if (!o.userData.noCap) capped.push({ object: mesh, sid })
     })
     this.caps.build(capped, size * 4, this.colorOf)
+    this.slide.invalidate()
 
     // Explode: direct children of root whose sid has an offset.
     this.explodeBase.clear()
@@ -311,6 +318,7 @@ export class Engine {
   /* ---------------------------------------------------------------- clip + explode */
 
   private applyClip() {
+    this.slide.invalidate()
     const { clip } = useOV.getState()
     const axis = new THREE.Vector3(clip.axis === 'x' ? 1 : 0, clip.axis === 'y' ? 1 : 0, clip.axis === 'z' ? 1 : 0)
     if (!clip.on || this.bounds.isEmpty()) {
@@ -335,6 +343,7 @@ export class Engine {
     if (Math.abs(target - this.explodeNow) < 1e-3) this.explodeNow = target
     const e = easeInOut(this.explodeNow)
     for (const [o, { base, off }] of this.explodeBase) o.position.copy(base).addScaledVector(off, e)
+    this.slide.invalidate()
   }
 
   /* ---------------------------------------------------------------- animations */
@@ -538,6 +547,22 @@ export class Engine {
     }
     this.caps.sync()
     this.renderer.render(this.scene, this.camera)
+    const st = useOV.getState()
+    if (st.clip.on && this.slide.attached) {
+      if (this.anim) this.slide.invalidate() // modules move things during their animations
+      this.slide.maybeRender(performance.now(), this.renderer, this.scene, this.root, this.caps, this.clipPlane, {
+        scale: this.module?.scale,
+        selected: st.selected,
+        axis: st.clip.axis,
+      })
+    }
+  }
+
+  /** Which structure is cut at (x, y) of the slide canvas (0..1)? */
+  slidePick(x: number, y: number): string | null {
+    if (!useOV.getState().clip.on) return null
+    const { p, dir } = this.slide.pointAt(x, y)
+    return this.caps.sectionAt(p, dir, this.probe)
   }
 
   dispose() {
@@ -546,6 +571,7 @@ export class Engine {
     this.renderer.setAnimationLoop(null)
     this.unload()
     this.caps.dispose()
+    this.slide.dispose()
     for (const m of this.mats.values()) m.dispose()
     this.controls.dispose()
     const el = this.renderer.domElement

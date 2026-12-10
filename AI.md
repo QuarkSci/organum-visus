@@ -319,7 +319,7 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 | Kun | CL (Claude Code) | CX (Codex) | AG (Antigravity) |
 |---|---|---|---|
 | Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | 🔧 AG-0 barcha kesimlarni to'plash + o'lchamlar (`docs/handoff/AG-0-review.md`) |
-| Dush 7-dek | ⏳ CL-1 H&E + kesimlar galereyasi; ✅ CX-1 va AG-0 tekshirildi (10-dek) | ⏳ CX-2 bulbus + cornea | ⏳ AG-0 tugatish (12:00 gacha) → AG-1 retina ⭐ |
+| Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ⏳ CL-1b kesimlar galereyasi + solishtirish (AG-0 dan keyin); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ⏳ CX-2 bulbus + cornea | ⏳ AG-0 tugatish (12:00 gacha) → AG-1 retina ⭐ |
 | Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ⏳ CX-3 uvea + lens | ⏳ AG-2 fovea + fotoretseptor |
 | Chor 9-dek | ⏳ CL-3 audit + deploy | ⏳ CX-4 adnexa (+development) | ⏳ AG-3 vizual QA |
 
@@ -341,6 +341,11 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   tasdiqlandi. Kichik keyingi ishlar (xorioideya `diff` soni, shablon `note_uz`, umumiy `extra` faktlar) CX-2 bilan birga: `docs/handoff/CX-1.md`.
 - 2026-12-10 — 🔧 AG-0 qaytarildi (`2efd3c6`): litsenziya va yaxlitlik toza (93 embed / 109 link, ND embed yo'q), lekin ~30 embed kesim emas
   (OCT/render, chizmalar `HE` deb belgilangan, 2 patologiya me'yor sifatida, grafikli figura panellari). Aniq `id` ro'yxati: `docs/handoff/AG-0-review.md`.
+- 2026-12-10 — ✅ CL-1a master'da: "Preparat (H&E)" — kesim yuzasi yon panelda virtual preparat sifatida (`src/engine/slide.ts`: kesimga
+  perpendikulyar ortografik kamera faqat caps qatlamini off-screen chizadi; `slideShader.ts`: µm o'lchamli 13 xil H&E tekstura — kollagen
+  tolalari, zich yadrolar, pigment, eritrotsitlar va h.k.; `src/ui/SlidePanel.tsx`: bosib tanlash, hover nomi, µm masshtab). H&E ranglari atlas
+  129-rasmidan qayta o'lchandi (`palette.ts`). **CX/AG uchun:** `stain.he` dagi CL-0 standart ranglari "sinf rangi" deb o'qiladi; boshqa rang
+  kerak bo'lsagina o'z hex'ingizni yozing. Sahnada qavatlar yopiq (watertight) bo'lsa, preparat to'g'ri chiqadi. Screenshot: `docs/qa/CL-1-*`.
 
 ---
 

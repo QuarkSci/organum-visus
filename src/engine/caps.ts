@@ -18,7 +18,22 @@ interface Entry {
   stencil: THREE.Mesh[]
   cap: THREE.Mesh
   capMat: THREE.MeshBasicMaterial
+  /** Virtual-slide material (CL-1): same stencil test, procedural H&E texture. */
+  slideMat: THREE.ShaderMaterial | null
 }
+
+/** Layer that the virtual-slide camera renders: stencil copies + caps only. */
+export const SLIDE_LAYER = 1
+
+/** Stencil test shared by the on-screen cap and the slide cap. */
+const CAP_STENCIL = {
+  stencilWrite: true,
+  stencilRef: 0,
+  stencilFunc: THREE.NotEqualStencilFunc,
+  stencilFail: THREE.ReplaceStencilOp,
+  stencilZFail: THREE.ReplaceStencilOp,
+  stencilZPass: THREE.ReplaceStencilOp,
+} as const
 
 const UP = new THREE.Vector3(0, 0, 1)
 
@@ -36,6 +51,9 @@ export class Caps {
     this.planes = planes
     this.group.name = 'ov-caps'
   }
+
+  /** Builds the slide material of one capped sid (set by the engine's SlideRenderer). */
+  slideMaterial: ((sid: string) => THREE.ShaderMaterial) | null = null
 
   build(objects: { object: THREE.Mesh; sid: string }[], size: number, colorOf: (sid: string) => THREE.Color) {
     this.clear()
@@ -76,30 +94,25 @@ export class Caps {
         s.frustumCulled = false
         s.renderOrder = order
         s.userData.ovInternal = true
+        s.layers.enable(SLIDE_LAYER)
         s.visible = this.visible
         object.add(s)
         return s
       })
-      const capMat = new THREE.MeshBasicMaterial({
-        color: colorOf(sid),
-        side: THREE.DoubleSide,
-        stencilWrite: true,
-        stencilRef: 0,
-        stencilFunc: THREE.NotEqualStencilFunc,
-        stencilFail: THREE.ReplaceStencilOp,
-        stencilZFail: THREE.ReplaceStencilOp,
-        stencilZPass: THREE.ReplaceStencilOp,
-      })
+      const capMat = new THREE.MeshBasicMaterial({ color: colorOf(sid), side: THREE.DoubleSide, ...CAP_STENCIL })
+      const slideMat = this.slideMaterial?.(sid) ?? null
+      if (slideMat) Object.assign(slideMat, { side: THREE.DoubleSide, ...CAP_STENCIL })
       const cap = new THREE.Mesh(this.planeGeo, capMat)
       cap.renderOrder = order + 0.5
       cap.frustumCulled = false
       cap.userData.ovInternal = true
       cap.userData.sid = sid
+      cap.layers.enable(SLIDE_LAYER)
       cap.raycast = () => {}
       cap.onAfterRender = (r) => r.clearStencil()
       cap.visible = this.visible
       this.group.add(cap)
-      this.entries.push({ sid, object, stencil, cap, capMat })
+      this.entries.push({ sid, object, stencil, cap, capMat, slideMat })
     })
     this.sync()
   }
@@ -147,6 +160,24 @@ export class Caps {
     }
   }
 
+  /** Swap every cap to its slide material for one render (the slide pass), then back. */
+  withSlideMaterials(fn: () => void) {
+    for (const e of this.entries) if (e.slideMat) e.cap.material = e.slideMat
+    try {
+      fn()
+    } finally {
+      for (const e of this.entries) e.cap.material = e.capMat
+    }
+  }
+
+  forEachSlideMaterial(fn: (sid: string, m: THREE.ShaderMaterial) => void) {
+    for (const e of this.entries) if (e.slideMat) fn(e.sid, e.slideMat)
+  }
+
+  get count() {
+    return this.entries.length
+  }
+
   recolor(colorOf: (sid: string) => THREE.Color) {
     for (const e of this.entries) e.capMat.color.copy(colorOf(e.sid))
   }
@@ -159,6 +190,7 @@ export class Caps {
       }
       e.cap.removeFromParent()
       e.capMat.dispose()
+      e.slideMat?.dispose()
     }
     this.entries = []
   }

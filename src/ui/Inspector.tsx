@@ -1,7 +1,7 @@
 import { ArrowRight, X } from 'lucide-react'
 import type { Fact, Lang, SourceRef } from '@/contract'
 import { content, l10n, nameOf, structures } from '@/content/load'
-import { colorFor } from '@/engine/palette'
+import { colorFor, heColor } from '@/engine/palette'
 import { getEngine } from '@/engine/instance'
 import { useOV } from '@/store/useOV'
 import { t } from './strings'
@@ -47,6 +47,23 @@ function Facts({ title, facts, lang }: { title: string; facts?: Fact[]; lang: La
           </div>
         </div>
       ))}
+    </section>
+  )
+}
+
+/** "On an H&E slide": the look of the structure; first section in H&E mode (it explains the virtual slide). */
+function StainLook({ sid, look, title }: { sid: string; look: string; title: string }) {
+  const he = heColor(sid)
+  return (
+    <section className="insp-section">
+      <h3>{title}</h3>
+      <div className="fact">
+        <span className="pill" style={{ marginRight: 6 }}>
+          <span className="sw" style={{ background: he }} />
+          {he}
+        </span>
+        {look}
+      </div>
     </section>
   )
 }
@@ -115,6 +132,7 @@ export function Inspector() {
 
         {c ? (
           <>
+            {mode === 'he' && <StainLook sid={sid} look={c.stain.look_uz} title={S.stain} />}
             {c.tissue && (
               <section className="insp-section">
                 <h3>{S.tissue}</h3>
@@ -148,16 +166,7 @@ export function Inspector() {
             )}
             <Facts title={S.clinical} facts={c.clinical} lang={lang} />
             <Facts title={S.development} facts={c.development} lang={lang} />
-            <section className="insp-section">
-              <h3>{S.stain}</h3>
-              <div className="fact">
-                <span className="pill" style={{ marginRight: 6 }}>
-                  <span className="sw" style={{ background: c.stain.he }} />
-                  {c.stain.he}
-                </span>
-                {c.stain.look_uz}
-              </div>
-            </section>
+            {mode !== 'he' && <StainLook sid={sid} look={c.stain.look_uz} title={S.stain} />}
             {!!c.diff?.length && (
               <section className="insp-section">
                 <h3>{S.diff}</h3>

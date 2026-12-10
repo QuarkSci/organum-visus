@@ -34,6 +34,12 @@ const uz = {
   play: "Ko'rsatish",
   stop: "To'xtatish",
   hintDbl: 'Ikki marta bosing: yaqinlashish',
+  slideTitle: 'Virtual preparat',
+  slideStain: 'Gematoksilin–eozin',
+  slideAxis: 'kesim',
+  slideHint: "Modelni kessangiz, kesim yuzasi shu yerda H&E bilan bo'yalgan preparat sifatida ko'rinadi.",
+  collapse: "Yig'ish",
+  expand: 'Ochish',
 }
 
 type Strings = typeof uz
@@ -70,6 +76,12 @@ const en: Strings = {
   play: 'Play',
   stop: 'Stop',
   hintDbl: 'Double-click: zoom in',
+  slideTitle: 'Virtual slide',
+  slideStain: 'Hematoxylin–eosin',
+  slideAxis: 'cut',
+  slideHint: 'Cut the model and the cut face appears here as an H&E-stained slide.',
+  collapse: 'Collapse',
+  expand: 'Expand',
 }
 
 export const t = (lang: Lang): Strings => (lang === 'en' ? en : uz)
