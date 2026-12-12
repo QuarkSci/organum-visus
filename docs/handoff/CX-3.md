@@ -29,4 +29,13 @@
 
 - CL ko‘rigida irisning besh qavati va Bruxning uch qavati darslikdagi tasnifga mosligi hamda H&E va Sxema rejimlarida farqlanishi tekshiriladi.
 
+## CX-1 va CX-2 ko‘rigidan qolgan tuzatishlar (2026-12-12)
+
+- [CX-2 ko‘rigi](CX-2.md) asosida limb va oldingi segment markaziy gistologik blok bilan bir xil 10 mkm birlikda qayta qurildi. Periferik shox parda 650 mkm, rangdor pardaning asosiy qismi 400 mkm, kiprikli tana 700 mkm atrofida. Limbning tashqi cho‘zilishi 1,2 mm, trabekulyar to‘rning eng uzun plastinkasi 600 mkm, Shlemm kanali 280 × 40 mkm. Oldingi kamera o‘q bo‘ylab 3,0 mm. Kesim chegaralari va oqim zarrachalari ko‘rgazmali tanlangan.
+- Ko‘z olmasi modelida shox parda qalinligi markazdagi 0,55 mm dan periferiyadagi 0,675 mm gacha asta ortadi. Qalinlik shox parda yuzasiga normal yo‘nalishda o‘lchandi. [Markaziy qalinlik meta-tahlili](https://pubmed.ncbi.nlm.nih.gov/10734239/) · [Periferik qalinlik tadqiqoti](https://pmc.ncbi.nlm.nih.gov/articles/PMC3938742/).
+- [CX-1 ko‘rigi](CX-1.md) asosida xorioideya farqiga orqa qutb va periferiyaning miqdorlari qo‘shildi. Oltita shablon izoh o‘z mavzusiga mos yozildi. Dua qavatining aniq izohi saqlandi. Boumen membranasi nomi `typo` sifatida belgilandi. Bruxning 399-betdagi iqtibosi 1–4 mkm sonini ham qamraydi. [Xorioideya o‘lchovlari](https://pubmed.ncbi.nlm.nih.gov/19232559/).
+- Qorachiq, tashqi chegaralovchi tuzilma va ichki yadroviy qavatning umumiy `extra` funksiyalari refleks, yopishuv birikmalari va ON/OFF bipolyar javobiga aniqlashtirildi. [Qorachiq refleksi](https://www.aao.org/education/image/pupillary-pathways) · [Tashqi chegaralovchi tuzilma](https://www.ncbi.nlm.nih.gov/books/NBK11533/) · [ON/OFF bipolyar yo‘llari](https://www.ncbi.nlm.nih.gov/books/NBK11521/).
+- TypeScript, Vite build va validator qayta o‘tdi. Chrome sinovida suvsimon suyuqlik venalargacha yetdi, glaukoma holatida trabekulyar to‘siq ko‘rindi hamda H&E virtual preparati ochildi. Markaziy blokda stromaga ikki marta bosilganda kamera blokka yaqinlashdi. Apple M4’da H&E, kesish va qavatlarni ajratish bilan 60 FPS o‘lchandi.
+- Ekran tasvirlari. [Bir masshtabdagi limb va shox parda](../qa/CX-3-followup-angle.png) · [Suvsimon suyuqlikning venaga chiqishi](../qa/CX-3-followup-flow.png) · [Markaziy blokka yaqinlashtirilgan ko‘rinish](../qa/CX-3-followup-micro.png).
+
 ## Ko‘rib chiqish (CL to‘ldiradi)

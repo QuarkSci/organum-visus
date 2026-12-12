@@ -151,53 +151,73 @@ function ellipse(ctx: SceneCtx, sid: string, x: number, y: number, rx: number, r
     const v = ry * Math.sin(theta)
     return [x + u * Math.cos(tilt) - v * Math.sin(tilt), y + u * Math.sin(tilt) + v * Math.cos(tilt)]
   })
-  prism(ctx, sid, outline, 23)
+  prism(ctx, sid, outline, 36, 1, 21.4)
 }
 
 function drainageAngle(ctx: SceneCtx) {
   const { THREE } = ctx
-  // The anterior segment is a cropped teaching schematic next to the scaled histology block.
-  prism(ctx, 'cornea', [[-9, 19], [-7, 27], [7, 26], [22, 21], [37, 11], [42, 4], [33, 0], [22, 10], [7, 17]], 24, 1, 12.6)
-  prism(ctx, 'limbus', [
-    [37, 11], [52, 17], [67, 19], [87, 18], [93, 11], [92, -16], [77, -18],
-    [67, -16], [51, -17], [39, -24], [34, -19], [39, -10], [39, -3], [33, 0],
-  ], 26)
-  prism(ctx, 'camera-anterior', [
-    [-9, 18], [8, 16], [22, 9], [33, -1], [38, -4], [38, -10], [33, -21],
-    [33, -27], [16, -33], [10, -33], [3, -36], [-9, -36],
-  ], 16, 0.23, 11.6)
-  prism(ctx, 'pupilla', [[-8, -39], [5, -39], [8, -35], [-8, -35]], 14, 0.31, 11.6)
-  prism(ctx, 'iris', [[10, -34], [23, -33], [34, -29], [44, -29], [54, -34], [46, -40], [34, -36], [21, -38], [9, -39]], 16, 1, 12.7)
-  prism(ctx, 'camera-posterior', [
-    [7, -39], [22, -38], [34, -36], [46, -40], [50, -44], [39, -47], [23, -46], [7, -43],
-  ], 16, 0.29, 11.6)
-  prism(ctx, 'corpus-ciliare', [[49, -37], [64, -30], [81, -28], [86, -38], [79, -48], [63, -55], [52, -55], [44, -51]], 20, 1, 12.3)
-  prism(ctx, 'processus-ciliares', [
-    [42, -54], [53, -53], [62, -48], [57, -45], [51, -46], [50, -44], [46, -45],
-    [45, -48], [41, -48], [40, -50], [45, -51],
-  ], 17, 1, 13.25)
-
-  for (let i = 0; i < 6; i++) {
-    const beam = mesh(ctx, 'trabecular-meshwork',
-      new THREE.BoxGeometry(21 - i * 1.5, 0.95, 20 + (i % 2) * 2),
-      [43 + i * 1.45, -28.6 + i * 1.45, 2.1 + i * 0.12 - (i % 2)])
-    beam.rotation.z = 0.42 + i * 0.035
+  // Dimensions in 10 µm units. The central thickness is 53.5 and the limbal edge is 65.
+  const cornealFront: Section = []
+  const cornealBack: Section = []
+  const radius = 780
+  const curvatureCenter = 223.5 - radius
+  const rimAngle = Math.asin(585 / radius)
+  for (let i = 0; i <= 24; i++) {
+    const fraction = i / 24
+    const angle = rimAngle * fraction
+    const thickness = 53.5 + 11.5 * fraction ** 2
+    cornealFront.push([radius * Math.sin(angle), curvatureCenter + radius * Math.cos(angle)])
+    cornealBack.push([(radius - thickness) * Math.sin(angle), curvatureCenter + (radius - thickness) * Math.cos(angle)])
   }
-  ellipse(ctx, 'schlemm', 61, -19.1, 12.5, 2, 0.11)
+  const outerRim = cornealFront.at(-1)!
+  const innerRim = cornealBack.at(-1)!
+  prism(ctx, 'cornea', [...cornealFront, ...cornealBack.slice().reverse()], 42, 1, 20)
 
-  // Collector vessel: a contextual landmark with no registry entry.
-  const collector = prism(ctx, 'schlemm', [
-    [68, -19], [75, -16], [81, -13], [87, -9], [86, -7], [80, -10], [74, -14], [68, -17],
-  ], 6)
+  // This 1.2 mm limbal strip joins the peripheral cornea to the scleral side of the angle.
+  prism(ctx, 'limbus', [outerRim, [645, -57], [705, -78], [705, -142], [630, -151],
+    [584, -137], [552, -114], innerRim], 44, 1, 21)
+
+  const irisAnterior: Section = [[185, -116], [215, -108], [365, -104], [491, -107], [540, -112], [578, -125]]
+  const irisPosterior: Section = [[578, -148], [537, -150], [490, -147], [365, -144], [215, -148], [185, -152]]
+  prism(ctx, 'iris', [...irisAnterior, ...irisPosterior], 30, 1, 20.8)
+
+  // At the optical axis the anterior chamber extends 3.0 mm from the endothelium to the lens.
+  prism(ctx, 'camera-anterior', [...cornealBack, [551, -101], [564, -116], [548, -119],
+    ...irisAnterior.slice(0, -1).reverse(), [100, -124], [0, -130]], 28, 0.21, 18.5)
+  prism(ctx, 'pupilla', [[0, -130], [100, -124], [185, -116], [185, -152], [95, -159], [0, -151]],
+    26, 0.22, 18.6)
+  prism(ctx, 'camera-posterior', [...irisPosterior, [155, -153], [180, -162],
+    [290, -173], [391, -178], [491, -183], [533, -175], [557, -160]],
+    28, 0.29, 18.5)
+
+  prism(ctx, 'corpus-ciliare', [[578, -145], [622, -150], [705, -167], [765, -185],
+    [739, -208], [698, -212], [623, -217], [584, -215], [572, -196]],
+    41, 1, 19.9)
+  prism(ctx, 'processus-ciliares', [[584, -157], [566, -151], [550, -153],
+    [555, -164], [532, -163], [536, -176], [523, -178], [540, -190],
+    [562, -197], [584, -213], [575, -188]],
+    34, 1, 21.2)
+
+  const trabecularTilt = -Math.PI * 0.26
+  for (let i = 0; i < 6; i++) {
+    const offset = 2.4 * (i - 2.5)
+    const beam = mesh(ctx, 'trabecular-meshwork',
+      new THREE.BoxGeometry(60 - 1.8 * i, 1.8, 33 + (i % 2) * 2),
+      [555 - Math.sin(trabecularTilt) * offset, -107 + Math.cos(trabecularTilt) * offset, 4.3 + i * 0.08])
+    beam.rotation.z = trabecularTilt
+  }
+
+  ellipse(ctx, 'schlemm', 584, -100, 14, 2, -0.36)
+  const collector = prism(ctx, 'schlemm', [[593, -102], [615, -96], [637, -87],
+    [656, -80], [655, -77], [635, -84], [613, -93], [592, -99]], 12, 1, 21.5)
   collector.userData.helper = true
-  collector.position.z += 0.2
 }
 
 const scene: SceneModule = {
   id: 'S1-cornea',
   title: { uz: 'Shox parda va limb', en: 'Cornea and limbus', la: 'Cornea et limbus' },
   scale: '1 birlik = 10 mkm',
-  frame: { position: [9, 23, 191], target: [5, -8, 0] },
+  frame: { position: [382, 39, 820], target: [335, -6, 0] },
   explode: {
     'cornea-epi': [0, 18, 0],
     'cornea-epi-basal': [0, 18, 0],
@@ -214,6 +234,7 @@ const scene: SceneModule = {
     stromalDetail(ctx)
     layer(ctx, 'descemet', descemet, stromalBottom)
     endothelium(ctx)
+    for (const part of ctx.root.children) part.position.y += 65
     drainageAngle(ctx)
     buildFlow(ctx)
   },

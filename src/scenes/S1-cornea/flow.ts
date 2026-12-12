@@ -4,35 +4,35 @@ import type { SceneAnimation, SceneCtx } from '@/contract'
 type FlowPoint = SceneAnimation['steps'][number] & { xy: [number, number] }
 
 const route: FlowPoint[] = [
-  { t: 0, xy: [54, -48], sid: 'processus-ciliares', caption: {
+  { t: 0, xy: [550, -170], sid: 'processus-ciliares', caption: {
     uz: 'Suvsimon suyuqlik kiprikli o‘simtalarda hosil bo‘ladi.',
     en: 'The ciliary processes secrete aqueous humor.',
   } },
-  { t: 1.1, xy: [31, -44], sid: 'camera-posterior', caption: {
+  { t: 1.1, xy: [355, -160], sid: 'camera-posterior', caption: {
     uz: 'Suyuqlik rangdor parda orqasidagi orqa kameraga tushadi.',
     en: 'Fluid enters the posterior chamber behind the iris.',
   } },
-  { t: 2.1, xy: [5, -37], sid: 'pupilla', caption: {
+  { t: 2.1, xy: [127, -141], sid: 'pupilla', caption: {
     uz: 'Suyuqlik qorachiq orqali oldingi kameraga o‘tadi.',
     en: 'Fluid passes through the pupil into the anterior chamber.',
   } },
-  { t: 3.1, xy: [16, -26], sid: 'camera-anterior', caption: {
+  { t: 3.1, xy: [124, -56], sid: 'camera-anterior', caption: {
     uz: 'Oldingi kameradan shox parda va iris tutashgan burchakka oqadi.',
     en: 'It moves toward the angle between the cornea and the iris.',
   } },
-  { t: 4.3, xy: [36, -27], sid: 'limbus', caption: {
+  { t: 4.3, xy: [510, -89], sid: 'limbus', caption: {
     uz: 'Limb yaqinidagi burchakda suyuqlik trabekulalarga yetadi.',
     en: 'At the limbal angle, the fluid reaches the trabeculae.',
   } },
-  { t: 5.2, xy: [47, -25], sid: 'trabecular-meshwork', caption: {
+  { t: 5.2, xy: [555, -107], sid: 'trabecular-meshwork', caption: {
     uz: 'Suyuqlik trabekulyar to‘r oralig‘idan sizib o‘tadi.',
     en: 'Fluid filters through the trabecular meshwork.',
   } },
-  { t: 6.3, xy: [62, -19], sid: 'schlemm', caption: {
+  { t: 6.3, xy: [584, -100], sid: 'schlemm', caption: {
     uz: 'Oqim Shlemm kanaliga yig‘iladi.',
     en: 'The outflow collects in Schlemm’s canal.',
   } },
-  { t: 7.6, xy: [84, -11], caption: {
+  { t: 7.6, xy: [650, -82], caption: {
     uz: 'Yig‘uvchi kanallar suyuqlikni episkleral venalarga olib chiqadi.',
     en: 'Collector channels drain into the episcleral veins.',
   } },
@@ -45,7 +45,7 @@ const obstruction = {
   },
 }
 
-const front = 14.3
+const front = 27.5
 let beads: Mesh[] = []
 let barrier: Mesh[] = []
 let elapsed = 0
@@ -80,13 +80,13 @@ export function buildFlow({ THREE, root, material }: SceneCtx) {
   const droplet = new THREE.SphereGeometry(1, 12, 8)
   beads = Array.from({ length: 7 }, (_, index) => {
     const mesh = new THREE.Mesh(droplet, material('camera-anterior'))
-    mesh.scale.setScalar(1.55 - index * 0.13)
+    mesh.scale.setScalar(4.5 - index * 0.35)
     mesh.userData.helper = true
     mesh.visible = false
     root.add(mesh)
     return mesh
   })
-  const bar = new THREE.BoxGeometry(5.5, 0.85, 0.65)
+  const bar = new THREE.BoxGeometry(18, 2.6, 1.7)
   barrier = [-1, 1].map(sign => {
     const mesh = new THREE.Mesh(bar, material('schlemm'))
     mesh.rotation.z = Math.PI * sign / 4

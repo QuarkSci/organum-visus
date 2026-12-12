@@ -234,7 +234,7 @@
     ],
     "function": [
       {
-        "uz": "Tashqi chegaralovchi tuzilma retinal hujayralarning tartibli joylashishini ushlab turishga yordam beradi.",
+        "uz": "Myuller hujayralari bilan fotoretseptorlar orasidagi yopishuv birikmalari fotoretseptor tanasi bilan segmentlari tutashadigan chegarani mustahkamlaydi.",
         "tier": "extra",
         "src": [
           {
@@ -421,7 +421,7 @@
     ],
     "function": [
       {
-        "uz": "Ushbu qavat neyronlari retinal signallarni qayta ishlashda ishtirok etadi.",
+        "uz": "Yorug‘lik ortib, fotoretseptordan glutamat ajralishi kamayganda ON bipolyar hujayralar depolyarizatsiyalanadi, OFF bipolyar hujayralar esa giperpolyarizatsiyalanadi.",
         "tier": "extra",
         "src": [
           {
@@ -846,7 +846,7 @@
             }
           ]
         },
-        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "note_uz": "Imtihonda To‘xtayevdagi 625 nm qiymatini ayting. L-kolbachaning eng yuqori sezgirligi taxminan 560 nm atrofida.",
         "kind": "number"
       }
     ],
@@ -1343,7 +1343,7 @@
             }
           ]
         },
-        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "note_uz": "Imtihonda To‘xtayev ta’rifini ayting. Zamonaviy tasnifda fagotsitoz qiluvchi bu hujayralar pigmentli epiteliyga kiradi.",
         "kind": "outdated"
       }
     ],
