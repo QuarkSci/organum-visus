@@ -10,6 +10,10 @@ import * as THREE from 'three'
  *
  * Works for InstancedMesh too (the stencil copy shares the instanceMatrix). Stencil copies are children of the
  * object, so explode offsets carry them along. Only closed (watertight) geometry gives a correct cap.
+ *
+ * Transparent structures (cornea, lens, chambers in S0) are capped too: on screen their cap keeps the object's
+ * opacity (nearly clear ones get none), on the virtual slide they are always drawn. The cap must stay in the opaque render list (right after its own
+ * stencil copies), so it blends with CustomBlending instead of `transparent: true`.
  */
 
 interface Entry {
@@ -62,10 +66,7 @@ export class Caps {
       const s = b.getSize(new THREE.Vector3())
       return s.x * s.y * s.z
     }
-    const sorted = objects
-      .filter(({ object }) => !(object.material as THREE.Material).transparent)
-      .map((e) => ({ ...e, v: vol(e.object) }))
-      .sort((a, b) => b.v - a.v)
+    const sorted = objects.map((e) => ({ ...e, v: vol(e.object) })).sort((a, b) => b.v - a.v)
     this.planeGeo.dispose()
     this.planeGeo = new THREE.PlaneGeometry(size, size)
     sorted.forEach(({ object, sid }, i) => {
@@ -99,7 +100,20 @@ export class Caps {
         object.add(s)
         return s
       })
+      const own = object.material as THREE.Material
+      const see = own.transparent && own.opacity < 1
       const capMat = new THREE.MeshBasicMaterial({ color: colorOf(sid), side: THREE.DoubleSide, ...CAP_STENCIL })
+      // Nearly clear parts (chambers, vitreous) are empty space on screen: no visible cap, the stencil is still
+      // reset. Their slide cap shows them as the faint precipitate of a fluid-filled space.
+      if (see && own.opacity < 0.5) capMat.colorWrite = false
+      else if (see)
+        Object.assign(capMat, {
+          opacity: own.opacity,
+          depthWrite: false,
+          blending: THREE.CustomBlending,
+          blendSrc: THREE.SrcAlphaFactor,
+          blendDst: THREE.OneMinusSrcAlphaFactor,
+        })
       const slideMat = this.slideMaterial?.(sid) ?? null
       if (slideMat) Object.assign(slideMat, { side: THREE.DoubleSide, ...CAP_STENCIL })
       const cap = new THREE.Mesh(this.planeGeo, capMat)
