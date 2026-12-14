@@ -49,3 +49,15 @@
 - Yo'q. `S2-fovea` sahnasi va `S2-retina` nom tuzatishlari tayyor.
 
 ## Ko'rib chiqish (CL to'ldiradi)
+
+### CL ko'rigi — 2026-12-14 (`7c8088e`) — ✅ birlashtirildi
+
+- Doira: `S2-fovea/**`, `docs/qa/AG-2-*`, handoff; `S2-retina` da faqat 3 ta nom (AG-1 ko'rigidagi topshiriq) — qabul.
+- tsc + build + `validate-content` (95/95) + `validate-micrographs`: 0 xato; konsol toza; renderer `122 344` uchburchak.
+- Bbox (1 birlik = 10 mkm): fovea 150, makula 220, disk 179,5 × 2·97,9, lamina 40, xorioideya 25; foveolada 35 kolbacha / 0 tayoqcha
+  (eng yaqin tayoqcha 214 mkm); qavatlar foveola markazida ~197 mkm, parafoveada 323 mkm; fovea–disk 3,5 mm (manba 3,4–4,0 mm).
+- To'xtayev 410–411: "diametri 2 mm", markazda faqat uzun kolbachalar, ichki qavatlar chetga surilgan, tomirlar ustidan o'tmaydi,
+  yorug'lik to'g'ridan-to'g'ri kolbachalarga, ko'r dog'da fotoretseptor yo'q — 5/5 tasdiqlandi, izohlardagi betlar to'g'ri.
+- Telefonda (390×844) S2-retina pastki paneli Inspector ustiga chiqmaydi — ochiq muammo yopildi.
+- Kichik (keyinroq, to'smaydi): disk sohasida preparatda qavatlar (y −25) va lamina (y −28) orasida ~30 mkm oq chiziq.
+- Screenshot: `docs/qa/CL-review-AG-2-he.png`, `docs/qa/CL-review-AG-2-retina-phone.png`.

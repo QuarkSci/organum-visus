@@ -332,8 +332,8 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 |---|---|---|---|
 | Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | ✅ AG-0 barcha kesimlarni to'plash + o'lchamlar (14-dek; `docs/handoff/AG-0-review.md`) |
 | Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ✅ CL-1b kesimlar galereyasi + solishtirish (14-dek; rasmlar AG-0 bilan keladi); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
-| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | ✅ AG-0 2-ko'rik tuzatishlari (A–D) → 🔨 AG-2 fovea (+ retina nomlari) |
-| Chor 9-dek | ⏳ CL-3 audit + deploy | ✅ CX-4 adnexa (+development) (14-dek) · 🔨 CX-5 fotoretseptor | ⏳ AG-3 vizual QA |
+| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | ✅ AG-0 2-ko'rik tuzatishlari (A–D) → ✅ AG-2 fovea (+ retina nomlari) (14-dek) |
+| Chor 9-dek | ⏳ CL-3 audit + deploy | ✅ CX-4 adnexa (+development) (14-dek) · ✅ CX-5 fotoretseptor (14-dek) | ⏳ AG-3 vizual QA |
 
 Yuklama (taxminan): CL ~35% (engine + tekshiruv), CX ~35% (kontent + 4 sahna), AG ~30% (mikrofoto + 3 sahna + QA).
 Vaqt yetmasa qisqartirish tartibi: S0-development → S1-adnexa → animatsiyalar soni. **To'r parda, shox parda va
@@ -380,6 +380,12 @@ H&E rejimi hech qachon qisqartirilmaydi.**
 - 2026-12-14 — ✅ AG-0 master'da (`4309e3c`, merge --no-ff, 3-ko'rikdan keyin): `content/micrographs.json` 263 yozuv (91 embed — 78 haqiqiy
   mikrofoto/EM + 13 belgilangan chizma; 172 link, 17 WSI), `public/micro/`, `ATTRIBUTION.md`. Ikkala validator 0 xato, ND yo'q, kasallik modellari
   tozalangan, fovea'da 4 ta haqiqiy kesim. CL: galereyada faqat "Sxematik…" izohli rasmlar chizma deb belgilanadi, boshqa `other` — "Boshqa usul".
+- 2026-12-14 — ✅ AG-2 master'da (`7c8088e`, merge --no-ff): `S2-fovea` (fovea 1,5 mm, foveolada faqat kolbachalar, FAZ, disk 1,76 × 1,92 mm,
+  lamina 400 mkm, yorug'lik animatsiyasi; 122k uchburchak) va `S2-retina` nomlari qisqartirildi (telefonda panel muammosi yopildi). To'xtayev
+  410–411 da 5/5 fakt. Kichik: preparatda disk ostida ~30 mkm oq chiziq. Ko'rik: `docs/handoff/AG-2.md`.
+- 2026-12-14 — ✅ CX-5 master'da (`d79fa75`, merge --no-ff): `S3-photoreceptor` (tayoqcha + kolbacha + RPE, 3 animatsiya; 31k uchburchak).
+  9 ta To'xtayev iqtibosi o'sha betlarda, xalqaro 3/3. Kichik: Real rejimida izoh pedikulani yopadi (`frame`). Ko'rik: `docs/handoff/CX-5.md`.
+  Endi 9/9 sahna master'da.
 
 ---
 

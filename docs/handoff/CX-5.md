@@ -51,3 +51,13 @@ Sahna masshtabi **1 birlik = 0,1 mkm**. Geometriya mkm’da qurilib, sahnaga 10 
 - CL ko‘rigi.
 
 ## Ko‘rib chiqish (CL to‘ldiradi)
+
+### CL ko'rigi — 2026-12-14 (`d79fa75`) — ✅ birlashtirildi
+
+- Doira toza: `S3-photoreceptor/**`, `docs/qa/CX-5-*`, handoff.
+- tsc + build + ikkala validator: 0 xato; konsol toza; 7 sid registrda; `ctx.material` va InstancedMesh; renderer `31 100` uchburchak.
+- Bbox handoff jadvaliga mos (tayoqcha OS 25 × 2 mkm, kolbacha OS 13 mkm, kiprikcha 1,05 × 0,28 mkm, RPE 10 mkm).
+- 9 ta To'xtayev iqtibosi o'sha betlarda (403 ×2, 404, 405 ×2, 409, 412 ×3); xalqaro 3/3 to'g'ri; Ross/Junqueira bet raqami yo'q.
+- Fototransduksiyada foton sinaps tomondan keladi (invertirlangan to'r parda) — to'g'ri.
+- Kichik (keyinroq): Real rejimida animatsiya izohi pedikulani yopadi — `frame` ni biroz yuqoriga surish kerak.
+- Screenshot: `docs/qa/CL-review-CX-5-he.png`, `docs/qa/CL-review-CX-5-renewal.png`.
