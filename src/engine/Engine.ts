@@ -41,6 +41,9 @@ interface CamTween {
   dur: number
 }
 
+/** Aspect ratio scene frames are authored for (1280 × 760 desktop view). */
+const FRAME_ASPECT = 1280 / 760
+
 export class Engine {
   readonly renderer: THREE.WebGLRenderer
   readonly scene = new THREE.Scene()
@@ -266,9 +269,8 @@ export class Engine {
         if (off) this.explodeBase.set(o, { base: o.position.clone(), off: new THREE.Vector3(...off) })
       }
 
-    // Camera framing.
-    const p = new THREE.Vector3(...mod.frame.position)
-    const t = new THREE.Vector3(...mod.frame.target)
+    // Camera framing (frames are authored for a landscape desktop view; narrow screens back the camera off).
+    const { p, t } = this.framePose(mod.frame)
     const dist = p.distanceTo(t) || size
     this.camera.near = dist / 500
     this.camera.far = dist * 60
@@ -415,7 +417,38 @@ export class Engine {
 
   reset() {
     if (!this.module) return
-    this.flyTo(new THREE.Vector3(...this.module.frame.position), new THREE.Vector3(...this.module.frame.target))
+    const { p, t } = this.framePose(this.module.frame)
+    this.flyTo(p, t)
+  }
+
+  /**
+   * Scene frames are authored at ~1280 × 760 (aspect FRAME_ASPECT). On a narrower screen (portrait phone / iPad) the
+   * horizontal field of view shrinks and the model gets cut at the sides. Keep the same horizontal coverage as on the
+   * authored desktop view: project the scene box from the authored pose, and if its half-width no longer fits, move the
+   * camera back along the view direction. Scenes already narrow enough on the current screen are left untouched.
+   */
+  private framePose(frame: { position: [number, number, number]; target: [number, number, number] }) {
+    const p = new THREE.Vector3(...frame.position)
+    const t = new THREE.Vector3(...frame.target)
+    const aspect = this.camera.aspect
+    if (aspect >= FRAME_ASPECT) return { p, t }
+    const box = new THREE.Box3().setFromObject(this.root)
+    if (box.isEmpty()) return { p, t }
+    const cam = new THREE.PerspectiveCamera(this.camera.fov, FRAME_ASPECT, this.camera.near, this.camera.far)
+    cam.position.copy(p)
+    cam.lookAt(t)
+    cam.updateMatrixWorld()
+    let xRef = 0
+    const v = new THREE.Vector3()
+    for (let i = 0; i < 8; i++) {
+      v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(cam)
+      if (v.z < 1) xRef = Math.max(xRef, Math.abs(v.x))
+    }
+    // Same camera at the current aspect: NDC x grows by FRAME_ASPECT / aspect. Allowed half-width: what the desktop showed
+    // (models that were cropped on purpose stay cropped the same way), but at least 0.92 of the screen.
+    const k = Math.max(1, ((FRAME_ASPECT / aspect) * xRef) / Math.max(xRef, 0.92))
+    if (k === 1) return { p, t }
+    return { p: t.clone().add(p.clone().sub(t).multiplyScalar(k)), t }
   }
 
   /** World units per CSS pixel at the orbit target (for the scale bar). */

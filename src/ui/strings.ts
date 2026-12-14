@@ -77,7 +77,7 @@ const uz = {
   quizAnswer: "To'g'ri javob",
   quizAgain: 'Yana 10 ta',
   quizOther: 'Boshqa toifa',
-  diffIntro: "To'xtayev va xalqaro darsliklar (Ross, Junqueira) farq qiladigan joylar. Imtihonda To'xtayev javobi beriladi; kartani bossangiz, tuzilma sahnada ochiladi.",
+  diffIntro: "To'xtayev va xalqaro darslik (Ross 8e) farq qiladigan joylar. Imtihonda To'xtayev javobi beriladi; kartani bossangiz, tuzilma sahnada ochiladi.",
   diffKind: { typo: 'matn xatosi', terminology: 'atama', number: 'raqam', outdated: 'eskirgan', emphasis: "urg'u" } as Record<string, string>,
   diffOpen: "Sahnada ko'rish",
   diffCount: '{n} ta farq',
@@ -162,8 +162,7 @@ const en: Strings = {
   quizAnswer: 'Correct answer',
   quizAgain: '10 more',
   quizOther: 'Another set',
-  diffIntro:
-    "Where To'xtayev and the international textbooks (Ross, Junqueira) differ. For the exam, To'xtayev's answer is given; click a card to open the structure in its scene.",
+  diffIntro: "Where To'xtayev and the international textbook (Ross 8e) differ. For the exam, To'xtayev's answer is given; click a card to open the structure in its scene.",
   diffKind: { typo: 'typo', terminology: 'term', number: 'number', outdated: 'outdated', emphasis: 'emphasis' } as Record<string, string>,
   diffOpen: 'Show in the scene',
   diffCount: '{n} differences',

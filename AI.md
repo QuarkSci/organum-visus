@@ -333,7 +333,7 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 | Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | ✅ AG-0 barcha kesimlarni to'plash + o'lchamlar (14-dek; `docs/handoff/AG-0-review.md`) |
 | Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ✅ CL-1b kesimlar galereyasi + solishtirish (14-dek; rasmlar AG-0 bilan keladi); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
 | Sesh 8-dek | ✅ CL-2 viktorina + manbalar + demo yo'li (14-dek) | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | ✅ AG-0 2-ko'rik tuzatishlari (A–D) → ✅ AG-2 fovea (+ retina nomlari) (14-dek) |
-| Chor 9-dek | ✅ CL-3 audit + deploy + README (14-dek; https://quarksci.github.io/organum-visus/) | ✅ CX-4 adnexa (+development) (14-dek) · ✅ CX-5 fotoretseptor (14-dek) | ✅ AG-3 eng kam qismi CL tomonidan (`docs/qa/REPORT.md`: 9 sahna Real + H&E); ⏳ Sxema, iPad/telefon — ixtiyoriy |
+| Chor 9-dek | ✅ CL-3 audit + deploy + README (14-dek; https://quarksci.github.io/organum-visus/) | ✅ CX-4 adnexa (+development) (14-dek) · ✅ CX-5 fotoretseptor (14-dek) | ✅ AG-3 vizual QA — CL bajardi (14-dek; `docs/qa/REPORT.md`: 9 sahna Real/H&E/Sxema, telefon va iPad) |
 
 Yuklama (taxminan): CL ~35% (engine + tekshiruv), CX ~35% (kontent + 4 sahna), AG ~30% (mikrofoto + 3 sahna + QA).
 Vaqt yetmasa qisqartirish tartibi: S0-development → S1-adnexa → animatsiyalar soni. **To'r parda, shox parda va
@@ -400,6 +400,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   eng og'iri S2-fovea H&E ~293k uchburchak; `order-layers` brauzerda ✅. Tuzatishlar: S2-fovea disk ostidagi oq chiziq (lamina −25 dan, kanal
   to'liq kenglikda), S3-photoreceptor `frame` (izoh pedikulani yopmaydi), fovea mikrofoto izohiga artefakt ko'chishi, pmc13504205 (CC BY)
   tepasidagi qora polosa qirqildi. README to'liq (imkoniyatlar, ishga tushirish, litsenziyalar, taqdimot rejasi).
+- 2026-12-14 — ✅ AG-3 (vizual QA) CL tomonidan yopildi: telefon 390 × 844, iPad 820 × 1180 va 1180 × 820 (sensorli emulyatsiya), 9 sahna × Real/Sxema
+  + 5 UI holati. Konsol 0, panellar ustma-ust 0, gorizontal skroll yo'q. **Engine tuzatildi:** tik ekranda 5 ta sahna yonidan kesilardi →
+  `Engine.framePose()` desktop gorizontal qamrovini saqlaydi (desktop va sahna `frame` lari o'zgarmadi). Sensorli ekranda header/preparat/viktorina
+  tugmalari 36 px; "Manbalar farqi" matni "(Ross 8e)". Sahnaga xos muammo yo'q → **CX va AG uchun ochiq vazifa yo'q.** Hamma vazifalar ✅.
 
 ---
 

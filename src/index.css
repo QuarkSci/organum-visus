@@ -484,6 +484,18 @@ button { cursor: pointer; }
   .viewer { padding: 8px; }
   .viewer-stage { height: 56dvh; }
 }
+/* Touch screens (phone, iPad): bigger tap targets for the small header / slide / quiz buttons (≥ 36 px). */
+@media (pointer: coarse) {
+  .seg > button { height: 36px; padding: 0 12px; }
+  .slide-tools .icon-button, .slide-photo-bar .icon-button { width: 36px; height: 36px; }
+  .quiz-order .icon-button, .tour-head .icon-button { width: 36px; height: 36px; }
+}
+@media (pointer: coarse) and (max-width: 767px) {
+  .seg > button { padding: 0 9px; }
+}
+@media (pointer: coarse) and (max-width: 379px) {
+  .seg > button { padding: 0 7px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .inspector, .anim-card, .menu, .toast, .slide-panel, .viewer, .tour-card { animation: none; }
   .seg > button, .icon-button, .strip-btn, .primary-action { transition: background 0.18s, color 0.18s; scale: 1 !important; }
