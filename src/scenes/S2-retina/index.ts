@@ -579,9 +579,9 @@ function buildRetinalVessels(ctx: SceneCtx, vesselGroup: THREE_NS.Group) {
 const S2Retina: SceneModule = {
   id: 'S2-retina',
   title: {
-    uz: "To'r parda: 10 qavat va neyron zanjiri",
+    uz: "To'r parda: 10 qavat",
     la: 'Retina (pars optica retinae)',
-    en: 'Retina: 10 layers & neural circuitry',
+    en: 'Retina: 10 layers',
   },
   scale: '1 birlik = 1 mkm',
   frame: {

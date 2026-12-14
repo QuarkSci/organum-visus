@@ -392,8 +392,8 @@ export const retinaAnimations: SceneAnimation[] = [
   {
     id: 'vertical-pathway',
     title: {
-      uz: "1. Vertikal yo'l (invertirlangan to'r parda)",
-      en: '1. Vertical pathway (inverted retina)',
+      uz: "Vertikal yo'l",
+      en: 'Vertical pathway',
     },
     duration: VERT_DUR,
     steps: [
@@ -452,8 +452,8 @@ export const retinaAnimations: SceneAnimation[] = [
   {
     id: 'lateral-convergence',
     title: {
-      uz: "2. Lateral yo'l va konvergensiya (15–20 : 1 vs 1 : 1)",
-      en: '2. Lateral pathway & convergence (15–20 : 1 vs 1 : 1)',
+      uz: 'Konvergensiya',
+      en: 'Convergence',
     },
     duration: LAT_DUR,
     steps: [
