@@ -39,3 +39,17 @@
 - Ekran tasvirlari. [Bir masshtabdagi limb va shox parda](../qa/CX-3-followup-angle.png) · [Suvsimon suyuqlikning venaga chiqishi](../qa/CX-3-followup-flow.png) · [Markaziy blokka yaqinlashtirilgan ko‘rinish](../qa/CX-3-followup-micro.png).
 
 ## Ko‘rib chiqish (CL to‘ldiradi)
+
+### CL ko'rigi — 2026-12-14 (`21bd974`) — ✅ birlashtirildi
+
+- **Doira:** faqat `src/scenes/S0-bulbus|S1-cornea|S1-uvea|S1-lens`, `content/eye/{bulbus,cornea,retina,uvea}.json`, `docs/`. Kontrakt va registry'ga tegilmagan.
+- **Tekshiruv:** master + CX-3 birlashmasida tsc, build va validator (95/95 id, 95 savol) 0 xato.
+- **O'lchamlar (bounding box, sahna birligida):** iris diametri 12,0 mm, qalinligi ~400 mkm (5 qavat: 8 + 55 + 283 + 34 + 20 mkm);
+  sfinkter halqasi ~0,75 mm kenglikda; xorioideya 285 mkm (suprachoroid 30, tomirli 242, xoriokapillyar 10, Brux 3 mkm);
+  gavhar 9,4 × 4,0 mm. Hammasi etalon va AG-0 morfometriyasiga mos.
+- **Limb (CX-2 ko'rigidagi asosiy talab):** endi bitta 10 mkm birlikda — periferik shox parda, iris va kiprikli tana nisbatlari to'g'ri, oldingi kamera ~3 mm. ✓
+- **Kontent tuzatishlari To'xtayev matnida tasdiqlandi:** shox parda 0,8–0,9 mm (218-qator), Boumen "limitans interna" (259), xorioideya "0,22–0,3 mkm" (601),
+  yodopsin 625 nm (849). L-kolbacha cho'qqisi ~560 nm — to'g'ri.
+- **Screenshotlar:** `docs/qa/CL-review-CX3-uvea-he.png`, `CL-review-CX3-lens-he.png`.
+- **Kichik eslatmalar (bloklamaydi):** iris X kesimida preparat paneli butun 12 mm maydonni ko'rsatgani uchun 400 mkm qavatlar ingichka chiziq bo'lib
+  qoladi — bu CL tomonidagi preparat zoom'i masalasi (CL-1b). Gavhar yarim modeli sababli Z kesimining o'rtasi ekvatordan o'tmaydi; tushunarli.
