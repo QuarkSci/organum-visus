@@ -295,6 +295,22 @@ button { cursor: pointer; }
 .toast { position: absolute; top: calc(var(--edge) * 2 + var(--bar-h)); left: 50%; translate: -50% 0; z-index: 7; padding: 8px 16px; border-radius: 999px; font-size: 13px; animation: card-in 0.4s var(--lg-spring) both; }
 .status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; pointer-events: none; font-size: 14px; color: var(--fa-muted); }
 
+
+/* Virtual H&E slide (CL-1) */
+.studio { --slide-w: min(400px, 32vw); }
+.slide-panel { position: absolute; top: calc(var(--edge) * 2 + var(--bar-h)); left: var(--edge); width: var(--slide-w); z-index: 4; border-radius: 24px; padding: 8px 8px 10px; display: flex; flex-direction: column; gap: 8px; animation: panel-in 0.48s var(--lg-spring) both; }
+.slide-head { display: flex; align-items: center; gap: 9px; padding: 2px 2px 0 10px; color: color-mix(in oklab, var(--foreground) 88%, transparent); }
+.slide-title { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.slide-title b { font-size: 13.5px; font-weight: 600; }
+.slide-title span { font-size: 11.5px; color: var(--fa-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slide-glass { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #fdf8f8 0%, #f6ecec 75%, #eadcdc 100%); box-shadow: inset 0 0 0 0.5px color-mix(in oklab, #000 25%, transparent), inset 0 0 24px color-mix(in oklab, #7a5060 18%, transparent); }
+.slide-glass canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+.slide-label { translate: 10px -130%; }
+.slide-scale { position: absolute; left: 10px; bottom: 8px; display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; color: #2a1a22; pointer-events: none; text-shadow: 0 0 3px #fff, 0 0 2px #fff; }
+.slide-scale .rule { height: 5px; border: 1.5px solid currentColor; border-top: 0; }
+.slide-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 4px 10px 6px; font-size: 13px; line-height: 1.45; color: color-mix(in oklab, var(--foreground) 82%, transparent); }
+.studio:has(.slide-panel) .scale-bar { left: calc(var(--edge) * 2 + var(--slide-w)); }
+
 @media (max-width: 1100px) {
   .identity-text { display: none; }
   .tool-slider { width: clamp(90px, 10vw, 130px); }
@@ -306,8 +322,15 @@ button { cursor: pointer; }
   .tool-sep { display: none; }
   .inspector { top: auto; left: var(--edge); width: auto; height: 52dvh; bottom: calc(14px + var(--bar-h) + 10px); }
   .scale-bar { display: none; }
+  .studio { --slide-w: min(300px, calc(100vw - 2 * var(--edge))); }
+  .slide-panel { top: calc(var(--bar-h) * 2 + 22px); padding: 6px 6px 8px; }
+  .slide-panel.collapsed { width: auto; }
+  .studio:has(.inspector) .slide-panel .slide-glass { aspect-ratio: 12 / 5; }
+  /* The cut controls wrap the dock to two rows on a phone: keep the inspector above it and below the slide. */
+  .inspector { bottom: 112px; }
+  .studio:has(.slide-panel) .inspector { height: 44dvh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .inspector, .anim-card, .menu, .toast { animation: none; }
+  .inspector, .anim-card, .menu, .toast, .slide-panel { animation: none; }
   .seg > button, .icon-button, .strip-btn, .primary-action { transition: background 0.18s, color 0.18s; scale: 1 !important; }
 }

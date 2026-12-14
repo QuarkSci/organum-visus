@@ -339,7 +339,7 @@
     ],
     "function": [
       {
-        "uz": "Qorachiq diametri o‘zgarishi ko‘zga kiradigan yorug‘lik miqdorini boshqaradi.",
+        "uz": "Bir ko‘z yoritilganda yorug‘lik refleksi har ikkala iris sfinkterini qisqartiradi va ikki qorachiq torayadi.",
         "tier": "extra",
         "src": [
           {

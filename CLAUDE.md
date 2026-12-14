@@ -2,7 +2,7 @@
 
 > Foydalanuvchi o'zbekcha yozadi → javoblar o'zbekcha, kod izohlari inglizcha.
 > **Yagona ish hujjati: `AI.md`** (0–5, 8-bo'limlar). Kontrakt: `src/contract.ts`. Id'lar: `content/registry.json`.
-> Muddat: 2026-12-09 kechqurun. Tamoyil: **aniqlik > chiroy > tezlik**; screenshot bilan tekshirilmagan narsa tayyor emas.
+> Muddat: 2026-12-15 (seshanba) kechqurun. Tamoyil: **aniqlik > chiroy > tezlik**; screenshot bilan tekshirilmagan narsa tayyor emas.
 
 ## Sening roling
 - `master` faqat seniki. CX (`cx/*`, `../organum-visus-cx`) va AG (`ag/*`, `../organum-visus-ag`) ishini AI.md 4-bo'lim

@@ -10,6 +10,10 @@ import * as THREE from 'three'
  *
  * Works for InstancedMesh too (the stencil copy shares the instanceMatrix). Stencil copies are children of the
  * object, so explode offsets carry them along. Only closed (watertight) geometry gives a correct cap.
+ *
+ * Transparent structures (cornea, lens, chambers in S0) are capped too: on screen their cap keeps the object's
+ * opacity (nearly clear ones get none), on the virtual slide they are always drawn. The cap must stay in the opaque render list (right after its own
+ * stencil copies), so it blends with CustomBlending instead of `transparent: true`.
  */
 
 interface Entry {
@@ -18,7 +22,22 @@ interface Entry {
   stencil: THREE.Mesh[]
   cap: THREE.Mesh
   capMat: THREE.MeshBasicMaterial
+  /** Virtual-slide material (CL-1): same stencil test, procedural H&E texture. */
+  slideMat: THREE.ShaderMaterial | null
 }
+
+/** Layer that the virtual-slide camera renders: stencil copies + caps only. */
+export const SLIDE_LAYER = 1
+
+/** Stencil test shared by the on-screen cap and the slide cap. */
+const CAP_STENCIL = {
+  stencilWrite: true,
+  stencilRef: 0,
+  stencilFunc: THREE.NotEqualStencilFunc,
+  stencilFail: THREE.ReplaceStencilOp,
+  stencilZFail: THREE.ReplaceStencilOp,
+  stencilZPass: THREE.ReplaceStencilOp,
+} as const
 
 const UP = new THREE.Vector3(0, 0, 1)
 
@@ -37,6 +56,9 @@ export class Caps {
     this.group.name = 'ov-caps'
   }
 
+  /** Builds the slide material of one capped sid (set by the engine's SlideRenderer). */
+  slideMaterial: ((sid: string) => THREE.ShaderMaterial) | null = null
+
   build(objects: { object: THREE.Mesh; sid: string }[], size: number, colorOf: (sid: string) => THREE.Color) {
     this.clear()
     const vol = (o: THREE.Object3D) => {
@@ -44,10 +66,7 @@ export class Caps {
       const s = b.getSize(new THREE.Vector3())
       return s.x * s.y * s.z
     }
-    const sorted = objects
-      .filter(({ object }) => !(object.material as THREE.Material).transparent)
-      .map((e) => ({ ...e, v: vol(e.object) }))
-      .sort((a, b) => b.v - a.v)
+    const sorted = objects.map((e) => ({ ...e, v: vol(e.object) })).sort((a, b) => b.v - a.v)
     this.planeGeo.dispose()
     this.planeGeo = new THREE.PlaneGeometry(size, size)
     sorted.forEach(({ object, sid }, i) => {
@@ -76,30 +95,38 @@ export class Caps {
         s.frustumCulled = false
         s.renderOrder = order
         s.userData.ovInternal = true
+        s.layers.enable(SLIDE_LAYER)
         s.visible = this.visible
         object.add(s)
         return s
       })
-      const capMat = new THREE.MeshBasicMaterial({
-        color: colorOf(sid),
-        side: THREE.DoubleSide,
-        stencilWrite: true,
-        stencilRef: 0,
-        stencilFunc: THREE.NotEqualStencilFunc,
-        stencilFail: THREE.ReplaceStencilOp,
-        stencilZFail: THREE.ReplaceStencilOp,
-        stencilZPass: THREE.ReplaceStencilOp,
-      })
+      const own = object.material as THREE.Material
+      const see = own.transparent && own.opacity < 1
+      const capMat = new THREE.MeshBasicMaterial({ color: colorOf(sid), side: THREE.DoubleSide, ...CAP_STENCIL })
+      // Nearly clear parts (chambers, vitreous) are empty space on screen: no visible cap, the stencil is still
+      // reset. Their slide cap shows them as the faint precipitate of a fluid-filled space.
+      if (see && own.opacity < 0.5) capMat.colorWrite = false
+      else if (see)
+        Object.assign(capMat, {
+          opacity: own.opacity,
+          depthWrite: false,
+          blending: THREE.CustomBlending,
+          blendSrc: THREE.SrcAlphaFactor,
+          blendDst: THREE.OneMinusSrcAlphaFactor,
+        })
+      const slideMat = this.slideMaterial?.(sid) ?? null
+      if (slideMat) Object.assign(slideMat, { side: THREE.DoubleSide, ...CAP_STENCIL })
       const cap = new THREE.Mesh(this.planeGeo, capMat)
       cap.renderOrder = order + 0.5
       cap.frustumCulled = false
       cap.userData.ovInternal = true
       cap.userData.sid = sid
+      cap.layers.enable(SLIDE_LAYER)
       cap.raycast = () => {}
       cap.onAfterRender = (r) => r.clearStencil()
       cap.visible = this.visible
       this.group.add(cap)
-      this.entries.push({ sid, object, stencil, cap, capMat })
+      this.entries.push({ sid, object, stencil, cap, capMat, slideMat })
     })
     this.sync()
   }
@@ -147,6 +174,24 @@ export class Caps {
     }
   }
 
+  /** Swap every cap to its slide material for one render (the slide pass), then back. */
+  withSlideMaterials(fn: () => void) {
+    for (const e of this.entries) if (e.slideMat) e.cap.material = e.slideMat
+    try {
+      fn()
+    } finally {
+      for (const e of this.entries) e.cap.material = e.capMat
+    }
+  }
+
+  forEachSlideMaterial(fn: (sid: string, m: THREE.ShaderMaterial) => void) {
+    for (const e of this.entries) if (e.slideMat) fn(e.sid, e.slideMat)
+  }
+
+  get count() {
+    return this.entries.length
+  }
+
   recolor(colorOf: (sid: string) => THREE.Color) {
     for (const e of this.entries) e.capMat.color.copy(colorOf(e.sid))
   }
@@ -159,6 +204,7 @@ export class Caps {
       }
       e.cap.removeFromParent()
       e.capMat.dispose()
+      e.slideMat?.dispose()
     }
     this.entries = []
   }

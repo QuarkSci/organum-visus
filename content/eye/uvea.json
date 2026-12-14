@@ -140,7 +140,7 @@
             }
           ]
         },
-        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "note_uz": "Imtihonda To‘xtayev tasnifidagi oldingi epiteliyni ayting. Zamonaviy tasnif iris oldida fibroblast va melanotsitlarga boy chegaralovchi qavatni ajratadi.",
         "kind": "outdated"
       }
     ]
@@ -896,11 +896,11 @@
           "uz": "Xorioideya qalinligi"
         },
         "toxtayev": {
-          "text": "0,22–0,3 mkm deb berilgan.",
+          "text": "Orqada 0,22–0,3 mkm, chetda 0,1–0,15 mkm deb berilgan.",
           "page": 398
         },
         "international": {
-          "text": "Zamonaviy darsliklarda bu kattalik millimetr birliklarida ifodalanadi.",
+          "text": "Xorioideya orqa qutbda taxminan 0,2–0,3 mm, periferiyada taxminan 0,1 mm qalinlikda.",
           "src": [
             {
               "book": "ross",
@@ -908,7 +908,7 @@
             }
           ]
         },
-        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "note_uz": "Imtihonda To‘xtayevdagi sonlar bilan birga bosilgan birlikni ko‘rsating. Amaldagi anatomik o‘lchov bu qiymatlarni millimetrda ifodalaydi.",
         "kind": "typo"
       }
     ],
@@ -1218,7 +1218,7 @@
           {
             "book": "toxtayev",
             "page": 399,
-            "quote": "mkm) plastinkadan iborat. Bazal komplеksda uchta qavat farq"
+            "quote": "joylashgan juda yupqa (1-4 mkm) plastinkadan iborat."
           }
         ]
       }

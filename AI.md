@@ -242,6 +242,16 @@ pufakchasi → qadah → gavhar pufakchasi (rasm 11.2–11.3), 3 bosqichli slayd
 
 ---
 
+#### CX-5 — S3-photoreceptor (2026-12-14, AG-2 dan o'tkazildi)
+AG-2 dagi fotoretseptor qismi to'liq shu yerda: tayoqcha va kolbacha yonma-yon (To'xtayev rasm 11.9) — tashqi segment
+(to'liq disklar ↔ yarim disklar/burmalar), bog'lovchi kiprikcha, ichki segment (ellipsoid: mitoxondriyalar; kolbachada lipid
+tomchisi), perikarion, akson + sinaps (sferula/pedikula), ustida RPE hujayrasi. **Animatsiyalar:** (1) fototransduksiya 4 qadam
+(rasm 11.10); (2) disk yangilanishi + RPE fagotsitozi (kuniga ~80 disk, 9–12 kun; 411–412); (3) melanosomalar migratsiyasi (409).
+`S2-retina` dan `zoomTo` bu sahnaga allaqachon ulangan. **Tegadigan fayllar:** `src/scenes/S3-photoreceptor/**`, `docs/qa/CX-5-*`,
+`docs/handoff/CX-5.md`.
+
+---
+
 ## 7. AG — Antigravity vazifalari
 
 Ish joyi: `~/Documents/Loyihalar/organum-visus-ag`, port 3031. Brauzer agentidan foydalaning (qidiruv, litsenziya
@@ -293,7 +303,7 @@ Vizual etalon: atlas 61–62-betlar (129, 131, 132-rasmlar), To'xtayev rasm 11.7
   amakrin) va konvergensiya (15–20 tayoqcha → 1 bipolyar; kolbacha 1:1) — To'xtayev 406–408.
 - **Tegadigan fayllar:** `src/scenes/S2-retina/**`, `docs/qa/AG-1-*`, `docs/handoff/AG-1.md`.
 
-#### AG-2 — S2-fovea + S3-photoreceptor (seshanba)
+#### AG-2 — S2-fovea (seshanba; S3-photoreceptor → CX-5, 2026-12-14)
 - Fovea: chuqurcha, ichki qavatlar chetga surilgan, markazda faqat uzun ingichka kolbachalar, tomirsiz zona.
   Ko'r dog': fotoretseptor yo'q, NFL tolalari burilib ko'ruv nerviga, g'alvirsimon plastinka, markaziy arteriya/vena
   (To'xtayev 410–411, rasm 11.11–11.12).
@@ -314,14 +324,16 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 
 ## 8. Holat taxtasi (faqat CL yangilaydi)
 
+**Yangi yakuniy muddat: seshanba 2026-12-15 kechqurun** (maqsad: dushanba 14-dek kechqurun).
+
 ⏳ kutmoqda · 🔨 ishlanmoqda · 👀 tekshiruvda · 🔧 tuzatish kerak · ✅ birlashtirildi
 
 | Kun | CL (Claude Code) | CX (Codex) | AG (Antigravity) |
 |---|---|---|---|
 | Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | 🔧 AG-0 barcha kesimlarni to'plash + o'lchamlar (`docs/handoff/AG-0-review.md`) |
-| Dush 7-dek | ⏳ CL-1 H&E + kesimlar galereyasi; ✅ CX-1 va AG-0 tekshirildi (10-dek) | ⏳ CX-2 bulbus + cornea | ⏳ AG-0 tugatish (12:00 gacha) → AG-1 retina ⭐ |
-| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ⏳ CX-3 uvea + lens | ⏳ AG-2 fovea + fotoretseptor |
-| Chor 9-dek | ⏳ CL-3 audit + deploy | ⏳ CX-4 adnexa (+development) | ⏳ AG-3 vizual QA |
+| Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ⏳ CL-1b kesimlar galereyasi + solishtirish (AG-0 dan keyin); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
+| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | 🔨 AG-0 2-ko'rik tuzatishlari (A–D) → 🔨 AG-2 fovea (+ retina nomlari) |
+| Chor 9-dek | ⏳ CL-3 audit + deploy | ✅ CX-4 adnexa (+development) (14-dek) · 🔨 CX-5 fotoretseptor | ⏳ AG-3 vizual QA |
 
 Yuklama (taxminan): CL ~35% (engine + tekshiruv), CX ~35% (kontent + 4 sahna), AG ~30% (mikrofoto + 3 sahna + QA).
 Vaqt yetmasa qisqartirish tartibi: S0-development → S1-adnexa → animatsiyalar soni. **To'r parda, shox parda va
@@ -341,6 +353,25 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   tasdiqlandi. Kichik keyingi ishlar (xorioideya `diff` soni, shablon `note_uz`, umumiy `extra` faktlar) CX-2 bilan birga: `docs/handoff/CX-1.md`.
 - 2026-12-10 — 🔧 AG-0 qaytarildi (`2efd3c6`): litsenziya va yaxlitlik toza (93 embed / 109 link, ND embed yo'q), lekin ~30 embed kesim emas
   (OCT/render, chizmalar `HE` deb belgilangan, 2 patologiya me'yor sifatida, grafikli figura panellari). Aniq `id` ro'yxati: `docs/handoff/AG-0-review.md`.
+- 2026-12-10 — ✅ CL-1a master'da: "Preparat (H&E)" — kesim yuzasi yon panelda virtual preparat sifatida (`src/engine/slide.ts`: kesimga
+  perpendikulyar ortografik kamera faqat caps qatlamini off-screen chizadi; `slideShader.ts`: µm o'lchamli 13 xil H&E tekstura — kollagen
+  tolalari, zich yadrolar, pigment, eritrotsitlar va h.k.; `src/ui/SlidePanel.tsx`: bosib tanlash, hover nomi, µm masshtab). H&E ranglari atlas
+  129-rasmidan qayta o'lchandi (`palette.ts`). **CX/AG uchun:** `stain.he` dagi CL-0 standart ranglari "sinf rangi" deb o'qiladi; boshqa rang
+  kerak bo'lsagina o'z hex'ingizni yozing. Sahnada qavatlar yopiq (watertight) bo'lsa, preparat to'g'ri chiqadi. Screenshot: `docs/qa/CL-1-*`.
+- 2026-12-10 — ✅ CX-2 master'da (`460bb65`, merge --no-ff): `S0-bulbus` (meridional kesma, 23,7 mm, o'lchamlar etalonga mos) va `S1-cornea`
+  (5 qavat 535 mkm, limb, suvsimon suyuqlik va glaukoma animatsiyalari). tsc + build + validator 0 xato. **CX-3 boshida majburiy:** limb/burchak
+  sxemasi aralash masshtabda (rangdor parda, kiprikli tana, periferik shox parda 3–8 baravar kichik) va CX-1 dagi 4 ta kontent ishi: `docs/handoff/CX-2.md`.
+  CX: CX-3 branchiga `git merge origin/master` qiling.
+- 2026-12-14 — ✅ CX-3 master'da (`21bd974`, merge --no-ff): `S1-uvea` (iris 12 mm / ~400 mkm, 5 qavat; xorioideya 285 mkm, Brux 3 mkm;
+  qorachiq animatsiyalari) va `S1-lens` (9,4 × 4,0 mm, yadro kamonlari, akkomodatsiya). Limb endi bitta 10 mkm birlikda. tsc + build + validator
+  0 xato; To'xtayev qiymatlari matnda tasdiqlandi. Ko'rik: `docs/handoff/CX-3.md`. Yakuniy muddat seshanba 15-dek kechqurunga ko'chdi.
+- 2026-12-14 — ✅ AG-1 master'da (`3191499`, merge --no-ff): `S2-retina` ⭐ — 10 qavat parafoveal proporsiyada (jami 325 mkm, bo'shliqsiz),
+  7 hujayra turi + RPE + tomirlar, vertikal yo'l va konvergensiya animatsiyalari. tsc + build + validator 0 xato, konsol toza; H&E preparat atlas
+  131-rasmga mos. Kichik ish AG-2 ga: animatsiya/sahna nomlarini qisqartirish. Ko'rik: `docs/handoff/AG-1.md`.
+- 2026-12-14 — Qayta taqsimlash: S3-photoreceptor AG-2 dan **CX-5** ga o'tdi (AG: AG-0 2-ko'rik + fovea). AG-0 2-ko'rik (🔧, A–D):
+  `docs/handoff/AG-0-review.md`.
+- 2026-12-14 — ✅ CX-4 master'da (`c68c126`, merge --no-ff): `S1-adnexa` (qovoq sagittal bloki: tarzus 8 mm, Meybomiy 6,9 mm; ko'z yoshi bezi
+  va drenaj) va `S0-development` (3 bosqichli slayder, sxematik). tsc + build + validator 0 xato, konsol toza. Ko'rik: `docs/handoff/CX-4.md`.
 
 ---
 

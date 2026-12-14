@@ -7,6 +7,7 @@ import { Header } from '@/ui/Header'
 import { Inspector } from '@/ui/Inspector'
 import { ScaleBar } from '@/ui/ScaleBar'
 import { SceneView } from '@/ui/SceneView'
+import { SlidePanel } from '@/ui/SlidePanel'
 import { t } from '@/ui/strings'
 
 /** First scene: #<SceneId> in the URL, else the first built registry scene, else the template. */
@@ -53,6 +54,7 @@ export default function App() {
       {(loading || error) && <div className="status">{error ?? t(lang).loading}</div>}
       <Header />
       <Inspector />
+      <SlidePanel />
       <BottomDock />
       <ScaleBar />
       {toast && <div className="toast glass dense">{toast}</div>}
