@@ -99,7 +99,7 @@ export function drapeGeometry(THREE: T, cx: number, r0: number, r1: number, sx =
  * widening where the axons become myelinated (retrolaminar). Closed with a flat face at z = 0.
  */
 export function nerveGeometry(THREE: T, merge: (g: THREE_NS.BufferGeometry[]) => THREE_NS.BufferGeometry) {
-  const R = RD_X * 0.97
+  const R = RD_X // same width as the lamina above it (no slit at the junction)
   const prof: [number, number][] = [
     [0, LAM_BOT],
     [R, LAM_BOT],
@@ -151,8 +151,8 @@ export function lamPores(): { pores: Pore[]; vessel: Pore } {
 
 /** Lamina cribrosa: perforated collagen plate in the scleral canal (half ellipse, z ≤ 0). */
 export function laminaGeometry(THREE: T) {
-  const rx = RD_X * 0.98
-  const rz = RD_Z * 0.98
+  const rx = RD_X // full canal width: the scleral canal opens at dd ≈ 0.96–1.02, so 0.98 left a thin white slit in the slide
+  const rz = RD_Z
   const s = new THREE.Shape()
   const N = 40
   s.moveTo(rx, 0)

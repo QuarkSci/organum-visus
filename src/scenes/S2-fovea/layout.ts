@@ -20,8 +20,8 @@ export const HCH = 25 // choroid ≈ 250 µm
 export const HS = 80 // sclera shown ≈ 800 µm
 export const CUP_Y = -14 // floor of the physiological cup
 export const RIM_Y = 30 // top of the neuroretinal rim ("bolishsimon balandlik")
-export const LAM_TOP = -28 // lamina cribrosa in the scleral canal, 400 µm thick
-export const LAM_BOT = -68
+export const LAM_TOP = -HCH // lamina cribrosa in the scleral canal, 400 µm thick; starts right under the prelaminar tissue (no gap)
+export const LAM_BOT = LAM_TOP - 40
 export const NERVE_BOT = -200
 export const FOVEOLA_R = 17.5 // rod-free zone radius (350 µm Ø)
 export const FOVEA_R = 75 // fovea radius (1.5 mm Ø)
@@ -29,18 +29,7 @@ export const MACULA_R = 110 // central macula (≈2–2.2 mm Ø, To'xtayev p. 41
 export const FAZ_R = 29 // foveal avascular zone radius (≈580 µm Ø)
 
 // Layer order r01 … r10 (RPE at the bottom, ILM on top).
-export const LAYER_SIDS = [
-  'r01-rpe',
-  'r02-photoreceptor-layer',
-  'r03-olm',
-  'r04-onl',
-  'r05-opl',
-  'r06-inl',
-  'r07-ipl',
-  'r08-gcl',
-  'r09-nfl',
-  'r10-ilm',
-] as const
+export const LAYER_SIDS = ['r01-rpe', 'r02-photoreceptor-layer', 'r03-olm', 'r04-onl', 'r05-opl', 'r06-inl', 'r07-ipl', 'r08-gcl', 'r09-nfl', 'r10-ilm'] as const
 
 //                 rpe  pr   olm  onl  opl  inl  ipl  gcl  nfl  ilm
 const CENT = [1.6, 7.5, 0.2, 8.5, 1.8, 0, 0, 0, 0, 0.12] // foveola centre
