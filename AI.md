@@ -333,7 +333,7 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 | Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | ✅ AG-0 barcha kesimlarni to'plash + o'lchamlar (14-dek; `docs/handoff/AG-0-review.md`) |
 | Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ✅ CL-1b kesimlar galereyasi + solishtirish (14-dek; rasmlar AG-0 bilan keladi); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
 | Sesh 8-dek | ✅ CL-2 viktorina + manbalar + demo yo'li (14-dek) | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | ✅ AG-0 2-ko'rik tuzatishlari (A–D) → ✅ AG-2 fovea (+ retina nomlari) (14-dek) |
-| Chor 9-dek | ⏳ CL-3 audit + deploy | ✅ CX-4 adnexa (+development) (14-dek) · ✅ CX-5 fotoretseptor (14-dek) | ⏳ AG-3 vizual QA |
+| Chor 9-dek | ✅ CL-3 audit + deploy + README (14-dek; https://quarksci.github.io/organum-visus/) | ✅ CX-4 adnexa (+development) (14-dek) · ✅ CX-5 fotoretseptor (14-dek) | ✅ AG-3 eng kam qismi CL tomonidan (`docs/qa/REPORT.md`: 9 sahna Real + H&E); ⏳ Sxema, iPad/telefon — ixtiyoriy |
 
 Yuklama (taxminan): CL ~35% (engine + tekshiruv), CX ~35% (kontent + 4 sahna), AG ~30% (mikrofoto + 3 sahna + QA).
 Vaqt yetmasa qisqartirish tartibi: S0-development → S1-adnexa → animatsiyalar soni. **To'r parda, shox parda va
@@ -393,6 +393,13 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   bulbus → cornea H&E → retina yo'li → fovea → fototransduksiya → viktorina; izohlar To'xtayev 386, 388, 401, 405, 407–408, 410–411 da tekshirildi).
   Breadcrumb uzun yo'lda "… › oxirgi ikkitasi" ga qisqaradi (ochiq muammo yopildi). Telefonda viktorina pastki varaq, asboblar sahna menyusida.
   Screenshot: `docs/qa/CL-2-*`.
+- 2026-12-14 — ✅ CL-3 master'da (`0db284d`) va **sayt jonli: https://quarksci.github.io/organum-visus/** (Pages `build_type=workflow` gh api
+  bilan yoqildi; build + deploy ✅). Jonli saytda tekshirildi: fovea H&E preparati, mikrofotolar `/organum-visus/micro/` dan (6/6 yuklandi),
+  viktorina, konsol toza. **Audit** (`docs/qa/AUDIT.md`): validatorlar 0 xato; urug' 20261215 bilan To'xtayevdan 20/20 (iqtibos o'z betida) va
+  Ross'dan 10/10 ✅, 54 Ross havolasida bet raqami yo'q — ❌ topilmadi. **QA** (`docs/qa/REPORT.md`, `CL-3-*.jpg`): 9/9 sahna, konsol 0 xato,
+  eng og'iri S2-fovea H&E ~293k uchburchak; `order-layers` brauzerda ✅. Tuzatishlar: S2-fovea disk ostidagi oq chiziq (lamina −25 dan, kanal
+  to'liq kenglikda), S3-photoreceptor `frame` (izoh pedikulani yopmaydi), fovea mikrofoto izohiga artefakt ko'chishi, pmc13504205 (CC BY)
+  tepasidagi qora polosa qirqildi. README to'liq (imkoniyatlar, ishga tushirish, litsenziyalar, taqdimot rejasi).
 
 ---
 
