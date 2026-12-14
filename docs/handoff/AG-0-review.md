@@ -34,3 +34,31 @@
    uni inson morfometriyasi bilan almashtiring yoki "qo'shimcha" deb belgilang.
 
 Tayyor mezoni: yuqoridagi ro'yxat bajarildi, `validate-content.mjs` 0 xato, yangi kontakt varag'i `docs/qa/AG-0-sheet.jpg` handoffga qo'shildi.
+
+---
+
+## 2-ko'rik — 2026-12-14 (`55ad0a0`) — 🔧 oxirgi kichik tuzatishlar
+
+1-ko'rikdagi 6 band to'liq bajarilgan ✓ (OCT/render olib tashlangan, chizmalar `other`, patologiya o'chirilgan, panellar qirqilgan, sonlar,
+`dimensions.md`). master + AG-0 da tsc, build, `validate-content` va `validate-micrographs` 0 xato; ND yo'q. Lekin keyin qo'shilgan
+rasmlarda yangi muammolar bor (maqolalar PubMed'da tekshirildi):
+
+**A. Kasallik modeli me'yor sifatida.** Qirqilgan panel aynan sog' nazorat ekanini figura izohidan ko'rsating (captionda "nazorat (wild-type)"
+deb yozing va figura harfini keltiring), aks holda `kind: 'link'` ga o'tkazing:
+- `pmc-pmc12220943-macaque-fovea-control-section` — BEST1 makula distrofiyasi modeli (doi:10.1172/jci.insight.190807); Fig. 4A bright-field + DAPI
+  fluoressensiya, fovea chuqurchasi aniq ko'rinmaydi → **link**.
+- `pmc-pmc13504205-macaque-eyeball-sagittal-he` — POMT1 distroglikanopatiya modeli; agar panel nazorat hayvonniki bo'lsa, caption'da ayting, bo'lmasa link.
+- `wm-eye-globe-and-lens-equator-wt-he` — manba nomi "Smad4-cKO mutantlarida mikroftalmiya"; faqat WT panelni qoldiring va D panel (sxema) bo'lsa qirqing.
+
+**B. Tur noto'g'ri yoki umumiy.**
+- `pmc-pmc13238145-*` (5 ta): bular sher, bulutli leopard va manul to'qimasi (doi:10.1186/s12917-026-05480-1). `species` va caption'da aniq turni yozing.
+  Mushuksimonlarda Boumen qavati yo'q — `cornea-limbus-schlemm-conjunctiva` `sids` dan `bowman` bo'lmasin, caption'da "Boumen qavati yo'q (mushuksimonlar)" deb yozing.
+- `pmc-pmc12846661-*` (2 ta): 18 tur maymun (doi:10.3390/vetsci13010109); caption'da qaysi panel qaysi tur ekanini yozing.
+- `wm-mammalian-lens-bow-and-eye-he`: embrional bosqichlar → caption'da "embrion (E…)" deb yozing, `sids` boshiga `development` (bor) — `lens-bow` ni qoldirsangiz ham caption aniq bo'lsin.
+
+**C. Atributsiya.** CC BY/BY-SA rasmlardan qirqilganlari `ATTRIBUTION.md` da "qirqilgan (crop)" deb belgilansin (hozir faqat 2 tasida bor).
+
+**D. Sonlar.** A bandidan keyin fovea uchun haqiqiy (`stain` ≠ `other`) embed **2 ta** qoladi — talab ≥ 3. Kamida 1–2 ta sog' inson/primat fovea
+H&E kesimi toping (Wikimedia "Fovea centralis histology", PMC open-access). `micro-coverage.md` va handoffni yangilang.
+
+Tayyor mezoni: A–D bajarildi, `validate-micrographs` va `validate-content` 0 xato, kontakt varag'i yangilandi. Bu ish ~30–45 daqiqa.

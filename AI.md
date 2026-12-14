@@ -242,6 +242,16 @@ pufakchasi → qadah → gavhar pufakchasi (rasm 11.2–11.3), 3 bosqichli slayd
 
 ---
 
+#### CX-5 — S3-photoreceptor (2026-12-14, AG-2 dan o'tkazildi)
+AG-2 dagi fotoretseptor qismi to'liq shu yerda: tayoqcha va kolbacha yonma-yon (To'xtayev rasm 11.9) — tashqi segment
+(to'liq disklar ↔ yarim disklar/burmalar), bog'lovchi kiprikcha, ichki segment (ellipsoid: mitoxondriyalar; kolbachada lipid
+tomchisi), perikarion, akson + sinaps (sferula/pedikula), ustida RPE hujayrasi. **Animatsiyalar:** (1) fototransduksiya 4 qadam
+(rasm 11.10); (2) disk yangilanishi + RPE fagotsitozi (kuniga ~80 disk, 9–12 kun; 411–412); (3) melanosomalar migratsiyasi (409).
+`S2-retina` dan `zoomTo` bu sahnaga allaqachon ulangan. **Tegadigan fayllar:** `src/scenes/S3-photoreceptor/**`, `docs/qa/CX-5-*`,
+`docs/handoff/CX-5.md`.
+
+---
+
 ## 7. AG — Antigravity vazifalari
 
 Ish joyi: `~/Documents/Loyihalar/organum-visus-ag`, port 3031. Brauzer agentidan foydalaning (qidiruv, litsenziya
@@ -293,7 +303,7 @@ Vizual etalon: atlas 61–62-betlar (129, 131, 132-rasmlar), To'xtayev rasm 11.7
   amakrin) va konvergensiya (15–20 tayoqcha → 1 bipolyar; kolbacha 1:1) — To'xtayev 406–408.
 - **Tegadigan fayllar:** `src/scenes/S2-retina/**`, `docs/qa/AG-1-*`, `docs/handoff/AG-1.md`.
 
-#### AG-2 — S2-fovea + S3-photoreceptor (seshanba)
+#### AG-2 — S2-fovea (seshanba; S3-photoreceptor → CX-5, 2026-12-14)
 - Fovea: chuqurcha, ichki qavatlar chetga surilgan, markazda faqat uzun ingichka kolbachalar, tomirsiz zona.
   Ko'r dog': fotoretseptor yo'q, NFL tolalari burilib ko'ruv nerviga, g'alvirsimon plastinka, markaziy arteriya/vena
   (To'xtayev 410–411, rasm 11.11–11.12).
@@ -322,8 +332,8 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 |---|---|---|---|
 | Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | 🔧 AG-0 barcha kesimlarni to'plash + o'lchamlar (`docs/handoff/AG-0-review.md`) |
 | Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ⏳ CL-1b kesimlar galereyasi + solishtirish (AG-0 dan keyin); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
-| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | ⏳ AG-2 fovea + fotoretseptor |
-| Chor 9-dek | ⏳ CL-3 audit + deploy | ⏳ CX-4 adnexa (+development) | ⏳ AG-3 vizual QA |
+| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | 🔨 AG-0 2-ko'rik tuzatishlari (A–D) → 🔨 AG-2 fovea (+ retina nomlari) |
+| Chor 9-dek | ⏳ CL-3 audit + deploy | 👀 CX-4 adnexa (+development) · 🔨 CX-5 fotoretseptor | ⏳ AG-3 vizual QA |
 
 Yuklama (taxminan): CL ~35% (engine + tekshiruv), CX ~35% (kontent + 4 sahna), AG ~30% (mikrofoto + 3 sahna + QA).
 Vaqt yetmasa qisqartirish tartibi: S0-development → S1-adnexa → animatsiyalar soni. **To'r parda, shox parda va
@@ -358,6 +368,8 @@ H&E rejimi hech qachon qisqartirilmaydi.**
 - 2026-12-14 — ✅ AG-1 master'da (`3191499`, merge --no-ff): `S2-retina` ⭐ — 10 qavat parafoveal proporsiyada (jami 325 mkm, bo'shliqsiz),
   7 hujayra turi + RPE + tomirlar, vertikal yo'l va konvergensiya animatsiyalari. tsc + build + validator 0 xato, konsol toza; H&E preparat atlas
   131-rasmga mos. Kichik ish AG-2 ga: animatsiya/sahna nomlarini qisqartirish. Ko'rik: `docs/handoff/AG-1.md`.
+- 2026-12-14 — Qayta taqsimlash: S3-photoreceptor AG-2 dan **CX-5** ga o'tdi (AG: AG-0 2-ko'rik + fovea). AG-0 2-ko'rik (🔧, A–D):
+  `docs/handoff/AG-0-review.md`.
 
 ---
 
