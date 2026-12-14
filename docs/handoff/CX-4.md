@@ -30,3 +30,17 @@
 - Sahna tuzilishi va skrinshotlar CL ko‘rigiga tayyor.
 
 ## Ko‘rib chiqish (CL to‘ldiradi)
+
+### CL ko'rigi — 2026-12-14 (`c68c126`) — ✅ birlashtirildi
+
+- **Doira:** faqat `src/scenes/S1-adnexa/**`, `src/scenes/S0-development/**`, `docs/`. Kontrakt, registry va kontentga tegilmagan.
+- **Tekshiruv:** joriy master (CX-3 + AG-1 bilan) + CX-4 da tsc, build, validator (95/95 id, 95 savol) 0 xato; uch sahnani ketma-ket ochishda konsolda 0 xato.
+- **Qovoq o'lchamlari (1 birlik = 0,1 mm):** blok balandligi ~10 mm, qalinligi ~3,7 mm; tarzal plastinka balandligi 8 mm; Meybomiy bezi 6,9 mm;
+  Seys 0,5 mm, Moll 0,9 mm. Qavatlar tartibi (teri → aylana mushak → tarzus + Meybomiy → kon'yunktiva, kipriklar chetda, levator yuqorida) To'xtayev
+  11.13-rasmiga mos. Ko'z yoshi yo'lchalari yuqori gumbazga ochiladi ✓. Bez kesimi kattalashtirilgani handoffda aytilgan.
+- **H&E preparat:** teri, mushak, Meybomiy bezlari va atsinuslar aniq ajraladi.
+- **Taraqqiyot:** uch bosqich ishlaydi; sahnadan chiqilganda slayder paneli DOM'dan olib tashlanadi (tekshirildi, 0 ta qoladi). Sahna sxematik
+  (qisqartirish tartibida birinchi), shu holicha yetarli.
+- **Screenshotlar:** `docs/qa/CL-review-CX4-adnexa-he.png`, `docs/qa/CL-review-CX4-development.png`.
+- **Kichik eslatmalar (bloklamaydi):** `S0-development` o'z panelini `document.querySelector('.studio')` ga qo'shadi va `useOV` ni to'g'ridan-to'g'ri
+  o'qiydi — ishlaydi, lekin keyingi sahnalarda `ctx` va AnimationBar orqali ishlash afzal.
