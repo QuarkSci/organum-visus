@@ -3,9 +3,12 @@ import { sceneOrder } from '@/content/load'
 import { hasScene, type SceneKey } from '@/scenes'
 import { useOV } from '@/store/useOV'
 import { BottomDock } from '@/ui/BottomDock'
+import { DemoTour } from '@/ui/DemoTour'
+import { DiffPanel } from '@/ui/DiffPanel'
 import { Header } from '@/ui/Header'
 import { Inspector } from '@/ui/Inspector'
 import { MicroViewer } from '@/ui/MicroViewer'
+import { Quiz } from '@/ui/Quiz'
 import { ScaleBar } from '@/ui/ScaleBar'
 import { SceneView } from '@/ui/SceneView'
 import { SlidePanel } from '@/ui/SlidePanel'
@@ -43,7 +46,11 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') useOV.getState().select(null)
+      if (e.key !== 'Escape') return
+      const s = useOV.getState()
+      if (s.tour != null) s.setTour(null)
+      else if (s.panel) s.setPanel(null)
+      else s.select(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -55,6 +62,9 @@ export default function App() {
       {(loading || error) && <div className="status">{error ?? t(lang).loading}</div>}
       <Header />
       <Inspector />
+      <Quiz />
+      <DiffPanel />
+      <DemoTour />
       <SlidePanel />
       <BottomDock />
       <ScaleBar />

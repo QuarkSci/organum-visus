@@ -15,7 +15,7 @@ export function SceneView() {
       onHover(sid, x, y) {
         const l = label.current
         if (!l) return
-        if (!sid) return void l.classList.remove('on')
+        if (!sid || useOV.getState().hideNames) return void l.classList.remove('on')
         l.textContent = nameOf(sid, useOV.getState().lang)
         l.style.left = `${x}px`
         l.style.top = `${y}px`

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronRight, Layers, RotateCcw } from 'lucide-react'
+import { Clapperboard, ChevronRight, GraduationCap, Layers, RotateCcw, Scale } from 'lucide-react'
 import type { Lang, ViewMode } from '@/contract'
 import { ancestry, l10n, nameOf, sceneMeta, sceneOrder } from '@/content/load'
 import { getEngine } from '@/engine/instance'
 import { availableScenes, hasScene, type SceneKey } from '@/scenes'
 import { useOV } from '@/store/useOV'
+import { startTour } from './DemoTour'
 import { t } from './strings'
 
 const sceneTitle = (key: SceneKey) => (key === '_example' ? 'Namuna' : (sceneMeta[key]?.uz ?? key))
@@ -16,6 +17,7 @@ export function Header() {
     <header className="topbar">
       <Identity />
       <Breadcrumb />
+      <Tools className="tools-group glass lens" />
       <div className="view-group glass lens">
         <ModeSeg />
         <div className="seg">
@@ -53,6 +55,45 @@ function ModeSeg() {
   )
 }
 
+/** Quiz, source differences, demo tour. In the top bar on wide screens, inside the scene menu on phones. */
+function Tools({ className, onPick }: { className: string; onPick?: () => void }) {
+  const lang = useOV((s) => s.lang)
+  const panel = useOV((s) => s.panel)
+  const tour = useOV((s) => s.tour)
+  const S = t(lang)
+  const toggle = (p: 'quiz' | 'diff') => {
+    const s = useOV.getState()
+    if (s.tour != null) s.setTour(null)
+    s.setPanel(panel === p ? null : p)
+    onPick?.()
+  }
+  const items: [string, string, React.ReactNode, boolean, () => void][] = [
+    ['quiz', S.quiz, <GraduationCap size={17} />, panel === 'quiz', () => toggle('quiz')],
+    ['diff', S.diff, <Scale size={17} />, panel === 'diff', () => toggle('diff')],
+    [
+      'demo',
+      S.demo,
+      <Clapperboard size={17} />,
+      tour != null,
+      () => {
+        if (tour != null) useOV.getState().setTour(null)
+        else startTour()
+        onPick?.()
+      },
+    ],
+  ]
+  return (
+    <div className={className}>
+      {items.map(([k, label, icon, on, act]) => (
+        <button key={k} className={`tool-btn ${on ? 'active' : ''}`} title={label} onClick={act}>
+          {icon}
+          <span>{label}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 /** Logo + scene menu (all registry scenes; unbuilt ones are listed but disabled). */
 function Identity() {
   const lang = useOV((s) => s.lang)
@@ -78,6 +119,7 @@ function Identity() {
       </div>
       {open && (
         <div className="menu glass dense">
+          <Tools className="menu-tools" onPick={() => setOpen(false)} />
           {keys.map((k) => {
             const built = hasScene(k)
             return (
@@ -101,35 +143,61 @@ function Identity() {
   )
 }
 
-/** Scene trail (zoom path) › selected structure's registry ancestry inside the current scene (L0 → L3). */
+/** Scene trail (zoom path) › selected structure's registry ancestry inside the current scene (L0 → L3).
+ *  Long paths collapse to "… › last two" (click "…" to expand); every crumb carries its full name as a tooltip. */
 function Breadcrumb() {
   const trail = useOV((s) => s.trail)
   const info = useOV((s) => s.info)
   const selected = useOV((s) => s.selected)
+  const hideNames = useOV((s) => s.hideNames)
   const lang = useOV((s) => s.lang)
+  const [expanded, setExpanded] = useState(false)
   const S = t(lang)
   const inScene = new Set(info?.sids ?? [])
-  const path = selected ? ancestry(selected).filter((a) => inScene.has(a.id) || a.id === selected) : []
+  const path = selected && !hideNames ? ancestry(selected).filter((a) => inScene.has(a.id) || a.id === selected) : []
+  const items = [
+    ...trail.map((k, i) => {
+      const last = i === trail.length - 1
+      const title = info?.key === k ? l10n(info.title, lang) : sceneTitle(k)
+      return {
+        key: `s:${k}`,
+        label: title,
+        level: null as number | null,
+        current: last && !path.length,
+        onClick: () => (last ? useOV.getState().select(null) : useOV.getState().back(i)),
+      }
+    }),
+    ...path.map((a) => ({
+      key: `p:${a.id}`,
+      label: nameOf(a.id, lang),
+      level: a.level as number | null,
+      current: a.id === selected,
+      onClick: () => useOV.getState().select(a.id),
+    })),
+  ]
+  useEffect(() => setExpanded(false), [selected, trail])
+  const collapse = !expanded && items.length > 2
+  const shown = collapse ? items.slice(-2) : items
   return (
     <nav className="crumbs glass lens" aria-label="breadcrumb">
-      {trail.map((k, i) => {
-        const last = i === trail.length - 1
-        const title = info?.key === k ? l10n(info.title, lang) : sceneTitle(k)
-        return (
-          <span key={k} style={{ display: 'contents' }}>
-            {i > 0 && <ChevronRight size={14} className="crumb-sep" />}
-            <button className={`crumb ${last && !path.length ? 'current' : ''}`} onClick={() => (last ? useOV.getState().select(null) : useOV.getState().back(i))}>
-              {title}
-            </button>
-          </span>
-        )
-      })}
-      {path.map((a) => (
-        <span key={a.id} style={{ display: 'contents' }}>
-          <ChevronRight size={14} className="crumb-sep" />
-          <button className={`crumb sub ${a.id === selected ? 'current' : ''}`} onClick={() => useOV.getState().select(a.id)}>
-            <span className="crumb-level">L{a.level}</span>
-            {nameOf(a.id, lang)}
+      {collapse && (
+        <button
+          className="crumb crumb-more"
+          title={items
+            .slice(0, -2)
+            .map((x) => x.label)
+            .join(' › ')}
+          onClick={() => setExpanded(true)}
+        >
+          …
+        </button>
+      )}
+      {shown.map((x, i) => (
+        <span key={x.key} style={{ display: 'contents' }}>
+          {(i > 0 || collapse) && <ChevronRight size={14} className="crumb-sep" />}
+          <button className={`crumb ${x.level != null ? 'sub' : ''} ${x.current ? 'current' : ''}`} title={x.label} onClick={x.onClick}>
+            {x.level != null && <span className="crumb-level">L{x.level}</span>}
+            <span className="crumb-text">{x.label}</span>
           </button>
         </span>
       ))}

@@ -63,7 +63,8 @@ export function Inspector() {
   const lang = useOV((s) => s.lang)
   const mode = useOV((s) => s.mode)
   const info = useOV((s) => s.info)
-  if (!sid) return null
+  const panel = useOV((s) => s.panel)
+  if (!sid || panel) return null
   const S = t(lang)
   const reg = structures.get(sid)
   const c = content.get(sid)

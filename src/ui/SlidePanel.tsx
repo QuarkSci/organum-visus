@@ -112,7 +112,7 @@ export function SlidePanel() {
     }
     const { x, y, lx, ly } = at(e)
     const sid = getEngine()?.slidePick(x, y) ?? null
-    if (!sid) {
+    if (!sid || useOV.getState().hideNames) {
       l.classList.remove('on')
       e.currentTarget.style.cursor = ''
       return

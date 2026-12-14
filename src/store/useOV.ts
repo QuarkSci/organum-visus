@@ -45,6 +45,12 @@ interface OVState {
   viewer: { ids: string[]; index: number } | null
   /** "Compare" mode: the H&E slide panel shows a real micrograph next to the virtual slide. */
   compare: boolean
+  /** Right-hand panel that replaces the inspector: quiz or the source-differences list (CL-2). */
+  panel: 'quiz' | 'diff' | null
+  /** While a quiz question is open, structure names are hidden (hover labels, breadcrumb, inspector). */
+  hideNames: boolean
+  /** Demo tour: index of the current step, null when not running. */
+  tour: number | null
 
   openScene(key: SceneKey, opts?: { push?: boolean }): void
   back(index: number): void
@@ -58,6 +64,9 @@ interface OVState {
   openViewer(ids: string[], index: number): void
   closeViewer(): void
   setCompare(on: boolean): void
+  setPanel(p: OVState['panel']): void
+  setHideNames(on: boolean): void
+  setTour(step: number | null): void
 }
 
 const saved = (k: string) => {
@@ -92,6 +101,9 @@ export const useOV = create<OVState>((set, get) => ({
   toast: null,
   viewer: null,
   compare: false,
+  panel: null,
+  hideNames: false,
+  tour: null,
 
   openScene(key, opts) {
     const { trail, scene } = get()
@@ -122,6 +134,9 @@ export const useOV = create<OVState>((set, get) => ({
   openViewer: (ids, index) => set({ viewer: ids.length ? { ids, index: Math.max(0, Math.min(ids.length - 1, index)) } : null }),
   closeViewer: () => set({ viewer: null }),
   setCompare: (on) => set({ compare: on }),
+  setPanel: (p) => set({ panel: p, hideNames: false }),
+  setHideNames: (on) => set({ hideNames: on }),
+  setTour: (step) => set({ tour: step }),
 }))
 
 if (import.meta.env.DEV) (window as unknown as { __ov: typeof useOV }).__ov = useOV
