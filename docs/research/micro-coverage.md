@@ -1,136 +1,116 @@
 # Ko'z gistologiyasi kesimlari qamrov matritsasi (`micro-coverage.md`)
 
-## Umumiy ko'rsatkichlar va maqsadlar bajarilishi
+- **Jami yozuvlar:** **263** (`91` `embed` + `172` `link`)
+- **Haqiqiy mikrofoto / EM `embed` (chizmalarsiz):** **78** (shundan `stain != 'other'`: **54**, ko'p bo'yoqli H&E+Masson/PAS Felidae panellari: 5, tarixiy sxematik chizmalar: **13**)
 
-- **Jami yozuvlar (`content/micrographs.json`):** **261** ta
-- **Haqiqiy mikrofoto / EM kesimlar (`kind: 'embed'`, chizmalarsiz):** **77** ta *(minimal talab: ≥ 60)* ✅
-- **Tarixiy sxematik chizmalar (`kind: 'embed'`, `stain: 'other'`, `"Sxematik chizma ..."`):** **13** ta (jami `embed`: **90** ta)
-- **Tashqi atlas va virtual preparat havolalari (`kind: 'link'`):** **171** ta *(minimal talab: ≥ 40, shundan WSI: 17 ta)* ✅
-- **L0 (a'zo/bo'lim) qamrovi:** **22 / 22**
-- **L1 (to'qima qavati) qamrovi:** **54 / 54** *(minimal talab: har bir L1 sid ≥ 1)* ✅
-- **Barcha 95 ta `sid` (L0–L3) umumiy qamrovi:** **95 / 95**
+## Maxsus talab qilingan 5 soha (`≥ 3` haqiqiy kesim `embed`)
 
-### Maxsus sohalar bo'yicha `embed` talabi (har biriga ≥ 3 haqiqiy mikrofoto embed)
+| `sid` | Haqiqiy kesim `embed` (chizmasiz) | `stain != 'other'` `embed` | H&E `embed` | Jami `embed` | `link` |
+|---|---|---|---|---|---|
+| `retina` | **21** | **16** | 15 | 27 | 29 |
+| `cornea` | **17** | **15** | 11 | 19 | 40 |
+| `limbus` | **6** | **4** | 3 | 8 | 13 |
+| `lens-bow` | **4** | **4** | 4 | 6 | 7 |
+| `fovea` | **4** | **4** | 2 | 7 | 19 |
 
-| Tuzilma | `sid` | Haqiqiy kesim `embed` | Jami `embed` (+ chizma) | Asosiy `sids[0]` sifatida | `link` soni | Holat |
-|---|---|---:|---:|---:|---:|---|
-| To'r parda (`retina`) | `retina` | **20** | 26 | 9 | 28 | ✅ ≥ 3 |
-| Shox parda (`cornea`) | `cornea` | **17** | 19 | 7 | 40 | ✅ ≥ 3 |
-| Limb (`limbus`) | `limbus` | **6** | 8 | 4 | 13 | ✅ ≥ 3 |
-| Gavhar ekvatori (`lens-bow`) | `lens-bow` | **4** | 6 | 4 | 7 | ✅ ≥ 3 |
-| Fovea (`fovea`) | `fovea` | **3** | 6 | 6 | 18 | ✅ ≥ 3 |
+## Barcha 95 ta `sid` bo'yicha qamrov
 
----
+| `sid` | Daraja | Sahna | `embed` | `link` | Jami |
+|---|---|---|---|---|---|
+| `bulbus` | L0 | `S0-bulbus` | 4 | 16 | 20 |
+| `tunica-fibrosa` | L0 | `S0-bulbus` | 0 | 13 | 13 |
+| `sclera` | L0 | `S0-bulbus` | 10 | 36 | 46 |
+| `cornea` | L0 | `S1-cornea` | 19 | 40 | 59 |
+| `cornea-epi` | L1 | `S1-cornea` | 14 | 8 | 22 |
+| `cornea-epi-basal` | L2 | `S1-cornea` | 5 | 6 | 11 |
+| `cornea-epi-wing` | L2 | `S1-cornea` | 6 | 6 | 12 |
+| `cornea-epi-squam` | L2 | `S1-cornea` | 8 | 6 | 14 |
+| `bowman` | L1 | `S1-cornea` | 6 | 9 | 15 |
+| `cornea-stroma` | L1 | `S1-cornea` | 13 | 9 | 22 |
+| `keratocyte` | L2 | `S1-cornea` | 6 | 7 | 13 |
+| `descemet` | L1 | `S1-cornea` | 7 | 10 | 17 |
+| `cornea-endo` | L1 | `S1-cornea` | 11 | 8 | 19 |
+| `limbus` | L1 | `S1-cornea` | 8 | 13 | 21 |
+| `trabecular-meshwork` | L1 | `S1-cornea` | 4 | 12 | 16 |
+| `schlemm` | L1 | `S1-cornea` | 3 | 15 | 18 |
+| `tunica-vasculosa` | L0 | `S0-bulbus` | 0 | 13 | 13 |
+| `iris` | L0 | `S1-uvea` | 6 | 36 | 42 |
+| `pupilla` | L0 | `S0-bulbus` | 1 | 4 | 5 |
+| `iris-ant-epi` | L1 | `S1-uvea` | 1 | 16 | 17 |
+| `iris-ext-limit` | L1 | `S1-uvea` | 1 | 16 | 17 |
+| `iris-vasc` | L1 | `S1-uvea` | 2 | 34 | 36 |
+| `iris-int-limit` | L1 | `S1-uvea` | 1 | 5 | 6 |
+| `iris-pig-epi` | L1 | `S1-uvea` | 2 | 7 | 9 |
+| `m-sphincter-pupillae` | L1 | `S1-uvea` | 2 | 8 | 10 |
+| `m-dilatator-pupillae` | L1 | `S1-uvea` | 2 | 5 | 7 |
+| `melanocyte-iris` | L2 | `S1-uvea` | 1 | 34 | 35 |
+| `corpus-ciliare` | L0 | `S1-uvea` | 6 | 27 | 33 |
+| `m-ciliaris` | L1 | `S1-uvea` | 3 | 6 | 9 |
+| `processus-ciliares` | L1 | `S1-uvea` | 5 | 7 | 12 |
+| `ciliary-epi` | L1 | `S1-uvea` | 2 | 7 | 9 |
+| `zonula` | L1 | `S1-lens` | 6 | 9 | 15 |
+| `choroidea` | L0 | `S1-uvea` | 12 | 37 | 49 |
+| `suprachoroid` | L1 | `S1-uvea` | 1 | 4 | 5 |
+| `lamina-vasculosa` | L1 | `S1-uvea` | 1 | 33 | 34 |
+| `choriocapillaris` | L1 | `S1-uvea` | 2 | 12 | 14 |
+| `bruch` | L1 | `S1-uvea` | 2 | 8 | 10 |
+| `retina` | L0 | `S2-retina` | 27 | 29 | 56 |
+| `pars-optica` | L0 | `S0-bulbus` | 0 | 10 | 10 |
+| `pars-caeca` | L0 | `S0-bulbus` | 1 | 12 | 13 |
+| `ora-serrata` | L0 | `S0-bulbus` | 1 | 6 | 7 |
+| `r01-rpe` | L1 | `S2-retina` | 18 | 37 | 55 |
+| `r02-photoreceptor-layer` | L1 | `S2-retina` | 17 | 38 | 55 |
+| `r03-olm` | L1 | `S2-retina` | 6 | 16 | 22 |
+| `r04-onl` | L1 | `S2-retina` | 18 | 24 | 42 |
+| `r05-opl` | L1 | `S2-retina` | 15 | 19 | 34 |
+| `r06-inl` | L1 | `S2-retina` | 17 | 29 | 46 |
+| `r07-ipl` | L1 | `S2-retina` | 13 | 21 | 34 |
+| `r08-gcl` | L1 | `S2-retina` | 18 | 28 | 46 |
+| `r09-nfl` | L1 | `S2-retina` | 8 | 21 | 29 |
+| `r10-ilm` | L1 | `S2-retina` | 7 | 16 | 23 |
+| `rod` | L2 | `S2-retina` | 8 | 26 | 34 |
+| `cone` | L2 | `S2-retina` | 8 | 28 | 36 |
+| `bipolar` | L2 | `S2-retina` | 5 | 13 | 18 |
+| `horizontal` | L2 | `S2-retina` | 4 | 12 | 16 |
+| `amacrine` | L2 | `S2-retina` | 3 | 12 | 15 |
+| `ganglion` | L2 | `S2-retina` | 4 | 12 | 16 |
+| `muller` | L2 | `S2-retina` | 4 | 6 | 10 |
+| `rpe-cell` | L2 | `S2-retina` | 4 | 23 | 27 |
+| `retinal-vessels` | L1 | `S2-retina` | 6 | 8 | 14 |
+| `macula` | L1 | `S2-fovea` | 8 | 19 | 27 |
+| `fovea` | L1 | `S2-fovea` | 7 | 19 | 26 |
+| `discus-n-optici` | L1 | `S2-fovea` | 4 | 19 | 23 |
+| `lamina-cribrosa` | L1 | `S2-fovea` | 2 | 6 | 8 |
+| `n-opticus` | L0 | `S0-bulbus` | 7 | 18 | 25 |
+| `rod-outer-segment` | L3 | `S3-photoreceptor` | 4 | 10 | 14 |
+| `cone-outer-segment` | L3 | `S3-photoreceptor` | 1 | 8 | 9 |
+| `connecting-cilium` | L3 | `S3-photoreceptor` | 2 | 9 | 11 |
+| `inner-segment` | L3 | `S3-photoreceptor` | 3 | 9 | 12 |
+| `photoreceptor-perikaryon` | L3 | `S3-photoreceptor` | 2 | 6 | 8 |
+| `photoreceptor-synapse` | L3 | `S3-photoreceptor` | 3 | 8 | 11 |
+| `lens` | L0 | `S1-lens` | 15 | 40 | 55 |
+| `lens-capsule` | L1 | `S1-lens` | 5 | 10 | 15 |
+| `lens-epi` | L1 | `S1-lens` | 4 | 11 | 15 |
+| `lens-bow` | L1 | `S1-lens` | 6 | 7 | 13 |
+| `lens-fibers` | L1 | `S1-lens` | 8 | 12 | 20 |
+| `lens-nucleus` | L1 | `S1-lens` | 2 | 9 | 11 |
+| `vitreous` | L0 | `S0-bulbus` | 5 | 14 | 19 |
+| `canalis-hyaloideus` | L0 | `S0-bulbus` | 2 | 3 | 5 |
+| `camera-anterior` | L0 | `S0-bulbus` | 5 | 26 | 31 |
+| `camera-posterior` | L0 | `S0-bulbus` | 2 | 13 | 15 |
+| `adnexa` | L0 | `S1-adnexa` | 7 | 19 | 26 |
+| `palpebra` | L0 | `S1-adnexa` | 5 | 19 | 24 |
+| `palpebra-skin` | L1 | `S1-adnexa` | 3 | 9 | 12 |
+| `m-orbicularis` | L1 | `S1-adnexa` | 2 | 9 | 11 |
+| `m-levator` | L1 | `S1-adnexa` | 1 | 2 | 3 |
+| `tarsus` | L1 | `S1-adnexa` | 2 | 9 | 11 |
+| `meibomian` | L1 | `S1-adnexa` | 2 | 11 | 13 |
+| `zeis` | L1 | `S1-adnexa` | 2 | 4 | 6 |
+| `moll` | L1 | `S1-adnexa` | 2 | 3 | 5 |
+| `cilia` | L1 | `S1-adnexa` | 2 | 7 | 9 |
+| `conjunctiva` | L1 | `S1-adnexa` | 6 | 19 | 25 |
+| `glandula-lacrimalis` | L1 | `S1-adnexa` | 3 | 7 | 10 |
+| `lacrimal-ducts` | L1 | `S1-adnexa` | 2 | 4 | 6 |
+| `development` | L0 | `S0-development` | 4 | 14 | 18 |
 
-## 1. L0 va L1 tuzilmalar bo'yicha qamrov matritsasi (76 ta `sid`)
-
-| Daraja | `sid` | Sahna | O'zbekcha nomi | `embed` | `link` | Jami |
-|---|---|---|---|---:|---:|---:|
-| L0 | `bulbus` | `S0-bulbus` | Ko'z olmasi | 4 | 16 | **20** |
-| L0 | `tunica-fibrosa` | `S0-bulbus` | Fibroz parda | 0 | 13 | **13** |
-| L0 | `sclera` | `S0-bulbus` | Sklera (oqsil parda) | 10 | 36 | **46** |
-| L0 | `cornea` | `S1-cornea` | Muguz (shox) parda | 19 | 40 | **59** |
-| L0 | `tunica-vasculosa` | `S0-bulbus` | Tomirli parda | 0 | 13 | **13** |
-| L0 | `iris` | `S1-uvea` | Rangdor (Yoy) parda | 6 | 36 | **42** |
-| L0 | `pupilla` | `S0-bulbus` | Ko'z qorachig'i | 1 | 4 | **5** |
-| L0 | `corpus-ciliare` | `S1-uvea` | Kiprikli (siliar) tana | 6 | 27 | **33** |
-| L0 | `choroidea` | `S1-uvea` | Xususiy tomirli parda (xorioideya) | 10 | 37 | **47** |
-| L0 | `retina` | `S2-retina` | To'r parda | 26 | 28 | **54** |
-| L0 | `pars-optica` | `S0-bulbus` | Ko'ruv qismi | 0 | 10 | **10** |
-| L0 | `pars-caeca` | `S0-bulbus` | "Ko'r" qismi (siliar + yoy) | 1 | 12 | **13** |
-| L0 | `ora-serrata` | `S0-bulbus` | Tishsimon chiziq | 1 | 6 | **7** |
-| L0 | `n-opticus` | `S0-bulbus` | Ko'ruv nervi | 7 | 18 | **25** |
-| L0 | `lens` | `S1-lens` | Ko'z gavhari | 15 | 40 | **55** |
-| L0 | `vitreous` | `S0-bulbus` | Shishasimon tana | 5 | 14 | **19** |
-| L0 | `canalis-hyaloideus` | `S0-bulbus` | Shishasimon tana kanali | 2 | 3 | **5** |
-| L0 | `camera-anterior` | `S0-bulbus` | Oldingi kamera | 5 | 26 | **31** |
-| L0 | `camera-posterior` | `S0-bulbus` | Orqa kamera | 2 | 13 | **15** |
-| L0 | `adnexa` | `S1-adnexa` | Ko'zning yordamchi apparati | 7 | 19 | **26** |
-| L0 | `palpebra` | `S1-adnexa` | Qovoq | 5 | 19 | **24** |
-| L0 | `development` | `S0-development` | Ko'z taraqqiyoti | 4 | 14 | **18** |
-| L1 | `cornea-epi` | `S1-cornea` | Oldingi epiteliy | 14 | 8 | **22** |
-| L1 | `bowman` | `S1-cornea` | Oldingi chegaralovchi membrana (Boumen) | 6 | 9 | **15** |
-| L1 | `cornea-stroma` | `S1-cornea` | Xususiy modda (stroma) | 13 | 9 | **22** |
-| L1 | `descemet` | `S1-cornea` | Orqa chegaralovchi membrana (Dessemet) | 7 | 10 | **17** |
-| L1 | `cornea-endo` | `S1-cornea` | Orqa epiteliy ("endoteliy") | 11 | 8 | **19** |
-| L1 | `limbus` | `S1-cornea` | Limb | 8 | 13 | **21** |
-| L1 | `trabecular-meshwork` | `S1-cornea` | Trabekulyar to'r | 4 | 12 | **16** |
-| L1 | `schlemm` | `S1-cornea` | Shlemm kanali (skleraning venoz sinusi) | 3 | 15 | **18** |
-| L1 | `iris-ant-epi` | `S1-uvea` | Oldingi epiteliy | 1 | 16 | **17** |
-| L1 | `iris-ext-limit` | `S1-uvea` | Tashqi chegaralovchi qavat | 1 | 16 | **17** |
-| L1 | `iris-vasc` | `S1-uvea` | Tomirli qavat | 2 | 34 | **36** |
-| L1 | `iris-int-limit` | `S1-uvea` | Ichki chegaralovchi qavat | 1 | 5 | **6** |
-| L1 | `iris-pig-epi` | `S1-uvea` | Orqa pigmentli epiteliy | 2 | 7 | **9** |
-| L1 | `m-sphincter-pupillae` | `S1-uvea` | Qorachiqni toraytiruvchi mushak | 2 | 8 | **10** |
-| L1 | `m-dilatator-pupillae` | `S1-uvea` | Qorachiqni kengaytiruvchi mushak | 2 | 5 | **7** |
-| L1 | `m-ciliaris` | `S1-uvea` | Kiprikli mushak (meridional, radial, sirkulyar) | 3 | 6 | **9** |
-| L1 | `processus-ciliares` | `S1-uvea` | Siliar o'simtalar | 5 | 7 | **12** |
-| L1 | `ciliary-epi` | `S1-uvea` | Siliar epiteliy (pigmentli + pigmentsiz) | 2 | 7 | **9** |
-| L1 | `zonula` | `S1-lens` | Kiprikli belbog' (Sinn bog'lami) | 6 | 9 | **15** |
-| L1 | `suprachoroid` | `S1-uvea` | Tomirlar usti plastinka | 1 | 4 | **5** |
-| L1 | `lamina-vasculosa` | `S1-uvea` | Tomirli plastinka (Galler, Zattler) | 1 | 33 | **34** |
-| L1 | `choriocapillaris` | `S1-uvea` | Xoriokapillyar plastinka | 2 | 12 | **14** |
-| L1 | `bruch` | `S1-uvea` | Bazal kompleks (Brux membranasi) | 2 | 8 | **10** |
-| L1 | `r01-rpe` | `S2-retina` | 1. Pigmentli qavat | 17 | 36 | **53** |
-| L1 | `r02-photoreceptor-layer` | `S2-retina` | 2. Tayoqcha va kolbachalar qavati | 16 | 37 | **53** |
-| L1 | `r03-olm` | `S2-retina` | 3. Tashqi chegaralovchi membrana | 6 | 16 | **22** |
-| L1 | `r04-onl` | `S2-retina` | 4. Tashqi donador (yadroli) qavat | 17 | 23 | **40** |
-| L1 | `r05-opl` | `S2-retina` | 5. Tashqi to'rsimon qavat | 14 | 18 | **32** |
-| L1 | `r06-inl` | `S2-retina` | 6. Ichki donador (yadroli) qavat | 16 | 28 | **44** |
-| L1 | `r07-ipl` | `S2-retina` | 7. Ichki to'rsimon qavat | 11 | 21 | **32** |
-| L1 | `r08-gcl` | `S2-retina` | 8. Ganglionar qavat | 17 | 27 | **44** |
-| L1 | `r09-nfl` | `S2-retina` | 9. Nerv tolalari qavati | 8 | 21 | **29** |
-| L1 | `r10-ilm` | `S2-retina` | 10. Ichki chegaralovchi membrana (Babuxin) | 5 | 16 | **21** |
-| L1 | `retinal-vessels` | `S2-retina` | To'r parda qon tomirlari | 4 | 8 | **12** |
-| L1 | `macula` | `S2-fovea` | Sariq dog' | 7 | 18 | **25** |
-| L1 | `fovea` | `S2-fovea` | Markaziy chuqurcha | 6 | 18 | **24** |
-| L1 | `discus-n-optici` | `S2-fovea` | Ko'ruv nervi diski ("ko'r" dog') | 4 | 19 | **23** |
-| L1 | `lamina-cribrosa` | `S2-fovea` | G'alvirsimon plastinka | 2 | 6 | **8** |
-| L1 | `lens-capsule` | `S1-lens` | Gavhar kapsulasi | 5 | 10 | **15** |
-| L1 | `lens-epi` | `S1-lens` | Subkapsulyar epiteliy | 4 | 11 | **15** |
-| L1 | `lens-bow` | `S1-lens` | O'sish zonasi (ekvator) | 6 | 7 | **13** |
-| L1 | `lens-fibers` | `S1-lens` | Gavhar tolalari | 8 | 12 | **20** |
-| L1 | `lens-nucleus` | `S1-lens` | Gavhar yadrosi | 2 | 9 | **11** |
-| L1 | `palpebra-skin` | `S1-adnexa` | Qovoq terisi | 3 | 9 | **12** |
-| L1 | `m-orbicularis` | `S1-adnexa` | Ko'zning aylana mushagi | 2 | 9 | **11** |
-| L1 | `m-levator` | `S1-adnexa` | Qovoqni ko'taruvchi mushak | 1 | 2 | **3** |
-| L1 | `tarsus` | `S1-adnexa` | Tarzal plastinka | 2 | 9 | **11** |
-| L1 | `meibomian` | `S1-adnexa` | Meybomiy bezlar | 2 | 11 | **13** |
-| L1 | `zeis` | `S1-adnexa` | Kiprik yog' bezlari (Seys) | 2 | 4 | **6** |
-| L1 | `moll` | `S1-adnexa` | Apokrin ter bezlari (Moll) | 2 | 3 | **5** |
-| L1 | `cilia` | `S1-adnexa` | Kipriklar | 2 | 7 | **9** |
-| L1 | `conjunctiva` | `S1-adnexa` | Kon'yunktiva | 6 | 19 | **25** |
-| L1 | `glandula-lacrimalis` | `S1-adnexa` | Ko'z yoshi bezi | 3 | 7 | **10** |
-| L1 | `lacrimal-ducts` | `S1-adnexa` | Ko'z yoshi yo'llari va qopchasi | 2 | 4 | **6** |
-
----
-
-## 2. L2 va L3 (hujayra va ultrastruktura) tuzilmalari qamrovi (19 ta `sid`)
-
-| Daraja | `sid` | Sahna | O'zbekcha nomi | `embed` | `link` | Jami |
-|---|---|---|---|---:|---:|---:|
-| L2 | `cornea-epi-basal` | `S1-cornea` | Bazal (germinativ) hujayralar | 5 | 6 | **11** |
-| L2 | `cornea-epi-wing` | `S1-cornea` | Qanotli (tikanakli) hujayralar | 6 | 6 | **12** |
-| L2 | `cornea-epi-squam` | `S1-cornea` | Yuza yassi hujayralar | 8 | 6 | **14** |
-| L2 | `keratocyte` | `S1-cornea` | Yassi o'simtali hujayra (keratosit) | 6 | 7 | **13** |
-| L2 | `melanocyte-iris` | `S1-uvea` | Pigment hujayra (melanotsit) | 1 | 34 | **35** |
-| L2 | `rod` | `S2-retina` | Tayoqchasimon neyrosensor hujayra | 8 | 26 | **34** |
-| L2 | `cone` | `S2-retina` | Kolbachasimon neyrosensor hujayra | 7 | 28 | **35** |
-| L2 | `bipolar` | `S2-retina` | Bipolyar neyron | 5 | 13 | **18** |
-| L2 | `horizontal` | `S2-retina` | Gorizontal neyron | 4 | 12 | **16** |
-| L2 | `amacrine` | `S2-retina` | Amakrin neyron | 3 | 12 | **15** |
-| L2 | `ganglion` | `S2-retina` | Ganglionar (multipolyar) neyron | 4 | 12 | **16** |
-| L2 | `muller` | `S2-retina` | Myuller ustun-hujayrasi (radial gliotsit) | 4 | 6 | **10** |
-| L2 | `rpe-cell` | `S2-retina` | Pigment epiteliotsit | 4 | 23 | **27** |
-| L3 | `rod-outer-segment` | `S3-photoreceptor` | Tashqi segment (to'liq disklar) | 4 | 10 | **14** |
-| L3 | `cone-outer-segment` | `S3-photoreceptor` | Tashqi segment (yarim disklar) | 1 | 8 | **9** |
-| L3 | `connecting-cilium` | `S3-photoreceptor` | Bog'lovchi qism (kiprikcha) | 2 | 9 | **11** |
-| L3 | `inner-segment` | `S3-photoreceptor` | Ichki segment (mitoxondriyalar, ellipsoid) | 3 | 9 | **12** |
-| L3 | `photoreceptor-perikaryon` | `S3-photoreceptor` | Perikarion (yadro) | 2 | 6 | **8** |
-| L3 | `photoreceptor-synapse` | `S3-photoreceptor` | Akson va sinaps | 3 | 8 | **11** |
-
----
-
-## 3. Qamrovda bo'sh qolgan (`0` embed va `0` link) `sid` lar ro'yxati
-
-- **Bo'sh qolgan `sid` yo'q (`0 / 95`)**: `content/registry.json` dagi barcha L0, L1, L2 va L3 tuzilmalar kamida bitta `embed` yoki `link` kesim bilan qamrab olindi.
+**Bo'sh qolgan `sid` lar:** 0 (`0 / 95`)
