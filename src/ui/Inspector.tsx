@@ -4,21 +4,11 @@ import { content, l10n, nameOf, structures } from '@/content/load'
 import { colorFor, heColor } from '@/engine/palette'
 import { getEngine } from '@/engine/instance'
 import { useOV } from '@/store/useOV'
+import { MicroGallery } from './MicroGallery'
+import { srcLabel } from './srcLabel'
 import { t } from './strings'
 
-export function srcLabel(s: SourceRef): string {
-  const fig = s.fig ? `, ${s.fig}-rasm` : ''
-  switch (s.book) {
-    case 'toxtayev':
-      return `📘 To'xtayev s.${s.page ?? '?'}${fig}`
-    case 'yushkantseva':
-      return `📙 Atlas s.${s.page ?? '?'}${fig}`
-    case 'ross':
-      return `📗 ${s.chapter ?? 'Ross 8e, Ch 24'}`
-    case 'junqueira':
-      return `📕 ${s.chapter ?? 'Junqueira 16e, Ch 23'}`
-  }
-}
+export { srcLabel }
 
 function SrcChips({ src }: { src: SourceRef[] }) {
   return (
@@ -133,6 +123,7 @@ export function Inspector() {
         {c ? (
           <>
             {mode === 'he' && <StainLook sid={sid} look={c.stain.look_uz} title={S.stain} />}
+            {mode === 'he' && <MicroGallery sid={sid} lang={lang} />}
             {c.tissue && (
               <section className="insp-section">
                 <h3>{S.tissue}</h3>
@@ -140,6 +131,7 @@ export function Inspector() {
               </section>
             )}
             <Facts title={S.histology} facts={c.histology} lang={lang} />
+            {mode !== 'he' && <MicroGallery sid={sid} lang={lang} />}
             <Facts title={S.function} facts={c.function} lang={lang} />
             {!!c.numbers?.length && (
               <section className="insp-section">
@@ -195,6 +187,7 @@ export function Inspector() {
             )}
           </section>
         )}
+        {!c && <MicroGallery sid={sid} lang={lang} />}
       </div>
     </aside>
   )

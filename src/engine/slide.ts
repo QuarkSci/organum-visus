@@ -15,6 +15,7 @@ const HEMATOXYLIN = '#592275' // atlas fig. 129, ONL nuclei
 const GLASS = '#fbf3f3'
 const MIN_INTERVAL = 80 // ms between renders while something keeps changing
 const MIN_FEATURE_PX = 2.6
+const MAX_ZOOM = 60 // a 0.4 mm iris in a 12 mm field needs ~20×
 
 export interface SlideInfo {
   /** Real micrometres per CSS pixel of the slide canvas. */
@@ -59,6 +60,8 @@ export class SlideRenderer {
   private last = 0
   private listeners = new Set<(i: SlideInfo) => void>()
   private info: SlideInfo = { umPerCssPx: 1, axis: 'z' }
+  /** User zoom/pan (CL-1b): zoom ≥ 1; pan = offset of the view centre in fitted half-widths (−1..1). */
+  private view = { zoom: 1, px: 0, py: 0 }
 
   // Shared uniforms (same object in every slide material).
   private shared = {
@@ -115,6 +118,37 @@ export class SlideRenderer {
 
   invalidate() {
     this.dirty = true
+  }
+
+  get zoom() {
+    return this.view.zoom
+  }
+
+  setView(zoom: number, px: number, py: number) {
+    const c = (v: number) => Math.max(-1, Math.min(1, v))
+    const z = Math.max(1, Math.min(MAX_ZOOM, zoom))
+    this.view = z === 1 ? { zoom: 1, px: 0, py: 0 } : { zoom: z, px: c(px), py: c(py) }
+    this.dirty = true
+  }
+
+  resetView() {
+    this.setView(1, 0, 0)
+  }
+
+  /** Zoom by `factor` keeping the canvas point (x, y in 0..1) where it is. */
+  zoomAt(factor: number, x = 0.5, y = 0.5) {
+    const { zoom, px, py } = this.view
+    const z = Math.max(1, Math.min(MAX_ZOOM, zoom * factor))
+    const pu = px + (2 * x - 1) / zoom
+    const pv = py + (1 - 2 * y) / zoom
+    this.setView(z, pu - (2 * x - 1) / z, pv - (1 - 2 * y) / z)
+  }
+
+  /** Drag the slide by (dx, dy) canvas fractions. */
+  panBy(dx: number, dy: number) {
+    const { zoom, px, py } = this.view
+    if (zoom === 1) return
+    this.setView(zoom, px - (2 * dx) / zoom, py + (2 * dy) / zoom)
   }
 
   onRender(cb: (i: SlideInfo) => void) {
@@ -176,6 +210,10 @@ export class SlideRenderer {
     let hh = ((maxV - minV) / 2) * 1.08
     if (hw / hh > aspect) hh = hw / aspect
     else hw = hh * aspect
+    // User zoom/pan on top of the fitted frame.
+    this.center.addScaledVector(this.u, this.view.px * hw).addScaledVector(this.v, this.view.py * hh)
+    hw /= this.view.zoom
+    hh /= this.view.zoom
     this.halfW = hw
     this.halfH = hh
 

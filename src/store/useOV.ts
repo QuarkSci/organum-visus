@@ -41,6 +41,10 @@ interface OVState {
   explode: number
   anim: AnimState | null
   toast: string | null
+  /** Micrograph viewer (lightbox): ids of the list it was opened from and the shown index. */
+  viewer: { ids: string[]; index: number } | null
+  /** "Compare" mode: the H&E slide panel shows a real micrograph next to the virtual slide. */
+  compare: boolean
 
   openScene(key: SceneKey, opts?: { push?: boolean }): void
   back(index: number): void
@@ -51,6 +55,9 @@ interface OVState {
   setExplode(v: number): void
   playAnim(id: string | null): void
   showToast(t: string | null): void
+  openViewer(ids: string[], index: number): void
+  closeViewer(): void
+  setCompare(on: boolean): void
 }
 
 const saved = (k: string) => {
@@ -83,6 +90,8 @@ export const useOV = create<OVState>((set, get) => ({
   explode: 0,
   anim: null,
   toast: null,
+  viewer: null,
+  compare: false,
 
   openScene(key, opts) {
     const { trail, scene } = get()
@@ -110,6 +119,9 @@ export const useOV = create<OVState>((set, get) => ({
   setExplode: (v) => set({ explode: Math.max(0, Math.min(1, v)) }),
   playAnim: (id) => set({ anim: id ? { id, step: 0, progress: 0 } : null }),
   showToast: (t) => set({ toast: t }),
+  openViewer: (ids, index) => set({ viewer: ids.length ? { ids, index: Math.max(0, Math.min(ids.length - 1, index)) } : null }),
+  closeViewer: () => set({ viewer: null }),
+  setCompare: (on) => set({ compare: on }),
 }))
 
 if (import.meta.env.DEV) (window as unknown as { __ov: typeof useOV }).__ov = useOV

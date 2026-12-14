@@ -331,7 +331,7 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 | Kun | CL (Claude Code) | CX (Codex) | AG (Antigravity) |
 |---|---|---|---|
 | Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | 🔧 AG-0 barcha kesimlarni to'plash + o'lchamlar (`docs/handoff/AG-0-review.md`) |
-| Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ⏳ CL-1b kesimlar galereyasi + solishtirish (AG-0 dan keyin); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
+| Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ✅ CL-1b kesimlar galereyasi + solishtirish (14-dek; rasmlar AG-0 bilan keladi); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
 | Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | 🔨 AG-0 2-ko'rik tuzatishlari (A–D) → 🔨 AG-2 fovea (+ retina nomlari) |
 | Chor 9-dek | ⏳ CL-3 audit + deploy | ✅ CX-4 adnexa (+development) (14-dek) · 🔨 CX-5 fotoretseptor | ⏳ AG-3 vizual QA |
 
@@ -372,6 +372,11 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   `docs/handoff/AG-0-review.md`.
 - 2026-12-14 — ✅ CX-4 master'da (`c68c126`, merge --no-ff): `S1-adnexa` (qovoq sagittal bloki: tarzus 8 mm, Meybomiy 6,9 mm; ko'z yoshi bezi
   va drenaj) va `S0-development` (3 bosqichli slayder, sxematik). tsc + build + validator 0 xato, konsol toza. Ko'rik: `docs/handoff/CX-4.md`.
+- 2026-12-14 — ✅ CL-1b master'da: Inspector'da "Haqiqiy kesimlar" (`src/ui/MicroGallery.tsx`: embed eskizlari H&E → boshqa bo'yoq → sxema
+  tartibida, odam → hayvon; link kartalari, WSI belgisi, To'xtayev/atlas rasm havolalari; tuzilmada rasm bo'lmasa ota tuzilmaniki), to'liq ekran
+  ko'ruvchi (`MicroViewer.tsx`: zoom, surish, ←/→, muallif va litsenziya), preparat panelida **Solishtirish** (virtual preparat | haqiqiy H&E kesim)
+  va preparatni zoom/surish (`slide.ts`, 60× gacha — iris 400 mkm qavatlari endi ko'rinadi). AG-0 ma'lumoti bilan sinaldi (commitga kirmagan).
+  Screenshot: `docs/qa/CL-1b-*`.
 
 ---
 

@@ -310,6 +310,73 @@ button { cursor: pointer; }
 .slide-scale .rule { height: 5px; border: 1.5px solid currentColor; border-top: 0; }
 .slide-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 4px 10px 6px; font-size: 13px; line-height: 1.45; color: color-mix(in oklab, var(--foreground) 82%, transparent); }
 .studio:has(.slide-panel) .scale-bar { left: calc(var(--edge) * 2 + var(--slide-w)); }
+.slide-pair { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.slide-tools { position: absolute; top: 6px; right: 6px; display: flex; gap: 2px; padding: 2px; border-radius: 999px; background: color-mix(in oklab, #fff 70%, transparent); box-shadow: 0 1px 4px color-mix(in oklab, #000 18%, transparent); }
+.slide-tools .icon-button { width: 28px; height: 28px; color: #3a2430; }
+.slide-tools .icon-button:hover { background: color-mix(in oklab, #3a2430 10%, transparent); }
+.slide-glass canvas { cursor: crosshair; }
+.icon-button.on { background: var(--fa-accent-soft); color: var(--fa-accent); }
+
+/* Compare mode (CL-1b): virtual slide | real micrograph. */
+.slide-panel.compare { width: min(780px, calc(100vw - 4 * var(--edge))); }
+.studio:has(.inspector) .slide-panel.compare { width: min(780px, calc(100vw - var(--side-panel-w) - 4 * var(--edge))); }
+.slide-panel.compare .slide-pair { grid-template-columns: 1fr 1fr; }
+.studio:has(.slide-panel.compare) .scale-bar { display: none; }
+.slide-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #f6eeee; display: flex; flex-direction: column; box-shadow: inset 0 0 0 0.5px color-mix(in oklab, #000 25%, transparent); }
+.slide-photo.empty { align-items: center; justify-content: center; padding: 18px; text-align: center; font-size: 13px; line-height: 1.45; color: #5a4050; }
+.slide-photo-img { flex: 1; min-height: 0; display: block; padding: 0; cursor: zoom-in; }
+.slide-photo-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.slide-photo-bar { display: flex; align-items: center; gap: 4px; padding: 3px 6px; background: color-mix(in oklab, #fff 82%, transparent); color: #2a1a22; font-size: 11.5px; }
+.slide-photo-bar .icon-button { width: 26px; height: 26px; color: #3a2430; }
+.slide-photo-meta { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slide-photo-count { font-variant-numeric: tabular-nums; color: #6a5060; }
+
+/* Real sections in the inspector (CL-1b). */
+.micro h3 { display: flex; align-items: center; gap: 6px; }
+.micro h3 .count { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: var(--fa-fill); letter-spacing: 0; }
+.micro-from { font-size: 12px; color: var(--fa-muted); margin: -2px 0 6px; }
+.micro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.micro-thumb { position: relative; aspect-ratio: 1; padding: 0; border-radius: 10px; overflow: hidden; background: #f3e9ea; box-shadow: inset 0 0 0 0.5px color-mix(in oklab, #fff 20%, transparent); transition: scale 0.4s var(--lg-spring); }
+.micro-thumb:hover { scale: 1.04; }
+.micro-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.micro-badge { position: absolute; left: 4px; bottom: 4px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 650; background: color-mix(in oklab, #6b2d5c 82%, transparent); color: #fff; }
+.micro-badge.drawing { background: color-mix(in oklab, #3c4656 85%, transparent); }
+.micro-badge.static { position: static; font-size: 11px; padding: 2px 8px; }
+.micro-more { position: absolute; inset: 0; display: grid; place-items: center; font-size: 17px; font-weight: 650; color: #fff; background: color-mix(in oklab, #000 45%, transparent); }
+.micro-links { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.micro-link { display: block; padding: 8px 10px; border-radius: 12px; background: color-mix(in oklab, var(--ink) 5%, transparent); color: inherit; text-decoration: none; transition: background 0.18s; }
+.micro-link:hover { background: color-mix(in oklab, var(--ink) 10%, transparent); }
+.micro-link-head { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.micro-link-head .go { margin-left: auto; color: var(--fa-muted); flex-shrink: 0; }
+.micro-link-head .pill { height: 19px; font-size: 10.5px; padding: 0 7px; }
+.pill.wsi { background: var(--fa-accent-soft); color: var(--fa-accent); }
+.micro-link-title { font-size: 13px; font-weight: 550; margin-top: 3px; line-height: 1.35; }
+.micro-link-cap { font-size: 12px; color: var(--fa-muted); margin-top: 2px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.micro-toggle { align-self: flex-start; font-size: 12px; font-weight: 550; color: var(--fa-accent); padding: 2px 4px; }
+.micro-figs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; }
+.micro-figs-label { font-size: 12px; color: var(--fa-muted); }
+
+/* Micrograph viewer (lightbox). */
+.viewer { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: color-mix(in oklab, #000 62%, transparent); backdrop-filter: blur(6px); animation: panel-in 0.3s var(--lg-spring) both; }
+.viewer-card { width: min(1100px, 100%); max-height: 100%; border-radius: 24px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.viewer-stage { position: relative; height: min(68dvh, 720px); border-radius: 16px; overflow: hidden; background: #f4ecec; cursor: zoom-in; touch-action: none; }
+.viewer-stage.zoomed { cursor: grab; }
+.viewer-stage img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; transform-origin: center; transition: transform 0.08s linear; }
+.viewer-tools { position: absolute; top: 8px; right: 8px; display: flex; gap: 2px; padding: 2px; border-radius: 999px; background: color-mix(in oklab, #fff 75%, transparent); }
+.viewer-tools .icon-button, .viewer-nav { color: #3a2430; }
+.viewer-nav { position: absolute; top: 50%; translate: 0 -50%; width: 40px; height: 40px; background: color-mix(in oklab, #fff 75%, transparent); }
+.viewer-nav.prev { left: 8px; }
+.viewer-nav.next { right: 8px; }
+.viewer-info { padding: 0 6px 4px; display: flex; flex-direction: column; gap: 6px; }
+.viewer-head { display: flex; align-items: center; gap: 8px; }
+.viewer-details { font-size: 12.5px; color: var(--fa-muted); }
+.viewer-count { margin-left: auto; font-size: 12.5px; color: var(--fa-muted); font-variant-numeric: tabular-nums; }
+.viewer-head .icon-button { margin-left: 4px; }
+.viewer-head .viewer-details + .icon-button, .viewer-head .micro-badge + .icon-button { margin-left: auto; }
+.viewer-caption { font-size: 14px; line-height: 1.5; margin: 0; }
+.viewer-credit { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--fa-muted); }
+.viewer-credit a { color: var(--fa-accent); text-decoration: none; display: inline-flex; align-items: center; gap: 3px; }
+.viewer-credit a:hover { text-decoration: underline; }
 
 @media (max-width: 1100px) {
   .identity-text { display: none; }
@@ -329,8 +396,12 @@ button { cursor: pointer; }
   /* The cut controls wrap the dock to two rows on a phone: keep the inspector above it and below the slide. */
   .inspector { bottom: 112px; }
   .studio:has(.slide-panel) .inspector { height: 44dvh; }
+  .slide-panel.compare, .studio:has(.inspector) .slide-panel.compare { width: calc(100vw - 2 * var(--edge)); }
+  .studio .slide-panel.compare .slide-glass, .studio .slide-panel.compare .slide-photo { aspect-ratio: 1; }
+  .viewer { padding: 8px; }
+  .viewer-stage { height: 56dvh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .inspector, .anim-card, .menu, .toast, .slide-panel { animation: none; }
+  .inspector, .anim-card, .menu, .toast, .slide-panel, .viewer { animation: none; }
   .seg > button, .icon-button, .strip-btn, .primary-action { transition: background 0.18s, color 0.18s; scale: 1 !important; }
 }

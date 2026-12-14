@@ -5,6 +5,7 @@ import { useOV } from '@/store/useOV'
 import { BottomDock } from '@/ui/BottomDock'
 import { Header } from '@/ui/Header'
 import { Inspector } from '@/ui/Inspector'
+import { MicroViewer } from '@/ui/MicroViewer'
 import { ScaleBar } from '@/ui/ScaleBar'
 import { SceneView } from '@/ui/SceneView'
 import { SlidePanel } from '@/ui/SlidePanel'
@@ -57,6 +58,7 @@ export default function App() {
       <SlidePanel />
       <BottomDock />
       <ScaleBar />
+      <MicroViewer />
       {toast && <div className="toast glass dense">{toast}</div>}
     </div>
   )
