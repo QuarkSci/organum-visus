@@ -37,11 +37,14 @@ function lensProfile(side: 'front' | 'back'): MeridianPoint[] {
   })
 }
 
-function cornealProfile(thickness: number): MeridianPoint[] {
+function cornealProfile(posterior: boolean): MeridianPoint[] {
   const centerX = limbalX - Math.sqrt(cornealRadius ** 2 - limbalRadius ** 2)
   return Array.from({ length: 25 }, (_, i) => {
-    const r = limbalRadius * i / 24
-    return [centerX + Math.sqrt(cornealRadius ** 2 - r ** 2) - thickness, r]
+    const fraction = i / 24
+    const r = limbalRadius * fraction
+    const thickness = posterior ? 0.55 + 0.125 * fraction ** 2 : 0
+    const ratio = (cornealRadius - thickness) / cornealRadius
+    return [centerX + Math.sqrt(cornealRadius ** 2 - r ** 2) * ratio, r * ratio]
   })
 }
 
@@ -122,8 +125,8 @@ const scene: SceneModule = {
       [8.45, 5.75], [8.65, 6.55], [7.95, 7.55], [7.3, 8.05],
     ])
 
-    const corneaBack = cornealProfile(0.55)
-    const corneaFront = cornealProfile(0)
+    const corneaBack = cornealProfile(true)
+    const corneaFront = cornealProfile(false)
     hemiMesh(ctx, 'cornea', [...corneaBack, ...corneaFront.reverse()], 0.58)
 
     hemiMesh(ctx, 'corpus-ciliare', [
@@ -142,7 +145,7 @@ const scene: SceneModule = {
     const lensBack = lensProfile('back')
     hemiMesh(ctx, 'lens', [...lensBack, ...lensFront.slice(0, -1).reverse()], 0.83)
 
-    const anteriorBack: MeridianPoint[] = [[9.46, 0], [9.38, 1.75], [9.22, 3.4], [8.96, 4.8], [8.91, 5.37], [9.75, 5.72]]
+    const anteriorBack: MeridianPoint[] = [[9.46, 0], [9.38, 1.75], [9.22, 3.4], [8.96, 4.8], [8.91, 5.37], [9.42, 5.39]]
     hemiMesh(ctx, 'camera-anterior', [...anteriorBack, ...corneaBack.slice().reverse()], 0.17)
     hemiMesh(ctx, 'camera-posterior', [
       [8.43, 4.03], [8.0, 4.64], [7.65, 4.84], [7.84, 5.02], [8.19, 5.27],

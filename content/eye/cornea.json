@@ -71,7 +71,7 @@
           "page": 388
         },
         "international": {
-          "text": "Xalqaro manbalarda markaziy qalinlik taxminan 0,5 mm deyiladi.",
+          "text": "Tirik ko‘zda shox pardaning markaziy qalinligi o‘rtacha 0,535 mm, periferiyasi odatda qalinroq.",
           "src": [
             {
               "book": "ross",
@@ -79,7 +79,7 @@
             }
           ]
         },
-        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
+        "note_uz": "Imtihonda To‘xtayevdagi 0,8–0,9 mm qiymatini ayting. 3D blok tirik ko‘zdagi taxminiy 0,535 mm qiymatga mos.",
         "kind": "number"
       }
     ],
@@ -553,8 +553,8 @@
             }
           ]
         },
-        "note_uz": "Imtihonda To‘xtayev javobi; zamonaviy atama yoki sonni ham bilib qo‘ying.",
-        "kind": "terminology"
+        "note_uz": "Imtihonda darslik Boumen qavatini interna deb bosganini ayting. Bu qavat shox pardaning oldingi tomonida joylashgani uchun anatomik nomi anterior.",
+        "kind": "typo"
       }
     ],
     "numbers": [
