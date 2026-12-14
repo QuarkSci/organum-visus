@@ -321,7 +321,7 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 | Kun | CL (Claude Code) | CX (Codex) | AG (Antigravity) |
 |---|---|---|---|
 | Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | 🔧 AG-0 barcha kesimlarni to'plash + o'lchamlar (`docs/handoff/AG-0-review.md`) |
-| Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ⏳ CL-1b kesimlar galereyasi + solishtirish (AG-0 dan keyin); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → AG-1 retina ⭐ |
+| Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ⏳ CL-1b kesimlar galereyasi + solishtirish (AG-0 dan keyin); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
 | Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | ⏳ AG-2 fovea + fotoretseptor |
 | Chor 9-dek | ⏳ CL-3 audit + deploy | ⏳ CX-4 adnexa (+development) | ⏳ AG-3 vizual QA |
 
@@ -355,6 +355,9 @@ H&E rejimi hech qachon qisqartirilmaydi.**
 - 2026-12-14 — ✅ CX-3 master'da (`21bd974`, merge --no-ff): `S1-uvea` (iris 12 mm / ~400 mkm, 5 qavat; xorioideya 285 mkm, Brux 3 mkm;
   qorachiq animatsiyalari) va `S1-lens` (9,4 × 4,0 mm, yadro kamonlari, akkomodatsiya). Limb endi bitta 10 mkm birlikda. tsc + build + validator
   0 xato; To'xtayev qiymatlari matnda tasdiqlandi. Ko'rik: `docs/handoff/CX-3.md`. Yakuniy muddat seshanba 15-dek kechqurunga ko'chdi.
+- 2026-12-14 — ✅ AG-1 master'da (`3191499`, merge --no-ff): `S2-retina` ⭐ — 10 qavat parafoveal proporsiyada (jami 325 mkm, bo'shliqsiz),
+  7 hujayra turi + RPE + tomirlar, vertikal yo'l va konvergensiya animatsiyalari. tsc + build + validator 0 xato, konsol toza; H&E preparat atlas
+  131-rasmga mos. Kichik ish AG-2 ga: animatsiya/sahna nomlarini qisqartirish. Ko'rik: `docs/handoff/AG-1.md`.
 
 ---
 

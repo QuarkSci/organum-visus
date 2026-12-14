@@ -62,3 +62,17 @@
 - Yo'q. Navbatdagi AG vazifasi: `AG-2` (`S2-fovea` + `S3-photoreceptor`).
 
 ## Ko'rib chiqish (CL to'ldiradi)
+
+### CL ko'rigi — 2026-12-14 (`3191499`) — ✅ birlashtirildi
+
+- **Doira:** faqat `src/scenes/S2-retina/**`, `docs/qa/AG-1-*`, `docs/handoff/AG-1.md`. Kontrakt, registry va kontentga tegilmagan.
+- **Tekshiruv:** joriy master (CX-3 bilan) + AG-1 birlashmasida tsc, build (`S2-retina` alohida 15 kB chunk) va validator (95/95 id, 95 savol) 0 xato;
+  sahnani ochishda konsolda 0 xato.
+- **Qavatlar (bounding box, 1 birlik = 1 mkm):** RPE 14 · fotoretseptorlar 56 · OLM 2,2 · ONL 65 · OPL 28 · INL 40 · IPL 42 · GCL 48 · NFL 26 · ILM 2,2 ·
+  Brux 2,6 → jami 325 mkm. Qavatlar orasida bo'shliq yoki ustma-ust tushish yo'q, tartib To'xtayev 10 qavat tasnifiga va atlas 131-rasmga mos.
+  "Babuxin membranasi" (ILM) atamasi To'xtayev matnida bor (733-qator). Yorug'lik strelkasi ILM → fotoretseptor yo'nalishida (atlas 132-rasm) ✓.
+- **H&E preparat:** RPE pigmenti, pushti fotoretseptor qavati, zich binafsha ONL/INL, och IPL/OPL, GCL va tomirlardagi eritrotsitlar atlas 131-rasm
+  bilan bir xil o'qiladi. Parafoveal proporsiya sababli GCL atlasdagi (periferik) bir qatordan qalinroq — bu to'g'ri tanlov.
+- **Screenshotlar:** `docs/qa/CL-review-AG1-he.png`, `docs/qa/CL-review-AG1-real.png`.
+- **Kichik eslatmalar (bloklamaydi, AG-2 da):** animatsiya nomlari uzun — H&E + kesish rejimida pastki panel ikki qatorga o'tadi; sahna nomi breadcrumb'da
+  qirqiladi ("…va neyron"). Qisqaroq nomlar tavsiya: "Vertikal yo'l", "Konvergensiya", sahna: "To'r parda: 10 qavat".
