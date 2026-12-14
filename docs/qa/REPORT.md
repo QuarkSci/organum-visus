@@ -41,3 +41,57 @@ S1-cornea → Viktorina → "Shu sahna". Sessiyada `order-layers` savoli chiqqun
 
 1. S1-uvea: standart Z kesim irisni tekisligi bo'ylab kesadi — preparat qavatlarni emas, stromani ko'rsatadi. Taqdimotda X o'qini tanlang.
 2. H&E rejimida masshtab chizg'ichi oynasi preparat paneliga yaqin turadi (S1-uvea, S1-adnexa) — kosmetik.
+
+---
+
+# AG-3 — To'liq vizual QA qo'shimchasi (Sxema, iPad/telefon, FPS, picking va o'zbekcha matn)
+
+Sana: 2026-12-14 · Brauzer: headless Chrome (ANGLE Metal hardware GPU — Apple M4), dev server `localhost:3031` (`ag/AG-3`).
+CL-3 da qamrab olinmagan barcha AG-3 bandlari bajarildi: 9/9 sahna **Sxema** rejimi, **FPS** o'lchovi, **bosib bo'lmaydigan mesh'lar** auditi, **iPad (768×1024)** va **telefon (390×844)** ko'rinishlari hamda **o'zbekcha matn** tekshiruvi.
+
+## 1. Barcha 9 sahna — Sxema rejimi, FPS va picking auditi
+
+Kontakt varag'i (9/9 sahna Sxema rejimida, `1280×760`):
+
+![](AG-3-schema-sheet.jpg)
+
+| Sahna | FPS (Apple M4 Metal) | Uchburchak (Sxema) | Draw calls | Bosiladigan mesh'lar | Bosib bo'lmaydigan (`sid`siz) | Noma'lum `sid` | Konsol |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `S0-bulbus` | **60** | 33 816 | 22 | 22 / 22 | **0** | 0 | ✅ 0 |
+| `S1-cornea` | **60** | 51 316 | 26 | 25 / 25 | **0** | 0 | ✅ 0 |
+| `S1-uvea` | **60** | 28 088 | 22 | 22 / 22 | **0** | 0 | ✅ 0 |
+| `S1-lens` | **60** | 55 740 | 18 | 18 / 18 | **0** | 0 | ✅ 0 |
+| `S2-retina` | **60** | 106 080 | 53 | 48 / 48 | **0** | 0 | ✅ 0 |
+| `S2-fovea` | **61** | 122 344 | 23 | 23 / 23 | **0** | 0 | ✅ 0 |
+| `S3-photoreceptor` | **60** | 31 100 | 21 | 21 / 21 | **0** | 0 | ✅ 0 |
+| `S1-adnexa` | **60** | 52 144 | 42 | 42 / 42 | **0** | 0 | ✅ 0 |
+| `S0-development` | **60** | 228 | 3 | 8 / 8 | **0** | 0 | ✅ 0 |
+
+- **FPS mezoni (`≥ 50 fps`):** 9/9 sahnada **60 fps** (VSync chegarasi) — ✅ o'tdi.
+- **Uchburchaklar byudjeti (`≤ 150k`):** barcha 9 sahna Real/Sxema rejimida `≤ 122 344` uchburchak — ✅ o'tdi.
+- **Bosib bo'lmaydigan mesh'lar ro'yxati:** **`0` ta** (`229 / 229` asosiy mesh `userData.sid` ga ega va barcha `sid` lar `content/registry.json` da mavjud; faqat `userData.helper` yordamchi obyektlar picking'dan chiqarilgan).
+
+## 2. iPad (`768×1024`) va telefon (`390×844`) tekshiruvi
+
+Kontakt varag'i (2 ta iPad + 4 ta telefon ko'rinishi):
+
+![](AG-3-responsive-sheet.jpg)
+
+| Qurilma | O'lcham | Sahna va rejim | Gorizontal overflow (`scrollW / innerW`) | Vizual holat |
+|---|---|---|---|---|
+| iPad | `768×1024` | `S2-retina` (H&E + kesim + Inspector) | `false` (`768/768`) | ✅ Virtual preparat, "Haqiqiy kesimlar" galereyasi va pastki panel toza joylashgan |
+| iPad | `768×1024` | `S2-fovea` (Sxema + Inspector) | `false` (`768/768`) | ✅ Inspector'da fovea faktlari va 26 ta kesim eskizi/havolasi to'liq ko'rinadi |
+| Telefon | `390×844` | `S0-bulbus` (Real + Inspector) | `false` (`390/390`) | ✅ Pastki varaq Inspector va "Ichkariga kirish" tugmasi ustma-ust tushmaydi |
+| Telefon | `390×844` | `S2-fovea` (H&E + kesim) | `false` (`390/390`) | ✅ Virtual preparat (2 mm masshtab) va kesim slayderi toza |
+| Telefon | `390×844` | `S3-photoreceptor` (Real) | `false` (`390/390`) | ✅ 3 ta animatsiya tugmasi ixcham 2 qatorda, model to'liq kadrda |
+| Telefon | `390×844` | `S2-retina` (Real) | `false` (`390/390`) | ✅ Qisqartirilgan `"Vertikal yo'l"` va `"Konvergensiya"` tugmalari bir qatorga sig'gan |
+
+## 3. O'zbekcha matn auditi
+
+`content/eye/*.json` (95 tuzilma, 386 fakt), `content/quiz.json` (95 savol), `content/micrographs.json` (263 izoh), `src/ui/**` va `src/scenes/**` avtomatik tekshirildi:
+
+- **Kirill aralash harflari (`uz` maydonlarida):** `0` ta (To'xtayev verbatim `quote` laridan tashqari).
+- **Kodni sizib chiqishi (`undefined`, `null`, `NaN`) va qo'sh bo'shliqlar:** `0` ta.
+- **Imlo xatolari:** jiddiy xato topilmadi; `content/eye/*.json` va `quiz.json` da `o‘`/`g‘` tutuq belgisi 100% bir xil uslubda (`539/539`).
+- **Kichik uslubiy kuzatuv (ixtiyoriy):** `content/eye/*.json` dagi 28 ta jumlada `"to‘r parda"` bilan yonma-yon lotincha `"retina"` atamasi ham ishlatilgan (tibbiy kontekstda to'g'ri va tushunarli).
+
