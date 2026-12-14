@@ -2,7 +2,7 @@ import { ExternalLink, Layers } from 'lucide-react'
 import { useState } from 'react'
 import type { Lang, Micrograph } from '@/contract'
 import { nameOf } from '@/content/load'
-import { figuresFor, microFor, microSrc } from '@/content/micro'
+import { figuresFor, isDrawing, microFor, microSrc } from '@/content/micro'
 import { useOV } from '@/store/useOV'
 import { srcLabel } from './srcLabel'
 import { t } from './strings'
@@ -11,7 +11,8 @@ const THUMBS = 6
 const LINKS = 3
 
 export function stainLabel(m: Micrograph, lang: Lang): string {
-  if (m.stain === 'other') return t(lang).drawing
+  if (isDrawing(m)) return t(lang).drawing
+  if (m.stain === 'other') return t(lang).otherStain
   return m.stain === 'HE' ? 'H&E' : m.stain
 }
 
@@ -46,7 +47,7 @@ export function MicroGallery({ sid, lang }: { sid: string; lang: Lang }) {
           {embeds.slice(0, THUMBS).map((m, i) => (
             <button key={m.id} className="micro-thumb" title={m.caption_uz} onClick={() => useOV.getState().openViewer(ids, i)}>
               <img src={microSrc(m)} alt={m.title} loading="lazy" decoding="async" />
-              <span className={`micro-badge ${m.stain === 'other' ? 'drawing' : ''}`}>{stainLabel(m, lang)}</span>
+              <span className={`micro-badge ${isDrawing(m) ? 'drawing' : ''}`}>{stainLabel(m, lang)}</span>
               {i === THUMBS - 1 && embeds.length > THUMBS && <span className="micro-more">+{embeds.length - THUMBS}</span>}
             </button>
           ))}

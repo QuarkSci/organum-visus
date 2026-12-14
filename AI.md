@@ -330,9 +330,9 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 
 | Kun | CL (Claude Code) | CX (Codex) | AG (Antigravity) |
 |---|---|---|---|
-| Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | 🔧 AG-0 barcha kesimlarni to'plash + o'lchamlar (`docs/handoff/AG-0-review.md`) |
+| Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | ✅ AG-0 barcha kesimlarni to'plash + o'lchamlar (14-dek; `docs/handoff/AG-0-review.md`) |
 | Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ✅ CL-1b kesimlar galereyasi + solishtirish (14-dek; rasmlar AG-0 bilan keladi); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
-| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | 🔨 AG-0 2-ko'rik tuzatishlari (A–D) → 🔨 AG-2 fovea (+ retina nomlari) |
+| Sesh 8-dek | ⏳ CL-2 viktorina + manbalar + demo yo'li | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | ✅ AG-0 2-ko'rik tuzatishlari (A–D) → 🔨 AG-2 fovea (+ retina nomlari) |
 | Chor 9-dek | ⏳ CL-3 audit + deploy | ✅ CX-4 adnexa (+development) (14-dek) · 🔨 CX-5 fotoretseptor | ⏳ AG-3 vizual QA |
 
 Yuklama (taxminan): CL ~35% (engine + tekshiruv), CX ~35% (kontent + 4 sahna), AG ~30% (mikrofoto + 3 sahna + QA).
@@ -377,6 +377,9 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   ko'ruvchi (`MicroViewer.tsx`: zoom, surish, ←/→, muallif va litsenziya), preparat panelida **Solishtirish** (virtual preparat | haqiqiy H&E kesim)
   va preparatni zoom/surish (`slide.ts`, 60× gacha — iris 400 mkm qavatlari endi ko'rinadi). AG-0 ma'lumoti bilan sinaldi (commitga kirmagan).
   Screenshot: `docs/qa/CL-1b-*`.
+- 2026-12-14 — ✅ AG-0 master'da (`4309e3c`, merge --no-ff, 3-ko'rikdan keyin): `content/micrographs.json` 263 yozuv (91 embed — 78 haqiqiy
+  mikrofoto/EM + 13 belgilangan chizma; 172 link, 17 WSI), `public/micro/`, `ATTRIBUTION.md`. Ikkala validator 0 xato, ND yo'q, kasallik modellari
+  tozalangan, fovea'da 4 ta haqiqiy kesim. CL: galereyada faqat "Sxematik…" izohli rasmlar chizma deb belgilanadi, boshqa `other` — "Boshqa usul".
 
 ---
 

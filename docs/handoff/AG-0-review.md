@@ -62,3 +62,19 @@ deb yozing va figura harfini keltiring), aks holda `kind: 'link'` ga o'tkazing:
 H&E kesimi toping (Wikimedia "Fovea centralis histology", PMC open-access). `micro-coverage.md` va handoffni yangilang.
 
 Tayyor mezoni: A–D bajarildi, `validate-micrographs` va `validate-content` 0 xato, kontakt varag'i yangilandi. Bu ish ~30–45 daqiqa.
+
+## 3-ko'rik — 2026-12-14 (`4309e3c`) — ✅ birlashtirildi
+
+- **Doira:** faqat `content/micrographs.json`, `public/micro/`, `ATTRIBUTION.md`, `docs/research/*`, `docs/qa/AG-0-*`, `docs/handoff/AG-0.md`, `scripts/harvest/*`.
+- **Tekshiruv:** joriy master + AG-0 da tsc, build, `validate-content` (95/95) va `validate-micrographs` (263: 91 embed, 172 link; 0 xato) o'tdi;
+  91 ta embed fayl dev serverda rasm sifatida beriladi (0 xato). Litsenziyalarda ND yo'q.
+- **A:** `pmc12220943` link'ga o'tgan ✓; `pmc13504205` — Fig. 2B nazorat ✓; `wm-eye-globe…` — A–D hammasi WT, D sxema emas (1 oylik ko'z, och H&E) ✓.
+- **B:** Felidae turlari va panel harflari, "Boumen qavati yo'q", 18 primat turi caption'larda ✓; embrion gavhar `development` bilan ✓.
+- **C:** 7 ta qirqilgan rasm `ATTRIBUTION.md` da belgilangan ✓.
+- **D:** PMC12752041 (doi:10.1186/s40942-025-00755-5) Fig. 6A va 7A/C — figura izohida "Normal fovea" (PubMed to'liq matnida tasdiqlandi) ✓.
+  Fovea uchun haqiqiy embed 4 ta (2 H&E + toluidin + TEM) ✓.
+- **Ilovada:** CL-1b galereyasi va "Solishtirish" rejimi shu ma'lumot bilan ishlaydi (`docs/qa/CL-review-AG0-compare.png`).
+- **Kichik eslatmalar (bloklamaydi):** (1) Fig. 7 izohida fotoretseptorlarning artefakt ko'chishi aytilgan — `pmc12752041-human-fovea-architecture-he`
+  caption'iga qo'shilsa yaxshi; (2) `pmc13504205` rasmining yuqori chetida qora chiziq qolgan (qirqish); (3) handoffdagi "`stain != 'other'` 73 ta"
+  noto'g'ri — aslida 54 ta, qolgan 24 ta immunofluoressensiya/konfokal/spekulyar rasm `other` deb belgilangan; chizmalarsiz haqiqiy mikrofoto 78 ta,
+  talab (≥ 60) bajarilgan.

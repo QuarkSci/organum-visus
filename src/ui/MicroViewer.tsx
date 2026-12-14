@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, ExternalLink, Minus, Plus, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type WheelEvent as RWheelEvent } from 'react'
 import { micrographs } from '@/content/load'
-import { microSrc } from '@/content/micro'
+import { isDrawing, microSrc } from '@/content/micro'
 import { useOV } from '@/store/useOV'
 import { stainLabel } from './MicroGallery'
 import { t } from './strings'
@@ -108,7 +108,7 @@ export function MicroViewer() {
         </div>
         <div className="viewer-info">
           <div className="viewer-head">
-            <span className={`micro-badge static ${m.stain === 'other' ? 'drawing' : ''}`}>{stainLabel(m, lang)}</span>
+            <span className={`micro-badge static ${isDrawing(m) ? 'drawing' : ''}`}>{stainLabel(m, lang)}</span>
             {details && <span className="viewer-details">{details}</span>}
             {count > 1 && (
               <span className="viewer-count">

@@ -4,12 +4,18 @@
 import type { Micrograph, SourceRef } from '@/contract'
 import { content, micrographs, structures } from './load'
 
+/** AG-0 marks drawings/engravings as stain 'other' with a caption starting "Sxematik chizma"; other 'other's are
+ *  real micrographs in a non-standard technique (immunofluorescence, confocal, specular microscopy). */
+export function isDrawing(m: Micrograph): boolean {
+  return m.stain === 'other' && /^sxematik/i.test(m.caption_uz.trim())
+}
+
 const SPECIES_RANK: Record<Micrograph['species'], number> = { human: 0, monkey: 1, rodent: 2, other: 3 }
 
-/** H&E first, then other real stains, schematic drawings ('other') last; human before animal; pictures *about*
+/** H&E first, then other real techniques, schematic drawings last; human before animal; pictures *about*
  *  the structure (it is early in `sids`) before pictures where it is only visible. */
 function rank(m: Micrograph, sid: string): number {
-  const stain = m.stain === 'HE' ? 0 : m.stain === 'other' ? 2 : 1
+  const stain = m.stain === 'HE' ? 0 : isDrawing(m) ? 2 : 1
   const at = m.sids.indexOf(sid)
   return stain * 1000 + SPECIES_RANK[m.species] * 100 + Math.min(at < 0 ? 9 : at, 9)
 }
@@ -47,7 +53,7 @@ export function microFor(sid: string): MicroSet {
 
 /** Real section photos only (no drawings): what the compare pane shows next to the virtual slide. */
 export function photosFor(sid: string): Micrograph[] {
-  return microFor(sid).embeds.filter((m) => m.stain !== 'other')
+  return microFor(sid).embeds.filter((m) => !isDrawing(m))
 }
 
 export function microSrc(m: Micrograph): string {
