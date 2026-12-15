@@ -410,6 +410,9 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   o'zbekcha matn auditini qo'shdi. `REPORT.md` konflikti ikkala bo'limni saqlab hal qilindi. Kamchilik: telefon kadrlarida kesilish "toza" deb
   belgilangan (CL `3b7d1df` da tuzatgan) — ko'rik: `docs/handoff/AG-3.md`. **Pack:** yangi chatlar uchun promptlar `docs/PROMPTS.md` da (CL; ixtiyoriy
   CX-6 va AG-4 — faqat hisobot). Majburiy vazifalar 100%.
+- 2026-12-15 — ✅ S1-uvea standart kesim o'qi: X va Z solishtirildi (`docs/qa/CL-4-uvea-*.jpg`). X irisni radial kesadi, lekin faqat ~14× zoomda
+  ko'rinadi va kiprikli tana + xorioideya bloklari preparatdan yo'qoladi → foydalanuvchi qarori: **Z qoladi**, kontrakt va kod o'zgarmadi
+  (`docs/qa/REPORT.md` 1-kuzatuv yopildi). CX-6 va AG-4 hali push qilinmagan. Ochiq: haqiqiy iPhone/iPad'da tekshirish (foydalanuvchi).
 
 ---
 

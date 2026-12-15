@@ -40,6 +40,13 @@ S1-cornea → Viktorina → "Shu sahna". Sessiyada `order-layers` savoli chiqqun
 ## Kuzatuvlar (kichik, taqdimotga to'sqinlik qilmaydi)
 
 1. S1-uvea: standart Z kesim irisni tekisligi bo'ylab kesadi — preparat qavatlarni emas, stromani ko'rsatadi. Taqdimotda X o'qini tanlang.
+   **Yopildi (2026-12-15, CL): Z standart qoldirildi.** X va Z solishtirildi: X irisni radial kesadi (stroma + orqa pigment epiteliysi), lekin
+   faqat ~14× zoomda ko'rinadi, ochilganda preparat deyarli bo'sh, kiprikli tana va xorioideya bloklari esa kesimga tushmaydi. Z da ikkala blok
+   profilda to'liq ko'rinadi. Iris qavatlari uchun X tugmasi + zoom qo'lda. Kontrakt va kod o'zgarmadi.
+
+   | Z (standart) | X | X, ~14× zoom |
+   |---|---|---|
+   | ![](CL-4-uvea-z.jpg) | ![](CL-4-uvea-x.jpg) | ![](CL-4-uvea-x-zoom.jpg) |
 2. H&E rejimida masshtab chizg'ichi oynasi preparat paneliga yaqin turadi (S1-uvea, S1-adnexa) — kosmetik.
 
 ## iPad va telefon (CL-3, 2-qism)
@@ -70,7 +77,7 @@ Sxema rejimi 9/9 sahnada to'g'ri (telefon rasmining 2-qatori).
 3. **Manbalar farqi** kirish matnida "(Ross, Junqueira)" yozilgan edi, kontentda esa faqat Ross 8e ishlatilgan. Matn "(Ross 8e)" ga to'g'rilandi.
 
 **Sahnalarga xos muammo topilmadi** — CX va AG uchun yangi vazifa yo'q. Tavsiya (kontrakt o'zgarishi talab qilinadi, shuning uchun qilinmadi):
-sahna o'zining standart kesim o'qini bera olsa, S1-uvea uchun X qo'yiladi.
+sahna o'zining standart kesim o'qini bera olsa, S1-uvea uchun X qo'yiladi. → 2026-12-15 tekshirildi, Z qoldirildi (yuqoridagi "Kuzatuvlar" 1-band).
 FPS o'lchanmadi (dasturiy GPU). Haqiqiy iPhone yoki iPad'da qo'lda bir marta ochib ko'rish tavsiya etiladi.
 ---
 
