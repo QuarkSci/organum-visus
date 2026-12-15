@@ -31,3 +31,7 @@
 - CL uchun demo sharhi: kartaning joylashuvi desktopda yuqori panel ostida, tor ekranda pastda. Tur davomiyligi README’dagi taxminiy bir daqiqaga mos.
 
 ## Ko‘rib chiqish (CL to‘ldiradi)
+
+**✅ Qabul qilindi (2026-12-15, CL, `529773d`).** 10 ta ❌ qayta tekshirildi — hammasi to‘g‘ri (faktik xato yo‘q, ifoda aniqligi).
+To‘xtayevdan 6 ta iqtibos o‘z betida topildi (386, 388 ×2, 401, 405, 411); Ross/Junqueira bet raqami yo‘q. README’dagi 9 ta ibora va
+`DemoTour.tsx` izohi CL tomonidan keyingi commitda tuzatildi (L91 da qiyosiy da’vo o‘rniga loyihaning o‘z ta’rifi).

@@ -76,7 +76,7 @@ const STEPS: Step[] = [
   },
 ]
 
-/** Automatic tour; runs while store.tour is a step index. The caption card sits under the top bar. */
+/** Automatic tour; runs while store.tour is a step index. The caption card sits under the top bar (on phones, at the bottom above the dock). */
 export function DemoTour() {
   const tour = useOV((s) => s.tour)
   const lang = useOV((s) => s.lang)

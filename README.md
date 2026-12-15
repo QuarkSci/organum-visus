@@ -16,7 +16,7 @@ Toshkent davlat tibbiyot universiteti · Gistologiya, 14-mavzu "Ko'ruv a'zosi".
 
 ## Imkoniyatlar
 
-- **9 ta 3D sahna** (hammasi kodda, prosedural; o'lchamlar haqiqiy masshtabda, ekranda masshtab chizg'ichi):
+- **9 ta 3D sahna** (hammasi kodda, prosedural; 8 tasida o'lchamlar haqiqiy masshtabda va ekranda masshtab chizg'ichi, taraqqiyot sahnasi sxematik):
 
   | Sahna | Nima ko'rsatiladi |
   |---|---|
@@ -28,12 +28,12 @@ Toshkent davlat tibbiyot universiteti · Gistologiya, 14-mavzu "Ko'ruv a'zosi".
   | Sariq dog' va ko'r dog' | fovea, foveola, FAZ, ko'ruv nervi diski, g'alvirsimon plastinka |
   | Tayoqcha va kolbacha | tashqi segment disklari, RPE; fototransduksiya, disk yangilanishi |
   | Qovoq va ko'z yoshi apparati | tarzus, Meybomiy bezlari, ko'z yoshi bezi va drenaj |
-  | Ko'z taraqqiyoti | ko'z pufakchasi → ko'z kosachasi → ko'z (3 bosqich) |
+  | Ko'z taraqqiyoti | ko'z pufakchasi → ko'z qadahi → gavhar pufakchasi (3 bosqich, sxematik) |
 
 - **Uch rejim:** Real · H&E · Sxema. **Kesish** (X/Y/Z, yopiq qopqoq bilan) va **ajratish** (explode).
 - **Virtual preparat (H&E):** kesim yon panelda gistologik preparatdek chiziladi. 13 xil to'qima teksturasi bor,
-  ranglar Yushkantseva atlasidan o'lchangan, zoom 60× gacha. **Solishtirish** rejimida virtual preparat va haqiqiy H&E kesim yonma-yon turadi.
-- **Haqiqiy kesimlar galereyasi:** 91 ta ochiq litsenziyali mikrofoto va elektron mikrofoto, 172 ta tashqi havola
+  ranglar Yushkantseva atlasidan o'lchangan, zoom 60× gacha. **Solishtirish** rejimida virtual preparat tanlangan tuzilmaning haqiqiy mikrofotosi bilan yonma-yon turadi (H&E birinchi).
+- **Haqiqiy kesimlar galereyasi:** 91 ta ochiq litsenziyali rasm (78 ta mikrofoto va elektron mikrofoto, 13 ta chizma), 172 ta tashqi havola
   (17 tasi virtual preparat, WSI). To'liq ekranda zoom qilinadi, muallif va litsenziya ko'rsatiladi.
 - **Inspector:** nomlar 3 tilda (o'zbekcha, lotincha, inglizcha), to'qima turi, faktlar ("imtihon" / "qo'shimcha"), raqamlar, klinika,
   manba chiplari (masalan, "📘 To'xtayev s.401").
@@ -88,11 +88,11 @@ Vizual QA hisoboti: `docs/qa/REPORT.md`.
 
 | Vaqt | Nima ko'rsatiladi | Nima aytiladi |
 |---|---|---|
-| 0:00–0:20 | Bosh sahifa, ko'z olmasi aylantiriladi | "Boshqa ilovalar ko'zni anatomik ko'rsatadi. Bizda gistologiya: a'zodan diskkacha bitta zoom bilan." |
-| 0:20–0:50 | Shox parda → **H&E** → kesish → virtual preparat → **Solishtirish** | "Istalgan joyni kesamiz — kesim H&E preparatga aylanadi. Yonida haqiqiy mikrofoto turadi, litsenziyasi bilan." |
-| 0:50–1:25 | To'r parda → qavatni bosish → Inspector → "Vertikal yo'l" animatsiyasi | "Har bir fakt To'xtayev beti bilan. 10 qavat, 7 hujayra, signal yo'li." |
+| 0:00–0:20 | Bosh sahifa, ko'z olmasi aylantiriladi | "Bu atlas ko'zni gistologik darajada ko'rsatadi: ikki marta bosib a'zodan qavatga, qavatdan fotoretseptor disklarigacha tushamiz." |
+| 0:20–0:50 | Shox parda → **H&E** → kesish → virtual preparat → **Solishtirish** | "Istalgan joyni kesamiz — kesim H&E preparatga aylanadi. Yonida haqiqiy mikrofoto turadi, bosilsa muallif va litsenziyasi chiqadi." |
+| 0:50–1:25 | To'r parda → qavatni bosish → Inspector → "Vertikal yo'l" animatsiyasi | "Har bir faktda manba: imtihon faktlarida To'xtayev beti, qo'shimchalarda Ross bobi. 10 qavat, 7 hujayra, signal yo'li." |
 | 1:25–1:50 | Fovea va ko'r dog' → Tayoqcha va kolbacha → "Fototransduksiya" | "Haqiqiy o'lchamlar: fovea 1,5 mm, disk 1,76 × 1,92 mm, lamina 400 mkm." |
 | 1:50–2:20 | **Viktorina** (qavatlarni tartiblash yoki 3D'da topish) → **Manbalar farqi** | "O'zini tekshirish uchun viktorina. Darsliklar farq qiladigan joylar alohida ko'rsatilgan." |
-| 2:20–2:40 | `docs/qa/AUDIT.md` va ATTRIBUTION | "Faktlar mustaqil audit qilingan, rasmlar ochiq litsenziyali." |
+| 2:20–2:40 | `docs/qa/AUDIT.md` va ATTRIBUTION | "Faktlar mustaqil audit qilingan, saytga joylangan rasmlar ochiq litsenziyali, qolganlari manbaga havola." |
 
 Vaqt kam bo'lsa, **Demo** tugmasi butun yo'lni ~1 daqiqada avtomatik ko'rsatadi.
