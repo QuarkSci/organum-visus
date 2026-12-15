@@ -335,7 +335,7 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 | Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ✅ CL-1b kesimlar galereyasi + solishtirish (14-dek; rasmlar AG-0 bilan keladi); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
 | Sesh 8-dek | ✅ CL-2 viktorina + manbalar + demo yo'li (14-dek) | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | ✅ AG-0 2-ko'rik tuzatishlari (A–D) → ✅ AG-2 fovea (+ retina nomlari) (14-dek) |
 | Chor 9-dek | ✅ CL-3 audit + deploy + README (14-dek; https://quarksci.github.io/organum-visus/) | ✅ CX-4 adnexa (+development) (14-dek) · ✅ CX-5 fotoretseptor (14-dek) | ✅ AG-3 vizual QA (AG: Sxema, FPS, picking, matn — `29f245e`; CL: telefon/iPad + kamera tuzatishi) |
-| Sesh 15-dek (ixtiyoriy) | — | ✅ CX-6 README va demo raqamlari tekshiruvi (`529773d`; 10 ta ifoda CL tuzatdi) | ⏳ AG-4 jonli saytda smoke-test (faqat hisobot) |
+| Sesh 15-dek (ixtiyoriy) | — | ✅ CX-6 README va demo raqamlari tekshiruvi (`529773d`; 10 ta ifoda CL tuzatdi) | ✅ AG-4 jonli saytda smoke-test (`f2de826`; S2-fovea kadri CL tuzatdi) |
 
 Yuklama (taxminan): CL ~35% (engine + tekshiruv), CX ~35% (kontent + 4 sahna), AG ~30% (mikrofoto + 3 sahna + QA).
 Vaqt yetmasa qisqartirish tartibi: S0-development → S1-adnexa → animatsiyalar soni. **To'r parda, shox parda va
@@ -417,6 +417,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   faktik xato yo'q, ifoda aniqligi; To'xtayevdan 6/6 iqtibos o'z betida. Tuzatildi (CL): README — 8 sahna masshtabli + taraqqiyot sxematik va bosqich
   nomlari ilovadagidek, 91 rasm = 78 mikrofoto/EM + 13 chizma, Solishtirish "haqiqiy mikrofoto (H&E birinchi)", taqdimotda qiyosiy da'vo o'rniga
   o'z ta'rifi, "imtihon faktida To'xtayev beti, qo'shimchada Ross bobi", litsenziya faqat joylangan rasmlar uchun; `DemoTour.tsx` izohi. AG-4 kutilmoqda.
+- 2026-12-15 — ✅ AG-4 master'da (`f2de826`, merge --no-ff): jonli saytda 4 o'lcham, haqiqiy GPU — 0 konsol xatosi, S2-fovea H&E + kesim 60 fps,
+  galereya 6/6, viktorina va demo ✅. Yagona ❌ (S2-fovea chap cheti keng ekranda kesiladi) tasdiqlandi; sabab sahna `frame` i (1280×760 da ham
+  kesilardi) → CL tuzatdi: kamera 1,35× orqaga, nishon x 160→150 (`docs/qa/CL-4-fovea-frame.jpg`, 4 o'lcham + H&E + ⟳). **Hamma vazifalar ✅
+  (ixtiyoriylar ham).** Ochiq: haqiqiy iPhone/iPad'da tekshirish (foydalanuvchi).
 
 ---
 

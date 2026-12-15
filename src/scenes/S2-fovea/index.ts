@@ -118,7 +118,8 @@ const scene: SceneModule = {
   id: 'S2-fovea',
   title: { uz: "Sariq dog' va ko'r dog'", en: 'Macula, fovea and optic disc', la: 'Macula lutea et discus nervi optici' },
   scale: '1 birlik = 10 mkm',
-  frame: { position: [70, 250, 430], target: [160, -25, -45] },
+  // Pulled back 1.35× and re-centred (CL, AG-4): the block's left end was cut even at the authored 1280 × 760.
+  frame: { position: [42, 346, 596], target: [150, -25, -45] },
   zoomTo: {
     cone: 'S3-photoreceptor',
     rod: 'S3-photoreceptor',

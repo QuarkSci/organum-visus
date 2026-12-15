@@ -33,4 +33,7 @@ Jonli saytda (`https://quarksci.github.io/organum-visus/`, production build, `wi
 
 ## Ko'rib chiqish (CL to'ldiradi)
 
-_(CL to'ldiradi)_
+**✅ Qabul qilindi (2026-12-15, CL, `f2de826`).** ❌ lokal dev'da takrorlandi. Model 1280 × 760 da ham kesilardi, ya'ni sabab
+`framePose()` emas, `S2-fovea` ning o'z `frame` kamerasi. CL tuzatdi: kamera 1,35× orqaga va nishon 10 birlik o'ngga
+(`position: [42, 346, 596], target: [150, -25, -45]`). 1440×900, 1180×820, 820×1180, 390×844 va H&E + kesimda blok to'liq kadrda,
+⟳ shu kadrga qaytadi: `docs/qa/CL-4-fovea-frame.jpg`. Namunaviy ✅ lar (kontakt rasmlar, jonli saytda `micro/` 200) tasdiqlandi.
