@@ -111,54 +111,71 @@ qayta tekshir, push qil va qisqa xulosa ber.
 
 ---
 
-## Davom ettirish — yangi chatlar (holat: 2026-12-10)
-Holat: CL-0 ✅ master'da (a58405f). CX-1 (`origin/cx/CX-1`, 3ca29a9) CL tekshiruvidan o'tdi (tsc/build/validator 0 xato,
-5/5 To'xtayev + 3/3 xalqaro fakt to'g'ri), birlashtirish uchun foydalanuvchi "ha"sini kutyapti. AG-0 (`origin/ag/AG-0`,
-2efd3c6) push qilingan, hali tekshirilmagan. Muddat (9-dek) o'tdi — kerak bo'lsa AI.md qisqartirish tartibi bo'yicha.
+## Davom ettirish — yangi chatlar (holat: 2026-12-15)
+Holat: **barcha majburiy vazifalar ✅** (CL-0…CL-3, CX-1…CX-5, AG-0…AG-3), master 100%, sayt jonli:
+https://quarksci.github.io/organum-visus/ . Muddat: 2026-12-15 kechqurun. Ixtiyoriy kichik vazifalar: **CX-6** (README va demo
+raqamlarini tekshirish) va **AG-4** (jonli saytda yakuniy smoke-test) — ikkalasi faqat hisobot, kodga tegilmaydi.
+Hech biri foydalanuvchi promptni yubormaguncha boshlanmaydi.
 
 ### CL (Claude Code, papka: ~/Documents/Loyihalar/organum-visus)
 ```
-Organum Visus. CLAUDE.md ning sessiya boshi ro'yxatini bajar, AI.md (0–5, 8) va docs/PROMPTS.md "Davom ettirish" bo'limini o'qi.
-Sen — CL. Holat: CX-1 (origin/cx/CX-1) oldingi chatda to'liq tekshirilgan va birlashtirish tavsiya qilingan; mayda qoldiqlar:
-numbers[].value ichida izoh so'zlari ("75 atrofida", "1,1 dan ortiq"), Brux 1–4 mkm iqtibosi sonni qamramaydi, asosiy chunk
-1.30 MB (kontent eager yuklanadi — CL yuklagichni lazy qiladi). Navbat:
-1) Men "ha" desam CX-1 ni master'ga --no-ff bilan birlashtir, push, taxta ✅ + jurnal qatori.
-2) AG-0 ni AI.md 4-bo'lim bo'yicha tekshir (qamrov, tsc+build+validator micrographs qismi, 5 ta embed litsenziya sahifasi,
-   dimensions.md'dan 3 ta DOI/PMID, o'z screenshotlaring), xulosa ber va "ha"ni kut.
-3) Keyin CL-1 bo'yicha 10 qatorlik reja (H&E rejimi + kesimlar galereyasi + solishtirish + lazy kontent).
+Organum Visus. CLAUDE.md ning sessiya boshi ro'yxatini bajar (git status, fetch, cx/* va ag/* branchlar, docs/handoff, dev server).
+AI.md (0–5 va 8-bo'lim: taxta va jurnalning oxirgi qatorlari) va docs/PROMPTS.md "Davom ettirish (2026-12-15)" ni o'qi. Sen — CL.
+Holat: master 100%. Tayyor: 9/9 sahna, H&E preparat, galereya, viktorina, manbalar farqi, demo, fakt auditi (docs/qa/AUDIT.md),
+QA (docs/qa/REPORT.md: CL-3 + AG-3, telefon/iPad), README. Sayt jonli: https://quarksci.github.io/organum-visus/
+(.github/workflows/pages.yml, master'ga push qilinganda avtomatik deploy). Muddat: bugun, 2026-12-15 kechqurun.
+1) origin/cx/CX-6 yoki origin/ag/AG-4 push qilingan bo'lsa — AI.md 4-bo'lim bo'yicha tekshir (qamrov: faqat docs/qa/** va
+   docs/handoff/**; tsc + build + validator; ularning ❌ larini o'zing qayta tekshir), xulosa ber va "ha"ni kut, keyin --no-ff
+   bilan birlashtir, push, taxta + jurnal. ❌ CL fayllarida bo'lsa (README, src/engine, src/ui) — reja ko'rsatib o'zing tuzat.
+2) Ochiq qolganlar: haqiqiy iPhone/iPad'da tekshirish (foydalanuvchi qiladi); S1-uvea uchun standart kesim o'qi X
+   (src/contract.ts ni o'zgartirishni talab qiladi — faqat foydalanuvchi ruxsat bersa).
+Ish tartibi: har ishdan oldin 5–10 qatorlik reja va "ha"; har ishdan keyin "master'da X%" va "agentlar ishi bilan Y%".
 Javoblar o'zbekcha.
 ```
 
 ### CX (Codex, papka: ~/Documents/Loyihalar/organum-visus-cx)
 ```
-Organum Visus. AI.md ni qaytadan o'qi (8-bo'lim taxtasi va 6-bo'lim). CX-1 tugadi va CL tekshiruvidan o'tdi.
-Navbatdagi vazifang: CX-2 (S0-bulbus + S1-cornea).
-git fetch origin && git switch -c cx/CX-2 origin/master && npm i
-(Agar origin/master'da hali content/ va scripts/validate-content.mjs bo'lmasa — CL CX-1 ni birlashtirgach `git merge origin/master`.)
-Kontrakt: src/contract.ts. Namunaviy sahna: src/scenes/_example (nusxa ol, id ni SceneId ga almashtir).
-Sahnalar avtomatik topiladi: faqat src/scenes/S0-bulbus/ va src/scenes/S1-cornea/ ni yoz, src/scenes/index.ts ga tegma.
-Dev: npm run dev -- --port 3032 --strictPort.
-Screenshot: OV_URL=http://localhost:3032/ node scripts/shot.mjs docs/qa/CX-2-x.png --setup "__ov.getState().openScene('S1-cornea')"
-Gistologiya: content/eye/*.json. Proporsiyalar: docs/research/dimensions.md (AG-0 birlashgach `git merge origin/master`).
-Vizual etalon: ../organum-visus-sources/toxtayev/figs va atlas-yushkantseva (repoga ko'chirma).
-Ixtiyoriy kichik tuzatish (CX-1 qoldig'i, alohida commit): numbers[].value faqat son bo'lsin, "atrofida/dan ortiq" kabi so'zlar
-label yoki note'ga o'tsin; bruch 1–4 mkm iqtibosi sonni qamrasin. Bu content/eye/** — CX-2 branchida qilsang handoff'da ayt.
-Tugagach: tsc + build + validator, 2–4 screenshot docs/qa/CX-2-*.png, docs/handoff/CX-2.md, push, 5 qatorlik xulosa. Javoblar o'zbekcha.
+Organum Visus. AI.md ni qaytadan o'qi (2, 4 va 6-bo'lim, 8-bo'lim taxtasi). Sen — CX. CX-1…CX-5 ✅ master'da.
+Sayt jonli: https://quarksci.github.io/organum-visus/
+1) git fetch origin && git switch -c cx/CX-6 origin/master && npm i
+   (worktree'dagi cx/CX-5 eskirgan — unga yozma).
+2) CX-6 (ixtiyoriy; faqat hisobot; kodga, content/** ga va README.md ga tegma):
+   README.md ("Imkoniyatlar" va "Taqdimot rejasi") va src/ui/DemoTour.tsx izohlaridagi har bir raqam va faktni
+   content/eye/*.json, docs/research/dimensions.md va To'xtayev bilan solishtir.
+   To'xtayev: ../organum-visus-sources/toxtayev/toxtayev_eye.txt, "=== BET N ===" belgilari bilan.
+   Raqamlarga misollar: shox parda 5 qavat va 535 mkm; fovea 1,5 mm; disk 1,76 × 1,92 mm; lamina 400 mkm;
+   91 embed / 172 link / 17 WSI; 13 tekstura; zoom 60×; demo ~1 daqiqa.
+   Jadval ustunlari: matndagi qiymat | kontent (fayl / id) | To'xtayev beti yoki dimensions.md manbasi | ✅/❌.
+   Ross va Junqueira uchun bet raqami yozilmaydi.
+3) Natija: docs/qa/CX-6.md (jadval) va docs/handoff/CX-6.md (shablon: AI.md 4-bo'lim).
+   ❌ topilsa, to'g'ri qiymat va manbasini yoz, lekin o'zing tuzatma — README va demo CL fayllari.
+4) npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs.
+   Keyin commit (o'zbekcha, batafsil), git push -u origin cx/CX-6 va foydalanuvchiga 5 qatorlik xulosa.
+   Ish 1 soatdan oshmasin (muddat bugun kechqurun). Javoblar o'zbekcha.
 ```
 
 ### AG (Antigravity, papka: ~/Documents/Loyihalar/organum-visus-ag)
 ```
-Organum Visus. AI.md ni qaytadan o'qi (8-bo'lim taxtasi va 7-bo'lim). AG-0 push qilingan, CL tekshiruvini kutyapti.
-1) Avval: git fetch origin; docs/handoff/AG-0.md da "Ko'rib chiqish" bo'limi to'ldirilgan bo'lsa — o'sha tuzatishlarni ag/AG-0
-   branchida bajar, push qil, qisqa xulosa ber va to'xta.
-2) Aks holda navbatdagi vazifang: AG-1 (S2-retina ⭐).
-   git switch -c ag/AG-1 origin/master && npm i
-   (AG-0 hali master'da bo'lmasa: dimensions.md va micrographs'ni origin/ag/AG-0 dan faqat o'qib foydalan; CL birlashtirgach
-   `git merge origin/master`.)
-   Kontrakt: src/contract.ts. Namunaviy sahna: src/scenes/_example. Faqat src/scenes/S2-retina/** ni yoz, index.ts ga tegma.
-   Dev: npm run dev -- --port 3031 --strictPort.
-   Screenshot: OV_URL=http://localhost:3031/ node scripts/shot.mjs docs/qa/AG-1-x.png --setup "__ov.getState().openScene('S2-retina')"
-   Vizual etalon: atlas 61–62-betlar (129, 131, 132-rasmlar), To'xtayev rasm 11.7–11.8 (../organum-visus-sources, repoga ko'chirma).
-   Tugagach: tsc + build + validator, 2–4 screenshot docs/qa/AG-1-*.png, docs/handoff/AG-1.md, push, 5 qatorlik xulosa.
-Javoblar o'zbekcha.
+Organum Visus. AI.md ni qaytadan o'qi (2, 4 va 7-bo'lim, 8-bo'lim taxtasi). Sen — AG. AG-0…AG-3 ✅ master'da.
+docs/handoff/AG-3.md dagi "Ko'rib chiqish" ni o'qi: DOM'da overflow yo'qligi 3D model kadrga sig'ganini anglatmaydi —
+modelni ko'zda tekshir.
+1) git fetch origin && git switch -c ag/AG-4 origin/master && npm i
+2) AG-4 (ixtiyoriy; faqat hisobot; kodga tegma): JONLI saytda yakuniy smoke-test, haqiqiy GPU bilan.
+   Sayt: https://quarksci.github.io/organum-visus/ (production build: __ov yo'q, hammasi UI orqali).
+   O'lchamlar: desktop 1440×900; iPad 820×1180 va 1180×820; telefon 390×844 (sensorli emulyatsiya bilan).
+   Har o'lchamda tekshir:
+   - 9 sahna "Sahnalar" menyusidan ochiladi, model kadrga to'liq sig'adi;
+     telefonda ⟳ ("Ko'rinishni tiklash") ham modelni to'liq ko'rsatadi;
+   - Real, H&E va Sxema rejimlari; Kesish va virtual preparat;
+   - bitta tuzilmani bosish: Inspector va "Haqiqiy kesimlar" rasmlari yuklanadi (img.naturalWidth > 0);
+   - Viktorina: 3 ta savol, kamida bittasi "tartiblash";
+   - Demo boshidan oxirigacha;
+   - konsol xatolari; FPS (S2-fovea, H&E + kesim).
+3) Natija:
+   - docs/qa/AG-4.md: jadval (o'lcham × tekshiruv → ✅/❌ va screenshot nomi);
+   - 1–2 kontakt rasm docs/qa/AG-4-*.jpg (JPEG, ≤ 300 KB);
+   - docs/handoff/AG-4.md.
+   Xato topilsa: qaysi o'lcham va qadam, kutilgan va ko'ringan natija, screenshot. O'zing tuzatma.
+4) Commit (o'zbekcha, batafsil), git push -u origin ag/AG-4 va foydalanuvchiga 5 qatorlik xulosa.
+   Ish 1 soatdan oshmasin (muddat bugun kechqurun). Javoblar o'zbekcha.
 ```

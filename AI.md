@@ -11,6 +11,7 @@
 ## 0. Ishni boshlash — tayyor promptlar
 
 Hammasi `docs/PROMPTS.md` da ham bor (nusxa olish uchun). Har bir agentga **yangi chat** ochiladi.
+**Davom ettirish uchun oxirgi promptlar (CL, CX-6, AG-4): `docs/PROMPTS.md` → "Davom ettirish — yangi chatlar (holat: 2026-12-15)".**
 Bitta vazifa = bitta chat (kontekst va token tejaladi).
 
 ---
@@ -333,7 +334,8 @@ hisobot (tuzatishni egasi qiladi). **Tegadigan fayllar:** `docs/qa/**`, `docs/ha
 | Yak 6-dek kechqurun | ✅ CL-0 skelet + engine | ✅ CX-1 kontent + validator | ✅ AG-0 barcha kesimlarni to'plash + o'lchamlar (14-dek; `docs/handoff/AG-0-review.md`) |
 | Dush 7-dek | ✅ CL-1a H&E virtual preparat (10-dek); ✅ CL-1b kesimlar galereyasi + solishtirish (14-dek; rasmlar AG-0 bilan keladi); ✅ CX-1 va AG-0 tekshirildi (10-dek) | ✅ CX-2 bulbus + cornea (10-dek; limb masshtabi → CX-3) | ⏳ AG-0 tugatish (12:00 gacha) → ✅ AG-1 retina ⭐ (14-dek) |
 | Sesh 8-dek | ✅ CL-2 viktorina + manbalar + demo yo'li (14-dek) | ✅ CX-3 uvea + lens (+ CX-2 limb masshtabi, CX-1 kontent ishlari) (14-dek) | ✅ AG-0 2-ko'rik tuzatishlari (A–D) → ✅ AG-2 fovea (+ retina nomlari) (14-dek) |
-| Chor 9-dek | ✅ CL-3 audit + deploy + README (14-dek; https://quarksci.github.io/organum-visus/) | ✅ CX-4 adnexa (+development) (14-dek) · ✅ CX-5 fotoretseptor (14-dek) | ✅ AG-3 vizual QA — CL bajardi (14-dek; `docs/qa/REPORT.md`: 9 sahna Real/H&E/Sxema, telefon va iPad) |
+| Chor 9-dek | ✅ CL-3 audit + deploy + README (14-dek; https://quarksci.github.io/organum-visus/) | ✅ CX-4 adnexa (+development) (14-dek) · ✅ CX-5 fotoretseptor (14-dek) | ✅ AG-3 vizual QA (AG: Sxema, FPS, picking, matn — `29f245e`; CL: telefon/iPad + kamera tuzatishi) |
+| Sesh 15-dek (ixtiyoriy) | — | ⏳ CX-6 README va demo raqamlari tekshiruvi (faqat hisobot) | ⏳ AG-4 jonli saytda smoke-test (faqat hisobot) |
 
 Yuklama (taxminan): CL ~35% (engine + tekshiruv), CX ~35% (kontent + 4 sahna), AG ~30% (mikrofoto + 3 sahna + QA).
 Vaqt yetmasa qisqartirish tartibi: S0-development → S1-adnexa → animatsiyalar soni. **To'r parda, shox parda va
@@ -404,6 +406,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   + 5 UI holati. Konsol 0, panellar ustma-ust 0, gorizontal skroll yo'q. **Engine tuzatildi:** tik ekranda 5 ta sahna yonidan kesilardi →
   `Engine.framePose()` desktop gorizontal qamrovini saqlaydi (desktop va sahna `frame` lari o'zgarmadi). Sensorli ekranda header/preparat/viktorina
   tugmalari 36 px; "Manbalar farqi" matni "(Ross 8e)". Sahnaga xos muammo yo'q → **CX va AG uchun ochiq vazifa yo'q.** Hamma vazifalar ✅.
+- 2026-12-15 — ✅ AG-3 master'da (`29f245e`, merge --no-ff): AG o'zi Sxema (9/9), FPS (Apple M4 Metal, 9/9 sahna 60 fps), picking (229/229) va
+  o'zbekcha matn auditini qo'shdi. `REPORT.md` konflikti ikkala bo'limni saqlab hal qilindi. Kamchilik: telefon kadrlarida kesilish "toza" deb
+  belgilangan (CL `3b7d1df` da tuzatgan) — ko'rik: `docs/handoff/AG-3.md`. **Pack:** yangi chatlar uchun promptlar `docs/PROMPTS.md` da (CL; ixtiyoriy
+  CX-6 va AG-4 — faqat hisobot). Majburiy vazifalar 100%.
 
 ---
 
