@@ -193,20 +193,31 @@ export function CellViewer() {
       return { id: part.id, pos, meshes }
     })
 
-    // Frame the cell model comfortably with room on both sides for callouts.
+    // Frame the cell model automatically from its bounding box to fill ~65% of the stage height/width
+    // from a crisp 3/4 oblique viewing angle, leaving comfortable left/right margins for callout pills.
     const bounds = new THREE.Box3().setFromObject(root)
     const center = bounds.isEmpty() ? new THREE.Vector3() : bounds.getCenter(new THREE.Vector3())
-    const radius = bounds.isEmpty() ? 50 : Math.max(10, bounds.getSize(new THREE.Vector3()).length() * 0.5)
-    const dist = radius * 2.85
-    const initPos = new THREE.Vector3(center.x + dist * 0.45, center.y + dist * 0.34, center.z + dist * 0.85)
+    const size = bounds.isEmpty() ? new THREE.Vector3(80, 40, 80) : bounds.getSize(new THREE.Vector3())
+    const radius = Math.max(8, size.length() * 0.5)
+    const viewDir = new THREE.Vector3(0.56, 0.44, 0.7).normalize() // 3/4 oblique angle
 
     const resetCamera = () => {
-      camera.position.copy(initPos)
+      const w = host.clientWidth || 800
+      const h = host.clientHeight || 500
+      const aspect = Math.max(0.5, w / h)
+      const vFov = THREE.MathUtils.degToRad(camera.fov)
+      const hFov = 2 * Math.atan(Math.tan(vFov * 0.5) * aspect)
+      // Fit bounding sphere into ~65% of vertical height and ~52% of horizontal width (margins for labels).
+      const fitV = radius / (Math.tan(vFov * 0.5) * 0.65)
+      const fitH = radius / (Math.tan(hFov * 0.5) * 0.52)
+      const dist = Math.max(fitV, fitH)
+      camera.position.copy(center).addScaledVector(viewDir, dist)
       controls.target.copy(center)
       camera.near = Math.max(0.1, dist * 0.01)
       camera.far = dist * 20
+      camera.aspect = aspect
       camera.updateProjectionMatrix()
-      controls.minDistance = radius * 0.7
+      controls.minDistance = radius * 0.65
       controls.maxDistance = radius * 7
       controls.update()
     }
@@ -288,18 +299,28 @@ export function CellViewer() {
 
       renderer.render(scene, camera)
 
-      // Project callout anchor points to 2D and spread labels cleanly on left/right margins.
+      // Project callout anchor points to 2D and route every leader outward to the nearest side
+      // (left or right of the projected model center) so leader lines never cross over the cell.
       const w = host.clientWidth || 1
       const h = host.clientHeight || 1
+      proj.copy(center).project(camera)
+      const centerX = (proj.x * 0.5 + 0.5) * w
       const leftSide: { id: string; ax: number; ay: number }[] = []
       const rightSide: { id: string; ax: number; ay: number }[] = []
+      const centerPool: { id: string; ax: number; ay: number }[] = []
 
       for (const a of anchors) {
         proj.copy(a.pos).project(camera)
         const ax = (proj.x * 0.5 + 0.5) * w
         const ay = (-proj.y * 0.5 + 0.5) * h
-        if (ax < w * 0.5) leftSide.push({ id: a.id, ax, ay })
+        if (Math.abs(ax - centerX) < 10) centerPool.push({ id: a.id, ax, ay })
+        else if (ax < centerX) leftSide.push({ id: a.id, ax, ay })
         else rightSide.push({ id: a.id, ax, ay })
+      }
+      // Balance near-center anchors (e.g. soma/nucleus) onto whichever side has fewer pills.
+      for (const it of centerPool) {
+        if (leftSide.length <= rightSide.length) leftSide.push(it)
+        else rightSide.push(it)
       }
 
       const layoutColumn = (items: { id: string; ax: number; ay: number }[], isLeft: boolean) => {
@@ -329,7 +350,8 @@ export function CellViewer() {
             const px = isLeft ? marginX : marginX - pw
             pill.style.transform = `translate3d(${Math.round(px)}px, ${Math.round(ly - ph * 0.5)}px, 0)`
             const lx = isLeft ? px + pw + 4 : px - 4
-            const elbowX = isLeft ? lx + 14 : lx - 14
+            // Keep elbow strictly between the pill and the anchor so the leader never cuts back across the cell.
+            const elbowX = isLeft ? Math.min(it.ax - 6, lx + 16) : Math.max(it.ax + 6, lx - 16)
             if (line) line.setAttribute('points', `${it.ax.toFixed(1)},${it.ay.toFixed(1)} ${elbowX.toFixed(1)},${ly.toFixed(1)} ${lx.toFixed(1)},${ly.toFixed(1)}`)
           }
           if (dot) {
