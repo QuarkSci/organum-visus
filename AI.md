@@ -427,6 +427,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   M4 GPU'da konsol 0, `_example` 147k uchburchak, S1-cornea H&E va S0-bulbus Sxema master bilan bir xil. Tuzatish (AG, AG-6 boshida): hujayra
   ko'ruvchida model oynaga sig'dirilmagan (~20%) va yon tomondan ko'rinadi; `_example` da hujayralar butun hajmda — 10.1.2 "oyna" yo'q.
   CX-7 A (`4addbcc`) CL tomonidan lokal tekshirildi (112/112, To'xtayev 5/5, xalqaro 2/3 — `ciliary-basal` noaniq), push kutilmoqda.
+- 2026-12-21 — ✅ CX-7 A master'da (merge --no-ff, `4addbcc`): 17 id kontenti (wall, uvea, cornea), 10 yangi savol, dimensions.md. Codex muhitida
+  github.com DNS yo'q → branch push qilinmadi, CL lokal klondan (`organum-visus-cx/CX-7-work`) oldi. Qamrov ✅ (registry'da faqat `pending` va `tox`),
+  tsc + build ✅, validator 112/112, 0 pending, 105 savol; To'xtayev 5/5 (387, 396, 398-betlar), xalqaro 3/3 — `ciliary-basal` 3-fakti CL tuzatdi
+  ("Brux membranasiga (bazal kompleks) davom etadi"). B qism (14 hujayra modeli) Codex'da lokal davom etadi, CL lokal papkadan oladi.
 
 ---
 
@@ -553,7 +557,7 @@ jadval. Faqat hisobot.
 |---|---|
 | CL-5 kontrakt + registry | ✅ (2026-12-21) |
 | AG-5 vizual poydevor | ✅ (2026-12-21; 2 ta kichik tuzatish AG-6 boshida — handoff) |
-| CX-7 kontent + hujayra modellari | ⏳ (A qism darhol) |
+| CX-7 kontent + hujayra modellari | A ✅ (2026-12-21) · B ⏳ |
 | CX-8 shox parda | ⏳ |
 | CX-9 tomirli parda + ko'z devori | ⏳ |
 | CX-10 bulbus, gavhar, qovoq | ⏳ |

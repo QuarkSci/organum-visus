@@ -97,8 +97,7 @@
    "uz": "Sklera usti plastinkasi (episklera)",
    "la": "lamina episcleralis",
    "en": "Episclera",
-   "tox": [],
-   "pending": "CX-7"
+   "tox": []
   },
   {
    "id": "sclera-propria",
@@ -110,8 +109,7 @@
    "en": "Scleral stroma",
    "tox": [
     387
-   ],
-   "pending": "CX-7"
+   ]
   },
   {
    "id": "scleral-fibroblast",
@@ -123,8 +121,7 @@
    "en": "Scleral fibroblast",
    "tox": [
     387
-   ],
-   "pending": "CX-7"
+   ]
   },
   {
    "id": "lamina-fusca",
@@ -134,8 +131,7 @@
    "uz": "Skleraning qo'ng'ir plastinkasi",
    "la": "lamina fusca sclerae",
    "en": "Lamina fusca",
-   "tox": [],
-   "pending": "CX-7"
+   "tox": []
   },
   {
    "id": "cornea",
@@ -247,8 +243,7 @@
    "en": "Corneal collagen lamellae",
    "tox": [
     389
-   ],
-   "pending": "CX-7"
+   ]
   },
   {
    "id": "descemet",
@@ -321,8 +316,7 @@
    "uz": "Limbning ildiz hujayralari",
    "la": "cellulae praecursoriae limbi",
    "en": "Limbal epithelial stem cells",
-   "tox": [],
-   "pending": "CX-7"
+   "tox": []
   },
   {
    "id": "tunica-vasculosa",
@@ -497,8 +491,7 @@
    "en": "Meridional fibres",
    "tox": [
     397
-   ],
-   "pending": "CX-7"
+   ]
   },
   {
    "id": "m-ciliaris-radial",
@@ -510,8 +503,7 @@
    "en": "Radial fibres",
    "tox": [
     397
-   ],
-   "pending": "CX-7"
+   ]
   },
   {
    "id": "m-ciliaris-circ",
@@ -523,8 +515,7 @@
    "en": "Circular fibres",
    "tox": [
     397
-   ],
-   "pending": "CX-7"
+   ]
   },
   {
    "id": "processus-ciliares",
@@ -549,8 +540,7 @@
    "en": "Fenestrated capillaries of the ciliary process",
    "tox": [
     398
-   ],
-   "pending": "CX-7"
+   ]
   },
   {
    "id": "ciliary-epi",
@@ -574,8 +564,7 @@
    "en": "Pigmented ciliary epithelium",
    "tox": [
     398
-   ],
-   "pending": "CX-7"
+   ]
   },
   {
    "id": "ciliary-npe",
@@ -587,8 +576,7 @@
    "en": "Non-pigmented ciliary epithelium",
    "tox": [
     398
-   ],
-   "pending": "CX-7"
+   ]
   },
   {
    "id": "zonula",
@@ -610,8 +598,7 @@
    "uz": "Kiprikli tana usti plastinkasi",
    "la": "lamina supraciliaris",
    "en": "Supraciliary lamina",
-   "tox": [],
-   "pending": "CX-7"
+   "tox": []
   },
   {
    "id": "ciliary-stroma",
@@ -622,9 +609,9 @@
    "la": "stroma vasculosum corporis ciliaris",
    "en": "Ciliary stroma (vascular layer)",
    "tox": [
-    396
-   ],
-   "pending": "CX-7"
+    396,
+    398
+   ]
   },
   {
    "id": "ciliary-basal",
@@ -634,8 +621,7 @@
    "uz": "Kiprikli tananing bazal plastinkasi",
    "la": "lamina basalis corporis ciliaris",
    "en": "Ciliary basal lamina",
-   "tox": [],
-   "pending": "CX-7"
+   "tox": []
   },
   {
    "id": "choroidea",
@@ -682,8 +668,10 @@
    "uz": "Xorioideya melanotsiti",
    "la": "melanocytus choroideae",
    "en": "Choroidal melanocyte",
-   "tox": [],
-   "pending": "CX-7"
+   "tox": [
+    396,
+    399
+   ]
   },
   {
    "id": "choriocapillaris",
@@ -705,8 +693,7 @@
    "uz": "Xoriokapillyarlarning fenestrali endoteliysi",
    "la": "endothelium fenestratum",
    "en": "Fenestrated choriocapillary endothelium",
-   "tox": [],
-   "pending": "CX-7"
+   "tox": []
   },
   {
    "id": "bruch",
