@@ -1,5 +1,6 @@
 import type * as THREE_NS from 'three'
 import type { SceneCtx, SceneModule } from '@/contract'
+import { cellHexPrism, organicSlab, sumSurfaces, wavy, type SurfaceFn } from '@/engine/organic'
 import {
   BLOCK_D,
   BLOCK_W,
@@ -24,9 +25,10 @@ interface InstanceSpec {
   rot?: [number, number, number]
 }
 
-function createGroup(ctx: SceneCtx, sid: string): THREE_NS.Group {
+function createGroup(ctx: SceneCtx, sid: string, cellLayer = false): THREE_NS.Group {
   const g = new ctx.THREE.Group()
   g.userData.sid = sid
+  if (cellLayer) g.userData.cellLayer = true
   ctx.root.add(g)
   return g
 }
@@ -37,13 +39,14 @@ function addInstanced(
   sid: string,
   geometry: THREE_NS.BufferGeometry,
   items: InstanceSpec[],
-  opts?: { opacity?: number; noCap?: boolean },
+  opts?: { opacity?: number; noCap?: boolean; cellLayer?: boolean },
 ): THREE_NS.InstancedMesh {
   const { THREE } = ctx
   const mat = ctx.material(sid, opts?.opacity !== undefined && opts.opacity < 1 ? { opacity: opts.opacity } : undefined)
   const im = new THREE.InstancedMesh(geometry, mat, items.length)
   im.userData.sid = sid
   if (opts?.noCap) im.userData.noCap = true
+  if (opts?.cellLayer) im.userData.cellLayer = true
 
   const dummy = new THREE.Object3D()
   for (let i = 0; i < items.length; i++) {
@@ -60,55 +63,81 @@ function addInstanced(
 }
 
 /**
- * 1) Layer slabs (r01-rpe … r10-ilm) + thin outer Bruch membrane context and overall `retina` backing frame.
- *    Slabs are slightly recessed on the front (+Z) and right (+X) faces so the 3D cellular relief stands proud
- *    on the histological cut face while keeping every layer watertight for section caps & virtual H&E slide.
+ * 1) Organic watertight layer slabs (r01-rpe … r10-ilm) + Bruch's membrane using shared wavy boundaries
+ *    (AI.md 10.1.1 — zero flat boxes, interlocking undulating interfaces, watertight for Caps & H&E slide).
  */
+const SLAB_W = BLOCK_W - 6
+const SLAB_D = BLOCK_D - 10
+const SLAB_X = -1
+const SLAB_Z = -3
+
+// Shared undulating boundary surfaces between the 10 retinal layers (11 interfaces: top of r01 .. bottom of r10).
+const BOUNDARY_SURFACES: SurfaceFn[] = (() => {
+  const out: SurfaceFn[] = []
+  for (let i = 0; i <= LAYERS.length; i++) {
+    const baseY = i === 0 ? Y_TOP : LAYERS[i - 1].yBot
+    const adjH = i === 0 ? LAYERS[0].h : i === LAYERS.length ? LAYERS[LAYERS.length - 1].h : Math.min(LAYERS[i - 1].h, LAYERS[i].h)
+    // Gentle 4–6% organic wave (kept modest on 2.2 µm OLM/ILM so thin membranes stay uniform).
+    const amp = Math.min(2.4, Math.max(0.45, adjH * 0.08))
+    out.push(sumSurfaces(baseY, wavy(amp, 0.016, 40 + i * 13)))
+  }
+  return out
+})()
+
+const BRUCH_TOP = sumSurfaces(Y_TOP + 2.6, wavy(0.45, 0.016, 40))
+
 function buildLayerSlabs(ctx: SceneCtx, groups: Record<string, THREE_NS.Group>) {
   const { THREE } = ctx
-  const slabW = BLOCK_W - 6
-  const slabD = BLOCK_D - 10
-  const slabZ = -3
 
-  // Subtle posterior/lateral frame pickable as `retina` (overall 10-layer retina structure)
+  // Subtle posterior frame pickable as `retina` (overall 10-layer retina structure)
   const retinaGroup = createGroup(ctx, 'retina')
   const backFrame = new THREE.Mesh(
-    new THREE.BoxGeometry(BLOCK_W + 4, TOTAL_H + 2, 3.5),
-    ctx.material('retina', { opacity: 0.32 }),
+    organicSlab({ w: BLOCK_W + 2, d: 3.5, top: Y_TOP + 1, bottom: Y_TOP - TOTAL_H - 1, bevel: 0.9, seg: 8 }),
+    ctx.material('retina', { opacity: 0.28 }),
   )
   backFrame.userData.sid = 'retina'
   backFrame.userData.noCap = true
-  backFrame.position.set(0, 0, -BLOCK_D / 2 - 2.2)
+  backFrame.position.set(0, 0, -BLOCK_D / 2 - 2.4)
   retinaGroup.add(backFrame)
 
   // Thin Bruch's membrane cap above RPE (basal lamina complex, To'xtayev p. 399, 408)
-  const bruchMesh = new THREE.Mesh(new THREE.BoxGeometry(slabW, 2.6, slabD), ctx.material('bruch'))
+  const bruchMesh = new THREE.Mesh(
+    organicSlab({ w: SLAB_W, d: SLAB_D, top: BRUCH_TOP, bottom: BOUNDARY_SURFACES[0], bevel: 0.45, seg: 20 }),
+    ctx.material('bruch'),
+  )
   bruchMesh.userData.sid = 'bruch'
-  bruchMesh.position.set(-1, Y_TOP + 1.3, slabZ)
+  bruchMesh.position.set(SLAB_X, 0, SLAB_Z)
   groups['r01-rpe'].add(bruchMesh)
 
   const LAYER_OPACITY: Partial<Record<string, number>> = {
-    'r01-rpe': 0.42,
-    'r02-photoreceptor-layer': 0.24,
-    'r03-olm': 0.92,
-    'r04-onl': 0.34,
-    'r05-opl': 0.28,
-    'r06-inl': 0.32,
-    'r07-ipl': 0.26,
-    'r08-gcl': 0.26,
-    'r09-nfl': 0.3,
-    'r10-ilm': 0.9,
+    'r01-rpe': 0.48,
+    'r02-photoreceptor-layer': 0.28,
+    'r03-olm': 0.94,
+    'r04-onl': 0.42,
+    'r05-opl': 0.34,
+    'r06-inl': 0.4,
+    'r07-ipl': 0.32,
+    'r08-gcl': 0.34,
+    'r09-nfl': 0.36,
+    'r10-ilm': 0.92,
   }
 
-  for (const l of LAYERS) {
-    const op = LAYER_OPACITY[l.sid] ?? 0.35
-    const box = new THREE.Mesh(
-      new THREE.BoxGeometry(slabW, l.h, slabD),
-      ctx.material(l.sid, op < 1 ? { opacity: op } : undefined),
-    )
-    box.userData.sid = l.sid
-    box.position.set(-1, l.yMid, slabZ)
-    groups[l.sid].add(box)
+  for (let i = 0; i < LAYERS.length; i++) {
+    const l = LAYERS[i]
+    const op = LAYER_OPACITY[l.sid] ?? 0.38
+    const bevel = l.h < 4 ? 0.35 : Math.min(2.2, l.h * 0.12)
+    const geo = organicSlab({
+      w: SLAB_W,
+      d: SLAB_D,
+      top: BOUNDARY_SURFACES[i],
+      bottom: BOUNDARY_SURFACES[i + 1],
+      bevel,
+      seg: 20,
+    })
+    const slab = new THREE.Mesh(geo, ctx.material(l.sid, op < 1 ? { opacity: op } : undefined))
+    slab.userData.sid = l.sid
+    slab.position.set(SLAB_X, 0, SLAB_Z)
+    groups[l.sid].add(slab)
   }
 }
 
@@ -148,8 +177,10 @@ function buildRpeCells(ctx: SceneCtx, parent: THREE_NS.Group) {
     }
   }
 
-  addInstanced(ctx, parent, 'rpe-cell', new THREE.CylinderGeometry(8.2, 7.8, rpe.h - 1.4, 6), hexCells)
+  const rpeHex = cellHexPrism({ radius: 8.3, height: rpe.h - 1.2 })
+  addInstanced(ctx, parent, 'rpe-cell', rpeHex.body, hexCells)
   addInstanced(ctx, parent, 'rpe-cell', new THREE.CylinderGeometry(0.45, 0.18, 1, 5), microvilli, { noCap: true })
+  rpeHex.nucleus.dispose()
 }
 
 /**
@@ -270,7 +301,7 @@ function buildPhotoreceptorsAndOnl(
   addInstanced(ctx, coneGroup, 'cone', new THREE.IcosahedronGeometry(1, 1), coneSomas)
   addInstanced(ctx, coneGroup, 'cone', new THREE.ConeGeometry(1, 1, 6), conePedicles)
 
-  addInstanced(ctx, onlGroup, 'r04-onl', new THREE.IcosahedronGeometry(1, 0), onlPackedNuclei)
+  addInstanced(ctx, onlGroup, 'r04-onl', new THREE.IcosahedronGeometry(1, 0), onlPackedNuclei, { cellLayer: true })
 }
 
 /**
@@ -388,7 +419,7 @@ function buildInlInterneurons(
       }
     }
   }
-  addInstanced(ctx, inlGroup, 'r06-inl', new THREE.IcosahedronGeometry(1, 0), inlNuclei)
+  addInstanced(ctx, inlGroup, 'r06-inl', new THREE.IcosahedronGeometry(1, 0), inlNuclei, { cellLayer: true })
 }
 
 /**
@@ -585,8 +616,8 @@ const S2Retina: SceneModule = {
   },
   scale: '1 birlik = 1 mkm',
   frame: {
-    position: [385, 86, 540],
-    target: [12, -10, 0],
+    position: [400, 72, 575],
+    target: [32, -8, 0],
   },
   zoomTo: {
     'r02-photoreceptor-layer': 'S3-photoreceptor',
@@ -594,6 +625,12 @@ const S2Retina: SceneModule = {
     cone: 'S3-photoreceptor',
     'r09-nfl': 'S2-fovea',
   },
+  // Atlas-style 1–10 numbered layer brackets along the right front edge of the retinal block.
+  layers: LAYERS.map((l, i) => ({
+    sid: l.sid,
+    a: [SLAB_X + SLAB_W / 2, BOUNDARY_SURFACES[i](SLAB_W / 2, SLAB_D / 2), SLAB_Z + SLAB_D / 2],
+    b: [SLAB_X + SLAB_W / 2, BOUNDARY_SURFACES[i + 1](SLAB_W / 2, SLAB_D / 2), SLAB_Z + SLAB_D / 2],
+  })),
   explode: EXPLODE_MAP,
   animations: retinaAnimations,
 
@@ -602,14 +639,14 @@ const S2Retina: SceneModule = {
     const layerGroups: Record<string, THREE_NS.Group> = {}
     for (const l of LAYERS) layerGroups[l.sid] = createGroup(ctx, l.sid)
 
-    const rpeCellGroup = createGroup(ctx, 'rpe-cell')
-    const rodGroup = createGroup(ctx, 'rod')
-    const coneGroup = createGroup(ctx, 'cone')
-    const bipolarGroup = createGroup(ctx, 'bipolar')
-    const horizontalGroup = createGroup(ctx, 'horizontal')
-    const amacrineGroup = createGroup(ctx, 'amacrine')
-    const ganglionGroup = createGroup(ctx, 'ganglion')
-    const mullerGroup = createGroup(ctx, 'muller')
+    const rpeCellGroup = createGroup(ctx, 'rpe-cell', true)
+    const rodGroup = createGroup(ctx, 'rod', true)
+    const coneGroup = createGroup(ctx, 'cone', true)
+    const bipolarGroup = createGroup(ctx, 'bipolar', true)
+    const horizontalGroup = createGroup(ctx, 'horizontal', true)
+    const amacrineGroup = createGroup(ctx, 'amacrine', true)
+    const ganglionGroup = createGroup(ctx, 'ganglion', true)
+    const mullerGroup = createGroup(ctx, 'muller', true)
     const vesselGroup = createGroup(ctx, 'retinal-vessels')
 
     buildLayerSlabs(ctx, layerGroups)
