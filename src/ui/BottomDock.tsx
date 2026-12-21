@@ -1,4 +1,4 @@
-import { FlipVertical2, Play, Scissors, Square, UnfoldVertical } from 'lucide-react'
+import { FlipVertical2, Microscope, Play, Scissors, Square, UnfoldVertical } from 'lucide-react'
 import { Slider } from '@/components/ui/slider'
 import { l10n } from '@/content/load'
 import { useOV, type ClipAxis } from '@/store/useOV'
@@ -9,6 +9,7 @@ export function BottomDock() {
   const info = useOV((s) => s.info)
   const clip = useOV((s) => s.clip)
   const explode = useOV((s) => s.explode)
+  const cells = useOV((s) => s.cells)
   const lang = useOV((s) => s.lang)
   const S = t(lang)
   if (!info) return null
@@ -37,6 +38,16 @@ export function BottomDock() {
             </>
           )}
         </div>
+        {info.hasCells && (
+          <>
+            <span className="tool-sep" />
+            <div className="tool-group">
+              <button className={`strip-btn ${cells ? 'active' : ''}`} onClick={() => st.setCells(!cells)}>
+                <Microscope size={16} /> {S.cells}
+              </button>
+            </div>
+          </>
+        )}
         {info.hasExplode && (
           <>
             <span className="tool-sep" />

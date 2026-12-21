@@ -5,11 +5,14 @@
 
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from 'three-mesh-bvh'
 import type { Lang, SceneAnimation, SceneCtx, ViewMode } from '@/contract'
 import { hasScene, loadScene, type AnyScene, type SceneKey } from '@/scenes'
 import { useOV, type SceneInfo } from '@/store/useOV'
 import { colorFor } from './palette'
+import { applyMaterialMode, createTissueMaterial } from './materials'
+import { LightAO } from './ao'
 import { Caps } from './caps'
 import { SlideRenderer } from './slide'
 import { PointerTap } from './PointerTap'
@@ -22,8 +25,18 @@ const HOVER = new THREE.Color('#ffffff')
 const SELECT = new THREE.Color('#4da3ff')
 const FAR = 1e9 // clip plane constant that clips nothing (the plane stays in clipPlanes: the array is never reassigned)
 
+export interface ProjectedLayer {
+  sid: string
+  ax: number
+  ay: number
+  bx: number
+  by: number
+  visible: boolean
+}
+
 export interface EngineHooks {
   onHover?(sid: string | null, x: number, y: number): void
+  onLayers?(items: ProjectedLayer[]): void
 }
 
 interface Pick {
@@ -57,9 +70,13 @@ export class Engine {
   readonly ctx: SceneCtx
   module: AnyScene | null = null
 
-  private hemi = new THREE.HemisphereLight('#ffffff', '#8a7f7a', 1.7)
-  private key = new THREE.DirectionalLight('#ffffff', 1.9)
-  private mats = new Map<string, THREE.MeshStandardMaterial>()
+  private hemi = new THREE.HemisphereLight('#fffaf5', '#4b5263', 0.32)
+  private key = new THREE.DirectionalLight('#fff5ea', 1.18)
+  private rim = new THREE.DirectionalLight('#b8d4ff', 0.55)
+  private envRT: THREE.WebGLRenderTarget
+  /** Lightweight screen-space AO overlay (enabled in 'real' mode; configurable). */
+  readonly ao: LightAO
+  private mats = new Map<string, THREE.MeshPhysicalMaterial>()
   private modeSubs = new Set<(m: ViewMode) => void>()
   private cellSubs = new Set<(on: boolean) => void>()
   private caps = new Caps(this.clipPlane, this.clipPlanes)
@@ -69,6 +86,8 @@ export class Engine {
   private bounds = new THREE.Box3()
   private explodeBase = new Map<THREE.Object3D, { base: THREE.Vector3; off: THREE.Vector3 }>()
   private explodeNow = 0
+  private projA = new THREE.Vector3()
+  private projB = new THREE.Vector3()
   private tween: CamTween | null = null
   private clock = new THREE.Clock()
   private time = 0
@@ -92,9 +111,19 @@ export class Engine {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
     this.renderer.localClippingEnabled = true
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
-    this.renderer.toneMapping = THREE.NoToneMapping
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping
+    this.renderer.toneMappingExposure = 0.86
     this.renderer.setClearColor(0x000000, 0)
     host.appendChild(this.renderer.domElement)
+
+    // Soft studio PMREM environment for realistic tissue shading in 'real' mode.
+    const pmrem = new THREE.PMREMGenerator(this.renderer)
+    const room = new RoomEnvironment()
+    this.envRT = pmrem.fromScene(room, 0.04)
+    room.dispose()
+    pmrem.dispose()
+
+    this.ao = new LightAO(this.clipPlanes)
 
     this.caps.slideMaterial = this.slide.material
     this.raycaster.firstHitOnly = false // clipped hits must be skippable
@@ -105,8 +134,9 @@ export class Engine {
     this.controls.dampingFactor = 0.09
     this.controls.screenSpacePanning = true
 
-    this.key.position.set(0.6, 1, 0.8)
-    this.camera.add(this.key) // key light follows the view: every face the user looks at is lit
+    this.key.position.set(1.15, 1.35, 0.72)
+    this.rim.position.set(-0.95, 0.5, -0.85)
+    this.camera.add(this.key, this.rim) // key & rim follow the view for consistent sculptural depth
     this.scene.add(this.camera, this.hemi, this.root, this.caps.group)
 
     const store = useOV.getState()
@@ -163,17 +193,7 @@ export class Engine {
     let m = this.mats.get(key)
     if (!m) {
       const mode = useOV.getState().mode
-      m = new THREE.MeshStandardMaterial({
-        color: colorFor(sid, mode),
-        roughness: mode === 'he' ? 0.9 : 0.62,
-        metalness: 0,
-        transparent,
-        opacity,
-        depthWrite: !transparent,
-        clippingPlanes: this.clipPlanes,
-        clipShadows: true,
-      })
-      m.userData.sid = sid
+      m = createTissueMaterial(sid, mode, { transparent, opacity, clipPlanes: this.clipPlanes })
       m.userData.ovShared = true // cached across scenes: never disposed on scene switch
       this.mats.set(key, m)
     }
@@ -197,13 +217,17 @@ export class Engine {
   }
 
   private applyMode(mode: ViewMode) {
-    for (const m of this.mats.values()) {
-      m.color.set(colorFor(m.userData.sid, mode))
-      m.roughness = mode === 'he' ? 0.9 : 0.62
-    }
-    // H&E: flatter light, so the colours read as on a slide rather than as shaded plastic.
-    this.hemi.intensity = mode === 'he' ? 2.9 : 1.7
-    this.key.intensity = mode === 'he' ? 1.1 : 1.9
+    for (const m of this.mats.values()) applyMaterialMode(m, mode)
+    const isReal = mode === 'real'
+    const isHE = mode === 'he'
+    this.scene.environment = isReal ? this.envRT.texture : null
+    this.renderer.toneMapping = isReal ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping
+    this.renderer.toneMappingExposure = isReal ? 0.86 : 1.0
+    // Real: studio PMREM + oblique key + cool rim for sculptural depth without blowing out light tissues.
+    // H&E: flatter light, no tone-mapping shift so stain colors read as on a slide.
+    this.hemi.intensity = isHE ? 2.9 : isReal ? 0.32 : 1.55
+    this.key.intensity = isHE ? 1.1 : isReal ? 1.18 : 1.75
+    this.rim.intensity = isHE ? 0 : isReal ? 0.55 : 0.35
     this.applyHighlight()
     for (const cb of this.modeSubs) cb(mode)
   }
@@ -263,7 +287,9 @@ export class Engine {
     this.pickables = []
     const capped: { object: THREE.Mesh; sid: string }[] = []
     const sids = new Set<string>()
+    let hasCells = false
     this.root.traverse((o) => {
+      if (o.userData.cellLayer) hasCells = true
       if (!(o as THREE.Mesh).isMesh || o.userData.ovInternal || o.userData.helper) return
       const sid = sidOf(o)
       if (!sid) return
@@ -275,6 +301,7 @@ export class Engine {
       if (!o.userData.noCap) capped.push({ object: mesh, sid })
     })
     this.caps.build(capped, size * 4, this.colorOf)
+    this.ao.radius = Math.max(0.5, size * 0.04)
     this.slide.invalidate()
 
     // Explode: direct children of root whose sid has an offset.
@@ -302,6 +329,8 @@ export class Engine {
       scale: mod.scale,
       zoomTo: mod.zoomTo ?? {},
       hasExplode: this.explodeBase.size > 0,
+      hasCells,
+      layers: mod.layers ?? [],
       animations: (mod.animations ?? []).map((a) => ({ id: a.id, title: a.title, duration: a.duration, steps: a.steps })),
       sids: [...sids],
     }
@@ -574,6 +603,8 @@ export class Engine {
     this.renderer.setSize(w, h, false)
     this.camera.aspect = w / h
     this.camera.updateProjectionMatrix()
+    const dpr = this.renderer.getPixelRatio()
+    this.ao.resize(Math.round(w * dpr), Math.round(h * dpr))
   }
 
   private frame = () => {
@@ -598,6 +629,8 @@ export class Engine {
     this.caps.sync()
     this.renderer.render(this.scene, this.camera)
     const st = useOV.getState()
+    if (st.mode === 'real') this.ao.apply(this.renderer, this.scene, this.camera, this.caps.group)
+    this.projectLayers()
     if (st.clip.on && this.slide.attached) {
       if (this.anim) this.slide.invalidate() // modules move things during their animations
       this.slide.maybeRender(performance.now(), this.renderer, this.scene, this.root, this.caps, this.clipPlane, {
@@ -606,6 +639,53 @@ export class Engine {
         axis: st.clip.axis,
       })
     }
+  }
+
+  private projectLayers() {
+    const cb = this.hooks.onLayers
+    if (!cb) return
+    const layers = this.module?.layers
+    if (!layers?.length) {
+      cb([])
+      return
+    }
+    const w = this.host.clientWidth || 1
+    const h = this.host.clientHeight || 1
+    const e = easeInOut(this.explodeNow)
+    const explodeMap = this.module?.explode
+    const clipOn = useOV.getState().clip.on
+    const clampToClip = (v: THREE.Vector3) => {
+      if (!clipOn) return
+      const d = this.clipPlane.distanceToPoint(v)
+      if (d < 0) v.addScaledVector(this.clipPlane.normal, -d)
+    }
+    const out: ProjectedLayer[] = layers.map((l) => {
+      this.projA.set(l.a[0], l.a[1], l.a[2])
+      this.projB.set(l.b[0], l.b[1], l.b[2])
+      const off = explodeMap?.[l.sid]
+      if (off && e > 0) {
+        this.projA.x += off[0] * e
+        this.projA.y += off[1] * e
+        this.projA.z += off[2] * e
+        this.projB.x += off[0] * e
+        this.projB.y += off[1] * e
+        this.projB.z += off[2] * e
+      }
+      clampToClip(this.projA)
+      clampToClip(this.projB)
+      this.projA.project(this.camera)
+      this.projB.project(this.camera)
+      const visible = this.projA.z > -1 && this.projA.z < 1 && this.projB.z > -1 && this.projB.z < 1
+      return {
+        sid: l.sid,
+        ax: (this.projA.x * 0.5 + 0.5) * w,
+        ay: (-this.projA.y * 0.5 + 0.5) * h,
+        bx: (this.projB.x * 0.5 + 0.5) * w,
+        by: (-this.projB.y * 0.5 + 0.5) * h,
+        visible,
+      }
+    })
+    cb(out)
   }
 
   /** Which structure is cut at (x, y) of the slide canvas (0..1)? */
@@ -621,6 +701,8 @@ export class Engine {
     this.renderer.setAnimationLoop(null)
     this.unload()
     this.caps.dispose()
+    this.ao.dispose()
+    this.envRT.dispose()
     this.slide.dispose()
     for (const m of this.mats.values()) m.dispose()
     this.controls.dispose()

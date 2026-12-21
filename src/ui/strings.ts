@@ -83,6 +83,11 @@ const uz = {
   diffCount: '{n} ta farq',
   demo: 'Demo',
   demoStop: "Demoni to'xtatish",
+  cells: 'Hujayralar',
+  viewCell: "Hujayrani ko'rish",
+  cellParts: 'Hujayra qismlari',
+  cellHint: 'Aylantirish uchun suring · qism ustiga bosing',
+  cellLoading: 'Hujayra modeli yuklanmoqda…',
 }
 
 type Strings = typeof uz
@@ -168,6 +173,11 @@ const en: Strings = {
   diffCount: '{n} differences',
   demo: 'Demo',
   demoStop: 'Stop the demo',
+  cells: 'Cells',
+  viewCell: 'Inspect cell',
+  cellParts: 'Cell parts',
+  cellHint: 'Drag to rotate · click a part',
+  cellLoading: 'Loading cell model…',
 }
 
 export const t = (lang: Lang): Strings => (lang === 'en' ? en : uz)

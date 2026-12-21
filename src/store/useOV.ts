@@ -7,12 +7,22 @@ import type { SceneKey } from '@/scenes'
 
 export type ClipAxis = 'x' | 'y' | 'z'
 
+export interface LayerSpec {
+  sid: string
+  a: [number, number, number]
+  b: [number, number, number]
+}
+
 export interface SceneInfo {
   key: SceneKey
   title: L10n
   scale: string
   zoomTo: Partial<Record<string, SceneId>>
   hasExplode: boolean
+  /** True when the built scene contains at least one object tagged userData.cellLayer = true. */
+  hasCells: boolean
+  /** v2 layer brackets declared by SceneModule.layers. */
+  layers: LayerSpec[]
   animations: { id: string; title: L10n; duration: number; steps: { t: number; caption: L10n; sid?: string }[] }[]
   /** sids that have at least one pickable mesh in the built scene. */
   sids: string[]
@@ -45,6 +55,8 @@ interface OVState {
   toast: string | null
   /** Micrograph viewer (lightbox): ids of the list it was opened from and the shown index. */
   viewer: { ids: string[]; index: number } | null
+  /** v2 single-cell 3D viewer: registry sid of the cell currently open, or null. */
+  cellView: string | null
   /** "Compare" mode: the H&E slide panel shows a real micrograph next to the virtual slide. */
   compare: boolean
   /** Right-hand panel that replaces the inspector: quiz or the source-differences list (CL-2). */
@@ -66,6 +78,7 @@ interface OVState {
   showToast(t: string | null): void
   openViewer(ids: string[], index: number): void
   closeViewer(): void
+  openCell(sid: string | null): void
   setCompare(on: boolean): void
   setPanel(p: OVState['panel']): void
   setHideNames(on: boolean): void
@@ -104,6 +117,7 @@ export const useOV = create<OVState>((set, get) => ({
   anim: null,
   toast: null,
   viewer: null,
+  cellView: null,
   compare: false,
   panel: null,
   hideNames: false,
@@ -115,7 +129,7 @@ export const useOV = create<OVState>((set, get) => ({
     const push = opts?.push ?? true
     const i = trail.indexOf(key)
     const next = i >= 0 ? trail.slice(0, i + 1) : push ? [...trail, key] : [key]
-    set({ scene: key, trail: next, selected: null, hovered: null, anim: null, explode: 0, ready: false, error: null })
+    set({ scene: key, trail: next, selected: null, hovered: null, cellView: null, anim: null, explode: 0, ready: false, error: null })
   },
   back(index) {
     const { trail } = get()
@@ -141,6 +155,7 @@ export const useOV = create<OVState>((set, get) => ({
   showToast: (t) => set({ toast: t }),
   openViewer: (ids, index) => set({ viewer: ids.length ? { ids, index: Math.max(0, Math.min(ids.length - 1, index)) } : null }),
   closeViewer: () => set({ viewer: null }),
+  openCell: (sid) => set({ cellView: sid }),
   setCompare: (on) => set({ compare: on }),
   setPanel: (p) => set({ panel: p, hideNames: false }),
   setHideNames: (on) => set({ hideNames: on }),

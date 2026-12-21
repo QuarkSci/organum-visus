@@ -421,6 +421,12 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   galereya 6/6, viktorina va demo ✅. Yagona ❌ (S2-fovea chap cheti keng ekranda kesiladi) tasdiqlandi; sabab sahna `frame` i (1280×760 da ham
   kesilardi) → CL tuzatdi: kamera 1,35× orqaga, nishon x 160→150 (`docs/qa/CL-4-fovea-frame.jpg`, 4 o'lcham + H&E + ⟳). **Hamma vazifalar ✅
   (ixtiyoriylar ham).** Ochiq: haqiqiy iPhone/iPad'da tekshirish (foydalanuvchi).
+- 2026-12-21 — ✅ AG-5 master'da (merge --no-ff): RoomEnvironment PMREM + ACES (faqat Real), `MeshPhysicalMaterial` (clearcoat 0),
+  yengil SSAO (`ao.ts`), `organic.ts` (organicSlab, curvedPatch, wavy, scatter2D, instanceCells, 6 hujayra geometriyasi), "Hujayralar" tugmasi,
+  qavat qavslari, `CellViewer` + `src/cells/index.ts`, `_example` v2. CL: qamrov ✅, tsc + build + validator ✅ (95/112, 17 pending — CX-7),
+  M4 GPU'da konsol 0, `_example` 147k uchburchak, S1-cornea H&E va S0-bulbus Sxema master bilan bir xil. Tuzatish (AG, AG-6 boshida): hujayra
+  ko'ruvchida model oynaga sig'dirilmagan (~20%) va yon tomondan ko'rinadi; `_example` da hujayralar butun hajmda — 10.1.2 "oyna" yo'q.
+  CX-7 A (`4addbcc`) CL tomonidan lokal tekshirildi (112/112, To'xtayev 5/5, xalqaro 2/3 — `ciliary-basal` noaniq), push kutilmoqda.
 
 ---
 
@@ -546,7 +552,7 @@ jadval. Faqat hisobot.
 | Vazifa | Holat |
 |---|---|
 | CL-5 kontrakt + registry | ✅ (2026-12-21) |
-| AG-5 vizual poydevor | ⏳ |
+| AG-5 vizual poydevor | ✅ (2026-12-21; 2 ta kichik tuzatish AG-6 boshida — handoff) |
 | CX-7 kontent + hujayra modellari | ⏳ (A qism darhol) |
 | CX-8 shox parda | ⏳ |
 | CX-9 tomirli parda + ko'z devori | ⏳ |

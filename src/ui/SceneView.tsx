@@ -3,11 +3,14 @@ import { Engine } from '@/engine/Engine'
 import { setEngine } from '@/engine/instance'
 import { nameOf } from '@/content/load'
 import { useOV } from '@/store/useOV'
+import { CellViewer } from './CellViewer'
+import { LayerBrackets, type LayerBracketsHandle } from './LayerBrackets'
 
-/** Hosts the canvas. The hover label is moved by direct DOM writes (no React state per pointer move). */
+/** Hosts the canvas. Hover label and layer brackets are updated via direct DOM writes (no React state per frame). */
 export function SceneView() {
   const host = useRef<HTMLDivElement>(null)
   const label = useRef<HTMLDivElement>(null)
+  const brackets = useRef<LayerBracketsHandle>(null)
 
   useEffect(() => {
     const el = host.current!
@@ -21,6 +24,9 @@ export function SceneView() {
         l.style.top = `${y}px`
         l.classList.add('on')
       },
+      onLayers(items) {
+        brackets.current?.update(items)
+      },
     })
     setEngine(engine)
     return () => {
@@ -32,7 +38,9 @@ export function SceneView() {
   return (
     <>
       <div ref={host} className="scene" />
+      <LayerBrackets ref={brackets} />
       <div ref={label} className="hover-label glass" />
+      <CellViewer />
     </>
   )
 }
