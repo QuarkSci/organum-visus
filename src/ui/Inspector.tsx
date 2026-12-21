@@ -1,5 +1,6 @@
-import { ArrowRight, X } from 'lucide-react'
+import { ArrowRight, Microscope, X } from 'lucide-react'
 import type { Fact, Lang, SourceRef } from '@/contract'
+import { hasCellModel } from '@/cells'
 import { content, l10n, nameOf, structures } from '@/content/load'
 import { colorFor, heColor } from '@/engine/palette'
 import { getEngine } from '@/engine/instance'
@@ -69,6 +70,7 @@ export function Inspector() {
   const reg = structures.get(sid)
   const c = content.get(sid)
   const zoom = info?.zoomTo[sid]
+  const hasCell = hasCellModel(sid)
   const names = reg
     ? (
         [
@@ -118,6 +120,11 @@ export function Inspector() {
         {zoom && (
           <button className="primary-action" onClick={() => getEngine()?.zoomInto(zoom)}>
             {S.enter} <ArrowRight size={15} />
+          </button>
+        )}
+        {hasCell && (
+          <button className="cell-action-btn" onClick={() => useOV.getState().openCell(sid)}>
+            <Microscope size={16} /> {S.viewCell}
           </button>
         )}
 
