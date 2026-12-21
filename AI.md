@@ -431,6 +431,13 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   github.com DNS yo'q → branch push qilinmadi, CL lokal klondan (`organum-visus-cx/CX-7-work`) oldi. Qamrov ✅ (registry'da faqat `pending` va `tox`),
   tsc + build ✅, validator 112/112, 0 pending, 105 savol; To'xtayev 5/5 (387, 396, 398-betlar), xalqaro 3/3 — `ciliary-basal` 3-fakti CL tuzatdi
   ("Brux membranasiga (bazal kompleks) davom etadi"). B qism (14 hujayra modeli) Codex'da lokal davom etadi, CL lokal papkadan oladi.
+- 2026-12-21 — ✅ CX-7 B master'da (merge --no-ff, lokal `5231825`, push yo'q — Codex'da DNS): 14 hujayra modeli `src/cells/*.ts`, kontakt varaq
+  `docs/qa/CX-7-cells.jpg`. CL: qamrov ✅, tsc + build ✅, validator 112/112, AG-6 bilan birga konfliktsiz. Kichik (CX-8/CX-10 da): `lens-fibers` olti
+  burchakli kesim ko'rinmaydi, `cornea-epi-wing` qanotlari ellips, 6 modelda `size` bo'sh.
+- 2026-12-21 — 🔧 AG-6 qaytarildi (`origin/ag/AG-6`, `a34f5cc`): AG-5 tuzatishlari, 7 hujayra modeli, organik qavatlar, 1–10 qavslar, H&E ✅; M4 GPU'da
+  10/10 sahna, konsol 0, S2-retina 154k. ❌ hujayralar hali muntazam katak (`for … += 22`, Poisson yo'q), zich binafsha yadro qatorlari yo'q;
+  qavslarda raqam ikki marta ("1 1. Pigmentli qavat"). Ro'yxat: `docs/handoff/AG-6-review.md`. Foydalanuvchi qarori: yangi **"Rangli"** ko'rinish
+  rejimi (atlas illyustratsiyasi ranglari) qo'shiladi — CL kontrakt, AG palitra/material.
 
 ---
 
@@ -557,11 +564,11 @@ jadval. Faqat hisobot.
 |---|---|
 | CL-5 kontrakt + registry | ✅ (2026-12-21) |
 | AG-5 vizual poydevor | ✅ (2026-12-21; 2 ta kichik tuzatish AG-6 boshida — handoff) |
-| CX-7 kontent + hujayra modellari | A ✅ (2026-12-21) · B ⏳ |
+| CX-7 kontent + hujayra modellari | ✅ (2026-12-21) |
 | CX-8 shox parda | ⏳ |
 | CX-9 tomirli parda + ko'z devori | ⏳ |
 | CX-10 bulbus, gavhar, qovoq | ⏳ |
-| AG-6 to'r parda hujayralari | ⏳ |
+| AG-6 to'r parda hujayralari | 🔧 (ko'rik: `docs/handoff/AG-6-review.md`) |
 | AG-7 yakuniy QA | ⏳ |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
