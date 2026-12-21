@@ -394,5 +394,275 @@
         ]
       }
     ]
+  },
+  {
+    "id": "episclera",
+    "tissue": {
+      "uz": "Tomirli biriktiruvchi to‘qima"
+    },
+    "histology": [
+      {
+        "uz": "Skleraning eng tashqi qavatini hosil qiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "Kollagen tutamlari xususiy moddadagiga qaraganda siyrak joylashgan.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "Tutamlar orasidan mayda qon tomirlari o‘tadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Ko‘z olmasi yuzasini atrofdagi biriktiruvchi to‘qima bilan bog‘laydi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e7b9ba",
+      "look_uz": "Och pushti tolalar orasida tomir bo‘shliqlari ko‘rinadi."
+    }
+  },
+  {
+    "id": "sclera-propria",
+    "tissue": {
+      "uz": "Zich tolali biriktiruvchi to‘qima"
+    },
+    "histology": [
+      {
+        "uz": "Sklera devorining asosiy qismini kollagen tutamlari egallaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 387,
+            "quote": "unda kollagеn tolalar tutamlari orasida yassilashgan fibroblastlar"
+          }
+        ]
+      },
+      {
+        "uz": "Tutamlar orasida yassi fibroblastlar yotadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 387,
+            "quote": "unda kollagеn tolalar tutamlari orasida yassilashgan fibroblastlar va"
+          }
+        ]
+      },
+      {
+        "uz": "Kollagen orasida ayrim elastik tolalar ham uchraydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 387,
+            "quote": "alohida-alohida elastik tolalar joylashagan."
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Turli yo‘nalishdagi kollagen tutamlari ko‘z olmasini mexanik zo‘riqishga chidamli qiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#dfa4b3",
+      "look_uz": "Yo‘g‘on pushti tutamlar orasida ingichka binafsha yadrolar ko‘rinadi."
+    }
+  },
+  {
+    "id": "scleral-fibroblast",
+    "tissue": {
+      "uz": "Biriktiruvchi to‘qima hujayrasi"
+    },
+    "histology": [
+      {
+        "uz": "Yassilashgan hujayra skleraning kollagen tutamlari orasida yotadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 387,
+            "quote": "kollagеn tolalar tutamlari orasida yassilashgan fibroblastlar"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Sklera matritsasi uchun kollagen sintez qiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#805478",
+      "look_uz": "Pushti tutamlar orasida cho‘zinchoq to‘q yadro ajraladi."
+    }
+  },
+  {
+    "id": "lamina-fusca",
+    "tissue": {
+      "uz": "Pigmentli biriktiruvchi to‘qima"
+    },
+    "histology": [
+      {
+        "uz": "Skleraning ichki yuzasida joylashgan.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "Kollagen tutamlari orasida melanotsitlar uchraydi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "Ichkaridan xorioideyaning tomirlar usti plastinkasiga tutashadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Sklera bilan xorioideya orasidagi biriktiruvchi to‘qimali o‘tish sohasini hosil qiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#86614d",
+      "look_uz": "Skleraning ichki chetida jigarrang pigment donalari ko‘rinadi."
+    }
+  },
+  {
+    "id": "melanocyte-choroid",
+    "tissue": {
+      "uz": "Pigment hujayrasi"
+    },
+    "histology": [
+      {
+        "uz": "Tomirli plastinka tomirlari orasida pigment hujayralari joylashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 399,
+            "quote": "pigmеnt hujayralari va bitta-yarimta silliq mushak hujayralari"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Melanin tarqoq yorug‘likni yutadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "tarqoq nurlarni yutilishi orqali tarqoq yorug‘lik"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#70503d",
+      "look_uz": "Tomirlar oralig‘ida jigarrang pigmentga boy o‘simtali hujayralar ko‘rinadi."
+    }
+  },
+  {
+    "id": "choriocap-endo",
+    "tissue": {
+      "uz": "Fenestrali endoteliy"
+    },
+    "histology": [
+      {
+        "uz": "Yassi endoteliy hujayralarining Brux membranasiga qaragan yuzasida fenestralar ko‘p.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Fenestralar qon bilan tashqi retina orasidagi moddalar almashinuvini yengillashtiradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#a47592",
+      "look_uz": "Brux membranasi yonidagi kapillyar devorida yassi yadrolar ko‘rinadi. Fenestralar elektron mikroskopda ajraladi."
+    }
   }
 ]
