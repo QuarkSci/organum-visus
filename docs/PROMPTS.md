@@ -184,6 +184,22 @@ modelni ko'zda tekshir.
 Reja va sifat mezoni: **AI.md 10-bo'lim**. CL-5 ✅ (kontrakt, registry 112 id, `S1-wall`). Hozir parallel: **AG-5** va **CX-7 (A qism)**.
 Har vazifa — yangi chat. Keyingi vazifalar (CX-8, CX-9, CX-10, AG-6, AG-7) uchun pastdagi umumiy shablonni `<ID>` bilan yuboring.
 
+### CL (Claude Code, papka: ~/Documents/Loyihalar/organum-visus) — yangi chat
+```
+Organum Visus v2. CLAUDE.md ning sessiya boshi ro'yxatini bajar (git status, fetch, cx/* va ag/* branchlar, docs/handoff, dev server).
+AI.md ni o'qi: 0–4-bo'lim qisqa, 10-bo'lim to'liq (v2 reja, 10.1 sifat mezoni, 10.3 taxta) va 8-bo'lim jurnalining oxirgi qatorlari. Sen — CL.
+Holat: v1 100% (sayt jonli: https://quarksci.github.io/organum-visus/). v2: CL-5 ✅ (b9ae7a2: kontrakt — S1-wall, cells/onCells,
+layers, CellModel; registry 112 id, 17 pending). Navbatda: AG-5 (vizual poydevor) va CX-7 (kontent + hujayra modellari) parallel.
+Roling v2 da: faqat kontrakt, tekshiruv va birlashtirish — sahna/vizual kodni o'zing yozma (foydalanuvchi tokenlarini tejash).
+1) Yangi branch push qilingan bo'lsa (origin/ag/AG-5, origin/cx/CX-7, …) — AI.md 4-bo'lim + 10.1 mezon bo'yicha tekshir:
+   qamrov (vazifaning "Tegadigan fayllar"i), tsc + build + validator, o'z screenshotlaring (Real, H&E + kesim, Hujayralar,
+   hujayra ko'ruvchi, telefon), kontentda To'xtayevdan 5 va xalqarodan 3 tasodifiy fakt. Qisqa xulosa, "ha"ni kut, --no-ff merge,
+   push, 10.3 taxta + 8-bo'lim jurnali. Kamchilik bo'lsa — handoff "Ko'rib chiqish"ga aniq ro'yxat, agent tuzatadi.
+2) Keyingi vazifa promptini (docs/PROMPTS.md "v2" umumiy shablon) to'ldirib, shu chatga tayyor holda ber.
+Ish tartibi: har ishdan oldin 5–10 qatorlik reja va "ha"; har ishdan keyin "v2: master'da X%, agentlar ishi bilan Y%".
+Javoblar o'zbekcha, qisqa.
+```
+
 ### AG (Antigravity, papka: ~/Documents/Loyihalar/organum-visus-ag) — AG-5
 ```
 Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni). Sen — AG. Vazifang: AG-5 (vizual poydevor).
