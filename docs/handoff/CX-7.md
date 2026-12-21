@@ -18,9 +18,27 @@ TypeScript va production build muvaffaqiyatli yakunlandi. Vite asosiy JS fayli 1
 
 Sklera tutamlari uchun 387-bet, kornea plastinkalari uchun 389-bet, kiprikli tana va xorioideya uchun 396–399-betlar tekshirildi. Skleraning uch qavatga ajratilishi va xoriokapillyar endoteliy fenestralarining yo‘nalishi Ross 8e, 24-bobga tayandi. Kiprikli bazal plastinka yozuvi stromaga qaragan pigmentli epiteliy bazal membranasini ifodalaydi. Limb hujayrasi diametri va kornea lamellasi qalinligi uchun tadqiqot havolalari o‘lchamlar jadvalida berildi.
 
+## B qismi — hujayra modellari
+
+AG-5 va A qismi birlashtirilgan `2f2195c` asosida `src/cells/` ichiga 14 ta mustaqil CellModel qo‘shildi. Har bir fayl nomi registry id bilan bir xil. Model va qismlar nomlari o‘zbekcha, lotincha va inglizcha. Har bir meshda hujayra id va qism id bor.
+
+| Guruh | Modellar | Shakl va masshtab uchun manba |
+|---|---|---|
+| Shox parda | cornea-epi-basal, cornea-epi-wing, cornea-epi-squam, keratocyte, cornea-endo | To‘xtayev, 388–390-betlar (kontentdagi iqtiboslar), Ross 8e, Ch 24. Keratosit uchun AG-5 namunasi, endoteliy uchun dimensions.md. Oldingi epiteliy hujayralarining eni va yuzaki hujayra qalinligi uchun [Clinical applications of corneal confocal microscopy](https://pmc.ncbi.nlm.nih.gov/articles/PMC2693976/). |
+| Sklera va xorioideya | scleral-fibroblast, melanocyte-choroid, choriocap-endo | To‘xtayev, 387 va 399-betlar (wall.json). Ross 8e, Ch 24. Fenestrali yupqa soha yuzadan ko‘rsatilgan, diafragmalar ko‘rinishi uchun kattalashtirilgan. |
+| Kiprikli tana | ciliary-pig-epi, ciliary-npe, m-ciliaris | To‘xtayev, 397–398-betlar (uvea.json), Ross 8e, Ch 24. Epiteliy juft qavatining qalinligi alohida hujayra o‘lchami sifatida ishlatilmadi. |
+| Retina va gavhar | rpe-cell, lens-epi, lens-fibers | dimensions.md, To‘xtayevning retina va gavhar kontentida keltirilgan manbalari, Ross 8e, Ch 24. RPE foveal proporsiyada. Yetilgan yadrosiz gavhar tolasining qisqa bo‘lagi 9:2 ko‘ndalang nisbatda. |
+
+## B qismi tekshiruvi
+
+- TypeScript va production build o‘tdi. Validator 112/112 id, 0 pending va 105 savolni tasdiqladi.
+- 14 model registr orqali yuklandi. Uch tildagi qism nomlari, mesh identifikatorlari, qism qamrovi va geometriya koordinatalari tekshirildi.
+- Chromium/SwiftShader bilan 900 × 620 oynada har bir model inspektordagi tugma orqali ochildi, qism yorlig‘i bosildi va ko‘ruvchi Escape bilan yopildi. Sinovda sahifa va konsol xatolari kuzatilmadi.
+- 14 ta ko‘ruvchi skrinshotidan tuzilgan kontakt varaq: `docs/qa/CX-7-cells.jpg` (255 407 bayt).
+
 ## Ochiq savollar / qolgan ishlar
 
-A qismi mahalliy c51f753 asosida tayyorlandi. B qismi uchun AG-5 birlashgan master, organic.ts, _example.ts va hujayra ko‘ruvchi kerak. Mahalliy master nusxasida bu fayllar yo‘q. Modellar va kontakt varaq keyingi bosqichda.
+Apple M4 apparatidagi FPS o‘lchanmadi. O‘lchami uchun alohida ishonchli son aniqlanmagan hujayralarda o‘lcham satri bo‘sh qoldirildi.
 
 ## Ko‘rib chiqish (CL to‘ldiradi)
 
