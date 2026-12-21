@@ -36,6 +36,8 @@ interface OVState {
   selected: string | null
   hovered: string | null
   mode: ViewMode
+  /** v2 cell level: show meshes tagged userData.cellLayer (cells inside the layers). */
+  cells: boolean
   lang: Lang
   clip: { on: boolean; axis: ClipAxis; pos: number; flip: boolean }
   explode: number
@@ -56,6 +58,7 @@ interface OVState {
   back(index: number): void
   select(sid: string | null): void
   setMode(m: ViewMode): void
+  setCells(on: boolean): void
   setLang(l: Lang): void
   setClip(c: Partial<OVState['clip']>): void
   setExplode(v: number): void
@@ -94,6 +97,7 @@ export const useOV = create<OVState>((set, get) => ({
   selected: null,
   hovered: null,
   mode: (saved('mode') as ViewMode) || 'real',
+  cells: saved('cells') !== '0',
   lang: (saved('lang') as Lang) || 'uz',
   clip: { on: false, axis: 'z', pos: 0, flip: false },
   explode: 0,
@@ -119,6 +123,10 @@ export const useOV = create<OVState>((set, get) => ({
     if (key) get().openScene(key)
   },
   select: (sid) => set({ selected: sid }),
+  setCells(on) {
+    save('cells', on ? '1' : '0')
+    set({ cells: on })
+  },
   setMode(m) {
     save('mode', m)
     set({ mode: m })

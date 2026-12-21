@@ -61,6 +61,7 @@ export class Engine {
   private key = new THREE.DirectionalLight('#ffffff', 1.9)
   private mats = new Map<string, THREE.MeshStandardMaterial>()
   private modeSubs = new Set<(m: ViewMode) => void>()
+  private cellSubs = new Set<(on: boolean) => void>()
   private caps = new Caps(this.clipPlane, this.clipPlanes)
   /** Virtual H&E slide of the current cut (side panel). */
   readonly slide = new SlideRenderer()
@@ -121,12 +122,18 @@ export class Engine {
       },
       clipPlanes: this.clipPlanes,
       lang: (): Lang => useOV.getState().lang,
+      cells: () => useOV.getState().cells,
+      onCells: (cb) => {
+        this.cellSubs.add(cb)
+        return () => this.cellSubs.delete(cb)
+      },
     }
     this.applyMode(store.mode)
 
     this.unsub = useOV.subscribe((s, prev) => {
       if (s.scene !== prev.scene && s.scene) void this.open(s.scene)
       if (s.mode !== prev.mode) this.applyMode(s.mode)
+      if (s.cells !== prev.cells) this.applyCells(s.cells)
       if (s.selected !== prev.selected || s.hovered !== prev.hovered) this.applyHighlight()
       if (s.selected !== prev.selected) this.slide.invalidate()
       if (s.clip !== prev.clip) this.applyClip()
@@ -180,6 +187,15 @@ export class Engine {
     return sid === selected ? c.lerp(mode === 'he' ? HOVER : SELECT, mode === 'he' ? 0.18 : 0.25) : c
   }
 
+  /** v2 cell level: toggle every object tagged userData.cellLayer, then tell the scene (it may swap detail). */
+  private applyCells(on: boolean) {
+    this.root.traverse((o) => {
+      if (o.userData.cellLayer) o.visible = on
+    })
+    for (const cb of this.cellSubs) cb(on)
+    this.slide.invalidate()
+  }
+
   private applyMode(mode: ViewMode) {
     for (const m of this.mats.values()) {
       m.color.set(colorFor(m.userData.sid, mode))
@@ -229,6 +245,7 @@ export class Engine {
       return
     }
     if (seq !== this.openSeq) return
+    this.applyCells(useOV.getState().cells)
     this.afterBuild(mod, key)
     this.applyMode(useOV.getState().mode)
     this.applyClip()

@@ -1,5 +1,5 @@
 {
- "_doc": "Yagona tuzilmalar ro'yxati. Har bir 3D mesh userData.sid = shu 'id'. Har bir kontent yozuvi (content/eye/*.json) shu 'id' bilan. Yangi id faqat Claude (supervisor) roziligi bilan qo'shiladi. tox = To'xtayev 2019 (lotin) betlari. scene = qaysi 3D modul ko'rsatadi. level: 0 a'zo, 1 to'qima qavati, 2 hujayra qavati, 3 hujayra ichi.",
+ "_doc": "Yagona tuzilmalar ro'yxati. Har bir 3D mesh userData.sid = shu 'id'. Har bir kontent yozuvi (content/eye/*.json) shu 'id' bilan. Yangi id faqat Claude (supervisor) roziligi bilan qo'shiladi. tox = To'xtayev 2019 (lotin) betlari. scene = qaysi 3D modul ko'rsatadi. level: 0 a'zo, 1 to'qima qavati, 2 hujayra qavati, 3 hujayra ichi. v2 (CL-5): pending = kontenti hali yozilmagan id (CX-7 yozib, belgini olib tashlaydi). Hujayra turlari (level 2–3) src/cells/<sid>.ts modeliga ega bo'lishi mumkin.",
  "scenes": {
   "S0-bulbus": {
    "owner": "CX",
@@ -13,7 +13,12 @@
   },
   "S1-uvea": {
    "owner": "CX",
-   "uz": "Rangdor parda, kiprikli tana, xorioideya",
+   "uz": "Rangdor parda va kiprikli tana",
+   "scale": "1 birlik = 10 mkm"
+  },
+  "S1-wall": {
+   "owner": "CX",
+   "uz": "Ko'z devori: sklera, xorioideya, pigment epiteliy",
    "scale": "1 birlik = 10 mkm"
   },
   "S1-lens": {
@@ -83,6 +88,54 @@
    "tox": [
     387
    ]
+  },
+  {
+   "id": "episclera",
+   "parent": "sclera",
+   "level": 2,
+   "scene": "S1-wall",
+   "uz": "Sklera usti plastinkasi (episklera)",
+   "la": "lamina episcleralis",
+   "en": "Episclera",
+   "tox": [],
+   "pending": "CX-7"
+  },
+  {
+   "id": "sclera-propria",
+   "parent": "sclera",
+   "level": 2,
+   "scene": "S1-wall",
+   "uz": "Skleraning xususiy moddasi",
+   "la": "substantia propria sclerae",
+   "en": "Scleral stroma",
+   "tox": [
+    387
+   ],
+   "pending": "CX-7"
+  },
+  {
+   "id": "scleral-fibroblast",
+   "parent": "sclera-propria",
+   "level": 3,
+   "scene": "S1-wall",
+   "uz": "Sklera fibroblasti",
+   "la": "fibroblastus sclerae",
+   "en": "Scleral fibroblast",
+   "tox": [
+    387
+   ],
+   "pending": "CX-7"
+  },
+  {
+   "id": "lamina-fusca",
+   "parent": "sclera",
+   "level": 2,
+   "scene": "S1-wall",
+   "uz": "Skleraning qo'ng'ir plastinkasi",
+   "la": "lamina fusca sclerae",
+   "en": "Lamina fusca",
+   "tox": [],
+   "pending": "CX-7"
   },
   {
    "id": "cornea",
@@ -185,6 +238,19 @@
    ]
   },
   {
+   "id": "stroma-lamella",
+   "parent": "cornea-stroma",
+   "level": 3,
+   "scene": "S1-cornea",
+   "uz": "Kollagen plastinkalari (lamellalar)",
+   "la": "lamellae corneae",
+   "en": "Corneal collagen lamellae",
+   "tox": [
+    389
+   ],
+   "pending": "CX-7"
+  },
+  {
    "id": "descemet",
    "parent": "cornea",
    "level": 1,
@@ -246,6 +312,17 @@
     391,
     398
    ]
+  },
+  {
+   "id": "limbal-stem",
+   "parent": "limbus",
+   "level": 3,
+   "scene": "S1-cornea",
+   "uz": "Limbning ildiz hujayralari",
+   "la": "cellulae praecursoriae limbi",
+   "en": "Limbal epithelial stem cells",
+   "tox": [],
+   "pending": "CX-7"
   },
   {
    "id": "tunica-vasculosa",
@@ -411,6 +488,45 @@
    ]
   },
   {
+   "id": "m-ciliaris-merid",
+   "parent": "m-ciliaris",
+   "level": 3,
+   "scene": "S1-uvea",
+   "uz": "Meridional mushak tutamlari",
+   "la": "fibrae meridionales",
+   "en": "Meridional fibres",
+   "tox": [
+    397
+   ],
+   "pending": "CX-7"
+  },
+  {
+   "id": "m-ciliaris-radial",
+   "parent": "m-ciliaris",
+   "level": 3,
+   "scene": "S1-uvea",
+   "uz": "Radial mushak tutamlari",
+   "la": "fibrae radiales",
+   "en": "Radial fibres",
+   "tox": [
+    397
+   ],
+   "pending": "CX-7"
+  },
+  {
+   "id": "m-ciliaris-circ",
+   "parent": "m-ciliaris",
+   "level": 3,
+   "scene": "S1-uvea",
+   "uz": "Sirkulyar mushak tutamlari",
+   "la": "fibrae circulares",
+   "en": "Circular fibres",
+   "tox": [
+    397
+   ],
+   "pending": "CX-7"
+  },
+  {
    "id": "processus-ciliares",
    "parent": "corpus-ciliare",
    "level": 1,
@@ -422,6 +538,19 @@
     397,
     398
    ]
+  },
+  {
+   "id": "process-capillary",
+   "parent": "processus-ciliares",
+   "level": 3,
+   "scene": "S1-uvea",
+   "uz": "Kiprikli o'simtaning fenestrali kapillyarlari",
+   "la": "vasa capillaria processus ciliaris",
+   "en": "Fenestrated capillaries of the ciliary process",
+   "tox": [
+    398
+   ],
+   "pending": "CX-7"
   },
   {
    "id": "ciliary-epi",
@@ -436,6 +565,32 @@
    ]
   },
   {
+   "id": "ciliary-pig-epi",
+   "parent": "ciliary-epi",
+   "level": 3,
+   "scene": "S1-uvea",
+   "uz": "Kiprikli tananing pigmentli epiteliysi",
+   "la": "epithelium pigmentosum corporis ciliaris",
+   "en": "Pigmented ciliary epithelium",
+   "tox": [
+    398
+   ],
+   "pending": "CX-7"
+  },
+  {
+   "id": "ciliary-npe",
+   "parent": "ciliary-epi",
+   "level": 3,
+   "scene": "S1-uvea",
+   "uz": "Kiprikli tananing pigmentsiz epiteliysi",
+   "la": "epithelium non pigmentosum corporis ciliaris",
+   "en": "Non-pigmented ciliary epithelium",
+   "tox": [
+    398
+   ],
+   "pending": "CX-7"
+  },
+  {
    "id": "zonula",
    "parent": "corpus-ciliare",
    "level": 1,
@@ -448,10 +603,45 @@
    ]
   },
   {
+   "id": "ciliary-supra",
+   "parent": "corpus-ciliare",
+   "level": 2,
+   "scene": "S1-uvea",
+   "uz": "Kiprikli tana usti plastinkasi",
+   "la": "lamina supraciliaris",
+   "en": "Supraciliary lamina",
+   "tox": [],
+   "pending": "CX-7"
+  },
+  {
+   "id": "ciliary-stroma",
+   "parent": "corpus-ciliare",
+   "level": 2,
+   "scene": "S1-uvea",
+   "uz": "Kiprikli tananing tomirli qavati",
+   "la": "stroma vasculosum corporis ciliaris",
+   "en": "Ciliary stroma (vascular layer)",
+   "tox": [
+    396
+   ],
+   "pending": "CX-7"
+  },
+  {
+   "id": "ciliary-basal",
+   "parent": "corpus-ciliare",
+   "level": 2,
+   "scene": "S1-uvea",
+   "uz": "Kiprikli tananing bazal plastinkasi",
+   "la": "lamina basalis corporis ciliaris",
+   "en": "Ciliary basal lamina",
+   "tox": [],
+   "pending": "CX-7"
+  },
+  {
    "id": "choroidea",
    "parent": "tunica-vasculosa",
    "level": 0,
-   "scene": "S1-uvea",
+   "scene": "S1-wall",
    "uz": "Xususiy tomirli parda (xorioideya)",
    "la": "choroidea",
    "en": "Choroid",
@@ -464,7 +654,7 @@
    "id": "suprachoroid",
    "parent": "choroidea",
    "level": 1,
-   "scene": "S1-uvea",
+   "scene": "S1-wall",
    "uz": "Tomirlar usti plastinka",
    "la": "lamina suprachoroidea",
    "en": "Suprachoroid lamina",
@@ -476,7 +666,7 @@
    "id": "lamina-vasculosa",
    "parent": "choroidea",
    "level": 1,
-   "scene": "S1-uvea",
+   "scene": "S1-wall",
    "uz": "Tomirli plastinka (Galler, Zattler)",
    "la": "lamina vasculosa",
    "en": "Vessel layer (Haller, Sattler)",
@@ -485,10 +675,21 @@
    ]
   },
   {
+   "id": "melanocyte-choroid",
+   "parent": "lamina-vasculosa",
+   "level": 3,
+   "scene": "S1-wall",
+   "uz": "Xorioideya melanotsiti",
+   "la": "melanocytus choroideae",
+   "en": "Choroidal melanocyte",
+   "tox": [],
+   "pending": "CX-7"
+  },
+  {
    "id": "choriocapillaris",
    "parent": "choroidea",
    "level": 1,
-   "scene": "S1-uvea",
+   "scene": "S1-wall",
    "uz": "Xoriokapillyar plastinka",
    "la": "lamina choriocapillaris",
    "en": "Choriocapillaris",
@@ -497,10 +698,21 @@
    ]
   },
   {
+   "id": "choriocap-endo",
+   "parent": "choriocapillaris",
+   "level": 3,
+   "scene": "S1-wall",
+   "uz": "Xoriokapillyarlarning fenestrali endoteliysi",
+   "la": "endothelium fenestratum",
+   "en": "Fenestrated choriocapillary endothelium",
+   "tox": [],
+   "pending": "CX-7"
+  },
+  {
    "id": "bruch",
    "parent": "choroidea",
    "level": 1,
-   "scene": "S1-uvea",
+   "scene": "S1-wall",
    "uz": "Bazal kompleks (Brux membranasi)",
    "la": "complexus basalis / lamina vitrea",
    "en": "Bruch's membrane",

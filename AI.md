@@ -11,7 +11,7 @@
 ## 0. Ishni boshlash — tayyor promptlar
 
 Hammasi `docs/PROMPTS.md` da ham bor (nusxa olish uchun). Har bir agentga **yangi chat** ochiladi.
-**Davom ettirish uchun oxirgi promptlar (CL, CX-6, AG-4): `docs/PROMPTS.md` → "Davom ettirish — yangi chatlar (holat: 2026-12-15)".**
+**v2 (2026-12-21 dan): 10-bo'lim. Promptlar: `docs/PROMPTS.md` → "v2".** (v1 promptlari: "Davom ettirish — 2026-12-15".)
 Bitta vazifa = bitta chat (kontekst va token tejaladi).
 
 ---
@@ -431,3 +431,129 @@ cd ~/Documents/Loyihalar/organum-visus && bash setup.sh
 ```
 Skript: git init → birinchi commit → GitHub repo (`gh` bo'lsa) → ikkita worktree (`-ag`, `-cx`) va boshlang'ich
 branchlar (`ag/AG-0`, `cx/CX-1`).
+
+---
+
+## 10. v2 — professional ko'rinish va hujayra darajasi (2026-12-21 dan)
+
+**Nega.** v1 kafedra mudiriga ko'rsatildi va ma'qullandi. Mudirning talabi: (1) shakllar reallikka yaqin bo'lsin — hozir hamma narsa
+tekis plita, chegaralar sodda; (2) **hujayra darajasi**: har bir qavatda hujayralar ko'rinsin (shakli, yadrosi, joylashuvi; ichki
+organellalar faqat asosiylari), bitta hujayrani bosganda u kattalashib, qismlari nomlari bilan chiqsin (atlas "inset" uslubi);
+(3) **barcha qavatlar**: sklera (episklera, xususiy modda, qo'ng'ir plastinka), xorioideya (4), kiprikli tana (mushak 3 yo'nalish,
+tomirli qavat, bazal plastinka, pigmentli/pigmentsiz epiteliy), kiprikli o'simtalar, shox parda (5 qavat va hujayralari).
+"Tomirli parda" sahnasi hozir tushunarsiz, shox parda xunuk — ikkalasi **qaytadan** quriladi.
+
+**Yuklama:** CX ~50% · AG ~35% · CL ~15% (CL: kontrakt, tekshiruv, birlashtirish). Muddat: foydalanuvchi belgilaydi.
+
+### 10.1 Sifat mezoni (hamma v2 vazifalar uchun — tekshiruvda shu ro'yxat bilan baholanadi)
+1. **Tekis plita yo'q.** Har bir qavat chegarasi past chastotali to'lqin bilan siljigan sirt (amplituda qavat qalinligining 3–10%),
+   qavat qalinligi joydan joyga ±10% o'zgaradi, blok qirralari yumaloq (bevel). Umumiy yordamchi: `src/engine/organic.ts` (AG-5).
+2. **Hujayralar haqiqiy o'lchamda va zichlikda** (`docs/research/dimensions.md` + To'xtayev; yo'q bo'lsa handoff'da manbasi bilan).
+   InstancedMesh (tur bo'yicha bitta + yadrolar alohida), har nusxada ±15% o'lcham, burilish, Poisson-disk joylashuv — "katak"
+   qatorlar emas. Ko'p hujayrali qavatlarda hujayralar **kesim yuzasi yaqinidagi "oyna"da** (masalan 300 × 300 mkm), qolgan
+   qism to'qima sirti (byudjet uchun). Hujayra meshlari: `userData.cellLayer = true` va `userData.sid = <hujayra turi id>`.
+3. **Ranglar:** Real rejim — tirik to'qimaga yaqin yumshoq ranglar; H&E — atlas etaloni (`palette.ts`); Sxema — o'zgarmaydi.
+   Material faqat `ctx.material(sid)` (yoki AG-5 dagi `organic` variantlari), `clearcoat: 0`.
+4. **Qavat qavslari:** `SceneModule.layers` (kontrakt) — atlasdagidek raqamlangan qavslar, kesim yuzasi yonida.
+5. **Hujayra modeli** har bir asosiy hujayra turi uchun: `src/cells/<sid>.ts` (`CellModel`, kontrakt), qismlari nomlari bilan.
+6. **Unumdorlik:** sahna ≤ 300k uchburchak (instancing bilan), Apple M4'da ≥ 50 fps, telefonda kadrga sig'adi.
+7. **Aniqlik avvalgidek:** yangi faktlar To'xtayev iqtibosi bilan; Ross/Junqueira — faqat bob. Shakl va o'lcham manbasi handoff'da.
+8. **Tekshirilmagan = tayyor emas:** har vazifada 4–6 screenshot (Real, H&E + kesim, Hujayralar yoqilgan, hujayra ko'ruvchi),
+   `docs/qa/<id>-*.jpg` (JPEG ≤ 300 KB).
+
+### 10.2 Vazifalar
+
+#### CL-5 — v2 kontrakt va registry ✅ (2026-12-21)
+`src/contract.ts`: `SceneId` + `'S1-wall'`; `SceneCtx.cells()` / `onCells()` (engine va store'da ulangan: `userData.cellLayer`
+obyektlari "Hujayralar" holatiga qarab ko'rinadi, `__ov.getState().setCells(true|false)`); `SceneModule.layers`; `CellPart`,
+`CellCtx`, `CellModel`. `content/registry.json`: 112 id (17 yangi, `pending: "CX-7"`), yangi sahna **`S1-wall`** (ko'z devori:
+sklera + xorioideya + RPE); xorioideya id'lari (5) `S1-uvea` dan `S1-wall` ga ko'chdi, kontenti `content/eye/wall.json` da.
+Validator: id soni qat'iy emas, `pending` id'lar qamrov va viktorina talabidan ozod.
+
+#### AG-5 — Vizual poydevor (engine realizmi, organik qavatlar, hujayra ko'ruvchi)   · Bog'liq: CL-5 · **birinchi, ~1 kun**
+- **Yorug'lik va materiallar** (`src/engine/Engine.ts` faqat render/yorug'lik qismi, `src/engine/materials.ts` yoki shunga o'xshash):
+  `RoomEnvironment` PMREM, ACES tone mapping + sRGB, yumshoq kalit yorug'lik + rim, SSAO yoki N8AO (yengil, sozlanadigan),
+  Real rejimda to'qima materiali: `MeshPhysicalMaterial` (roughness 0.5–0.75, sheen, ozgina subsurface ko'rinishi — transmission
+  emas), protsedural normal shovqin. H&E va Sxema rejimlari va kesim qopqog'i (caps) buzilmasin.
+- **`src/engine/organic.ts`** (CX shundan foydalanadi): `organicSlab({ w, d, top(x,z), bottom(x,z), bevel, seg })` — ikki sirt
+  orasidagi yopiq (watertight) qavat; `wavy(amp, freq, seed)` sirt funksiyalari; `curvedPatch(R, …)` (sfera bo'lagidagi qavat);
+  `scatter2D` (Poisson-disk), `instanceCells(geo, points, jitter)`; hujayra geometriya bo'laklari (yassi, kubsimon, ustunsimon,
+  ko'pburchakli prizma, duksimon, o'simtali yulduz) — hammasi yadro bilan.
+- **"Hujayralar" tugmasi** (header yoki pastki panel, 3 tilda) va **hujayra ko'ruvchi** `src/ui/CellViewer.tsx` + `src/cells/index.ts`
+  (`import.meta.glob('./*.ts')`, `CellModel` ni sid bo'yicha topadi): tanlangan sid uchun model bo'lsa, Inspector'da
+  "Hujayrani ko'rish" → alohida kichik 3D oyna (o'z sahnasi, aylantirish, qismlarga yorliq chiziqlari, qism ustiga kelganda nomi).
+- **Qavat qavslari** (`SceneModule.layers` → raqamlangan qavslar + nomlar ro'yxati, bosilsa o'sha qavat tanlanadi).
+- **`src/scenes/_example`** ni v2 namunasiga aylantir: organik 3 qavat + hujayralar oynasi + `layers` + bitta `src/cells/_example.ts`.
+- **Tayyor mezoni:** 9 sahna eski ko'rinishda ishlaydi (regressiya yo'q, konsol 0), namunaviy sahna va hujayra ko'ruvchi ishlaydi,
+  FPS o'lchandi, screenshotlar. **Tegadigan fayllar:** `src/engine/**`, `src/ui/**`, `src/store/useOV.ts`, `src/cells/index.ts`,
+  `src/cells/_example.ts`, `src/scenes/_example/**`, `docs/qa/AG-5*`, `docs/handoff/AG-5.md`. Kontraktga tegilmaydi.
+
+#### CX-7 — v2 kontenti va hujayra modellari   · Bog'liq: CL-5 (A qism darhol), AG-5 (B qism)
+- **A (darhol):** 17 ta `pending` id uchun kontent (`content/eye/*.json`: sklera qavatlari va xorioideya → `wall.json`, kiprikli
+  tana → `uvea.json`, shox parda → `cornea.json`) — To'xtayev 387, 395–399, 389 va boshqa betlardan iqtibos; To'xtayevda yo'q
+  bo'lsa `tier: 'extra'` (Ross 8e, Ch 24). Registry'da **faqat** `pending` belgisini olib tashlash va `tox` betlarini to'g'rilash
+  ruxsat etiladi. `quiz.json`: sklera (3), kiprikli tana qavatlari, kiprikli mushak (3 yo'nalish) uchun `order-layers` va `mcq`,
+  har yangi L1–L2 id uchun kamida 1 savol. `docs/research/dimensions.md`: yangi qavat va hujayralar o'lchamlari (manbali).
+- **B (AG-5 dan keyin, `git merge origin/master`):** hujayra modellari `src/cells/<sid>.ts` (`CellModel`): `cornea-epi-basal`
+  (ustunsimon), `cornea-epi-wing` (qanotsimon), `cornea-epi-squam` (yassi, mikrovorsinkalar), `keratocyte` (yassi o'simtali),
+  `cornea-endo` (olti burchakli yassi), `scleral-fibroblast`, `melanocyte-choroid` (o'simtali, melanosomalar),
+  `ciliary-pig-epi`, `ciliary-npe`, `m-ciliaris` (silliq mushak hujayrasi, duksimon), `choriocap-endo` (fenestrali),
+  `rpe-cell` (olti burchakli, apikal vorsinkalar, melanin), `lens-epi`, `lens-fibers` (olti burchakli kesimli lenta).
+- **Tegadigan fayllar:** `content/**` (registry'da yuqoridagi cheklov bilan), `docs/research/dimensions.md`, `src/cells/*.ts`
+  (`index.ts` va `_example.ts` dan tashqari), `docs/qa/CX-7*`, `docs/handoff/CX-7.md`.
+
+#### CX-8 — Shox parda va limb (qayta qurish)   · Bog'liq: AG-5, CX-7
+`src/scenes/S1-cornea/**`. Egri blok (sfera bo'lagi, R ≈ 7,8 mm), markaziy qalinlik 535 mkm, periferiyaga qalinlashadi.
+Epiteliy 5–7 qavat (~50 mkm): bazal ustunsimon → 2–3 qanotsimon → 2–3 yassi (mikrovorsinkalar); Boumen (8–12 mkm, hujayrasiz
+tolali); stroma — ko'rinadigan ~30 lamella, qo'shni lamellalarda tolalar yo'nalishi ortogonal, ular orasida yassi keratositlar;
+Desement (8–10 mkm, gomogen); endoteliy — olti burchakli mozaika (~20 mkm, 5 mkm qalin). Limb: epiteliy qalinlashadi, ildiz
+hujayralar bazal qavatda, Boumen tugaydi; trabekula to'ri (teshikli plastinkalar), Shlemm kanali (endoteliy bilan qoplangan
+bo'shliq). Animatsiyalar saqlanadi. `layers` 1–5. Screenshotlar + FPS.
+
+#### CX-9 — Tomirli parda: old qism (`S1-uvea`) va ko'z devori (`S1-wall`)   · Bog'liq: AG-5, CX-7 · **eng katta vazifa**
+- `S1-uvea` (`src/scenes/S1-uvea/**`, qaytadan): butun halqa va "uchib yurgan" bloklar o'rniga **bitta yaxlit meridional bo'lak**
+  (20–30° sektor) — rangdor parda → ildizi → kiprikli tana (kesimda uchburchak) → yassi qism → ora serrata; tashqarida sklera va
+  limb, ichkarida ~70 kiprikli o'simta (taroqsimon bo'rtmalar, markazida fenestrali kapillyarlar, ikki qavat epiteliy), ulardan
+  gavharga Sinn bog'lami tolalari (yarim shaffof), gavhar chetida. Rangdor parda 5 qavati va mushaklari; kiprikli mushak 3 yo'nalishi
+  (meridional tashqarida, radial o'rtada, sirkulyar ichkarida — kesimda tolalar yo'nalishi ko'rinadi). Qorachiq animatsiyalari
+  saqlanadi. `zoomTo`: xorioideya → `S1-wall`.
+- `S1-wall` (`src/scenes/S1-wall/**`, yangi): ko'z devori bloki (~1,5 × 1,5 mm yuza): sklera (episklera — siyrak, tomirli;
+  xususiy modda — chalkash kollagen tutamlari va fibroblastlar; qo'ng'ir plastinka — melanotsitlar), xorioideya (tomirlar usti
+  plastinka — yupqa lamellalar va melanotsitlar; tomirli plastinka — katta va o'rta tomirlar, melanotsitlar; xoriokapillyar —
+  bir qavat keng kapillyarlar; Brux 2–4 mkm), RPE (olti burchakli hujayralar, melanin), tepada fotoretseptor tashqi segmentlari
+  (yarim shaffof) → `zoomTo` `S2-retina`. `layers` hammasi uchun. Atlas 129-rasm H&E preparatiga mos bo'lsin.
+- `S0-bulbus` dagi `sclera` / `tunica-vasculosa` dan `zoomTo` → `S1-wall` (CX-10 bilan kelishib).
+
+#### CX-10 — Ko'z olmasi, gavhar, qovoq: realizm   · Bog'liq: AG-5
+`src/scenes/S0-bulbus/**`, `S1-lens/**`, `S1-adnexa/**`. Ko'z olmasi: silliq profil, sklera teksturasi, episkleral tomirlar,
+ko'ruv nervi qobiqlari bilan, mushak paylarining kalta bo'laklari. Gavhar: kapsula, kubsimon epiteliy, ekvatorda yadro kamoni
+(cho'zilayotgan hujayralar), tolalar olti burchakli kesimda qatorlashgan. Qovoq: haqiqiy profil, Meybomiy bezi atsinuslari,
+kipriklar follikulalari bilan. Hujayralar oynasi har birida. `S0-development` o'zgarmaydi (sxematik).
+
+#### AG-6 — To'r parda, fovea, fotoretseptor: hujayra darajasi   · Bog'liq: AG-5, CX-7 A
+`src/scenes/S2-retina/**`, `S2-fovea/**`, `S3-photoreceptor/**`, `src/cells/` dagi to'r parda hujayralari (`rod`, `cone`,
+`bipolar`, `horizontal`, `amacrine`, `ganglion`, `muller`). Uslub etaloni — foydalanuvchi bergan atlas illyustratsiyasi:
+1–10 raqamli qavslar, zich binafsha yadro qatorlari (ONL, INL, GCL), organik hujayra shakllari; tayoqchani bosish → hujayra
+ko'ruvchi (tashqi segment disklari, bog'lovchi kiprik, ichki segment mitoxondriyalari, yadro, tola, sinaptik tana). Fovea va
+fotoretseptor sahnalari yangi materiallar bilan sayqallanadi.
+
+#### AG-7 — v2 yakuniy QA   · Bog'liq: hammasi
+Jonli saytda 10 sahna × (Real, H&E + kesim, Hujayralar, hujayra ko'ruvchi) × 4 o'lcham; FPS; konsol; 10.1 mezonlari bo'yicha
+jadval. Faqat hisobot.
+
+### 10.3 Taxta (v2)
+
+| Vazifa | Holat |
+|---|---|
+| CL-5 kontrakt + registry | ✅ (2026-12-21) |
+| AG-5 vizual poydevor | ⏳ |
+| CX-7 kontent + hujayra modellari | ⏳ (A qism darhol) |
+| CX-8 shox parda | ⏳ |
+| CX-9 tomirli parda + ko'z devori | ⏳ |
+| CX-10 bulbus, gavhar, qovoq | ⏳ |
+| AG-6 to'r parda hujayralari | ⏳ |
+| AG-7 yakuniy QA | ⏳ |
+
+Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
+→ CX-10 → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
+ko'z devori va to'r parda hujayralari qisqartirilmaydi.**

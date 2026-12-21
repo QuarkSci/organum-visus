@@ -179,3 +179,53 @@ modelni ko'zda tekshir.
 4) Commit (o'zbekcha, batafsil), git push -u origin ag/AG-4 va foydalanuvchiga 5 qatorlik xulosa.
    Ish 1 soatdan oshmasin (muddat bugun kechqurun). Javoblar o'zbekcha.
 ```
+
+## v2 — professional ko'rinish va hujayra darajasi (holat: 2026-12-21)
+Reja va sifat mezoni: **AI.md 10-bo'lim**. CL-5 ✅ (kontrakt, registry 112 id, `S1-wall`). Hozir parallel: **AG-5** va **CX-7 (A qism)**.
+Har vazifa — yangi chat. Keyingi vazifalar (CX-8, CX-9, CX-10, AG-6, AG-7) uchun pastdagi umumiy shablonni `<ID>` bilan yuboring.
+
+### AG (Antigravity, papka: ~/Documents/Loyihalar/organum-visus-ag) — AG-5
+```
+Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni). Sen — AG. Vazifang: AG-5 (vizual poydevor).
+1) git fetch origin && git switch -c ag/AG-5 origin/master && npm i
+2) src/contract.ts ni o'qi (CellModel, CellCtx, SceneCtx.cells/onCells, SceneModule.layers) — kontraktga tegma.
+3) AG-5 ni AI.md 10.2 bo'yicha bajar: engine yorug'lik/materiallari (RoomEnvironment, ACES, AO), src/engine/organic.ts (CX shundan
+   foydalanadi — API ni fayl boshida izoh bilan hujjatla), "Hujayralar" tugmasi, src/ui/CellViewer.tsx + src/cells/index.ts,
+   qavat qavslari (SceneModule.layers), src/scenes/_example ni v2 namunasiga aylantir (+ src/cells/_example.ts).
+   Maqsad — professional atlas darajasi: tekis plita yo'q, yumshoq yorug'lik, chuqurlik, aniq chegaralar.
+4) Regressiya: 9 sahna Real/H&E/Sxema + kesim + preparat ishlaydi, konsol 0, FPS (S2-fovea H&E + kesim) ≥ 50.
+5) Screenshotlar docs/qa/AG-5-*.jpg (≤ 300 KB), docs/handoff/AG-5.md (AI.md 4-bo'lim shabloni; organic.ts API qisqa qo'llanmasi bilan).
+6) npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs
+   Commit (o'zbekcha, batafsil), git push -u origin ag/AG-5, foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
+```
+
+### CX (Codex, papka: ~/Documents/Loyihalar/organum-visus-cx) — CX-7
+```
+Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq. Sen — CX. Vazifang: CX-7 (v2 kontenti va hujayra modellari).
+1) git fetch origin && git switch -c cx/CX-7 origin/master && npm i
+2) A qism (darhol): content/registry.json dagi 17 ta "pending": "CX-7" id uchun kontent (wall.json, uvea.json, cornea.json),
+   To'xtayev: ../organum-visus-sources/toxtayev/toxtayev_eye.txt ("=== BET N ==="), ayniqsa 387, 389, 395–399-betlar.
+   To'xtayevda yo'q fakt → tier 'extra', Ross 8e Ch 24, bet raqamisiz. Registry'da faqat "pending" ni olib tashlash va "tox"
+   betlarini to'g'rilash mumkin. quiz.json: yangi L1–L2 id'larga savollar, sklera va kiprikli mushak uchun order-layers.
+   docs/research/dimensions.md ga yangi qavat/hujayra o'lchamlari (manbali). Validator: 112/112 id, 0 pending.
+   A qismni alohida commit qilib push qil (CL tekshirishi mumkin).
+3) B qism (AG-5 master'ga tushgach: git merge origin/master): src/cells/<sid>.ts — AI.md 10.2 CX-7 ro'yxatidagi 14 ta hujayra
+   modeli (CellModel, src/cells/_example.ts va src/engine/organic.ts dan foydalan). Shakl va proporsiya darslikdagidek,
+   qismlar nomlari 3 tilda. Har model uchun hujayra ko'ruvchida screenshot (kontakt varaq docs/qa/CX-7-cells.jpg).
+4) docs/handoff/CX-7.md; tsc + build + validator; commit (o'zbekcha, batafsil), git push -u origin cx/CX-7,
+   foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
+```
+
+### Umumiy shablon (CX-8, CX-9, CX-10, AG-6, AG-7)
+```
+Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — <CX|AG>.
+Vazifang: <ID> (AI.md 10.2). Bog'liq vazifalar master'da ✅ ekanini 10.3 taxtadan tekshir.
+1) git fetch origin && git switch -c <cx|ag>/<ID> origin/master && npm i
+2) Faqat vazifaning fayllariga tegin. src/engine/organic.ts va src/cells/* dan foydalan; kontrakt va engine'ga tegma
+   (kerak bo'lsa handoff'da so'ra). O'lchamlar: docs/research/dimensions.md + To'xtayev; yangi o'lcham manbasi bilan.
+3) Natija professional atlas darajasida bo'lsin: tekis plita yo'q, hujayralar haqiqiy o'lcham va zichlikda (Poisson, jitter),
+   qavat qavslari, Real / H&E (atlas etaloni) / Sxema, hujayra ko'ruvchi. Har bosqichda screenshot olib o'zing solishtir.
+4) Screenshotlar docs/qa/<ID>-*.jpg (Real, H&E + kesim, Hujayralar, hujayra ko'ruvchi, telefon), FPS, konsol 0.
+5) docs/handoff/<ID>.md; npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs
+   Commit (o'zbekcha, batafsil), git push -u origin <branch>, foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
+```

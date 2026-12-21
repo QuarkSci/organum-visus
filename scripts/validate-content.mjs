@@ -72,7 +72,9 @@ const structures = Array.isArray(registry?.structures)
   ? registry.structures.filter(item => isText(item?.id))
   : []
 const ids = new Set(structures.map(item => item.id))
-if (registry?.structures?.length !== 95 || ids.size !== 95) fail('registry: aynan 95 ta noyob tuzilma kerak')
+// v2 (CL-5): the id count is no longer fixed; ids marked `pending` (content not written yet) are exempt from coverage and quiz.
+if (!structures.length || ids.size !== registry?.structures?.length) fail('registry: tuzilmalar noyob bo‘lishi kerak')
+const pendingIds = new Set(structures.filter(item => item.pending).map(item => item.id))
 const structureById = new Map(structures.map(item => [item.id, item]))
 for (const { id, level, scene } of structures) {
   if (![0, 1, 2, 3].includes(level) || typeof scene !== 'string' || !Object.hasOwn(registry?.scenes ?? {}, scene)) {
@@ -187,7 +189,7 @@ for (const file of fs.existsSync(path.join(repo, 'content', 'eye')) ? fs.readdir
     })
   })
 }
-for (const id of ids) { const count = seen.get(id) ?? 0; if (count !== 1) fail(`${id}: qamrov ${count}, aynan 1 bo‘lishi kerak`) }
+for (const id of ids) { const count = seen.get(id) ?? 0; if (pendingIds.has(id) ? count > 1 : count !== 1) fail(`${id}: qamrov ${count}, aynan 1 bo‘lishi kerak`) }
 
 const quizPath = path.join(repo, 'content', 'quiz.json')
 const quiz = readJson(quizPath)
@@ -210,7 +212,7 @@ else {
     if (Array.isArray(item?.options) && item.options.every(option => typeof option?.uz === 'string') && new Set(item.options.map(option => option.uz.trim().toLocaleLowerCase('uz'))).size !== item.options.length) fail(`${where}: variantlar takrorlanmasligi kerak`)
   })
   for (const [sid, count] of [['cornea',5],['retina',10],['choroidea',4],['iris',5]]) if (!quiz.some(item => item?.sid === sid && item.type === 'order-layers' && item.options?.length === count)) fail(`content/quiz.json: ${sid} uchun ${count} qavatli tartiblash kerak`)
-  for (const structure of structures.filter(item => item.level === 1)) if (!quiz.some(item => item?.sid === structure.id)) fail(`content/quiz.json: ${structure.id} uchun savol yo‘q`)
+  for (const structure of structures.filter(item => item.level === 1 && !pendingIds.has(item.id))) if (!quiz.some(item => item?.sid === structure.id)) fail(`content/quiz.json: ${structure.id} uchun savol yo‘q`)
 }
 if (Array.isArray(quiz) && quiz.filter(item => item?.type === 'he-slide').length < 10) fail('content/quiz.json: kamida 10 he-slide kerak')
 
@@ -242,4 +244,4 @@ if (fs.existsSync(microPath)) {
   }
 }
 for (const uses of quoteUses.values()) if (uses.length > 2) fail(`Iqtibos ${uses.length} marta ishlatilgan (ko‘pi bilan 2): ${uses.join(', ')}`)
-if (errors.length) { console.error(`❌ ${errors.length} xato`); errors.forEach(error => console.error(`- ${error}`)); process.exitCode = 1 } else console.log(`✅ Kontent valid: ${ids.size}/${ids.size} id, ${quiz.length} savol`)
+if (errors.length) { console.error(`❌ ${errors.length} xato`); errors.forEach(error => console.error(`- ${error}`)); process.exitCode = 1 } else console.log(`✅ Kontent valid: ${ids.size - pendingIds.size}/${ids.size} id (${pendingIds.size} pending), ${quiz.length} savol`)
