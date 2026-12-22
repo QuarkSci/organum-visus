@@ -561,6 +561,7 @@ bo'shliq). Animatsiyalar saqlanadi. `layers` 1–5. Screenshotlar + FPS.
 - `S0-bulbus` dagi `sclera` / `tunica-vasculosa` dan `zoomTo` → `S1-wall` (CX-10 bilan kelishib).
 
 #### CX-10 — Ko'z olmasi, gavhar, qovoq: realizm   · Bog'liq: AG-5
+**Bo'lindi (2026-12-22):** CX-10a — `S0-bulbus` + `S1-adnexa` (AG), CX-10b — `S1-lens` + `src/cells/lens-*.ts` (CX, CX-9b dan keyin).
 `src/scenes/S0-bulbus/**`, `S1-lens/**`, `S1-adnexa/**`. Ko'z olmasi: silliq profil, sklera teksturasi, episkleral tomirlar,
 ko'ruv nervi qobiqlari bilan, mushak paylarining kalta bo'laklari. Gavhar: kapsula, kubsimon epiteliy, ekvatorda yadro kamoni
 (cho'zilayotgan hujayralar), tolalar olti burchakli kesimda qatorlashgan. Qovoq: haqiqiy profil, Meybomiy bezi atsinuslari,
@@ -604,12 +605,13 @@ jadval. Faqat hisobot.
 | CX-7 kontent + hujayra modellari | ✅ (2026-12-21) |
 | CX-8 shox parda | ✅ (2026-12-22; yakunini CL qildi, `cl/CX-8-yakun`) |
 | CX-9a ko'z devori (`S1-wall`) | 🔍 CL tugatdi (`cl/CX-9a`), foydalanuvchi ko'rigida |
-| CX-9b tomirli parda (`S1-uvea`) | ⏳ Codex qaytganda |
-| CX-10 bulbus, gavhar, qovoq | ⏳ (**AG bajaradi**, branch `ag/CX-10`; CX-8/CX-9 bilan parallel) |
+| CX-9b tomirli parda (`S1-uvea`) | ⏳ **CX** (`cx/CX-9b`) |
+| CX-10a bulbus, qovoq | ⏳ **AG** (`ag/CX-10a`; CX-9b bilan parallel) |
+| CX-10b gavhar (`S1-lens`) | ⏳ **CX** (`cx/CX-10b`; CX-9b dan keyin) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
 | AG-7 yakuniy QA | ⏳ |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
-→ AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-9a (CL) ∥ CX-10 (AG) ∥ CX-9b (Codex qaytgach) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
+→ AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-9b (CX) ∥ CX-10a (AG) → CX-10b (CX) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
 ko'z devori va to'r parda hujayralari qisqartirilmaydi.**

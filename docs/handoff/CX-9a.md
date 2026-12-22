@@ -24,7 +24,7 @@ Animatsiya: qon yirik tomirdan kapillyarlarga, oziq moddalar Brux membranasi orq
 - `src/engine/palette.ts`: yangi tuzilmalar sinfi va ranglari
 - `src/ui/LayerBrackets.tsx`: ko‘p qavati raqamsiz sahnada qavslar 1, 2, 3… deb sanaladi
 - `content/eye/wall.json`: faqat sklera va episkleraning H&E ranglari (atlas, 129-rasmga qarab)
-- `src/scenes/S0-bulbus/index.ts`: sklera, xorioideya, tomirli parda → `S1-wall` (**AG `ag/CX-10` da shu faylda ishlayapti, birlashtirishda e’tibor**)
+- `src/scenes/S0-bulbus/index.ts`: sklera, xorioideya, tomirli parda → `S1-wall` (**AG `ag/CX-10a` da shu fayldan davom etadi**)
 
 ## Tekshiruv (Chrome + Metal, Apple M4)
 
