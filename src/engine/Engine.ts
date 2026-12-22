@@ -387,8 +387,8 @@ export class Engine {
     // Kept side: coordinate <= cut (flip: >=). three.js discards points with negative signed distance.
     const n = clip.flip ? axis : axis.clone().negate()
     this.clipPlane.set(n, clip.flip ? -coord : coord)
-    this.caps.sync()
     this.caps.setVisible(true)
+    this.caps.sync()
   }
 
   private stepExplode(dt: number) {
