@@ -147,18 +147,20 @@ export function buildIris(ctx: SceneCtx) {
   // Poisson samples in the whole stromal thickness in staggered tangential slices.
   const pigment: Spot[] = []
   for (const [i, z] of cellZ.entries()) {
-    for (const [x, y] of scatter2D({ w: 16, d: 30, minDist: 3.5, maxCount: 4, seed: 200 + i })) {
-      const f = 0.45 + y / 40
-      pigment.push({ p: at(0.6 + x / 420, z, f), axis: [1, 0.25 * Math.sin(y), 0], size: [1.15, 0.45, 0.9] })
+    for (const [x, y] of scatter2D({ w: 40, d: 23, minDist: 3.5, maxCount: 20, seed: 200 + i })) {
+      const f = 0.475 + y / 40
+      pigment.push({ p: at(0.6 + x / 420, z, f), axis: [1, 0.25 * Math.sin(y), 0], size: [1.45, 0.8, 1.25] })
     }
   }
   add('melanocyte-iris', pigment, 20)
+  // Preserve the previously accepted muscle detail density in the central window.
+  const muscleZ = sectionZ.flatMap((z, i) => (i === 0 ? [z] : range(sectionZ[i - 1], z, Math.ceil((z - sectionZ[i - 1]) / 1.3)).slice(1)))
   add(
     'm-dilatator-pupillae',
-    cellZ.map((z) => ({ p: at(0.43, z, 0.94), axis: [1, 0, 0], size: [1.25, 0.23, 0.78] })),
+    muscleZ.map((z) => ({ p: at(0.43, z, 0.94), axis: [1, 0, 0], size: [1.25, 0.23, 0.78] })),
     40,
   )
-  const sphincter: Spot[] = [...new Set([...sectionZ, ...cellZ.filter((_, i) => i % 3 === 0)])].flatMap((z) =>
+  const sphincter: Spot[] = [...new Set([...sectionZ, ...muscleZ.filter((_, i) => i % 3 === 0)])].flatMap((z) =>
     [0.07, 0.12].map((t) => ({ p: at(t, z, 0.65), axis: [0, 0, 1], size: [2.1, 0.32, 0.34] })),
   )
   add('m-sphincter-pupillae', sphincter, 41)

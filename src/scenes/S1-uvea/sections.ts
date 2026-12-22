@@ -1,8 +1,8 @@
 import * as T from 'three'
 import { Builder } from '../S1-wall/geometry'
 import type { SceneCtx, SceneModule } from '@/contract'
-import { wavy } from '@/engine/organic'
-import { HALF_ANGLE, angles, atZ, sectionZ, epitheliumStrip, outward, polar, range, sampleFace, shell, solid, cells, vessels, type Spot, type Surface } from './sector'
+import { mulberry32, wavy } from '@/engine/organic'
+import { HALF_ANGLE, angles, atZ, cellZ, epitheliumStrip, outward, polar, range, sampleFace, shell, solid, cells, vessels, type Spot, type Surface } from './sector'
 
 // Globe radius and arc length are in 10 µm units; s = 0 at the iris root.
 // The wall turns continuously from limbus toward ora serrata.
@@ -56,7 +56,7 @@ const constant = (x: number) => () => x
 // Dense angular samples capture the 5 radial ridges, including the zero section.
 const foldAngles = angles
 const anterior = range(0, PROCESS_END, 20)
-const posterior = range(PROCESS_END, ORA, 12)
+const posterior = range(PROCESS_END, ORA, 6)
 const all = [...anterior, ...posterior.slice(1)]
 const muscleBands = [
   { sid: 'm-ciliaris-merid', lo: supra, hi: merid },
@@ -85,7 +85,8 @@ export const ciliaryLayers: NonNullable<SceneModule['layers']> = [
 function muscleCells(ctx: SceneCtx) {
   muscleBands.forEach(({ sid, lo, hi }, n) => {
     const b = new Builder(),
-      spots: Spot[] = []
+      spots: Spot[] = [],
+      rng = mulberry32(912 + n)
     const point = (s: number, f: number, z: number) => atZ(s, z, (u, a) => sampleFace(all, foldAngles, u, a, (v, w) => wallPoint(v, w, lo(v, w) + (hi(v, w) - lo(v, w)) * f)))
     const step = [27, 14, 6][n]
     const count = Math.ceil(300 / step)
@@ -97,6 +98,8 @@ function muscleCells(ctx: SceneCtx) {
       const rows = Math.max(1, Math.floor(thickness / [4, 5.8, 5][n]))
       for (let j = 0; j < rows; j++) {
         const f = (j + 0.5) / rows
+        const shift = n ? (rng() - 0.5) * 0.12 : 0
+        const stretch = n ? 0.75 + 0.5 * rng() : 1
         const coords =
           n === 1
             ? [
@@ -119,24 +122,35 @@ function muscleCells(ctx: SceneCtx) {
                 [-0.32, 0.46],
                 [-0.46, 0.3],
               ]
-        const zs = [-31, 0, 31]
-        const rings = zs.map((z) => coords.map(([u, v]) => b.vertex(...point(center + u * (s1 - s0), f + v / rows, z))))
-        for (let p = 0; p < 2; p++)
+        const profile = coords.map(([u, v]) => (n ? ([u * stretch * 0.73 + shift, v * (0.75 + 0.5 * rng()) * 0.76] as const) : ([u, v] as const)))
+        // Profiles run across the entire sector, including the exposed meridional face.
+        const rings = [-HALF_ANGLE, -HALF_ANGLE / 2, 0, HALF_ANGLE / 2, HALF_ANGLE].map((a) =>
+          profile.map(([u, v]) => {
+            const p = sampleFace(all, foldAngles, center + u * (s1 - s0), a, (s, a) => wallPoint(s, a, lo(s, a) + (hi(s, a) - lo(s, a)) * (f + v / rows)))
+            // Offset exposed tips by a fraction of a micron to avoid coplanar z-fighting.
+            if (Math.abs(a) === HALF_ANGLE) {
+              p[0] -= 0.015 * Math.sin(HALF_ANGLE)
+              p[2] += Math.sign(a) * 0.015 * Math.cos(HALF_ANGLE)
+            }
+            return b.vertex(...p)
+          }),
+        )
+        for (let p = 0; p < rings.length - 1; p++)
           for (let i = 0; i < 8; i++) {
             const m = (i + 1) % 8
             b.quad(rings[p][i], rings[p][m], rings[p + 1][m], rings[p + 1][i])
           }
         for (let i = 1; i < 7; i++) {
           b.tri(rings[0][0], rings[0][i + 1], rings[0][i])
-          b.tri(rings[2][0], rings[2][i], rings[2][i + 1])
+          b.tri(rings.at(-1)![0], rings.at(-1)![i], rings.at(-1)![i + 1])
         }
         // Sample a subset of the bundles in the detail window. Each cell is
         // concentric with its bundle and aligned with its long direction.
-        if (k % Math.max(1, Math.round(count / 3)) === 1 && j === Math.floor(rows / 2)) {
+        if (k < 12 && j === Math.floor(rows / 2)) {
           const p0 = new T.Vector3(...point(center, f, -31)),
             p1 = new T.Vector3(...point(center, f, 0)),
             p2 = new T.Vector3(...point(center, f, 31))
-          for (const z of [...sectionZ, -18.4, -6.13, 6.13, 18.4]) {
+          for (const z of cellZ) {
             const p = z < 0 ? p1.clone().lerp(p0, -z / 31) : p1.clone().lerp(p2, z / 31)
             const h = angleAt(center)
             const axis: Spot['axis'] = n === 0 ? [Math.sin(h), -Math.cos(h), 0] : n === 1 ? [Math.sin(h - 0.8), -Math.cos(h - 0.8), 0] : [0, 0, 1]
@@ -169,8 +183,16 @@ function epithelialCells(ctx: SceneCtx, layers: T.Mesh[]) {
 export function buildCiliaryBody(ctx: SceneCtx) {
   band(ctx, 'ciliary-supra', constant(0), supra)
   for (const { sid, lo, hi } of muscleBands) {
-    const mesh = solid(ctx, sid, shell(all, foldAngles, face(lo), face(hi)), 'ciliary-stroma')
-    mesh.userData.muscleMatrix = true
+    const centerStart = 11,
+      centerEnd = 19
+    for (const [aa, stain] of [
+      [foldAngles.slice(0, centerStart + 1), sid],
+      [foldAngles.slice(centerStart, centerEnd + 1), 'ciliary-stroma'],
+      [foldAngles.slice(centerEnd), sid],
+    ] as const) {
+      const mesh = solid(ctx, sid, shell(all, aa, face(lo), face(hi)), stain)
+      mesh.userData.muscleMatrix = true
+    }
   }
   band(ctx, 'ciliary-stroma', circ, core, anterior)
   band(ctx, 'corpus-ciliare', circ, core, posterior)
@@ -183,17 +205,19 @@ export function buildCiliaryBody(ctx: SceneCtx) {
   band(ctx, 'ciliary-basal', processCore, processDepth)
   const epiLayers = [band(ctx, 'ciliary-pig-epi', processDepth, pig), band(ctx, 'ciliary-npe', pig, npe)]
   // Fenestrated capillaries are schematically represented as closed blood-filled vascular cores.
-  // Each crest contains a central trunk and two curved tributaries.
-  // The central crest has transverse loops crossing the actual Z=0 plane.
-  const paths = crestAngles.flatMap((a, i) => [
-    range(24, 176, 12).map((s) => wallPoint(s, a, basal(s, a) + fold(s, a) * 0.52)),
-    ...[0.34, 0.7].map((f, j) =>
-      range(-0.01, 0.01, 8).map((delta) => {
-        const s = 75 + j * 48 + 8 * Math.cos(delta * 130 + i)
-        return wallPoint(s, a + delta, basal(s, a + delta) + fold(s, a + delta) * (0.52 + ((f - 0.52) * Math.abs(delta)) / 0.01))
-      }),
-    ),
-  ])
+  // Each crest has a longitudinal feeder; eight transverse branches share
+  // exact junction coordinates with the central feeder and descend into the
+  // stromal base at the valleys rather than piercing the epithelial layers.
+  const vascular: Surface = (s, a) => sampleFace(all, foldAngles, s, a, (u, v) => wallPoint(u, v, basal(u, v) - 3 + fold(u, v) * 0.45))
+  const junctions: Spot['p'][] = []
+  for (const [i, s] of [43, 61, 79, 97, 115, 133, 151, 169].entries()) {
+    const r = [0.85, 1.25, 1.65, 1.05, 1.45, 0.95, 1.35, 0.8][i]
+    const path = range(-0.058, 0.058, 8).map((a) => vascular(s + 1.8 * Math.sin(a * 45 + i), a))
+    junctions.push(path[4])
+    vessels(ctx, 'process-capillary', [path], r, r * 0.82)
+  }
+  const paths = crestAngles.filter((a) => a !== 0).map((a) => range(25, 175, 10).map((s) => vascular(s, a)))
+  paths.push([vascular(25, 0), ...junctions, vascular(175, 0)])
   vessels(ctx, 'process-capillary', paths, 0.72, 0.8)
   muscleCells(ctx)
   epithelialCells(ctx, epiLayers)
@@ -221,7 +245,7 @@ export function buildContext(ctx: SceneCtx) {
     (off: number): Surface =>
     (y, a) =>
       polar(lensR(y) - off, y, a)
-  const yy = range(lensY - 106, lensY + 106, 22)
+  const yy = range(lensY - 106, lensY + 106, 12)
   solid(
     ctx,
     'lens',

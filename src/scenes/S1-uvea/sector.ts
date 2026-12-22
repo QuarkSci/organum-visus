@@ -93,10 +93,32 @@ export interface Spot {
   packed?: boolean
 }
 
+// Low-poly closed stellate body: the lobes are continuous with the cell soma.
+function stellate() {
+  const b = new Builder()
+  const top = b.vertex(0, 0.5, 0),
+    bottom = b.vertex(0, -0.5, 0)
+  const ring = range(0, 2 * Math.PI, 10)
+    .slice(0, -1)
+    .map((a, i) => b.vertex(Math.cos(a) * (i % 2 ? 0.3 : 1), 0, Math.sin(a) * (i % 2 ? 0.3 : 1)))
+  for (let i = 0; i < ring.length; i++) {
+    const j = (i + 1) % ring.length
+    b.tri(top, ring[i], ring[j])
+    b.tri(bottom, ring[j], ring[i])
+  }
+  return outward(b.build())
+}
+
 /** Paired closed cell and nuclear instances, sharing position, orientation and size jitter. */
 export function cells(ctx: SceneCtx, sid: string, spots: Spot[], seed: number, bodyStain = sid) {
   const rng = mulberry32(seed)
-  const bodyGeo = spots[0]?.packed ? new T.BoxGeometry(2, 2, 2) : new T.SphereGeometry(1, 5, 3)
+  const bodyGeo = spots[0]?.packed
+    ? new T.BoxGeometry(2, 2, 2)
+    : sid === 'melanocyte-iris'
+      ? stellate()
+      : sid === 'm-sphincter-pupillae' || sid === 'm-dilatator-pupillae'
+        ? new T.SphereGeometry(1, 5, 3)
+        : new T.OctahedronGeometry(1)
   const body = new T.InstancedMesh(bodyGeo, ctx.material(bodyStain), spots.length)
   const nucleus = new T.InstancedMesh(new T.OctahedronGeometry(1), ctx.material('keratocyte'), spots.length)
   const q = new T.Quaternion(),
@@ -166,7 +188,7 @@ export function atZ(s: number, z: number, fn: Surface): V3 {
 }
 // Windows cover the central ±0.1 of the 25° sector's Z extent (~±24.5 units).
 export const sectionZ = [-24.525, -12.26, 0, 12.26, 24.525]
-export const cellZ = [-29, ...sectionZ, 29].flatMap((z, i, a) => (i === 0 ? [z] : range(a[i - 1], z, Math.ceil((z - a[i - 1]) / 1.3)).slice(1)))
+export const cellZ = sectionZ.flatMap((z, i) => (i === 0 ? [z] : range(sectionZ[i - 1], z, 3).slice(1)))
 
 // A contiguous epithelial strip sampled on both actual boundary surfaces. In the thin
 // layer local X is the surface normal, local Y/ Z lie in the sheet. The row is packed
@@ -177,11 +199,11 @@ export function epitheliumStrip(center: number, step: number, lo: Surface, hi: S
   const bvh = new MeshBVH(geometry, { indirect: true })
   const mid: Surface = (s, a) => lo(s, a).map((v, k) => (v + hi(s, a)[k]) / 2) as V3
   const vec = (p: V3) => new T.Vector3(...p)
-  for (const [zi, z] of cellZ.entries()) {
-    const dz0 = zi === 0 ? 0.65 : (z - cellZ[zi - 1]) / 2,
-      dz1 = zi === cellZ.length - 1 ? 0.65 : (cellZ[zi + 1] - z) / 2
-    let s = center - 2.5 * step
-    for (let i = 0; i < 5; i++) {
+  for (const z of cellZ) {
+    const dz0 = 0.65,
+      dz1 = 0.65
+    let s = center - 15 * step
+    for (let i = 0; i < 30; i++) {
       const width = step * (0.85 + random() * 0.3)
       const u = s + width / 2
       const p = vec(atZ(u, z, mid))
