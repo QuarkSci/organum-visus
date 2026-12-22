@@ -84,7 +84,8 @@
 }
 
 .layer-brackets[data-compact='true'] .lb-label:hover .lb-text,
-.layer-brackets[data-compact='true'] .lb-label:focus-visible .lb-text {
+.layer-brackets[data-compact='true'] .lb-label:focus-visible .lb-text,
+.layer-brackets[data-dense='true'] .lb-label.active .lb-text {
   opacity: 1;
 }
 

@@ -204,7 +204,8 @@ void main() {
     float f = fbm(vec2(q.x / sz(28.0), (q.y + warp) / sz(4.0)));
     float wisp = smoothstep(0.4, 0.62, f);
     col = mix(mix(uGlass, base, 0.35), base, wisp);
-    col = mix(col, uHem, roundNuc(p, sz(30.0), sz(2.4), 0.35) * 0.85);
+    float k = max(1.0, uMinFeat / 2.4); // enlarge the spacing with the nucleus, so an overview stays sparse
+    col = mix(col, uHem, roundNuc(p, 30.0 * k, 2.4 * k, 0.35) * 0.85);
   } else if (uPattern == 12) { // lens: long parallel fibres, homogeneous eosin
     vec2 q = rot(-uAng) * p;
     float f = abs(fract(q.y / sz(5.0)) - 0.5);
