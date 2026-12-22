@@ -42,3 +42,14 @@ Mahalliy Mac’da `CX-7-work` ichidan `node docs/qa/CX-8-check.mjs` ishga tushir
 CL ko‘rigidan oldin beshta JPEG va apparatdagi FPS natijasini qo‘shish kerak.
 
 ## Ko‘rib chiqish (CL to‘ldiradi)
+
+## Tuzatishlar
+
+2026-12-22. CL ko‘rigidan keyin lokal `master` `2d31019` orqali birlashtirildi. Yuqoridagi oyna, masshtab va uchburchak sonlari birinchi versiyaga tegishli.
+
+- **Limb.** To‘rtta teshikli plastinkaning yuqori uchi kanal qoplamasining eng past nuqtasidan kamida 0,1 birlik oldinda tugaydi. Chegara tayyor geometriya koordinatalarida hisoblanadi. Butun plastinkaning eng katta Y qiymati bilan butun qoplamaning eng kichik Y qiymati solishtirildi. Bu tengsizlik barcha uchlar va uchburchaklar uchun, jumladan Z oralig‘ining ichida ham saqlanadi.
+- **Animatsiya.** Umumiy ko‘rinish ham 1 birlik = 10 mkm. Kamera masofasi ko‘rish burchagi va ekran nisbatidan hisoblanadi. Besh qavs tegishli ko‘rinish koordinatalariga o‘tadi. Har ikki animatsiya davomiyligi bo‘yicha 1/60 soniyali qadamlar bilan bajarildi. To‘xtashda saqlangan kamera pozitsiyasi va kesim tiklandi.
+- **Virtual preparat.** Hujayra oynasi X = 17…34, Z = −4…19. Hujayralar yoqilganda epiteliy, stroma va endoteliyning oyna sirtlari asosiy kameradan yashiriladi. Yopiq hajmlar kesim uchun saqlanadi. Hujayra va yadrolarda ham stencil qopqoqlari bor. Z = 0 da engine qopqoqlari qurilib, hujayralarni o‘chirib-yoqishda uchala to‘qima to‘ldirgichining stencil nusxalari preparat kamerasi qatlamida qolishi tekshirildi.
+- **Epiteliy.** Bitta bazal, ikkita qanotsimon va ikkita yuza qatorda Poisson markazlari o‘z Voronoy hududini to‘ldiradi. Qo‘shni tanalarning yon qirralari umumiy. Qanotsimon tanalarning cheti pastga tushadi. Rel­yef va yadrolarda ±15% o‘zgarish saqlangan. Har qatorning noyob ko‘pburchakli tanalari bitta meshga yig‘ilgan, takroriy yadrolar instanslangan. Oynaning 34 × 46 nuqtasidan o‘tkazilgan nurlar besh qatorni ham kesdi va namunalarda qatorlar orasida tirqish topilmadi.
+- **Byudjet va rejimlar.** Three.js sahnasi, instanslar, ikkala ko‘rinish, engine yaratgan ikkita stencil nusxasi va kesim tekisliklari birgalikda **297 012 uchburchak**. 14 material identifikatori Real → Rangli → Sxema → H&E → Real ketma-ketligidan o‘tdi va dastlabki ranglari tiklandi. TypeScript, production build va validator o‘tdi (112/112 ID, 0 pending, 105 savol). Vite asosiy JS to‘plami hajmi haqida ogohlantirdi.
+- **CL uchun vizual tekshiruv.** Brauzer QA skripti mahalliy serverni ocha olmadi (`listen EPERM 127.0.0.1:3032`). CL to‘rt rejim, H&E preparatida Z = 0 kesimi, hujayralarni kesim faol paytida yoqish, ikkala animatsiya va telefondagi kadrni brauzerda ko‘rib, screenshotlarni oladi. Yakuniy WebGL tasviri, konsol va M4 FPS bu tuzatishda tasdiqlanmagan.

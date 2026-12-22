@@ -3,9 +3,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { organicSlab, instanceCells, scatter2D, type SurfaceFn } from '@/engine/organic'
 import type { SceneCtx } from '@/contract'
 import { bounds, endoTop, epithelialBase, front, junction, lamella, layers, left, posterior, right, stromalBase, stromalTop, surface } from './surfaces'
-import { wingProcess } from './wing'
+import { epithelium } from './epithelium'
 
-const windowLeft = 2, windowRight = 38, windowBack = 9
+const windowLeft = 17, windowRight = 34, windowBack = -4
 
 function joined(parts: T.BufferGeometry[]) {
   const flat = parts.map(g => {
@@ -50,22 +50,22 @@ function lamellae(ctx: SceneCtx) {
     const centerX = (junction + left) / 2
     const mid = (x: number, z: number) => lamella(x + centerX, z, k + 0.52)
     plates.push(organicSlab({
-      w: junction - left, d: 2 * front, segX: 19, segZ: 4, bevel: 0.03,
+      w: junction - left, d: 2 * front, segX: 15, segZ: 3, bevel: 0,
       top: (x, z) => mid(x, z) + 0.10, bottom: (x, z) => mid(x, z) - 0.10,
     }).translate(centerX, 0, 0))
     const xAligned = k % 2 === 0
-    for (let i = 0; i < (xAligned ? 4 : 52); i++) {
-      const x0 = xAligned ? left : left + (i + 0.5) * (junction - left) / 52
+    for (let i = 0; i < (xAligned ? 4 : 40); i++) {
+      const x0 = xAligned ? left : left + (i + 0.5) * (junction - left) / 40
       const z0 = xAligned ? front - i * 9.8 : -front
       const length = xAligned ? junction - left : 2 * front
-      const points = Array.from({ length: xAligned ? 21 : 6 }, (_, j) => {
-        const u = length * j / (xAligned ? 20 : 5)
+      const points = Array.from({ length: xAligned ? 21 : 4 }, (_, j) => {
+        const u = length * j / (xAligned ? 20 : 3)
         const x = x0 + (xAligned ? u : 0.13 * Math.sin(u * 0.3 + i))
         const z = z0 + (xAligned ? 0.17 * Math.sin(u * 0.19 + k) : u)
         return new T.Vector3(x, lamella(x, z, k + 0.52), z)
       })
       const curve = new T.CatmullRomCurve3(points)
-      ribbons.push(new T.TubeGeometry(curve, points.length - 1, xAligned ? 0.21 : 0.27, 5, false))
+      ribbons.push(new T.TubeGeometry(curve, points.length - 1, xAligned ? 0.21 : 0.27, 4, false))
     }
   }
   tissue(ctx, 'stroma-lamella', joined(plates))
@@ -74,10 +74,6 @@ function lamellae(ctx: SceneCtx) {
 }
 
 function cellBody(sid: string) {
-  if (sid === 'cornea-epi-wing') {
-    return joined([new T.SphereGeometry(0.58, 8, 4).scale(1, 0.68, 1),
-      wingProcess(-1, 3, 5), wingProcess(1, 3, 5)])
-  }
   if (sid === 'keratocyte') {
     const parts: T.BufferGeometry[] = [new T.IcosahedronGeometry(0.48).scale(1, 0.7, 0.74)]
     for (let i = 0; i < 5; i++) {
@@ -86,11 +82,7 @@ function cellBody(sid: string) {
     }
     return joined(parts)
   }
-  const body = new T.CylinderGeometry(0.52, 0.45, 1, sid === 'cornea-endo' ? 6 : 7)
-  if (sid !== 'cornea-epi-squam') return body
-  const villi = [[0.16, 0], [-0.13, 0.17], [-0.12, -0.16]].map(([x,z]) =>
-    new T.CylinderGeometry(0.014, 0.023, 0.19, 4).translate(x, 0.57, z))
-  return joined([body, ...villi])
+  return new T.CylinderGeometry(0.52, 0.45, 1, sid === 'cornea-endo' ? 6 : 7)
 }
 
 function cellField(ctx: SceneCtx, sid: string, spacing: number, scale: [number, number, number],
@@ -105,11 +97,10 @@ function cellField(ctx: SceneCtx, sid: string, spacing: number, scale: [number, 
       heights.push(height(x, z, level))
     }
   }
-  const opts = { sid, scale, seed, jitter: 0.15, tilt: 0.045, noCap: true, y: (_x: number, _z: number, i: number) => heights[i] }
+  const opts = { sid, scale, seed, jitter: 0.15, tilt: 0.045, noCap: false, y: (_x: number, _z: number, i: number) => heights[i] }
   const body = instanceCells(cellBody(sid), ctx.material(sid, { opacity: 0.68 }), points, opts)
   const nucleusShape = new T.IcosahedronGeometry(0.27).scale(1, 0.86, 1)
-  if (sid === 'cornea-epi-basal') nucleusShape.translate(0, 0.18, 0)
-  const nucleus = instanceCells(nucleusShape, ctx.material('keratocyte'), points, { ...opts, noCap: false })
+  const nucleus = instanceCells(nucleusShape, ctx.material('keratocyte'), points, opts)
   ctx.root.add(body, nucleus)
 }
 
@@ -129,13 +120,13 @@ export function histology(ctx: SceneCtx) {
   plugs.push(sheetWithWindow(ctx, layers[2], stromalTop, stromalBase, junction))
   lamellae(ctx)
   const epi = (x: number, z: number, t: number) => epithelialBase(x, z) * (1 - t) + surface(x, z) * t
-  cellField(ctx, 'cornea-epi-basal', 1.35, [1.55, 1.8, 1.6], [0.17], epi, 301)
-  cellField(ctx, 'cornea-epi-wing', 2.25, [1.8, 1.58, 2.5], [0.44, 0.66], epi, 317)
-  cellField(ctx, 'cornea-epi-squam', 3.25, [3.9, 0.52, 3.9], [0.84, 0.95], epi, 340)
+  epithelium(ctx, windowLeft, windowRight, windowBack, front)
   cellField(ctx, 'limbal-stem', 1.8, [1.05, 1.14, 1.05], [0.08], epi, 350, junction + 2)
   cellField(ctx, 'keratocyte', 3.4, [2.65, 0.29, 2.6],
     Array.from({ length: 29 }, (_, i) => i + 1), lamella, 360, windowLeft, junction)
   cellField(ctx, 'cornea-endo', 1.65, [2.05, 0.5, 2.05], [0],
     (x, z) => (bounds[4](x, z) + posterior(x, z)) / 2, 401, windowLeft, junction)
-  return ctx.onCells(on => plugs.forEach(mesh => { mesh.visible = !on }))
+  // Hide only the surface draw. The engine's stencil children still fill both
+  // the interactive cut and the virtual slide, including between cell profiles.
+  return ctx.onCells(on => plugs.forEach(mesh => mesh.layers.set(on ? 2 : 0)))
 }

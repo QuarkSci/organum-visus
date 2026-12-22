@@ -52,6 +52,7 @@ export function buildLimbus(ctx: SceneCtx) {
     const mesh = new T.Mesh(geo, ctx.material(sid))
     mesh.userData.sid = sid
     ctx.root.add(mesh)
+    return geo
   }
   volume('limbus', outline)
   const lining = new T.Shape()
@@ -59,7 +60,9 @@ export function buildLimbus(ctx: SceneCtx) {
   const bore = new T.Path()
   bore.absellipse(sinusX, sinusY, rx - 0.42, ry - 0.006, 0, 2 * Math.PI, true, 0)
   lining.holes.push(bore)
-  volume('schlemm', lining)
+  const wall = volume('schlemm', lining)
+  wall.computeBoundingBox()
+  const plateCeiling = wall.boundingBox!.min.y - 0.1
 
   // Fenestrated plates run toward the sinus. Pores in successive sheets are offset.
   for (let k = 0; k < 4; k++) {
@@ -68,13 +71,23 @@ export function buildLimbus(ctx: SceneCtx) {
     geo.rotateZ(0.42)
     const x = 39 + 2.75 * k
     geo.translate(x, yAt(x, 0, 0.097 + k * 0.033), 0)
+    // Shorten the inclined sheet about its inlet. A planar bound holds between
+    // vertices too, including along every pore edge and through the full depth.
+    geo.computeBoundingBox()
+    const box = geo.boundingBox!.clone()
+    if (box.max.y > plateCeiling) {
+      const factor = (plateCeiling - box.min.y) / (box.max.y - box.min.y)
+      geo.translate(-box.min.x, -box.min.y, 0)
+      geo.scale(factor, factor, 1)
+      geo.translate(box.min.x, box.min.y, 0)
+    }
     const mesh = new T.Mesh(geo, ctx.material('trabecular-meshwork'))
     mesh.userData.sid = 'trabecular-meshwork'
     ctx.root.add(mesh)
   }
   const nuclei = scatter2D({ w: 23, d: 9, minDist: 2.6, seed: 398 }).map(([u, v]): [number, number] => [sinusX + u, front - 5 + v])
   const liningCells = instanceCells(new T.SphereGeometry(0.5, 8, 4), ctx.material('keratocyte'), nuclei, {
-    sid: 'schlemm', scale: [1.45, 0.32, 1.05], noCap: true,
+    sid: 'schlemm', scale: [1.45, 0.32, 1.05], noCap: false,
     y: (x, z) => yAt(x, z, sinusY - (ry - 0.006) * Math.sqrt(1 - ((x - sinusX) / (rx - 0.42)) ** 2)),
   })
   ctx.root.add(liningCells)
