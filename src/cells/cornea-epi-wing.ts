@@ -1,6 +1,8 @@
 import type { CellModel } from '@/contract'
 import { cellSquamous } from '@/engine/organic'
 
+import { wingProcess } from '@/scenes/S1-cornea/wing'
+
 const model: CellModel = {
   sid: 'cornea-epi-wing',
   title: { uz: "Qanotli (tikanakli) hujayralar", la: "cellulae alatae", en: "Wing cells" },
@@ -25,10 +27,7 @@ const model: CellModel = {
     add('nucleus', nucleus, 'keratocyte')
     // The lateral margins descend around the neighbouring basal cells.
     for (const side of [-1, 1]) {
-      const wing = add('wings', new THREE.SphereGeometry(1, 24, 14), undefined, 0.68)
-      wing.scale.set(23, 7, 17)
-      wing.rotation.z = -side * 0.36
-      wing.position.set(side * 28, -5, 0)
+      add('wings', wingProcess(side).scale(49, 34, 54), undefined, 0.68)
     }
   },
 }
