@@ -445,6 +445,11 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   telefon. CL: 5/5 band ✅, tsc + build + validator ✅, 10 sahna × 4 rejim konsol 0, 61 fps, S2-retina 137k. CL tuzatdi: S3 da 5–6-qavs chegaralari
   (akson perikarionga kirib qolgan edi); qavs raqami endi To'xtayev raqami (S2-fovea: 9, 8, 6, 4, 1; xorioideya/sklera — bosh harf).
   Ochiq (AG-8 boshida): AO nuqtali to'ri (AG-5 dan beri master'da, CL o'tkazib yuborgan), H&E kesimida yadrolar ichi bo'sh.
+- 2026-12-22 — 🔧 CX-8 qaytarildi (lokal `c85a0cb`, push yo'q): trabekula plastinkasi Shlemm kanali ichida, animatsiyada masshtab 0,215 (chizg'ich
+  noto'g'ri), hujayralar oynasi preparatda oq to'rtburchak, epiteliy siyrak, screenshotlarni CL oladi. Ro'yxat: `docs/handoff/CX-8-review.md`.
+  ✅ Engine (CL): preparatda yashirin guruh bosilmaydi va kadrga kirmaydi, kesimdan keyin yoqilgan hujayralar qopqog'i ko'rinadi. 10 sahna × Z/X ×
+  hujayra yoqilgan/o'chirilgan = 40 holatda bosilgan nom rasm bilan solishtirildi, konsol 0, 60 fps. Oldin S2-retina'da ham yashirin
+  hujayralar bosilardi. Kichik, eskidan: S0-bulbus, S1-lens, S3 da bir-biriga kirgan 3 juft shaklda 1–4 nuqta farq (CX-10 da shakllar ajratilsin).
 
 ---
 
@@ -590,7 +595,7 @@ jadval. Faqat hisobot.
 | CL-5 kontrakt + registry | ✅ (2026-12-21) |
 | AG-5 vizual poydevor | ✅ (2026-12-21; 2 ta kichik tuzatish AG-6 boshida — handoff) |
 | CX-7 kontent + hujayra modellari | ✅ (2026-12-21) |
-| CX-8 shox parda | ⏳ |
+| CX-8 shox parda | 🔧 (lokal `c85a0cb`; `docs/handoff/CX-8-review.md`) |
 | CX-9 tomirli parda + ko'z devori | ⏳ |
 | CX-10 bulbus, gavhar, qovoq | ⏳ |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
