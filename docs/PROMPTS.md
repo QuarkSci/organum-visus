@@ -272,37 +272,24 @@ Vazifang: CX-10 (AI.md 10.2): ko'z olmasi, gavhar, qovoq realizmi. Bu vazifa Cod
    Commit (o'zbekcha, batafsil), git push -u origin ag/CX-10, foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
 ```
 
-### CX (Codex, papka: ~/Documents/Loyihalar/organum-visus-cx/CX-7-work) — CX-8 yakuni (shu CX-8 chatida)
-```
-CX-8 yakuni. Avval joriy ishingni tugatib lokal commit qil, keyin master'ni qo'shib ol:
-git pull --no-rebase --no-edit /Users/apple/Documents/Loyihalar/organum-visus master
-docs/handoff/CX-8-review.md → "2-ko'rik" ni o'qi va 3 ta bandni bajar: (1) overview.userData.altView = true, update() dagi removeFromParent
-hiylasini olib tashla; (2) limb epiteliysi ostidagi oq tirqish; (3) animatsiya kadri header va chizg'ichga tegmasin.
-src/engine/** ga tegma. Tegadigan fayllar: src/scenes/S1-cornea/**, src/cells/cornea-epi-wing.ts, docs/qa/CX-8*, docs/handoff/CX-8.md.
-Handoff'dagi eskirgan qismlarni (0,215 masshtab, eski sonlar) yangila. Brauzer ochilmasa "CL tekshiradi" deb yoz.
-Oxirida tsc + build + validator, lokal commit (push kerak emas), hash'ni ber. Shundan keyin CX-8 ga boshqa o'zgarish kiritma.
-```
-
-### CX (Codex, xuddi shu papka, YANGI chat) — CX-9 (CX-8 yakuniy hash berilgach)
+### CX (Codex, papka: ~/Documents/Loyihalar/organum-visus-cx/CX-7-work, YANGI chat) — CX-9b (limit qaytgach)
+CX-8 ni CL yakunladi, eski CX-8 chati davom ettirilmaydi. Papkadagi commit qilinmagan CX-8 ishi master'ga kirgan (1-qadam uni stash qiladi).
 ```
 Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — CX.
-Vazifang: CX-9 (AI.md 10.2): tomirli parda old qismi (S1-uvea) va ko'z devori (S1-wall). Internet yo'q, hammasi lokal.
-1) git status toza bo'lsin (CX-8 commit qilingan). Keyin:
-   git fetch /Users/apple/Documents/Loyihalar/organum-visus master && git switch -c cx/CX-9 FETCH_HEAD
-2) Tegadigan fayllar: src/scenes/S1-uvea/**, src/scenes/S1-wall/**, docs/qa/CX-9*, docs/handoff/CX-9.md. Kontrakt, registry, engine va boshqa
-   sahnalarga tegma (kerak bo'lsa handoff'da so'ra). S0-bulbus da hozir AG ishlayapti.
-3) Avval S1-wall, alohida commit: sklera (episklera, xususiy modda, qo'ng'ir plastinka), xorioideya (tomirlar usti, tomirli, xoriokapillyar),
-   Brux 2–4 mkm, RPE, tepada fotoretseptor tashqi segmentlari (yarim shaffof), zoomTo → S2-retina. Atlas 129-rasmga mos H&E.
-4) Keyin S1-uvea, alohida commit: BITTA yaxlit meridional bo'lak (20–30° sektor): rangdor parda 5 qavati → ildizi → kiprikli tana (kesimda
-   uchburchak, mushakning 3 yo'nalishi) → yassi qism → ora serrata; kiprikli o'simtalar, Sinn tolalari, gavhar cheti, tashqarida sklera va limb.
+Vazifang: CX-9b (AI.md 10.2, CX-9 ning S1-uvea qismi): tomirli parda old qismi. S1-wall ni CL qiladi. Internet yo'q, hammasi lokal.
+1) git stash push -u -m "CX-8 eski ish, master'ga kirgan"
+   git fetch /Users/apple/Documents/Loyihalar/organum-visus master && git switch -c cx/CX-9b FETCH_HEAD
+2) Tegadigan fayllar: src/scenes/S1-uvea/**, docs/qa/CX-9b*, docs/handoff/CX-9b.md. Kontrakt, registry, engine va boshqa sahnalarga tegma.
+3) S1-uvea: BITTA yaxlit meridional bo'lak (20–30° sektor): rangdor parda 5 qavati → ildizi → kiprikli tana (kesimda uchburchak,
+   mushakning 3 yo'nalishi) → yassi qism → ora serrata; kiprikli o'simtalar, Sinn tolalari, gavhar cheti, tashqarida sklera va limb.
    Qorachiq animatsiyalari saqlansin; xorioideya zoomTo → S1-wall. "Uchib yurgan" alohida bloklar bo'lmasin.
-5) CX-8 saboqlari: 1 birlik hamma joyda bir xil masshtab; hujayralar oynasi 0-kesimga tushsin va "Hujayralar" yoqilganda preparatda oq bo'shliq
-   qolmasin; hujayra tanasi va yadrosi yopiq (watertight) va kesimda qopqoqli; hujayralar bir-biriga tegib tursin (Poisson, jitter ±15%, katak emas);
-   qo'shni qavatlar bitta umumiy sirtdan olinsin (tirqish yo'q); ikkinchi yashirin ko'rinish bo'lsa userData.altView = true.
-   Kesim bilan ≤ 300k uchburchak, layers hamma qavatga.
-6) O'lchamlar: docs/research/dimensions.md + To'xtayev 387, 395–399-betlar; yangi o'lcham manbasi bilan.
-7) docs/handoff/CX-9.md; tsc + build + validator; lokal commit (o'zbekcha, batafsil; push kerak emas), hash'ni foydalanuvchiga ber.
-   Brauzer ochilmasa "CL tekshiradi" deb yoz: screenshot, konsol va FPS ni CL oladi. Javoblar o'zbekcha.
+4) CX-8 saboqlari (namuna: src/scenes/S1-cornea): masshtab bir xil; hujayralar oynasi 0-kesimga tushsin, yoqilganda preparatda oq bo'shliq
+   qolmasin; tana va yadro yopiq va qopqoqli; hujayralar bir-biriga tegib tursin (Poisson, jitter ±15%); qo'shni qavatlar bitta umumiy sirtdan;
+   yashirin ikkinchi ko'rinish — userData.altView = true; preparat qatlamidagi qo'shimcha mesh yorug'liksiz materialda. Kesim bilan ≤ 300k
+   uchburchak, layers hamma qavatga.
+5) O'lchamlar: docs/research/dimensions.md + To'xtayev 387, 395–399-betlar; yangi o'lcham manbasi bilan.
+6) docs/handoff/CX-9b.md; tsc + build + validator; lokal commit (o'zbekcha, batafsil; push kerak emas), hash'ni foydalanuvchiga ber.
+   Brauzer ochilmasa "CL tekshiradi" deb yoz. Javoblar o'zbekcha.
 ```
 
 ### Umumiy shablon (CX-8, CX-9, CX-10, AG-6, AG-7)

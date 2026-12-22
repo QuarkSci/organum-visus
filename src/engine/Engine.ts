@@ -411,6 +411,12 @@ export class Engine {
     if (!id) return
     const a = this.module?.animations?.find((x) => x.id === id)
     if (!a) return
+    // Finish a running camera move first: an animation may set its own view, which the tween would overwrite.
+    if (this.tween) {
+      this.camera.position.copy(this.tween.p1)
+      this.controls.target.copy(this.tween.t1)
+      this.tween = null
+    }
     a.play()
     this.anim = { a, start: this.time, step: 0 }
     this.applyHighlight()
