@@ -487,7 +487,7 @@ tomirli qavat, bazal plastinka, pigmentli/pigmentsiz epiteliy), kiprikli o'simta
    InstancedMesh (tur bo'yicha bitta + yadrolar alohida), har nusxada ±15% o'lcham, burilish, Poisson-disk joylashuv — "katak"
    qatorlar emas. Ko'p hujayrali qavatlarda hujayralar **kesim yuzasi yaqinidagi "oyna"da** (masalan 300 × 300 mkm), qolgan
    qism to'qima sirti (byudjet uchun). Ikkinchi, odatda yashirin ko'rinish (boshqa o'lchamda) — root'ning bevosita bolasi,
-   `userData.altView = true`: kesim slayderi uni hisobga olmaydi. Hujayra meshlari: `userData.cellLayer = true` va `userData.sid = <hujayra turi id>`.
+   `userData.altView = true`: kesim slayderi uni hisobga olmaydi. Kesim boshqa tuzilma bo'yog'ini olsin desang (tomir ichidagi qon): `userData.stain = <sid>`, nomi `sid` bo'yicha qoladi. Hujayra meshlari: `userData.cellLayer = true` va `userData.sid = <hujayra turi id>`.
 3. **Ranglar:** Real rejim — tirik to'qimaga yaqin yumshoq ranglar; H&E — atlas etaloni (`palette.ts`); Sxema — o'zgarmaydi.
    Material faqat `ctx.material(sid)` (yoki AG-5 dagi `organic` variantlari), `clearcoat: 0`.
 4. **Qavat qavslari:** `SceneModule.layers` (kontrakt) — atlasdagidek raqamlangan qavslar, kesim yuzasi yonida.
@@ -603,7 +603,7 @@ jadval. Faqat hisobot.
 | AG-5 vizual poydevor | ✅ (2026-12-21; 2 ta kichik tuzatish AG-6 boshida — handoff) |
 | CX-7 kontent + hujayra modellari | ✅ (2026-12-21) |
 | CX-8 shox parda | ✅ (2026-12-22; yakunini CL qildi, `cl/CX-8-yakun`) |
-| CX-9a ko'z devori (`S1-wall`) | ⏳ **CL** (Codex limiti tugagani uchun, vaqtincha) |
+| CX-9a ko'z devori (`S1-wall`) | 🔍 CL tugatdi (`cl/CX-9a`), foydalanuvchi ko'rigida |
 | CX-9b tomirli parda (`S1-uvea`) | ⏳ Codex qaytganda |
 | CX-10 bulbus, gavhar, qovoq | ⏳ (**AG bajaradi**, branch `ag/CX-10`; CX-8/CX-9 bilan parallel) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |

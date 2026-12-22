@@ -18,6 +18,8 @@ import * as THREE from 'three'
 
 interface Entry {
   sid: string
+  /** Structure whose stain and colour the cap takes: `userData.stain` of the object, normally the same as `sid`. */
+  stain: string
   object: THREE.Mesh
   stencil: THREE.Mesh[]
   cap: THREE.Mesh
@@ -68,7 +70,7 @@ export class Caps {
   /** Builds the slide material of one capped sid (set by the engine's SlideRenderer). */
   slideMaterial: ((sid: string) => THREE.ShaderMaterial) | null = null
 
-  build(objects: { object: THREE.Mesh; sid: string }[], size: number, colorOf: (sid: string) => THREE.Color) {
+  build(objects: { object: THREE.Mesh; sid: string; stain?: string }[], size: number, colorOf: (sid: string) => THREE.Color) {
     this.clear()
     const vol = (o: THREE.Object3D) => {
       const b = new THREE.Box3().setFromObject(o)
@@ -78,7 +80,8 @@ export class Caps {
     const sorted = objects.map((e) => ({ ...e, v: vol(e.object) })).sort((a, b) => b.v - a.v)
     this.planeGeo.dispose()
     this.planeGeo = new THREE.PlaneGeometry(size, size)
-    sorted.forEach(({ object, sid }, i) => {
+    sorted.forEach(({ object, sid, stain: own }, i) => {
+      const stainSid = own ?? sid
       const order = 1 + i * 2
       // Both stencil copies share one matrix buffer that holds only the instances on the plane (see cullInstances).
       const src = object as THREE.InstancedMesh
@@ -112,21 +115,21 @@ export class Caps {
         object.add(s)
         return s
       })
-      const own = object.material as THREE.Material
-      const see = own.transparent && own.opacity < 1
-      const capMat = new THREE.MeshBasicMaterial({ color: colorOf(sid), side: THREE.DoubleSide, ...CAP_STENCIL })
+      const base = object.material as THREE.Material
+      const see = base.transparent && base.opacity < 1
+      const capMat = new THREE.MeshBasicMaterial({ color: colorOf(stainSid), side: THREE.DoubleSide, ...CAP_STENCIL })
       // Nearly clear parts (chambers, vitreous) are empty space on screen: no visible cap, the stencil is still
       // reset. Their slide cap shows them as the faint precipitate of a fluid-filled space.
-      if (see && own.opacity < 0.5) capMat.colorWrite = false
+      if (see && base.opacity < 0.5) capMat.colorWrite = false
       else if (see)
         Object.assign(capMat, {
-          opacity: own.opacity,
+          opacity: base.opacity,
           depthWrite: false,
           blending: THREE.CustomBlending,
           blendSrc: THREE.SrcAlphaFactor,
           blendDst: THREE.OneMinusSrcAlphaFactor,
         })
-      const slideMat = this.slideMaterial?.(sid) ?? null
+      const slideMat = this.slideMaterial?.(stainSid) ?? null
       if (slideMat) Object.assign(slideMat, { side: THREE.DoubleSide, ...CAP_STENCIL })
       const cap = new THREE.Mesh(this.planeGeo, capMat)
       cap.renderOrder = order + 0.5
@@ -138,7 +141,7 @@ export class Caps {
       cap.onAfterRender = (r) => r.clearStencil()
       cap.visible = this.visible
       this.group.add(cap)
-      this.entries.push({ sid, object, stencil, cap, capMat, slideMat, cut: [], cutVersion: -1 })
+      this.entries.push({ sid, stain: stainSid, object, stencil, cap, capMat, slideMat, cut: [], cutVersion: -1 })
     })
     this.sync()
   }
@@ -237,7 +240,7 @@ export class Caps {
   }
 
   recolor(colorOf: (sid: string) => THREE.Color) {
-    for (const e of this.entries) e.capMat.color.copy(colorOf(e.sid))
+    for (const e of this.entries) e.capMat.color.copy(colorOf(e.stain))
   }
 
   clear() {
