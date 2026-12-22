@@ -31,6 +31,21 @@ export function outward(g: T.BufferGeometry) {
   return g
 }
 
+// Sample the same triangulation as shell(): a point lies on the actual faceted surface,
+// not on the theoretical curve between vertices (essential for micron-scale epithelium).
+export function sampleFace(ss: number[], aa: number[], s: number, a: number, fn: Surface): V3 {
+  const locate = (grid: number[], value: number) => {
+    const next = grid.findIndex(x => x > value)
+    return next < 0 ? grid.length - 2 : Math.max(0, next - 1)
+  }
+  const i = locate(ss, s), j = locate(aa, a)
+  const u = T.MathUtils.clamp((s - ss[i]) / (ss[i + 1] - ss[i]), 0, 1)
+  const v = T.MathUtils.clamp((a - aa[j]) / (aa[j + 1] - aa[j]), 0, 1)
+  const p = fn(ss[i], aa[j]), q = fn(ss[i + 1], aa[j + 1])
+  const r = u >= v ? fn(ss[i + 1], aa[j]) : fn(ss[i], aa[j + 1])
+  return [0,1,2].map(k => p[k] * (1 - Math.max(u,v)) + q[k] * Math.min(u,v) + r[k] * Math.abs(u-v)) as V3
+}
+
 /** Shared sample grid on both interfaces; neighbouring volumes use the exact same surface function. */
 export function shell(ss: number[], aa: number[], outer: Surface, inner: Surface) {
   const b = new Builder()
@@ -67,8 +82,10 @@ export interface Spot {
 /** Paired closed cell and nuclear instances, sharing position, orientation and size jitter. */
 export function cells(ctx: SceneCtx, sid: string, spots: Spot[], seed: number, bodyStain = sid) {
   const rng = mulberry32(seed)
-  const body = new T.InstancedMesh(new T.SphereGeometry(1, 6, 4), ctx.material(bodyStain), spots.length)
-  const nucleus = new T.InstancedMesh(new T.SphereGeometry(1, 6, 4), ctx.material('keratocyte'), spots.length)
+  const bodyGeo = sid === 'ciliary-pig-epi' || sid === 'ciliary-npe'
+    ? new T.CylinderGeometry(.87, 1, 2, 6).rotateZ(-Math.PI / 2) : new T.SphereGeometry(1, 6, 4)
+  const body = new T.InstancedMesh(bodyGeo, ctx.material(bodyStain), spots.length)
+  const nucleus = new T.InstancedMesh(new T.SphereGeometry(1, 6, 3), ctx.material('keratocyte'), spots.length)
   const q = new T.Quaternion(), x = new T.Vector3(1, 0, 0), d = new T.Vector3(), p = new T.Vector3(), scale = new T.Vector3(), matrix = new T.Matrix4()
   spots.forEach((spot, i) => {
     q.setFromUnitVectors(x, d.fromArray(spot.axis).normalize())

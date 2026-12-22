@@ -2,13 +2,13 @@ import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { SceneAnimation, SceneCtx, SceneModule } from '@/contract'
 import { scatter2D, wavy } from '@/engine/organic'
-import { angles, cells, HALF_ANGLE, polar, range, REST_PUPIL, shell, solid, vessels, type Spot } from './sector'
+import { angles, cells, HALF_ANGLE, polar, range, REST_PUPIL, sampleFace, shell, solid, vessels, type Spot } from './sector'
 
 // Five textbook layers; the dilator separates the posterior border and pigment epithelium.
 const fractions = [0, 0.02, 0.16, 0.79, 0.93, 0.95, 1]
 const sids = ['iris-ant-epi', 'iris-ext-limit', 'iris-vasc', 'iris-int-limit', 'm-dilatator-pupillae', 'iris-pig-epi']
 const SF = 80 / 420
-const radial = [...range(0, SF, 6), ...range(SF, 1, 18).slice(1)]
+const radial = [...range(0, SF, 6), ...range(SF, 1, 10).slice(1)]
 const wave = wavy(1.5, 0.04, 395)
 
 export function irisPoint(t: number, a: number, f: number) {
@@ -19,9 +19,12 @@ export function irisPoint(t: number, a: number, f: number) {
   return polar(r, y, a)
 }
 
-export const irisLayers: NonNullable<SceneModule['layers']> = sids.map((sid, i) => ({
-  sid, a: irisPoint(0.57, HALF_ANGLE, fractions[i]), b: irisPoint(0.57, HALF_ANGLE, fractions[i + 1]),
-}))
+const sampled = (t: number, a: number, f: number) => sampleFace(radial, angles, t, a, (x,z) => irisPoint(x,z,f))
+
+export const irisLayers: NonNullable<SceneModule['layers']> = [
+  ...sids.map((sid, i) => ({ sid, a: irisPoint(.57, HALF_ANGLE, fractions[i]), b: irisPoint(.57, HALF_ANGLE, fractions[i + 1]) })),
+  { sid: 'm-sphincter-pupillae', a: irisPoint(.09, HALF_ANGLE, .54), b: irisPoint(.09, HALF_ANGLE, .765) },
+]
 
 let updates: ((pupil: number) => void)[] = []
 let radius = REST_PUPIL
@@ -83,30 +86,34 @@ export function buildIris(ctx: SceneCtx) {
   band(sids[4], .93, .95)
   band(sids[5], .95, 1)
   // Radial vessels meander across the vascular stroma, away from the sphincter.
-  const blood = Array.from({ length: 15 }, (_, i) => range(.24, .97, 12).map(t =>
-    irisPoint(t, -.19 + i * .027 + .005 * Math.sin(t * 18 + i), .34)))
+  const blood = Array.from({ length: 10 }, (_, i) => range(.24, .97, 6).map(t =>
+    irisPoint(t, -.19 + i * .042 + .005 * Math.sin(t * 18 + i), .34)))
   vessels(ctx, 'iris-vasc', blood, 1.2, 1.5).forEach(animateMesh)
   // The central plane intersects the cell windows directly. The underlying tissue remains filled.
   const spots = (f: number, gap: number, size: Spot['size'], tangential = false, seed = 0): Spot[] =>
-    scatter2D({ w: 34, d: 5, minDist: gap, seed }).map(([x, z]) => {
+    scatter2D({ w: 28, d: 3, minDist: gap, seed }).map(([x, z]) => {
       const t = .38 + x / 420, a = z / (REST_PUPIL + 420 * t)
-      return { p: irisPoint(t, a, f), axis: tangential ? [-Math.sin(a), 0, Math.cos(a)] : [Math.cos(a), 0, Math.sin(a)], size }
+      return { p: sampled(t, a, f), axis: tangential ? [-Math.sin(a), 0, Math.cos(a)] : [Math.cos(a), 0, Math.sin(a)], size }
     })
   const add = (sid: string, p: Spot[], seed: number) => cells(ctx, sid, p, seed).forEach(animateInstances)
-  add('iris-ant-epi', spots(.01, 1.5, [.68, .28, .68], false, 10), 10)
+  const border = scatter2D({ w: 17, d: 2, minDist: 1.5, seed: 55 }).map(([x,z]): Spot => {
+    const t = .54 + x/420, a = HALF_ANGLE - .001 + z/400
+    return { p: sampled(t, a, .01), axis: [Math.cos(a),0,Math.sin(a)], size: [.68,.28,.68] }
+  }).filter(p => Math.atan2(p.p[2], p.p[0]+600) <= HALF_ANGLE)
+  add('iris-ant-epi', [...spots(.01, 1.5, [.68, .28, .68], false, 10), ...border], 10)
   add('melanocyte-iris', [.07, .13, .26, .45, .83, .9].flatMap((f,i) => spots(f, 2.4, [1.1,.35,.65], false, 20+i)), 20)
   add('iris-pig-epi', spots(.972, 1.1, [.5,.75,.5], false, 30), 30)
   add('m-dilatator-pupillae', spots(.94, 2.5, [1.35,.23,.27], false, 40), 40)
-  const sphincter: Spot[] = scatter2D({ w: 34, d: 7, minDist: 1.6, seed: 41 }).map(([x, y]) => ({
-    p: irisPoint(.09 + x / 420, 0, .65 + y / 40), axis: [0, 0, 1], size: [2,.32,.32],
+  const sphincter: Spot[] = scatter2D({ w: 28, d: 6, minDist: 1.6, seed: 41 }).map(([x, y]) => ({
+    p: sampled(.09 + x / 420, 0, .65 + y / 40), axis: [0, 0, 1], size: [2,.32,.32],
   }))
   add('m-sphincter-pupillae', sphincter, 41)
   // Low-relief radial furrows follow the actual anterior surface.
   const relief: T.BufferGeometry[] = []
-  for (let i = 0; i < 34; i++) {
-    const a = -HALF_ANGLE + (i + .5) * 2 * HALF_ANGLE / 34
+  for (let i = 0; i < 24; i++) {
+    const a = -HALF_ANGLE + (i + .5) * 2 * HALF_ANGLE / 24
     const strip = [a - .0018, a, a + .0018]
-    relief.push(shell(range(.27, .91, 12), strip, (t, angle) => {
+    relief.push(shell(range(.27, .91, 8), strip, (t, angle) => {
       const p = irisPoint(t, angle, 0)
       p[1] += 1.7 * Math.sin(Math.PI * (t - .27) / .64) * Math.max(.04, 1 - Math.abs(angle-a)/.0018) + .05
       return p
