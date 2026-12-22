@@ -248,6 +248,63 @@ AG-6 master'da ✅ ekanini 10.3 taxtadan tekshir, bo'lmasa to'xta.
    Commit (o'zbekcha, batafsil), git push -u origin ag/AG-8, foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
 ```
 
+### AG (Antigravity, papka: ~/Documents/Loyihalar/organum-visus-ag) — CX-10 (AG ga o'tkazildi, 2026-12-22)
+```
+Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — AG.
+Vazifang: CX-10 (AI.md 10.2): ko'z olmasi, gavhar, qovoq realizmi. Bu vazifa Codex'dan senga o'tkazildi. Yangi chat.
+1) git fetch origin && git switch -c ag/CX-10 origin/master && npm i
+2) Tegadigan fayllar: src/scenes/S0-bulbus/**, src/scenes/S1-lens/**, src/scenes/S1-adnexa/**, src/cells/lens-*.ts,
+   docs/qa/CX-10*, docs/handoff/CX-10.md. Engine, kontrakt, registry, S0-development va boshqa sahnalarga tegma (kerak bo'lsa handoff'da so'ra).
+3) Har sahna alohida commit, shu tartibda:
+   a) S0-bulbus: silliq profil, sklera teksturasi, episkleral tomirlar, ko'ruv nervi qobiqlari, mushak paylarining kalta bo'laklari.
+      sclera va tunica-vasculosa dan zoomTo → S1-wall ni handoff'da so'ra (sahna CX-9 da quriladi, hozir qo'shma).
+   b) S1-lens: kapsula, kubsimon epiteliy (faqat oldingi yuzada), ekvatorda yadro kamoni, tolalar olti burchakli kesimda qatorlashgan.
+      src/cells/lens-fibers.ts da olti burchakli kesim ko'rinsin.
+   c) S1-adnexa: haqiqiy qovoq profili, Meybomiy bezi atsinuslari, kipriklar follikulalari bilan.
+   Har birida hujayralar oynasi, qavat qavslari (layers), organic.ts dan foydalan; tekis plita yo'q; hujayralar Poisson + jitter.
+4) Eski xato: S0-bulbus (processus-ciliares / corpus-ciliare) va S1-lens (m-ciliaris / corpus-ciliare) da shakllar bir-biriga kirgan,
+   preparatda bosilgan nom rasmga mos kelmaydi. Shakllarni ajrat yoki to'liq ichma-ich qil.
+5) O'lchamlar: docs/research/dimensions.md + To'xtayev (../organum-visus-sources/toxtayev/toxtayev_eye.txt); yangi o'lcham manbasi bilan.
+6) Tekshir: 4 rejim, H&E + kesim (Z va X, slayder chetdan chetgacha, oq bo'shliq yo'q), Hujayralar kesimdan OLDIN va KEYIN yoqilganda,
+   preparatda bosilgan nom, hujayra ko'ruvchi, 390×844, konsol 0, ≥ 50 fps, kesim bilan ≤ 300k uchburchak.
+   Screenshotlar docs/qa/CX-10-*.jpg (≤ 300 KB, har sahnaga kamida Real, Rangli, H&E + kesim, Hujayralar).
+7) docs/handoff/CX-10.md; npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs
+   Commit (o'zbekcha, batafsil), git push -u origin ag/CX-10, foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
+```
+
+### CX (Codex, papka: ~/Documents/Loyihalar/organum-visus-cx/CX-7-work) — CX-8 yakuni (shu CX-8 chatida)
+```
+CX-8 yakuni. Avval joriy ishingni tugatib lokal commit qil, keyin master'ni qo'shib ol:
+git pull --no-rebase --no-edit /Users/apple/Documents/Loyihalar/organum-visus master
+docs/handoff/CX-8-review.md → "2-ko'rik" ni o'qi va 3 ta bandni bajar: (1) overview.userData.altView = true, update() dagi removeFromParent
+hiylasini olib tashla; (2) limb epiteliysi ostidagi oq tirqish; (3) animatsiya kadri header va chizg'ichga tegmasin.
+src/engine/** ga tegma. Tegadigan fayllar: src/scenes/S1-cornea/**, src/cells/cornea-epi-wing.ts, docs/qa/CX-8*, docs/handoff/CX-8.md.
+Handoff'dagi eskirgan qismlarni (0,215 masshtab, eski sonlar) yangila. Brauzer ochilmasa "CL tekshiradi" deb yoz.
+Oxirida tsc + build + validator, lokal commit (push kerak emas), hash'ni ber. Shundan keyin CX-8 ga boshqa o'zgarish kiritma.
+```
+
+### CX (Codex, xuddi shu papka, YANGI chat) — CX-9 (CX-8 yakuniy hash berilgach)
+```
+Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — CX.
+Vazifang: CX-9 (AI.md 10.2): tomirli parda old qismi (S1-uvea) va ko'z devori (S1-wall). Internet yo'q, hammasi lokal.
+1) git status toza bo'lsin (CX-8 commit qilingan). Keyin:
+   git fetch /Users/apple/Documents/Loyihalar/organum-visus master && git switch -c cx/CX-9 FETCH_HEAD
+2) Tegadigan fayllar: src/scenes/S1-uvea/**, src/scenes/S1-wall/**, docs/qa/CX-9*, docs/handoff/CX-9.md. Kontrakt, registry, engine va boshqa
+   sahnalarga tegma (kerak bo'lsa handoff'da so'ra). S0-bulbus da hozir AG ishlayapti.
+3) Avval S1-wall, alohida commit: sklera (episklera, xususiy modda, qo'ng'ir plastinka), xorioideya (tomirlar usti, tomirli, xoriokapillyar),
+   Brux 2–4 mkm, RPE, tepada fotoretseptor tashqi segmentlari (yarim shaffof), zoomTo → S2-retina. Atlas 129-rasmga mos H&E.
+4) Keyin S1-uvea, alohida commit: BITTA yaxlit meridional bo'lak (20–30° sektor): rangdor parda 5 qavati → ildizi → kiprikli tana (kesimda
+   uchburchak, mushakning 3 yo'nalishi) → yassi qism → ora serrata; kiprikli o'simtalar, Sinn tolalari, gavhar cheti, tashqarida sklera va limb.
+   Qorachiq animatsiyalari saqlansin; xorioideya zoomTo → S1-wall. "Uchib yurgan" alohida bloklar bo'lmasin.
+5) CX-8 saboqlari: 1 birlik hamma joyda bir xil masshtab; hujayralar oynasi 0-kesimga tushsin va "Hujayralar" yoqilganda preparatda oq bo'shliq
+   qolmasin; hujayra tanasi va yadrosi yopiq (watertight) va kesimda qopqoqli; hujayralar bir-biriga tegib tursin (Poisson, jitter ±15%, katak emas);
+   qo'shni qavatlar bitta umumiy sirtdan olinsin (tirqish yo'q); ikkinchi yashirin ko'rinish bo'lsa userData.altView = true.
+   Kesim bilan ≤ 300k uchburchak, layers hamma qavatga.
+6) O'lchamlar: docs/research/dimensions.md + To'xtayev 387, 395–399-betlar; yangi o'lcham manbasi bilan.
+7) docs/handoff/CX-9.md; tsc + build + validator; lokal commit (o'zbekcha, batafsil; push kerak emas), hash'ni foydalanuvchiga ber.
+   Brauzer ochilmasa "CL tekshiradi" deb yoz: screenshot, konsol va FPS ni CL oladi. Javoblar o'zbekcha.
+```
+
 ### Umumiy shablon (CX-8, CX-9, CX-10, AG-6, AG-7)
 ```
 Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — <CX|AG>.
