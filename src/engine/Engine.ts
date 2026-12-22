@@ -645,7 +645,7 @@ export class Engine {
     this.caps.sync()
     this.renderer.render(this.scene, this.camera)
     const st = useOV.getState()
-    if (st.mode === 'real' || st.mode === 'atlas') this.ao.apply(this.renderer, this.scene, this.camera, this.caps.group)
+    if (st.mode === 'real' || st.mode === 'atlas') this.ao.apply(this.renderer, this.scene, this.camera, this.caps)
     this.projectLayers()
     if (st.clip.on && this.slide.attached) {
       if (this.anim) this.slide.invalidate() // modules move things during their animations
