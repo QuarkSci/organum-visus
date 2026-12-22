@@ -49,3 +49,30 @@
 - Yo'q.
 
 ## Ko'rib chiqish (CL to'ldiradi)
+- 2026-12-21: CL ko'rigi — `docs/handoff/AG-6-review.md` (1–5-bandlar tuzatishga qaytarildi).
+
+## Tuzatishlar (2026-12-22, CL ko'rigi 1–5-bandlar)
+1. **Poisson-disk joylashuv (`src/scenes/S2-retina/index.ts`):**
+   - Barcha muntazam `for (x …; x += …)` katak sikllari olib tashlandi; RPE, tayoqcha/kolbachalar, ONL/INL yadrolari, bipolyar, gorizontal, amakrin, ganglionar va Myuller hujayralari `scatter2D` (Poisson-disk) + `instanceCells` (±12–15% o'lcham jitteri, tasodifiy Y-burilish va qiyalik) orqali joylashtirildi.
+2. **Atlas uslubidagi zich yadro qatorlari va kesim "oyna"si (`src/scenes/S2-retina/index.ts`):**
+   - Hujayralar old kesim yuzasi (`z ≈ +67`) va standart Z-kesim tekisligi (`z = 0`) ni qamrab oluvchi `WIN_W × WIN_D` (`216 × 76 mkm`, `z ∈ [-11, +65]`) oynasiga jamlandi; orqa yarim (`z ∈ [-73, -11]`) organik qavat sirti sifatida qoldirildi (AI.md 10.1.2).
+   - **ONL (`r04-onl`)**: 9 ta vertikal qatorda ~1 620 ta bir-biriga tegib turgan zich yadro (8–10 yadro qalinligida, H&E da to'q binafsha `#6f3886`, atlas 129-rasm).
+   - **INL (`r06-inl`)**: 5 ta vertikal qatorda ~725 ta zich yadro (4–6 yadro qalinligida, H&E da binafsha `#84488f`) + bipolyar/gorizontal/amakrin neyronlar.
+   - **GCL (`ganglion`)**: 2 ta vertikal qatorda ~68 ta yirik multipolyar ganglionar hujayra (1–2 qator, H&E da `#5a2476`).
+   - Zich yadro qatlamlariga `noCap: true` berilib, H&E kesimda ham jami chiziladigan uchburchaklar ≤ 300k byudjetda saqlandi (qavat slablari watertight stencil qopqoq va virtual preparatni to'liq ta'minlaydi).
+3. **Qavslarda takroriy raqam olib tashlandi (`src/ui/LayerBrackets.tsx`):**
+   - Registr nomlaridagi `^\d+\.\s*` prefiksi `cleanLayerName()` orqali tozalandi ("1 1. Pigmentli qavat" → "1 Pigmentli qavat").
+4. **Tor ekran va telefon (390×844) moslashuvi (`src/ui/LayerBrackets.tsx`, `src/ui/v2.css`):**
+   - `W ≤ 680 px` da ixcham raqamli doira yorliqlar (`data-compact="true"`) va chap tomondan chiqadigan hover/focus nomi (`title` + `.lb-text`), o'ng chetdan qat'iy clamp.
+   - Vertikal xavfsiz zona (`.topbar`, `.crumbs` va `.bottom-dock` haqiqiy o'lchamlari bo'yicha 2-bosqichli klamping): 1 va 10-yorliqlar header/dock ostida qolmaydi (desktop va 390×844 da 0 to'qnashuv).
+5. **Qayta tekshiruv (Apple M4 Metal GPU, `origin/master` + CX-7 B birlashtirilgan):**
+   - `npx tsc -p tsconfig.app.json --noEmit` → 0 xato; `npm run build && rm -rf dist` → ✅; `validate-content.mjs` → `112/112 id (0 pending), 105 savol`.
+   - Konsol / sahifa xatosi: **0**.
+   - `S2-retina` Real (1120×680): **60 fps**, **157 172 uchburchak** (≤ 300k ✅).
+   - `S2-retina` H&E + kesim (1120×680): **60 fps**, **213 544 chizilgan uchburchak** (≤ 300k ✅).
+   - `S2-retina` telefon (390×844): **60 fps**, 10/10 qavs xavfsiz zonada, kesilish 0 ✅.
+   - **Screenshotlar (≤ 300 KB JPEG):**
+     - `docs/qa/AG-6-fix-real.jpg` (117 KB) — Real rejim, Poisson-disk hujayralar oynasi, toza 1–10 qavslar
+     - `docs/qa/AG-6-fix-cells.jpg` (190 KB) — ONL/INL/GCL zich yadro qatorlari va hujayralar yaqin ko'rinishi
+     - `docs/qa/AG-6-fix-he-cut.jpg` (121 KB) — H&E + Z-kesim + virtual preparat (atlas 129-rasm uslubi)
+     - `docs/qa/AG-6-fix-mobile.jpg` (52 KB) — 390×844 telefon ko'rinishi, ixcham 1–10 qavslar header/dock orasida

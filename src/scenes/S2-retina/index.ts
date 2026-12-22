@@ -1,6 +1,15 @@
 import type * as THREE_NS from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { SceneCtx, SceneModule } from '@/contract'
-import { cellHexPrism, organicSlab, sumSurfaces, wavy, type SurfaceFn } from '@/engine/organic'
+import {
+  cellHexPrism,
+  instanceCells,
+  organicSlab,
+  scatter2D,
+  sumSurfaces,
+  wavy,
+  type SurfaceFn,
+} from '@/engine/organic'
 import {
   BLOCK_D,
   BLOCK_W,
@@ -19,12 +28,6 @@ import {
   updateRetinaAnimations,
 } from './animations'
 
-interface InstanceSpec {
-  pos: [number, number, number]
-  scale?: [number, number, number]
-  rot?: [number, number, number]
-}
-
 function createGroup(ctx: SceneCtx, sid: string, cellLayer = false): THREE_NS.Group {
   const g = new ctx.THREE.Group()
   g.userData.sid = sid
@@ -33,33 +36,27 @@ function createGroup(ctx: SceneCtx, sid: string, cellLayer = false): THREE_NS.Gr
   return g
 }
 
-function addInstanced(
-  ctx: SceneCtx,
-  parent: THREE_NS.Object3D,
-  sid: string,
-  geometry: THREE_NS.BufferGeometry,
-  items: InstanceSpec[],
-  opts?: { opacity?: number; noCap?: boolean; cellLayer?: boolean },
-): THREE_NS.InstancedMesh {
-  const { THREE } = ctx
-  const mat = ctx.material(sid, opts?.opacity !== undefined && opts.opacity < 1 ? { opacity: opts.opacity } : undefined)
-  const im = new THREE.InstancedMesh(geometry, mat, items.length)
-  im.userData.sid = sid
-  if (opts?.noCap) im.userData.noCap = true
-  if (opts?.cellLayer) im.userData.cellLayer = true
-
-  const dummy = new THREE.Object3D()
-  for (let i = 0; i < items.length; i++) {
-    const { pos, scale = [1, 1, 1], rot = [0, 0, 0] } = items[i]
-    dummy.position.set(pos[0], pos[1], pos[2])
-    dummy.rotation.set(rot[0], rot[1], rot[2])
-    dummy.scale.set(scale[0], scale[1], scale[2])
-    dummy.updateMatrix()
-    im.setMatrixAt(i, dummy.matrix)
+function normalizeForMerge(THREE: typeof THREE_NS, g: THREE_NS.BufferGeometry): THREE_NS.BufferGeometry {
+  const out = g.index ? g.toNonIndexed() : g.clone()
+  if (!out.attributes.normal) out.computeVertexNormals()
+  if (!out.attributes.uv) {
+    const count = out.attributes.position.count
+    out.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(count * 2), 2))
   }
-  im.instanceMatrix.needsUpdate = true
-  parent.add(im)
-  return im
+  return out
+}
+
+function mergeParts(THREE: typeof THREE_NS, parts: THREE_NS.BufferGeometry[]): THREE_NS.BufferGeometry {
+  const norm = parts.map((p) => {
+    const n = normalizeForMerge(THREE, p)
+    p.dispose()
+    return n
+  })
+  const merged = mergeGeometries(norm, false)
+  for (const n of norm) n.dispose()
+  if (!merged) throw new Error('S2-retina: mergeGeometries failed')
+  merged.computeVertexNormals()
+  return merged
 }
 
 /**
@@ -71,13 +68,28 @@ const SLAB_D = BLOCK_D - 10
 const SLAB_X = -1
 const SLAB_Z = -3
 
+// High-density cellular window near the front face (z ≈ +67) and default mid-block Z-clip plane (z = 0),
+// while the posterior half (z ∈ [-73, -11]) stays clean organic tissue surface (AI.md 10.1.2).
+const WIN_W = SLAB_W - 8
+const WIN_D = 76
+const WIN_Z = 27 // covers z ∈ [-11, +65]
+
+function toWindowPoints(pts: readonly [number, number][]): [number, number][] {
+  return pts.map(([x, z]) => [x + SLAB_X, z + WIN_Z])
+}
+
 // Shared undulating boundary surfaces between the 10 retinal layers (11 interfaces: top of r01 .. bottom of r10).
 const BOUNDARY_SURFACES: SurfaceFn[] = (() => {
   const out: SurfaceFn[] = []
   for (let i = 0; i <= LAYERS.length; i++) {
     const baseY = i === 0 ? Y_TOP : LAYERS[i - 1].yBot
-    const adjH = i === 0 ? LAYERS[0].h : i === LAYERS.length ? LAYERS[LAYERS.length - 1].h : Math.min(LAYERS[i - 1].h, LAYERS[i].h)
-    // Gentle 4–6% organic wave (kept modest on 2.2 µm OLM/ILM so thin membranes stay uniform).
+    const adjH =
+      i === 0
+        ? LAYERS[0].h
+        : i === LAYERS.length
+          ? LAYERS[LAYERS.length - 1].h
+          : Math.min(LAYERS[i - 1].h, LAYERS[i].h)
+    // Gentle 4–8% organic wave (kept modest on 2.2 µm OLM/ILM so thin membranes stay uniform).
     const amp = Math.min(2.4, Math.max(0.45, adjH * 0.08))
     out.push(sumSurfaces(baseY, wavy(amp, 0.016, 40 + i * 13)))
   }
@@ -102,7 +114,7 @@ function buildLayerSlabs(ctx: SceneCtx, groups: Record<string, THREE_NS.Group>) 
 
   // Thin Bruch's membrane cap above RPE (basal lamina complex, To'xtayev p. 399, 408)
   const bruchMesh = new THREE.Mesh(
-    organicSlab({ w: SLAB_W, d: SLAB_D, top: BRUCH_TOP, bottom: BOUNDARY_SURFACES[0], bevel: 0.45, seg: 20 }),
+    organicSlab({ w: SLAB_W, d: SLAB_D, top: BRUCH_TOP, bottom: BOUNDARY_SURFACES[0], bevel: 0.45, seg: 16 }),
     ctx.material('bruch'),
   )
   bruchMesh.userData.sid = 'bruch'
@@ -110,21 +122,21 @@ function buildLayerSlabs(ctx: SceneCtx, groups: Record<string, THREE_NS.Group>) 
   groups['r01-rpe'].add(bruchMesh)
 
   const LAYER_OPACITY: Partial<Record<string, number>> = {
-    'r01-rpe': 0.48,
-    'r02-photoreceptor-layer': 0.28,
+    'r01-rpe': 0.45,
+    'r02-photoreceptor-layer': 0.24,
     'r03-olm': 0.94,
-    'r04-onl': 0.42,
-    'r05-opl': 0.34,
-    'r06-inl': 0.4,
-    'r07-ipl': 0.32,
-    'r08-gcl': 0.34,
-    'r09-nfl': 0.36,
+    'r04-onl': 0.34,
+    'r05-opl': 0.3,
+    'r06-inl': 0.32,
+    'r07-ipl': 0.28,
+    'r08-gcl': 0.26,
+    'r09-nfl': 0.34,
     'r10-ilm': 0.92,
   }
 
   for (let i = 0; i < LAYERS.length; i++) {
     const l = LAYERS[i]
-    const op = LAYER_OPACITY[l.sid] ?? 0.38
+    const op = LAYER_OPACITY[l.sid] ?? 0.34
     const bevel = l.h < 4 ? 0.35 : Math.min(2.2, l.h * 0.12)
     const geo = organicSlab({
       w: SLAB_W,
@@ -132,7 +144,7 @@ function buildLayerSlabs(ctx: SceneCtx, groups: Record<string, THREE_NS.Group>) 
       top: BOUNDARY_SURFACES[i],
       bottom: BOUNDARY_SURFACES[i + 1],
       bevel,
-      seg: 20,
+      seg: 16,
     })
     const slab = new THREE.Mesh(geo, ctx.material(l.sid, op < 1 ? { opacity: op } : undefined))
     slab.userData.sid = l.sid
@@ -142,7 +154,7 @@ function buildLayerSlabs(ctx: SceneCtx, groups: Record<string, THREE_NS.Group>) 
 }
 
 /**
- * 2) RPE monolayer (`rpe-cell`): hexagonal pavement cells (~16 µm wide × 12 µm tall)
+ * 2) RPE monolayer (`rpe-cell`): Poisson-disk hexagonal pavement cells (~15 µm wide × 12 µm tall)
  *    with apical microvilli sheaths extending down around photoreceptor outer segments (To'xtayev pp. 408–410).
  */
 function buildRpeCells(ctx: SceneCtx, parent: THREE_NS.Group) {
@@ -151,43 +163,52 @@ function buildRpeCells(ctx: SceneCtx, parent: THREE_NS.Group) {
   const pr = LAYER_BY_SID['r02-photoreceptor-layer']
   const rnd = mulberry32(101)
 
-  const hexCells: InstanceSpec[] = []
-  const microvilli: InstanceSpec[] = []
+  const pts = toWindowPoints(scatter2D({ w: WIN_W, d: WIN_D, minDist: 14.2, seed: 101, pad: 6.5 }))
+  const rpeMat = ctx.material('rpe-cell')
 
-  const dx = 17.5
-  const dz = 15.2
-  for (let rz = 0, z = -BLOCK_D / 2 + 10; z <= BLOCK_D / 2 - 8; z += dz, rz++) {
-    const xOffset = (rz % 2) * (dx * 0.5)
-    for (let x = -BLOCK_W / 2 + 11 + xOffset; x <= BLOCK_W / 2 - 10; x += dx) {
-      hexCells.push({
-        pos: [x, rpe.yMid + 0.6, z],
-        scale: [1, 1, 1],
-        rot: [0, Math.PI / 6, 0],
-      })
-      // 4 apical microvilli processes dipping into the outer photoreceptor segment zone
-      for (let m = 0; m < 4; m++) {
-        const ang = (m / 4) * Math.PI * 2 + rnd() * 0.5
-        const rad = 3.6 + rnd() * 2.4
-        const mvLen = 11 + rnd() * 6
-        microvilli.push({
-          pos: [x + Math.cos(ang) * rad, pr.yTop - mvLen * 0.45, z + Math.sin(ang) * rad],
-          scale: [0.65, mvLen, 0.65],
-        })
-      }
-    }
-  }
-
-  const rpeHex = cellHexPrism({ radius: 8.3, height: rpe.h - 1.2 })
-  addInstanced(ctx, parent, 'rpe-cell', rpeHex.body, hexCells)
-  addInstanced(ctx, parent, 'rpe-cell', new THREE.CylinderGeometry(0.45, 0.18, 1, 5), microvilli, { noCap: true })
+  const rpeHex = cellHexPrism({ radius: 7.9, height: rpe.h - 1.2 })
   rpeHex.nucleus.dispose()
+
+  // Apical microvilli tuft merged into a single instanced geometry per RPE cell
+  const mvParts: THREE_NS.BufferGeometry[] = []
+  for (let m = 0; m < 4; m++) {
+    const ang = (m / 4) * Math.PI * 2 + 0.35
+    const rad = 3.8 + (m % 2) * 1.4
+    const mvLen = 12 + (m % 2) * 3.5
+    const g = new THREE.CylinderGeometry(0.45, 0.18, mvLen, 5)
+    g.translate(Math.cos(ang) * rad, pr.yTop - rpe.yMid - mvLen * 0.45, Math.sin(ang) * rad)
+    mvParts.push(g)
+  }
+  const mvGeo = mergeParts(THREE, mvParts)
+
+  const yOffsets = pts.map(() => (rnd() - 0.5) * 1.0)
+  const hexMesh = instanceCells(rpeHex.body, rpeMat, pts, {
+    sid: 'rpe-cell',
+    cellLayer: false,
+    y: (_x, _z, i) => rpe.yMid + 0.5 + yOffsets[i],
+    jitter: 0.13,
+    rotY: true,
+    tilt: 0.04,
+    seed: 102,
+  })
+  const mvMesh = instanceCells(mvGeo, rpeMat, pts, {
+    sid: 'rpe-cell',
+    cellLayer: false,
+    noCap: true,
+    y: (_x, _z, i) => rpe.yMid + 0.5 + yOffsets[i],
+    jitter: 0.14,
+    rotY: true,
+    tilt: 0.06,
+    seed: 102,
+  })
+
+  parent.add(hexMesh, mvMesh)
 }
 
 /**
- * 3) Photoreceptors (`rod` and `cone`) + packed ONL nuclei (`r04-onl`).
- *    Parafoveal ratio ~4.5 rods : 1 cone. Rods have cylindrical outer segments, slender inner segments,
- *    compact dark nuclei deeper in ONL, and small spherules in OPL. Cones have conical outer segments,
- *    plump ellipsoid inner segments, larger nuclei near OLM (To'xtayev p. 404), and wide pedicles in OPL.
+ * 3) Photoreceptors (`rod` and `cone`) + atlas-style densely packed ONL nuclei (`r04-onl`, 8–10 rows thick).
+ *    Parafoveal ratio ~4:1 rods:cones via Poisson-disk scattering inside the front/cut-face window.
+ *    ONL nuclei are tightly packed touching dark hematoxylin spheres across 9 vertical tiers (atlas fig. 129).
  */
 function buildPhotoreceptorsAndOnl(
   ctx: SceneCtx,
@@ -201,115 +222,130 @@ function buildPhotoreceptorsAndOnl(
   const opl = LAYER_BY_SID['r05-opl']
   const rnd = mulberry32(202)
 
-  const rodSegs: InstanceSpec[] = []
-  const rodSomas: InstanceSpec[] = []
-  const rodAxons: InstanceSpec[] = []
+  // Poisson-disk photoreceptor distribution inside the cellular window (~145 cells: ~80% rods, ~20% cones)
+  const prPts = toWindowPoints(scatter2D({ w: WIN_W, d: WIN_D, minDist: 8.8, seed: 202, pad: 4.0 }))
+  const rodPts: [number, number][] = []
+  const conePts: [number, number][] = []
+  for (const pt of prPts) {
+    if (rnd() < 0.2) conePts.push(pt)
+    else rodPts.push(pt)
+  }
 
-  const coneOuter: InstanceSpec[] = []
-  const coneInner: InstanceSpec[] = []
-  const coneSomas: InstanceSpec[] = []
-  const conePedicles: InstanceSpec[] = []
+  // Rod outer+inner segment (cylindrical, spanning r02) + thin axon + OPL spherule
+  const rodMat = ctx.material('rod')
+  const rodSegGeo = new THREE.CylinderGeometry(1.12, 1.24, 52, 6)
+  const rodAxonParts: THREE_NS.BufferGeometry[] = []
+  const axonLen = pr.yBot - (opl.yTop - 8)
+  const ax = new THREE.CylinderGeometry(0.42, 0.42, axonLen, 5)
+  ax.translate(0, (pr.yBot + (opl.yTop - 8)) / 2 - pr.yMid, 0)
+  rodAxonParts.push(ax)
+  const sph = new THREE.IcosahedronGeometry(1.65, 0)
+  sph.translate(0, opl.yTop - 8 - pr.yMid, 0)
+  rodAxonParts.push(sph)
+  const rodAxonGeo = mergeParts(THREE, rodAxonParts)
 
-  const onlPackedNuclei: InstanceSpec[] = []
+  rodGroup.add(
+    instanceCells(rodSegGeo, rodMat, rodPts, {
+      sid: 'rod',
+      cellLayer: false,
+      y: () => pr.yMid + 1 + (rnd() - 0.5) * 2.2,
+      jitter: 0.14,
+      rotY: true,
+      tilt: 0.05,
+      seed: 205,
+    }),
+    instanceCells(rodAxonGeo, rodMat, rodPts, {
+      sid: 'rod',
+      cellLayer: false,
+      noCap: true,
+      y: pr.yMid,
+      jitter: 0.12,
+      rotY: true,
+      tilt: 0.03,
+      seed: 206,
+    }),
+  )
 
-  // Populate photoreceptor lattice across the block (denser near front cut face & mid-cut plane z=0)
-  const gridX = 11.5
-  const gridZ = 12.0
-  let cellCounter = 0
-  for (let gz = 0, z0 = -BLOCK_D / 2 + 8; z0 <= BLOCK_D / 2 - 5; z0 += gridZ, gz++) {
-    for (let gx = 0, x0 = -BLOCK_W / 2 + 9 + (gz % 2) * 5.6; x0 <= BLOCK_W / 2 - 8; x0 += gridX, gx++) {
-      cellCounter++
-      const x = x0 + (rnd() - 0.5) * 3.2
-      const z = z0 + (rnd() - 0.5) * 3.2
-      const isCone = (gx + gz * 2) % 5 === 1 // ~20% cones, ~80% rods in parafovea
+  // Cone: conical outer segment + plump ellipsoid inner segment + OLM-adjacent soma + stout axon + broad pedicle
+  const coneMat = ctx.material('cone')
+  const coneBodyParts: THREE_NS.BufferGeometry[] = []
+  const cOs = new THREE.ConeGeometry(2.35, 22, 7)
+  cOs.translate(0, pr.yTop - 16 - pr.yMid, 0)
+  coneBodyParts.push(cOs)
+  const cIs = new THREE.SphereGeometry(2.75, 7, 5)
+  cIs.scale(1, 15.5 / 5.5, 1)
+  cIs.translate(0, pr.yBot + 15.5 - pr.yMid, 0)
+  coneBodyParts.push(cIs)
+  const coneBodyGeo = mergeParts(THREE, coneBodyParts)
 
-      if (isCone) {
-        // Conical outer segment (shorter than rod OS) + wide ellipsoid inner segment
-        coneOuter.push({
-          pos: [x, pr.yTop - 16, z],
-          scale: [1, 22, 1],
-        })
-        coneInner.push({
-          pos: [x, pr.yBot + 16, z],
-          scale: [2.7, 15.5, 2.7],
-        })
-        // Cone nucleus sits in the single row immediately beneath OLM (To'xtayev p. 404)
-        const somaY = onl.yTop - 7.5 - rnd() * 4.5
-        coneSomas.push({
-          pos: [x, somaY, z],
-          scale: [3.9, 4.4, 3.9],
-        })
-        // Stout cone axon & broad pyramidal pedicle in OPL
-        const pedY = opl.yTop - 10 - rnd() * 3
-        const axLen = somaY - pedY
-        conePedicles.push({
-          pos: [x, pedY, z],
-          scale: [4.2, 5.2, 4.2],
-        })
-        coneInner.push({
-          pos: [x, (somaY + pedY) / 2, z],
-          scale: [0.85, axLen * 0.5, 0.85],
-        })
-      } else {
-        // Rod cylindrical OS + IS spanning the 56 µm photoreceptor layer
-        rodSegs.push({
-          pos: [x, pr.yMid + 1, z],
-          scale: [1.15, 53, 1.15],
-        })
-        // Rod nucleus stacked in 6 tiers through ONL
-        const tier = cellCounter % 6
-        const somaY = onl.yTop - 14 - tier * 8.2 + (rnd() - 0.5) * 2.5
-        rodSomas.push({
-          pos: [x, somaY, z],
-          scale: [2.85, 3.25, 2.85],
-        })
-        const sphY = opl.yTop - 7 - (tier % 3) * 2.4
-        rodAxons.push({
-          pos: [x, (pr.yBot + sphY) / 2, z],
-          scale: [0.42, pr.yBot - sphY, 0.42],
-        })
-        // Small round rod spherule in OPL
-        rodSomas.push({
-          pos: [x, sphY, z],
-          scale: [1.65, 1.65, 1.65],
-        })
-      }
+  const conePedY = opl.yTop - 10.5
+  const coneSomaY = onl.yTop - 8.5
+  const coneTailParts: THREE_NS.BufferGeometry[] = []
+  const cAx = new THREE.CylinderGeometry(0.85, 0.95, coneSomaY - conePedY, 5)
+  cAx.translate(0, (coneSomaY + conePedY) / 2 - pr.yMid, 0)
+  coneTailParts.push(cAx)
+  const cPed = new THREE.ConeGeometry(4.0, 5.2, 6)
+  cPed.translate(0, conePedY - pr.yMid, 0)
+  coneTailParts.push(cPed)
+  const coneTailGeo = mergeParts(THREE, coneTailParts)
+
+  coneGroup.add(
+    instanceCells(coneBodyGeo, coneMat, conePts, {
+      sid: 'cone',
+      cellLayer: false,
+      y: pr.yMid,
+      jitter: 0.14,
+      rotY: true,
+      tilt: 0.04,
+      seed: 211,
+    }),
+    instanceCells(coneTailGeo, coneMat, conePts, {
+      sid: 'cone',
+      cellLayer: false,
+      noCap: true,
+      y: pr.yMid,
+      jitter: 0.12,
+      rotY: true,
+      tilt: 0.03,
+      seed: 212,
+    }),
+  )
+
+  // Densely packed ONL nuclei: 9 vertical tiers (8–10 nuclei thick, touching, zero grid rows)
+  // Using `r04-onl` solid material (hematoxylin deep purple #6f3886 in H&E, atlas fig. 129).
+  const onlAllPts: [number, number][] = []
+  const onlAllY: number[] = []
+  const onlTiers = 9
+  const onlStepY = (onl.h - 7.5) / (onlTiers - 1)
+  for (let tier = 0; tier < onlTiers; tier++) {
+    const baseY = onl.yTop - 3.8 - tier * onlStepY
+    const tierPts = toWindowPoints(
+      scatter2D({ w: WIN_W, d: WIN_D, minDist: 7.5, seed: 240 + tier * 37, pad: 3.5 }),
+    )
+    for (const pt of tierPts) {
+      onlAllPts.push(pt)
+      onlAllY.push(baseY + (rnd() - 0.5) * 2.2)
     }
   }
 
-  // Extra packed ONL nuclei concentrated on the front/back exposed faces & z=0 cut plane
-  // (low-poly icosahedra keep total scene triangles comfortably under 110k while preserving dense 3D & cap nuclei)
-  const zPlanes = [-BLOCK_D / 2 + 6, 0, BLOCK_D / 2 - 4.5]
-  for (const zp of zPlanes) {
-    for (let row = 0; row < 7; row++) {
-      const ny = onl.yTop - 5.5 - row * 8.6
-      for (let nx = -BLOCK_W / 2 + 8 + (row % 2) * 4.6; nx <= BLOCK_W / 2 - 8; nx += 9.4) {
-        onlPackedNuclei.push({
-          pos: [nx + (rnd() - 0.5) * 2.2, ny + (rnd() - 0.5) * 1.8, zp + (rnd() - 0.5) * 2.2],
-          scale: [2.85, 3.15, 2.85],
-        })
-      }
-    }
-  }
-
-  addInstanced(ctx, rodGroup, 'rod', new THREE.CylinderGeometry(1, 1.12, 1, 6), rodSegs)
-  addInstanced(ctx, rodGroup, 'rod', new THREE.IcosahedronGeometry(1, 0), rodSomas)
-  addInstanced(ctx, rodGroup, 'rod', new THREE.CylinderGeometry(1, 1, 1, 5), rodAxons, { noCap: true })
-
-  addInstanced(ctx, coneGroup, 'cone', new THREE.ConeGeometry(2.35, 1, 7), coneOuter)
-  addInstanced(ctx, coneGroup, 'cone', new THREE.IcosahedronGeometry(1, 1), coneInner)
-  addInstanced(ctx, coneGroup, 'cone', new THREE.IcosahedronGeometry(1, 1), coneSomas)
-  addInstanced(ctx, coneGroup, 'cone', new THREE.ConeGeometry(1, 1, 6), conePedicles)
-
-  addInstanced(ctx, onlGroup, 'r04-onl', new THREE.IcosahedronGeometry(1, 0), onlPackedNuclei, { cellLayer: true })
+  const nucGeo = new THREE.SphereGeometry(1, 6, 4) // 48 smooth-shaded tris per nucleus
+  const onlNucMesh = instanceCells(nucGeo, ctx.material('r04-onl'), onlAllPts, {
+    sid: 'r04-onl',
+    cellLayer: true,
+    noCap: true,
+    y: (_x, _z, i) => onlAllY[i],
+    scale: [3.65, 3.95, 3.65],
+    jitter: 0.15,
+    rotY: true,
+    tilt: 0.18,
+    seed: 251,
+  })
+  onlGroup.add(onlNucMesh)
 }
 
 /**
- * 4) Inner nuclear layer neurons (`bipolar`, `horizontal`, `amacrine`) + packed INL matrix nuclei (`r06-inl`).
- *    - Horizontal cells sit in the outer zone of INL and spread laterally across OPL.
- *    - Bipolar cells occupy middle INL, linking OPL photoreceptor terminals vertically to IPL.
- *    - Amacrine cells sit at the inner border of INL AND include displaced amacrines in GCL (AI.md §7, To'xtayev p. 403),
- *      with stratified lateral processes in IPL.
+ * 4) Inner nuclear layer: densely packed INL nuclei (4–6 nuclei thick, touching, atlas fig. 129)
+ *    + Poisson-disk interneurons (`bipolar`, `horizontal`, `amacrine`, including displaced amacrines in GCL).
  */
 function buildInlInterneurons(
   ctx: SceneCtx,
@@ -325,107 +361,158 @@ function buildInlInterneurons(
   const gcl = LAYER_BY_SID['r08-gcl']
   const rnd = mulberry32(303)
 
-  // Bipolar neurons (>= 90 instances)
-  const bipSomas: InstanceSpec[] = []
-  const bipStems: InstanceSpec[] = []
-  for (let z = -BLOCK_D / 2 + 12; z <= BLOCK_D / 2 - 6; z += 22) {
-    for (let x = -BLOCK_W / 2 + 12; x <= BLOCK_W / 2 - 12; x += 16) {
-      const bx = x + (rnd() - 0.5) * 4
-      const bz = z + (rnd() - 0.5) * 4
-      const by = inl.yMid + (rnd() - 0.5) * 8
-      bipSomas.push({
-        pos: [bx, by, bz],
-        scale: [3.4, 4.5, 3.4],
-      })
-      const topY = opl.yMid + 2
-      const botY = ipl.yMid - 4 + (rnd() - 0.5) * 10
-      bipStems.push({
-        pos: [bx, (topY + botY) / 2, bz],
-        scale: [0.75, topY - botY, 0.75],
-      })
+  // Densely packed INL nuclear band: 5 vertical tiers (4–6 nuclei thick, solid #84488f in H&E)
+  const inlAllPts: [number, number][] = []
+  const inlAllY: number[] = []
+  const inlTiers = 5
+  const inlStepY = (inl.h - 7.5) / (inlTiers - 1)
+  for (let tier = 0; tier < inlTiers; tier++) {
+    const baseY = inl.yTop - 3.8 - tier * inlStepY
+    const tierPts = toWindowPoints(
+      scatter2D({ w: WIN_W, d: WIN_D, minDist: 8.1, seed: 340 + tier * 31, pad: 4.0 }),
+    )
+    for (const pt of tierPts) {
+      inlAllPts.push(pt)
+      inlAllY.push(baseY + (rnd() - 0.5) * 2.0)
     }
   }
-  addInstanced(ctx, bipolarGroup, 'bipolar', new THREE.IcosahedronGeometry(1, 1), bipSomas)
-  addInstanced(ctx, bipolarGroup, 'bipolar', new THREE.CylinderGeometry(1, 1, 1, 5), bipStems, { noCap: true })
+  const inlNucGeo = new THREE.SphereGeometry(1, 6, 4)
+  inlGroup.add(
+    instanceCells(inlNucGeo, ctx.material('r06-inl'), inlAllPts, {
+      sid: 'r06-inl',
+      cellLayer: true,
+      noCap: true,
+      y: (_x, _z, i) => inlAllY[i],
+      scale: [3.8, 4.1, 3.8],
+      jitter: 0.15,
+      rotY: true,
+      tilt: 0.18,
+      seed: 351,
+    }),
+  )
 
-  // Horizontal neurons (>= 56 somas + lateral OPL neurites)
-  const horSomas: InstanceSpec[] = []
-  const horBranches: InstanceSpec[] = []
-  for (let z = -BLOCK_D / 2 + 14; z <= BLOCK_D / 2 - 8; z += 24) {
-    for (let x = -BLOCK_W / 2 + 16; x <= BLOCK_W / 2 - 16; x += 22) {
-      const hx = x + (rnd() - 0.5) * 5
-      const hz = z + (rnd() - 0.5) * 5
-      const hy = inl.yTop - 6.5 - rnd() * 3
-      horSomas.push({
-        pos: [hx, hy, hz],
-        scale: [4.3, 3.2, 4.1],
-      })
-      // Ascending trunk + broad horizontal dendritic arbor in OPL
-      const arborY = opl.yMid - 1
-      horBranches.push({
-        pos: [hx, (hy + arborY) / 2, hz],
-        scale: [0.8, arborY - hy, 0.8],
-      })
-      horBranches.push({
-        pos: [hx, arborY, hz],
-        scale: [0.75, 28 + rnd() * 10, 0.75],
-        rot: [0, rnd() * 0.5, Math.PI / 2],
-      })
-    }
-  }
-  addInstanced(ctx, horizontalGroup, 'horizontal', new THREE.IcosahedronGeometry(1, 1), horSomas)
-  addInstanced(ctx, horizontalGroup, 'horizontal', new THREE.CylinderGeometry(1, 1, 1, 5), horBranches, { noCap: true })
+  // Bipolar neurons (middle INL somas + vertical OPL–IPL processes)
+  const bipPts = toWindowPoints(scatter2D({ w: WIN_W, d: WIN_D, minDist: 14.5, seed: 303, pad: 5.0 }))
+  const bipY = bipPts.map(() => inl.yMid + (rnd() - 0.5) * 8)
+  const bipMat = ctx.material('bipolar')
+  const bipSomaGeo = new THREE.SphereGeometry(1, 7, 5)
+  const bipStemH = opl.yMid + 2 - (ipl.yMid - 4)
+  const bipStemGeo = new THREE.CylinderGeometry(0.72, 0.72, bipStemH, 5)
 
-  // Amacrine neurons: inner INL row + displaced amacrines in GCL (>= 64 somas + stratified IPL lateral neurites)
-  const amaSomas: InstanceSpec[] = []
-  const amaBranches: InstanceSpec[] = []
-  let amaIdx = 0
-  for (let z = -BLOCK_D / 2 + 14; z <= BLOCK_D / 2 - 7; z += 24) {
-    for (let x = -BLOCK_W / 2 + 15; x <= BLOCK_W / 2 - 15; x += 20) {
-      amaIdx++
-      const ax = x + (rnd() - 0.5) * 4
-      const az = z + (rnd() - 0.5) * 4
-      const displaced = amaIdx % 4 === 0
-      const ay = displaced ? gcl.yTop - 8 - rnd() * 4 : inl.yBot + 6.5 + rnd() * 3.5
-      amaSomas.push({
-        pos: [ax, ay, az],
-        scale: [3.8, 3.6, 3.8],
-      })
-      const stratY = ipl.yTop - 10 - (amaIdx % 3) * 11
-      amaBranches.push({
-        pos: [ax, (ay + stratY) / 2, az],
-        scale: [0.75, Math.abs(ay - stratY), 0.75],
-      })
-      amaBranches.push({
-        pos: [ax, stratY, az],
-        scale: [0.7, 26 + rnd() * 12, 0.7],
-        rot: [0, (rnd() - 0.5) * 0.7, Math.PI / 2],
-      })
-    }
-  }
-  addInstanced(ctx, amacrineGroup, 'amacrine', new THREE.IcosahedronGeometry(1, 1), amaSomas)
-  addInstanced(ctx, amacrineGroup, 'amacrine', new THREE.CylinderGeometry(1, 1, 1, 5), amaBranches, { noCap: true })
+  bipolarGroup.add(
+    instanceCells(bipSomaGeo, bipMat, bipPts, {
+      sid: 'bipolar',
+      cellLayer: false,
+      y: (_x, _z, i) => bipY[i],
+      scale: [3.6, 4.6, 3.6],
+      jitter: 0.15,
+      rotY: true,
+      tilt: 0.1,
+      seed: 304,
+    }),
+    instanceCells(bipStemGeo, bipMat, bipPts, {
+      sid: 'bipolar',
+      cellLayer: false,
+      noCap: true,
+      y: (opl.yMid + 2 + (ipl.yMid - 4)) * 0.5,
+      jitter: 0.12,
+      rotY: true,
+      tilt: 0.05,
+      seed: 305,
+    }),
+  )
 
-  // Dense INL background nuclear band along cut & exposed planes (4 rows in parafovea)
-  const inlNuclei: InstanceSpec[] = []
-  for (const zp of [-BLOCK_D / 2 + 6, 0, BLOCK_D / 2 - 4.5]) {
-    for (let row = 0; row < 4; row++) {
-      const ny = inl.yTop - 5.5 - row * 9.2
-      for (let nx = -BLOCK_W / 2 + 9 + (row % 2) * 5.0; nx <= BLOCK_W / 2 - 9; nx += 10.2) {
-        inlNuclei.push({
-          pos: [nx + (rnd() - 0.5) * 2.4, ny + (rnd() - 0.5) * 1.6, zp + (rnd() - 0.5) * 2.2],
-          scale: [3.15, 3.45, 3.15],
-        })
-      }
-    }
-  }
-  addInstanced(ctx, inlGroup, 'r06-inl', new THREE.IcosahedronGeometry(1, 0), inlNuclei, { cellLayer: true })
+  // Horizontal neurons (outer INL border + broad lateral arbor in OPL)
+  const horPts = toWindowPoints(scatter2D({ w: WIN_W, d: WIN_D, minDist: 20.0, seed: 313, pad: 6.0 }))
+  const horY = horPts.map(() => inl.yTop - 6.0 - rnd() * 3.0)
+  const horMat = ctx.material('horizontal')
+  const horSomaGeo = new THREE.SphereGeometry(1, 7, 5)
+
+  const arborOffset = opl.yMid - 1 - (inl.yTop - 7.5)
+  const horBranchParts: THREE_NS.BufferGeometry[] = []
+  const hTrunk = new THREE.CylinderGeometry(0.75, 0.85, Math.max(4, arborOffset), 5)
+  hTrunk.translate(0, arborOffset * 0.5, 0)
+  horBranchParts.push(hTrunk)
+  const hArm1 = new THREE.CylinderGeometry(0.68, 0.68, 28, 5)
+  hArm1.rotateZ(Math.PI / 2)
+  hArm1.translate(0, arborOffset, 0)
+  horBranchParts.push(hArm1)
+  const hArm2 = new THREE.CylinderGeometry(0.6, 0.6, 20, 5)
+  hArm2.rotateX(Math.PI / 2)
+  hArm2.translate(0, arborOffset, 0)
+  horBranchParts.push(hArm2)
+  const horBranchGeo = mergeParts(THREE, horBranchParts)
+
+  horizontalGroup.add(
+    instanceCells(horSomaGeo, horMat, horPts, {
+      sid: 'horizontal',
+      cellLayer: false,
+      y: (_x, _z, i) => horY[i],
+      scale: [4.4, 3.3, 4.2],
+      jitter: 0.15,
+      rotY: true,
+      tilt: 0.08,
+      seed: 314,
+    }),
+    instanceCells(horBranchGeo, horMat, horPts, {
+      sid: 'horizontal',
+      cellLayer: false,
+      noCap: true,
+      y: (_x, _z, i) => horY[i],
+      jitter: 0.15,
+      rotY: true,
+      tilt: 0.05,
+      seed: 315,
+    }),
+  )
+
+  // Amacrine neurons: inner INL border + ~25% displaced amacrines in GCL + stratified IPL lateral neurites
+  const amaPts = toWindowPoints(scatter2D({ w: WIN_W, d: WIN_D, minDist: 18.5, seed: 323, pad: 6.0 }))
+  const amaMat = ctx.material('amacrine')
+  const amaSomaGeo = new THREE.SphereGeometry(1, 7, 5)
+  const amaY = amaPts.map(() => {
+    const displaced = rnd() < 0.25
+    return displaced ? gcl.yTop - 8 - rnd() * 4 : inl.yBot + 6.0 + rnd() * 3.5
+  })
+
+  const stratOffset = ipl.yMid - (inl.yBot + 7.5) // negative (descending into IPL)
+  const amaBranchParts: THREE_NS.BufferGeometry[] = []
+  const aStem = new THREE.CylinderGeometry(0.7, 0.7, Math.abs(stratOffset), 5)
+  aStem.translate(0, stratOffset * 0.5, 0)
+  amaBranchParts.push(aStem)
+  const aArm = new THREE.CylinderGeometry(0.65, 0.65, 26, 5)
+  aArm.rotateZ(Math.PI / 2)
+  aArm.translate(0, stratOffset, 0)
+  amaBranchParts.push(aArm)
+  const amaBranchGeo = mergeParts(THREE, amaBranchParts)
+
+  amacrineGroup.add(
+    instanceCells(amaSomaGeo, amaMat, amaPts, {
+      sid: 'amacrine',
+      cellLayer: false,
+      y: (_x, _z, i) => amaY[i],
+      scale: [4.0, 3.8, 4.0],
+      jitter: 0.15,
+      rotY: true,
+      tilt: 0.1,
+      seed: 324,
+    }),
+    instanceCells(amaBranchGeo, amaMat, amaPts, {
+      sid: 'amacrine',
+      cellLayer: false,
+      noCap: true,
+      y: (_x, _z, i) => (amaY[i] < ipl.yBot ? ipl.yMid - stratOffset : amaY[i]),
+      jitter: 0.15,
+      rotY: true,
+      tilt: 0.06,
+      seed: 325,
+    }),
+  )
 }
 
 /**
- * 5) Ganglion cells (`ganglion` in `r08-gcl`) & Nerve Fiber Layer axons (`r09-nfl`).
- *    Parafoveal GCL has 2–4 rows of large multipolar neurons (~14–20 µm somas) whose unmyelinated axons
- *    turn parallel to the inner surface along +X toward the optic disc (To'xtayev pp. 403, 407–408).
+ * 5) Ganglion cells (`ganglion` in `r08-gcl`, 1–2 rows of large multipolar neurons)
+ *    & Nerve Fiber Layer axons (`r09-nfl`, unmyelinated bundles running along +X toward the optic disc).
  */
 function buildGanglionAndNfl(
   ctx: SceneCtx,
@@ -438,105 +525,129 @@ function buildGanglionAndNfl(
   const nfl = LAYER_BY_SID['r09-nfl']
   const rnd = mulberry32(404)
 
-  const somas: InstanceSpec[] = []
-  const dendrites: InstanceSpec[] = []
-  const nflBundles: InstanceSpec[] = []
-
-  for (let z = -BLOCK_D / 2 + 14; z <= BLOCK_D / 2 - 7; z += 22) {
-    for (let tier = 0; tier < 2; tier++) {
-      for (let x = -BLOCK_W / 2 + 16 + tier * 12; x <= BLOCK_W / 2 - 16; x += 24) {
-        const gx = x + (rnd() - 0.5) * 5
-        const gz = z + (rnd() - 0.5) * 4
-        const gy = gcl.yTop - 13 - tier * 19 + (rnd() - 0.5) * 3
-        const r = 6.2 + rnd() * 1.6
-        somas.push({
-          pos: [gx, gy, gz],
-          scale: [r, r * 1.08, r],
-        })
-        // Two V-shaped primary dendrites ascending into IPL
-        for (const tilt of [-0.36, 0.36]) {
-          const dTop = ipl.yMid + (rnd() - 0.5) * 10
-          const len = dTop - gy
-          dendrites.push({
-            pos: [gx + Math.sin(tilt) * len * 0.35, (gy + dTop) / 2, gz],
-            scale: [0.95, len, 0.95],
-            rot: [0, 0, -tilt],
-          })
-        }
-        // Descending initial axon segment into NFL
-        const axY = nfl.yMid + (tier - 0.5) * 6
-        dendrites.push({
-          pos: [gx + 2, (gy + axY) / 2, gz],
-          scale: [0.85, gy - axY, 0.85],
-          rot: [0, 0, 0.18],
-        })
-      }
+  // 2 Poisson-disk tiers of large ganglion cell bodies (1–2 rows thick, atlas fig. 129)
+  const gclPts: [number, number][] = []
+  const gclY: number[] = []
+  for (let tier = 0; tier < 2; tier++) {
+    const baseY = gcl.yTop - 13 - tier * 20
+    const tierPts = toWindowPoints(
+      scatter2D({ w: WIN_W, d: WIN_D, minDist: 17.5, seed: 404 + tier * 23, pad: 7.5 }),
+    )
+    for (const pt of tierPts) {
+      gclPts.push(pt)
+      gclY.push(baseY + (rnd() - 0.5) * 4.0)
     }
   }
 
-  // Parallel nerve fiber bundles running along +X toward the optic disc across NFL (>= 55 bundles)
-  for (let row = 0; row < 3; row++) {
-    const fy = nfl.yTop - 5.5 - row * 7.2
-    for (let fz = -BLOCK_D / 2 + 8 + (row % 2) * 3.5; fz <= BLOCK_D / 2 - 6; fz += 7.4) {
-      nflBundles.push({
-        pos: [0, fy + (rnd() - 0.5) * 1.2, fz],
-        scale: [1.35, BLOCK_W - 8, 1.35],
-        rot: [0, 0, Math.PI / 2],
-      })
-    }
-  }
+  const gMat = ctx.material('ganglion')
+  const gSomaGeo = new THREE.SphereGeometry(1, 7, 5)
 
-  addInstanced(ctx, ganglionGroup, 'ganglion', new THREE.IcosahedronGeometry(1, 1), somas)
-  addInstanced(ctx, ganglionGroup, 'ganglion', new THREE.CylinderGeometry(0.7, 1.15, 1, 5), dendrites, { noCap: true })
-  addInstanced(ctx, nflGroup, 'r09-nfl', new THREE.CylinderGeometry(1, 1, 1, 6), nflBundles)
+  // Merged V-shaped ascending IPL dendrites + descending initial axon into NFL
+  const gProcParts: THREE_NS.BufferGeometry[] = []
+  const dendLen = ipl.yMid - (gcl.yMid + 2)
+  for (const tilt of [-0.38, 0.38]) {
+    const d = new THREE.CylinderGeometry(0.65, 1.15, dendLen, 5)
+    d.rotateZ(-tilt)
+    d.translate(Math.sin(tilt) * dendLen * 0.36, dendLen * 0.5, 0)
+    gProcParts.push(d)
+  }
+  const axLen = gcl.yMid - nfl.yMid
+  const gAx = new THREE.CylinderGeometry(0.85, 0.75, axLen, 5)
+  gAx.rotateZ(0.18)
+  gAx.translate(2.0, -axLen * 0.5, 0)
+  gProcParts.push(gAx)
+  const gProcGeo = mergeParts(THREE, gProcParts)
+
+  ganglionGroup.add(
+    instanceCells(gSomaGeo, gMat, gclPts, {
+      sid: 'ganglion',
+      cellLayer: false,
+      y: (_x, _z, i) => gclY[i],
+      scale: [7.4, 8.0, 7.4],
+      jitter: 0.15,
+      rotY: true,
+      tilt: 0.12,
+      seed: 409,
+    }),
+    instanceCells(gProcGeo, gMat, gclPts, {
+      sid: 'ganglion',
+      cellLayer: false,
+      noCap: true,
+      y: (_x, _z, i) => gclY[i],
+      jitter: 0.14,
+      rotY: true,
+      tilt: 0.06,
+      seed: 410,
+    }),
+  )
+
+  // Unmyelinated nerve fiber bundles running along +X toward the optic disc (organically jittered in Y/Z)
+  const nflPts: [number, number][] = []
+  const nflY: number[] = []
+  const bundleCount = 44
+  for (let i = 0; i < bundleCount; i++) {
+    const z = SLAB_Z + (rnd() - 0.5) * (SLAB_D - 10)
+    const y = nfl.yBot + 4 + rnd() * (nfl.h - 8)
+    nflPts.push([SLAB_X, z])
+    nflY.push(y)
+  }
+  const bundleGeo = new THREE.CylinderGeometry(1.25, 1.25, SLAB_W - 6, 6)
+  bundleGeo.rotateZ(Math.PI / 2)
+  nflGroup.add(
+    instanceCells(bundleGeo, ctx.material('r09-nfl'), nflPts, {
+      sid: 'r09-nfl',
+      cellLayer: false,
+      y: (_x, _z, i) => nflY[i],
+      jitter: 0.15,
+      rotY: false,
+      tilt: 0.015,
+      seed: 420,
+    }),
+  )
 }
 
 /**
- * 6) Müller radial glial columns (`muller`) + OLM (`r03-olm`) and ILM (`r10-ilm`) endfeet.
- *    Each Müller cell spans radially from OLM (+24 µm) down to ILM (-160 µm), with an elongated nucleus
- *    at the bipolar level of INL and conical inner endfeet forming Babukhin's ILM (To'xtayev pp. 402–403, 408).
+ * 6) Müller radial glial columns (`muller`) spanning OLM to ILM (Babukhin's membrane),
+ *    placed with Poisson-disk scattering inside the cellular window.
  */
 function buildMullerGlia(ctx: SceneCtx, mullerGroup: THREE_NS.Group) {
   const { THREE } = ctx
   const olm = LAYER_BY_SID['r03-olm']
   const inl = LAYER_BY_SID['r06-inl']
   const ilm = LAYER_BY_SID['r10-ilm']
+  const midY = (olm.yMid + ilm.yMid) * 0.5
   const spanH = olm.yMid - ilm.yMid
 
-  const trunks: InstanceSpec[] = []
-  const nuclei: InstanceSpec[] = []
-  const endfeet: InstanceSpec[] = []
-  const outerCollar: InstanceSpec[] = []
+  const pts = toWindowPoints(scatter2D({ w: WIN_W, d: WIN_D, minDist: 22.0, seed: 505, pad: 8.0 }))
+  const mMat = ctx.material('muller')
 
-  for (let z = -BLOCK_D / 2 + 10; z <= BLOCK_D / 2 - 5; z += 22) {
-    for (let x = -BLOCK_W / 2 + 12; x <= BLOCK_W / 2 - 10; x += 24) {
-      trunks.push({
-        pos: [x, (olm.yMid + ilm.yMid) / 2, z],
-        scale: [1.15, spanH, 1.15],
-      })
-      // Elongated polygonal Müller nucleus in middle INL
-      nuclei.push({
-        pos: [x, inl.yMid - 2, z],
-        scale: [2.5, 5.2, 2.5],
-      })
-      // Conical vitreal endfoot expanding onto ILM (Babukhin's membrane)
-      endfeet.push({
-        pos: [x, ilm.yTop + 4.5, z],
-        scale: [5.4, 9.5, 5.4],
-        rot: [Math.PI, 0, 0],
-      })
-      // Apical adherens collar at OLM
-      outerCollar.push({
-        pos: [x, olm.yMid + 1.5, z],
-        scale: [3.2, 4.2, 3.2],
-      })
-    }
-  }
+  const bodyParts: THREE_NS.BufferGeometry[] = []
+  const trunk = new THREE.CylinderGeometry(0.85, 1.05, spanH, 6)
+  bodyParts.push(trunk)
+  const nuc = new THREE.SphereGeometry(2.6, 7, 5)
+  nuc.scale(1, 2.0, 1)
+  nuc.translate(0, inl.yMid - 2 - midY, 0)
+  bodyParts.push(nuc)
+  const endfoot = new THREE.ConeGeometry(5.2, 9.5, 7)
+  endfoot.rotateX(Math.PI)
+  endfoot.translate(0, ilm.yTop + 4.5 - midY, 0)
+  bodyParts.push(endfoot)
+  const collar = new THREE.ConeGeometry(3.2, 4.2, 6)
+  collar.translate(0, olm.yMid + 1.5 - midY, 0)
+  bodyParts.push(collar)
+  const mullerGeo = mergeParts(THREE, bodyParts)
 
-  addInstanced(ctx, mullerGroup, 'muller', new THREE.CylinderGeometry(0.85, 1.05, 1, 7), trunks)
-  addInstanced(ctx, mullerGroup, 'muller', new THREE.SphereGeometry(1, 8, 6), nuclei)
-  addInstanced(ctx, mullerGroup, 'muller', new THREE.ConeGeometry(1, 1, 7), endfeet)
-  addInstanced(ctx, mullerGroup, 'muller', new THREE.ConeGeometry(1, 1, 6), outerCollar, { noCap: true })
+  mullerGroup.add(
+    instanceCells(mullerGeo, mMat, pts, {
+      sid: 'muller',
+      cellLayer: false,
+      y: midY,
+      jitter: 0.12,
+      rotY: true,
+      tilt: 0.025,
+      seed: 506,
+    }),
+  )
 }
 
 /**
@@ -549,8 +660,6 @@ function buildRetinalVessels(ctx: SceneCtx, vesselGroup: THREE_NS.Group) {
   const gcl = LAYER_BY_SID['r08-gcl']
   const inl = LAYER_BY_SID['r06-inl']
 
-  // Two superficial arteriolar/venular vessels in NFL/GCL running roughly along Z (so Z-cuts and front face show lumen)
-  // plus one branching capillary arcade and deep capillary in INL/OPL border.
   const vesselPaths: { pts: [number, number, number][]; r: number }[] = [
     {
       r: 7.5,
@@ -596,7 +705,6 @@ function buildRetinalVessels(ctx: SceneCtx, vesselGroup: THREE_NS.Group) {
     vessel.userData.sid = 'retinal-vessels'
     vesselGroup.add(vessel)
 
-    // Closed end-caps so every vessel tube is watertight for stencil section caps & virtual H&E slide
     for (const endT of [0, 1]) {
       const pt = curve.getPointAt(endT)
       const capSphere = new THREE.Mesh(new THREE.SphereGeometry(vp.r * 0.98, 10, 8), ctx.material('retinal-vessels'))

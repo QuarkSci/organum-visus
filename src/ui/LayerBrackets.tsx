@@ -1,4 +1,4 @@
-// Atlas-style numbered layer brackets (AG-5, driven by SceneModule.layers).
+// Atlas-style numbered layer brackets (AG-5/AG-6, driven by SceneModule.layers).
 // Projected 2D coordinates are pushed from Engine.frame() directly into SVG/DOM refs
 // via the imperative handle, avoiding per-frame React state updates.
 
@@ -12,6 +12,11 @@ export interface LayerBracketsHandle {
   update(items: ProjectedLayer[]): void
 }
 
+/** Strip leading registry numbering like "1. " or "10. " so the badge number is not duplicated. */
+function cleanLayerName(name: string): string {
+  return name.replace(/^\d+\.\s*/, '')
+}
+
 export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrackets(_, ref) {
   const layers = useOV((s) => s.info?.layers)
   const selected = useOV((s) => s.selected)
@@ -20,6 +25,7 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
   const hideNames = useOV((s) => s.hideNames)
   const panel = useOV((s) => s.panel)
 
+  const rootRef = useRef<HTMLDivElement | null>(null)
   const pathRefs = useRef<Record<string, SVGPathElement | null>>({})
   const labelRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
@@ -28,9 +34,26 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
     () => ({
       update(items: ProjectedLayer[]) {
         if (!items.length) return
-        const tick = 8
-        const arm = 12
-        const minGap = 28
+        const root = rootRef.current
+        const W = root?.clientWidth || window.innerWidth
+        const H = root?.clientHeight || window.innerHeight
+        const narrow = W <= 767
+        const compact = W <= 680
+
+        if (root) {
+          if (compact) root.dataset.compact = 'true'
+          else delete root.dataset.compact
+        }
+
+        const tick = compact ? 5 : 8
+        const arm = compact ? 8 : 12
+
+        // Safe vertical band measured from actual Header / Breadcrumb / BottomDock bounds.
+        const topbarBot = document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0
+        const crumbsBot = document.querySelector('.crumbs')?.getBoundingClientRect().bottom ?? 0
+        const dockTop = document.querySelector('.bottom-dock')?.getBoundingClientRect().top ?? H
+        const safeTop = Math.max(narrow ? 108 : 70, topbarBot + 16, crumbsBot + 16)
+        const safeBot = Math.max(safeTop + 80, Math.min(H - (narrow ? 120 : 84), dockTop - 18))
 
         // Sort visible items top-to-bottom by midpoint Y for collision-free label stacking.
         const vis = items
@@ -38,13 +61,26 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
           .filter((x) => x.it.visible)
           .sort((a, b) => a.midY - b.midY)
 
-        const labelY = new Map<number, number>()
-        let prevY = -Infinity
+        const maxGap = vis.length > 1 ? Math.floor((safeBot - safeTop) / (vis.length - 1)) : 28
+        const minGap = Math.max(20, Math.min(compact ? 26 : 28, maxGap))
+
+        // Two-pass vertical relaxation: push down to prevent overlap, then pull up into [safeTop, safeBot].
+        const ys: number[] = []
+        let prevY = safeTop - minGap
         for (const x of vis) {
           const y = Math.max(x.midY, prevY + minGap)
-          labelY.set(x.idx, y)
+          ys.push(y)
           prevY = y
         }
+        let nextY = safeBot + minGap
+        for (let k = ys.length - 1; k >= 0; k--) {
+          const y = Math.min(ys[k], nextY - minGap)
+          ys[k] = Math.max(safeTop, y)
+          nextY = ys[k]
+        }
+
+        const labelY = new Map<number, number>()
+        for (let k = 0; k < vis.length; k++) labelY.set(vis[k].idx, ys[k])
 
         for (let i = 0; i < items.length; i++) {
           const it = items[i]
@@ -55,21 +91,29 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
             if (label) label.style.transform = 'translate3d(-9999px, -9999px, 0)'
             continue
           }
-          const bx = Math.max(it.ax, it.bx) + 10
+
+          const lw = label?.offsetWidth || (compact ? 25 : 150)
+          const lh = label?.offsetHeight || (compact ? 25 : 26)
+          const maxLabelX = Math.max(8, W - lw - 8)
+
+          const rawBx = Math.max(it.ax, it.bx) + (compact ? 6 : 10)
+          const rawTipX = rawBx + tick + arm
+          const labelX = Math.max(8, Math.min(rawTipX + 4, maxLabelX))
+          const tipX = Math.min(rawTipX, labelX - 3)
+          const bracketX = Math.min(rawBx + tick, Math.max(Math.max(it.ax, it.bx) + 3, tipX - 4))
+
           const topY = Math.min(it.ay, it.by)
           const botY = Math.max(it.ay, it.by)
           const midY = (topY + botY) * 0.5
-          const ly = labelY.get(i) ?? midY
-          const tipX = bx + tick + arm
+          const ly = Math.max(safeTop, Math.min(safeBot, labelY.get(i) ?? midY))
 
           // Draw "]" bracket + short leader to the label pill.
           if (path) {
-            const d = `M ${it.ax.toFixed(1)} ${it.ay.toFixed(1)} L ${(bx + tick).toFixed(1)} ${topY.toFixed(1)} L ${(bx + tick).toFixed(1)} ${botY.toFixed(1)} L ${it.bx.toFixed(1)} ${it.by.toFixed(1)} M ${(bx + tick).toFixed(1)} ${midY.toFixed(1)} L ${tipX.toFixed(1)} ${ly.toFixed(1)}`
+            const d = `M ${it.ax.toFixed(1)} ${it.ay.toFixed(1)} L ${bracketX.toFixed(1)} ${topY.toFixed(1)} L ${bracketX.toFixed(1)} ${botY.toFixed(1)} L ${it.bx.toFixed(1)} ${it.by.toFixed(1)} M ${bracketX.toFixed(1)} ${midY.toFixed(1)} L ${tipX.toFixed(1)} ${ly.toFixed(1)}`
             path.setAttribute('d', d)
           }
           if (label) {
-            const lh = label.offsetHeight || 25
-            label.style.transform = `translate3d(${Math.round(tipX + 4)}px, ${Math.round(ly - lh * 0.5)}px, 0)`
+            label.style.transform = `translate3d(${Math.round(labelX)}px, ${Math.round(ly - lh * 0.5)}px, 0)`
           }
         }
       },
@@ -80,7 +124,7 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
   if (!layers?.length || hideNames || panel === 'quiz') return null
 
   return (
-    <div className="layer-brackets">
+    <div ref={rootRef} className="layer-brackets">
       <svg className="layer-brackets-svg" aria-hidden="true">
         {layers.map((l, i) => {
           const key = `${i}:${l.sid}`
@@ -99,6 +143,7 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
       {layers.map((l, i) => {
         const key = `${i}:${l.sid}`
         const active = selected === l.sid || hovered === l.sid
+        const clean = cleanLayerName(nameOf(l.sid, lang))
         return (
           <button
             key={key}
@@ -106,10 +151,12 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
               labelRefs.current[key] = el
             }}
             className={`lb-label ${active ? 'active' : ''}`}
+            title={clean}
+            aria-label={`${i + 1}. ${clean}`}
             onClick={() => useOV.getState().select(l.sid)}
           >
             <span className="lb-num">{i + 1}</span>
-            <span>{nameOf(l.sid, lang)}</span>
+            <span className="lb-text">{clean}</span>
           </button>
         )
       })}
