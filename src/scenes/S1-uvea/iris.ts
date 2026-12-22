@@ -1,173 +1,152 @@
-import type { BufferGeometry } from 'three'
-import type { SceneAnimation, SceneCtx } from '@/contract'
+import * as T from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import type { SceneAnimation, SceneCtx, SceneModule } from '@/contract'
+import { scatter2D, wavy } from '@/engine/organic'
+import { angles, cells, HALF_ANGLE, polar, range, REST_PUPIL, shell, solid, vessels, type Spot } from './sector'
 
-const centerX = -385
-const outerRadius = 600
-const restRadius = 180
-const tau = Math.PI * 2
+// Five textbook layers; the dilator separates the posterior border and pigment epithelium.
+const fractions = [0, 0.02, 0.16, 0.79, 0.93, 0.95, 1]
+const sids = ['iris-ant-epi', 'iris-ext-limit', 'iris-vasc', 'iris-int-limit', 'm-dilatator-pupillae', 'iris-pig-epi']
+const SF = 80 / 420
+const radial = [...range(0, SF, 8), ...range(SF, 1, 32).slice(1)]
+const wave = wavy(1.5, 0.04, 395)
 
-type RadialUpdate = (radius: number) => void
-let updates: RadialUpdate[] = []
-let radius = restRadius
-let transition: { from: number; to: number; time: number } | null = null
+export function irisPoint(t: number, a: number, f: number) {
+  // Root shares the slanted anterior face of the ciliary body (46 µm units normal to wall).
+  const taper = Math.sin(Math.PI * t)
+  const r = REST_PUPIL + 420 * t - 23 * t ** 5 * f
+  const y = (8 + wave(r, a * r)) * taper - f * (39.8371686 + taper * 2)
+  return polar(r, y, a)
+}
 
-function deform(r: number, pupil: number) {
-  return r + (pupil - restRadius) * (outerRadius - r) / (outerRadius - restRadius)
+export const irisLayers: NonNullable<SceneModule['layers']> = sids.map((sid, i) => ({
+  sid, a: irisPoint(0.57, HALF_ANGLE, fractions[i]), b: irisPoint(0.57, HALF_ANGLE, fractions[i + 1]),
+}))
+
+let updates: ((pupil: number) => void)[] = []
+let radius = REST_PUPIL
+let transition: { to: number; elapsed: number } | undefined
+let camera: T.PerspectiveCamera | undefined
+let savedCamera: T.Vector3 | undefined
+
+function deform(x: number, y: number, z: number, pupil: number): [number, number] {
+  const r = Math.hypot(x + 600, z)
+  const root = 600 + Math.min(0, Math.max(-39.8371686, y)) / Math.sqrt(3)
+  const rr = r + (pupil - REST_PUPIL) * Math.max(0, Math.min(1, (root - r) / (root - REST_PUPIL)))
+  return [(x + 600) * rr / r - 600, z * rr / r]
+}
+
+function animateMesh(mesh: T.Mesh) {
+  const g = mesh.geometry, p = g.attributes.position, original = p.clone()
+  updates.push(pupil => {
+    for (let i = 0; i < p.count; i++) {
+      const [x, z] = deform(original.getX(i), original.getY(i), original.getZ(i), pupil)
+      p.setXYZ(i, x, original.getY(i), z)
+    }
+    p.needsUpdate = true
+    g.computeVertexNormals()
+    g.computeBoundingSphere()
+    g.computeBoundingBox()
+    g.boundsTree?.refit()
+  })
+}
+function animateInstances(mesh: T.InstancedMesh) {
+  const original = mesh.instanceMatrix.array.slice(), m = new T.Matrix4()
+  updates.push(pupil => {
+    for (let i = 0; i < mesh.count; i++) {
+      m.fromArray(original, i * 16)
+      const e = m.elements, [x, z] = deform(e[12], e[13], e[14], pupil)
+      e[12] = x; e[14] = z
+      mesh.setMatrixAt(i, m)
+    }
+    mesh.instanceMatrix.needsUpdate = true
+    mesh.computeBoundingSphere()
+    mesh.computeBoundingBox()
+  })
 }
 
 export function buildIris(ctx: SceneCtx) {
-  const { THREE, root } = ctx
-
-  function annulus(sid: string, inner: number, outer: number, z: number, thickness: number, gap: number) {
-    const shape = new THREE.Shape()
-    shape.absarc(0, 0, outer, gap, tau - gap, false)
-    shape.lineTo(inner * Math.cos(gap), -inner * Math.sin(gap))
-    shape.absarc(0, 0, inner, tau - gap, gap, true)
-    shape.closePath()
-
-    const geometry = new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false, curveSegments: 48 })
-    const mesh = new THREE.Mesh(geometry, ctx.material(sid))
-    mesh.position.set(centerX, 0, z)
-    mesh.userData.sid = sid
-    root.add(mesh)
-
-    const positions = geometry.getAttribute('position')
-    const source = positions.clone()
-    updates.push(pupil => {
-      for (let i = 0; i < positions.count; i++) {
-        const x = source.getX(i)
-        const y = source.getY(i)
-        const r = Math.hypot(x, y)
-        const scale = deform(r, pupil) / r
-        positions.setXY(i, x * scale, y * scale)
-      }
-      positions.needsUpdate = true
-      // The pupil changes radius while the outer iris boundary remains stationary.
-      geometry.computeBoundingSphere()
-    })
-    return mesh
-  }
-
-  // Anterior to posterior, following the five-layer convention in the assigned textbook.
-  annulus('iris-ant-epi', restRadius + 2, outerRadius, 19.2, 0.8, 0.55)
-  annulus('iris-ext-limit', restRadius + 2, outerRadius, 13.7, 5.5, 0.43)
-  annulus('iris-vasc', restRadius + 2, outerRadius, -14.6, 28.3, 0.34)
-  annulus('iris-int-limit', restRadius + 2, outerRadius, -18, 3.4, 0.26)
-  annulus('iris-pig-epi', restRadius + 2, outerRadius, -20, 2, 0.14)
-  annulus('m-sphincter-pupillae', restRadius, restRadius + 79, -13.9, 8.5, 0.23)
-
-  type Cell = { angle: number; radius: number; z: number; length: number; width: number; height: number }
-  function radialBatch(sid: string, geometry: BufferGeometry, cells: Cell[], cap: boolean) {
-    const batch = new THREE.InstancedMesh(geometry, ctx.material(sid), cells.length)
-    batch.userData.sid = sid
-    batch.userData.noCap = !cap
-    batch.position.x = centerX
-    root.add(batch)
-    const transform = new THREE.Object3D()
-    updates.push(pupil => {
-      for (const [i, cell] of cells.entries()) {
-        const r = deform(cell.radius, pupil)
-        transform.position.set(r * Math.cos(cell.angle), r * Math.sin(cell.angle), cell.z)
-        transform.rotation.z = cell.angle - Math.PI / 2
-        transform.scale.set(cell.width, cell.length * (outerRadius - pupil) / (outerRadius - restRadius), cell.height)
-        transform.updateMatrix()
-        batch.setMatrixAt(i, transform.matrix)
-      }
-      batch.instanceMatrix.needsUpdate = true
-      batch.computeBoundingSphere()
-    })
-  }
-
-  const detailSeed = (i: number) => ((i * 8121 + 28411) % 134456) / 134456
-  const ridges: Cell[] = Array.from({ length: 128 }, (_, i) => {
-    const variation = detailSeed(i * 3)
-    return {
-      angle: 0.57 + (tau - 1.14) * (i + 0.35 * variation) / 128,
-      radius: 375 + 90 * variation,
-      z: 20.2,
-      length: 85 + 110 * detailSeed(i + 42),
-      width: 2.1 + 3.0 * variation,
-      height: 2.2 + 1.3 * variation,
-    }
-  })
-  radialBatch('iris', new THREE.IcosahedronGeometry(0.63, 1), ridges, false)
-
-  const radials: Cell[] = Array.from({ length: 54 }, (_, i) => {
-    const side = i < 27 ? 1 : -1
-    return { angle: side * (0.144 + (i % 27) * 0.0041), radius: 402,
-      z: -17.35, length: 353, width: 1.5, height: 0.8 }
-  })
-  radialBatch('m-dilatator-pupillae', new THREE.CylinderGeometry(0.55, 0.42, 1, 5), radials, true)
-
-  const pigment: Cell[] = Array.from({ length: 180 }, (_, i) => {
-    const slip = detailSeed(i * 5)
-    const exposed = i < 65
-    return {
-      angle: exposed ? (i % 2 === 0 ? 1 : -1) * (0.44 + slip * 0.1) : 0.56 + (tau - 1.12) * slip,
-      radius: 260 + 326 * detailSeed(i * 7),
-      z: exposed ? 19.35 : 21.2,
-      length: 4 + 12 * detailSeed(i + 55),
-      width: 3 + 3.7 * slip,
-      height: 4,
-    }
-  })
-  radialBatch('melanocyte-iris', new THREE.IcosahedronGeometry(0.62), pigment, true)
-  updates.forEach(update => update(radius))
-}
-
-const stop = () => { transition = null }
-
-const pupilMotion = (to: number) => () => { transition = { from: radius, to, time: 0 } }
-
-export const pupilAnimations: SceneAnimation[] = [
-  {
-    id: 'pupil-light',
-    title: { uz: 'Yorug‘likda torayish', en: 'Constriction in bright light' },
-    duration: 4.4,
-    steps: [
-      { t: 0, sid: 'm-sphincter-pupillae', caption: {
-        uz: 'Yorug‘lik kuchayganda qorachiqni o‘rab turgan sfinkter qisqaradi.',
-        en: 'Bright light triggers contraction of the circular pupillary sphincter.',
-      } },
-      { t: 2.1, sid: 'iris', caption: {
-        uz: 'Qorachiq torayib, ko‘zga kiradigan yorug‘lik miqdori kamayadi.',
-        en: 'The pupil narrows and admits less light.',
-      } },
-    ],
-    play: pupilMotion(105),
-    stop,
-  },
-  {
-    id: 'pupil-dark',
-    title: { uz: 'Qorong‘ida kengayish', en: 'Dilation in darkness' },
-    duration: 4.4,
-    steps: [
-      { t: 0, sid: 'm-dilatator-pupillae', caption: {
-        uz: 'Qorong‘ida radial dilatator qisqarib, rangdor pardani chetga tortadi.',
-        en: 'In darkness the radial dilator contracts and draws the iris outward.',
-      } },
-      { t: 2.1, sid: 'iris', caption: {
-        uz: 'Qorachiq kengayib, ko‘zga ko‘proq yorug‘lik kiradi.',
-        en: 'The pupil widens and admits more light.',
-      } },
-    ],
-    play: pupilMotion(335),
-    stop,
-  },
-]
-
-export function updateIris(dt: number) {
-  if (!transition) return
-  transition.time += dt
-  const t = Math.min(1, transition.time / 1.8)
-  const ease = t * t * (3 - 2 * t)
-  radius = transition.from + (transition.to - transition.from) * ease
-  updates.forEach(update => update(radius))
-  if (t === 1) stop()
-}
-
-export function disposeIris() {
-  stop()
   updates = []
-  radius = restRadius
+  camera = ctx.camera
+  const surface = (f: number) => (t: number, a: number) => irisPoint(t, a, f)
+  function band(sid: string, from: number, to: number, ss = radial) {
+    animateMesh(solid(ctx, sid, shell(ss, angles, surface(from), surface(to))))
+  }
+  // The sphincter replaces (rather than overlays) an 80 × 9 unit strip in the vascular stroma.
+  band(sids[0], 0, .02)
+  band(sids[1], .02, .16)
+  band(sids[2], .16, .54)
+  band('m-sphincter-pupillae', .54, .765, radial.slice(0, 9))
+  band(sids[2], .54, .765, radial.slice(8))
+  band(sids[2], .765, .79)
+  band(sids[3], .79, .93)
+  band(sids[4], .93, .95)
+  band(sids[5], .95, 1)
+  // Radial vessels meander across the vascular stroma, away from the sphincter.
+  const blood = Array.from({ length: 15 }, (_, i) => range(.24, .97, 12).map(t =>
+    irisPoint(t, -.19 + i * .027 + .005 * Math.sin(t * 18 + i), .34)))
+  vessels(ctx, 'iris-vasc', blood, 1.2, 1.5).forEach(animateMesh)
+  // The central plane intersects the cell windows directly. The underlying tissue remains filled.
+  const spots = (f: number, gap: number, size: Spot['size'], tangential = false, seed = 0): Spot[] =>
+    scatter2D({ w: 34, d: 5, minDist: gap, seed }).map(([x, z]) => {
+      const t = .38 + x / 420, a = z / (REST_PUPIL + 420 * t)
+      return { p: irisPoint(t, a, f), axis: tangential ? [-Math.sin(a), 0, Math.cos(a)] : [Math.cos(a), 0, Math.sin(a)], size }
+    })
+  const add = (sid: string, p: Spot[], seed: number) => cells(ctx, sid, p, seed).forEach(animateInstances)
+  add('iris-ant-epi', spots(.01, 1.5, [.68, .28, .68], false, 10), 10)
+  add('melanocyte-iris', [.07, .13, .26, .45, .83, .9].flatMap((f,i) => spots(f, 2.4, [1.1,.35,.65], false, 20+i)), 20)
+  add('iris-pig-epi', spots(.972, 1.1, [.5,.75,.5], false, 30), 30)
+  add('m-dilatator-pupillae', spots(.94, 2.5, [1.35,.23,.27], false, 40), 40)
+  const sphincter: Spot[] = scatter2D({ w: 34, d: 7, minDist: 1.6, seed: 41 }).map(([x, y]) => ({
+    p: irisPoint(.09 + x / 420, 0, .65 + y / 40), axis: [0, 0, 1], size: [2,.32,.32],
+  }))
+  add('m-sphincter-pupillae', sphincter, 41)
+  // Low-relief radial furrows follow the actual anterior surface.
+  const relief: T.BufferGeometry[] = []
+  for (let i = 0; i < 34; i++) {
+    const a = -HALF_ANGLE + (i + .5) * 2 * HALF_ANGLE / 34
+    const strip = [a - .0018, a, a + .0018]
+    relief.push(shell(range(.27, .91, 12), strip, (t, angle) => {
+      const p = irisPoint(t, angle, 0)
+      p[1] += 1.7 * Math.sin(Math.PI * (t - .27) / .64) * Math.max(.04, 1 - Math.abs(angle-a)/.0018) + .05
+      return p
+    }, surface(0)))
+  }
+  // One draw call for the decorative relief, without stencil caps.
+  const ridges = mergeGeometries(relief)!
+  relief.forEach(g => g.dispose())
+  animateMesh(solid(ctx, 'iris', ridges, 'iris', true))
 }
+
+const stop = () => {
+  transition = undefined
+  radius = REST_PUPIL
+  updates.forEach(fn => fn(radius))
+  if (savedCamera && camera) camera.position.copy(savedCamera)
+  savedCamera = undefined
+}
+const motion = (to: number) => () => {
+  savedCamera = camera?.position.clone()
+  transition = { to, elapsed: 0 }
+}
+export const pupilAnimations: SceneAnimation[] = [
+  { id: 'pupil-light', title: { uz: 'Yorug‘likda torayish', en: 'Constriction in bright light' }, duration: 4.4,
+    steps: [
+      { t: 0, sid: 'm-sphincter-pupillae', caption: { uz: 'Yorug‘lik kuchayganda sfinkter qisqaradi.', en: 'Bright light contracts the sphincter.' } },
+      { t: 2.1, sid: 'iris', caption: { uz: 'Qorachiq torayadi.', en: 'The pupil narrows.' } },
+    ], play: motion(105), stop },
+  { id: 'pupil-dark', title: { uz: 'Qorong‘ida kengayish', en: 'Dilation in darkness' }, duration: 4.4,
+    steps: [
+      { t: 0, sid: 'm-dilatator-pupillae', caption: { uz: 'Radial dilatator qisqaradi.', en: 'The radial dilator contracts.' } },
+      { t: 2.1, sid: 'iris', caption: { uz: 'Qorachiq kengayadi.', en: 'The pupil widens.' } },
+    ], play: motion(335), stop },
+]
+export function updateIris(dt: number) {
+  if (!transition || transition.elapsed >= 1.8) return
+  transition.elapsed += dt
+  const t = Math.min(1, transition.elapsed / 1.8)
+  radius = REST_PUPIL + (transition.to - REST_PUPIL) * t * t * (3 - 2 * t)
+  updates.forEach(fn => fn(radius))
+}
+export const irisAnimating = () => !!transition
+export function disposeIris() { stop(); updates = []; camera = undefined }
