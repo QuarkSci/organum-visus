@@ -8,6 +8,9 @@ import type { ProjectedLayer } from '@/engine/Engine'
 import { useOV } from '@/store/useOV'
 import './v2.css'
 
+/** Above this many layers (S1-uvea has 21) full names would cover the model: badges only, name on hover / selection. */
+const MAX_NAMED = 14
+
 export interface LayerBracketsHandle {
   update(items: ProjectedLayer[]): void
 }
@@ -49,11 +52,14 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
         const W = root?.clientWidth || window.innerWidth
         const H = root?.clientHeight || window.innerHeight
         const narrow = W <= 767
-        const compact = W <= 680
+        const dense = items.length > MAX_NAMED
+        const compact = W <= 680 || dense
 
         if (root) {
           if (compact) root.dataset.compact = 'true'
           else delete root.dataset.compact
+          if (dense) root.dataset.dense = 'true'
+          else delete root.dataset.dense
         }
 
         const tick = compact ? 5 : 8
@@ -136,7 +142,10 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
 
   const names = layers.map((l) => nameOf(l.sid, lang))
   // Only the Uzbek registry names carry the number, so it is read from there in every language.
-  const badges = layerBadges(layers.map((l) => nameOf(l.sid, 'uz')), names)
+  const badges = layerBadges(
+    layers.map((l) => nameOf(l.sid, 'uz')),
+    names,
+  )
 
   return (
     <div ref={rootRef} className="layer-brackets">

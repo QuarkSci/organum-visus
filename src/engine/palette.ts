@@ -44,6 +44,7 @@ const CLASS_OF: Record<string, StainClass> = {
   'limbal-stem': 'cells',
   bowman: 'membrane',
   'cornea-stroma': 'collagen',
+  'stroma-lamella': 'collagen',
   keratocyte: 'nuclei',
   descemet: 'membrane',
   'cornea-endo': 'cells',
@@ -65,6 +66,15 @@ const CLASS_OF: Record<string, StainClass> = {
   'm-ciliaris': 'muscle',
   'processus-ciliares': 'loose',
   'ciliary-epi': 'cells',
+  'ciliary-supra': 'pigment',
+  'm-ciliaris-merid': 'muscle',
+  'm-ciliaris-radial': 'muscle',
+  'm-ciliaris-circ': 'muscle',
+  'ciliary-stroma': 'loose',
+  'ciliary-basal': 'membrane',
+  'ciliary-pig-epi': 'pigment',
+  'ciliary-npe': 'cells',
+  'process-capillary': 'blood',
   zonula: 'membrane',
   choroidea: 'pigment',
   suprachoroid: 'pigment',
@@ -185,6 +195,7 @@ const REAL: Record<StainClass, string> = {
 const REAL_OVERRIDE: Record<string, string> = {
   cornea: '#d6e7ef',
   'cornea-stroma': '#e4eef2',
+  'stroma-lamella': '#e4eef2',
   'cornea-epi': '#e9dcd6',
   iris: '#6b4a30',
   'iris-vasc': '#7a5638',
@@ -192,6 +203,7 @@ const REAL_OVERRIDE: Record<string, string> = {
   suprachoroid: '#5f4030',
   'lamina-vasculosa': '#7d5442',
   'melanocyte-choroid': '#2a170e',
+  'ciliary-supra': '#5f4030', // continues the suprachoroid
   'choriocap-endo': '#d58f86', // also the wall of choroidal vessels
   retina: '#e6b8a8',
 }

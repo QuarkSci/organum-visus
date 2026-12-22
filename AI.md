@@ -458,6 +458,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   (`docs/handoff/CX-8-review.md`, 3-ko'rik): preparat nomlari 8/8, 60 fps, 10 sahnada regressiya yo'q. CX-9 ikkiga bo'lindi: `S1-wall` CL, `S1-uvea` Codex.
 - 2026-12-22 — ✅ CX-9a master'da (`cl/CX-9a`, merge --no-ff): `S1-wall` — episkleradan fotoretseptorgacha 9 qavat, oziqlanish animatsiyasi,
   `userData.stain`. Nomlar 8/8, 60 fps, kesimda 298 782 uchburchak (chegara 300k — zaxira deyarli yo'q). Qayta taqsimlash: CX-9b, CX-10b — CX, CX-10a — AG.
+- 2026-12-22 — ✅ Engine tuzatishi master'da (`cl/engine-uvea`, merge --no-ff): kiprikli tana qavatlariga to'qima sinfi, 14 tadan ko'p qavatda faqat
+  raqamli yorliq, siyrak to'qima yadrolari orasi. 🔧 CX-9b (`ba84253`): kapillyar va rangdor parda tomirlari z=0 kesimga tushmaydi, hujayralar faqat
+  kesim o'rtasida, mushak tutamlari kichik joyda. 🔧 CX-10a (`8e14e40`): nomlar va tezlik ✅; qovoq qavatlari orasida yoriq (bevel), Meybomiy
+  atsinuslari yo'lga ulanmagan, siniq tomirlar. Ochiq (CL): preparatda `cells` naqshi kichik masshtabda yaxlit binafsha — AG-7 oldidan.
 
 ---
 
@@ -607,8 +611,8 @@ jadval. Faqat hisobot.
 | CX-7 kontent + hujayra modellari | ✅ (2026-12-21) |
 | CX-8 shox parda | ✅ (2026-12-22; yakunini CL qildi, `cl/CX-8-yakun`) |
 | CX-9a ko'z devori (`S1-wall`) | ✅ (2026-12-22; CL qildi, `cl/CX-9a`) |
-| CX-9b tomirli parda (`S1-uvea`) | ⏳ **CX** (`cx/CX-9b`) |
-| CX-10a bulbus, qovoq | ⏳ **AG** (`ag/CX-10a`; CX-9b bilan parallel) |
+| CX-9b tomirli parda (`S1-uvea`) | 🔧 **CX** (`ba84253` qaytarildi 2026-12-22: tomirlar, hujayralar, mushak tutamlari) |
+| CX-10a bulbus, qovoq | 🔧 **AG** (`8e14e40` qaytarildi 2026-12-22: qovoq yoriqlari, bezlar, tomirlar) |
 | CX-10b gavhar (`S1-lens`) | ⏳ **CX** (`cx/CX-10b`; CX-9b dan keyin) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
