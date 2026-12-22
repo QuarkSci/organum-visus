@@ -127,7 +127,7 @@ export function sagittalLayer(opts: {
       const c = a + stride + 1
       const d = a + stride
       // Outward normal -X
-      idx.push(a, d, b, b, d, c)
+      idx.push(a, b, d, b, c, d)
     }
   }
 
@@ -153,7 +153,7 @@ export function sagittalLayer(opts: {
       const c = a + stride + 1
       const d = a + stride
       // Outward normal +X
-      idx.push(a, b, d, b, c, d)
+      idx.push(a, d, b, b, d, c)
     }
   }
 
@@ -220,7 +220,7 @@ export function closedTube(points: Point3[], radius: number | ((t: number) => nu
       const b = (i + 1) * radialSegments + j
       const c = (i + 1) * radialSegments + jn
       const d = i * radialSegments + jn
-      idx.push(a, b, d, b, c, d)
+      idx.push(a, d, b, b, d, c)
     }
   }
 

@@ -180,27 +180,27 @@ export function buildRectusTendons(ctx: SceneCtx) {
         const b = a + 1
         const c = a + stride + 1
         const d = a + stride
-        idx.push(a, d, b, b, d, c)
+        idx.push(a, b, d, b, c, d)
         const ia = innerOff + a
         const ib = innerOff + b
         const ic = innerOff + c
         const id = innerOff + d
-        idx.push(ia, ib, id, ib, ic, id)
+        idx.push(ia, id, ib, ib, id, ic)
       }
     }
     // Close all 4 edges
     for (let i = 0; i < segU; i++) {
       const l0 = i * stride
       const l1 = (i + 1) * stride
-      idx.push(l0, innerOff + l0, l1, l1, innerOff + l0, innerOff + l1)
+      idx.push(l0, l1, innerOff + l0, l1, innerOff + l1, innerOff + l0)
       const r0 = i * stride + segV
       const r1 = (i + 1) * stride + segV
-      idx.push(r0, r1, innerOff + r0, r1, innerOff + r1, innerOff + r0)
+      idx.push(r0, innerOff + r0, r1, r1, innerOff + r0, innerOff + r1)
     }
     for (let j = 0; j < segV; j++) {
-      idx.push(j, j + 1, innerOff + j, j + 1, innerOff + j + 1, innerOff + j)
+      idx.push(j, innerOff + j, j + 1, j + 1, innerOff + j, innerOff + j + 1)
       const e0 = segU * stride + j
-      idx.push(e0, innerOff + e0, e0 + 1, e0 + 1, innerOff + e0, innerOff + e0 + 1)
+      idx.push(e0, e0 + 1, innerOff + e0, e0 + 1, innerOff + e0 + 1, innerOff + e0)
     }
 
     const geo = new THREE.BufferGeometry()

@@ -182,7 +182,7 @@ export function closedTube(points: [number, number, number][], radius: number | 
       const b = (i + 1) * radialSegments + j
       const c = (i + 1) * radialSegments + jn
       const d = i * radialSegments + jn
-      idx.push(a, b, d, b, c, d)
+      idx.push(a, d, b, b, d, c)
     }
   }
 
