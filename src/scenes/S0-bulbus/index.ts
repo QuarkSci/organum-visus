@@ -100,7 +100,7 @@ const scene: SceneModule = {
   zoomTo: {
     cornea: 'S1-cornea', limbus: 'S1-cornea',
     iris: 'S1-uvea', 'corpus-ciliare': 'S1-uvea', 'processus-ciliares': 'S1-uvea',
-    choroidea: 'S1-uvea', 'tunica-vasculosa': 'S1-uvea',
+    sclera: 'S1-wall', choroidea: 'S1-wall', 'tunica-vasculosa': 'S1-wall',
     lens: 'S1-lens',
     retina: 'S2-retina', 'pars-optica': 'S2-retina',
     macula: 'S2-fovea', 'discus-n-optici': 'S2-fovea',

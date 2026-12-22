@@ -32,6 +32,10 @@ const CLASS_OF: Record<string, StainClass> = {
   bulbus: 'collagen',
   'tunica-fibrosa': 'collagen',
   sclera: 'collagen',
+  episclera: 'loose',
+  'sclera-propria': 'collagen',
+  'scleral-fibroblast': 'nuclei',
+  'lamina-fusca': 'pigment',
   cornea: 'collagen',
   'cornea-epi': 'cells',
   'cornea-epi-basal': 'cells',
@@ -65,7 +69,9 @@ const CLASS_OF: Record<string, StainClass> = {
   choroidea: 'pigment',
   suprachoroid: 'pigment',
   'lamina-vasculosa': 'pigment',
+  'melanocyte-choroid': 'pigment',
   choriocapillaris: 'blood',
+  'choriocap-endo': 'membrane',
   bruch: 'membrane',
   retina: 'cells',
   'pars-optica': 'cells',
@@ -183,6 +189,10 @@ const REAL_OVERRIDE: Record<string, string> = {
   iris: '#6b4a30',
   'iris-vasc': '#7a5638',
   choroidea: '#4a2a1c',
+  suprachoroid: '#5f4030',
+  'lamina-vasculosa': '#7d5442',
+  'melanocyte-choroid': '#2a170e',
+  'choriocap-endo': '#d58f86', // also the wall of choroidal vessels
   retina: '#e6b8a8',
 }
 
@@ -218,10 +228,10 @@ const ATLAS_OVERRIDE: Record<string, string> = {
   'lamina-fusca': '#9c6b4a',
   choroidea: '#7d4029',
   suprachoroid: '#8f5536',
-  'lamina-vasculosa': '#b84642',
+  'lamina-vasculosa': '#c9906c', // pigmented tissue between the vessels (the vessels are drawn as blood)
   'melanocyte-choroid': '#59301a',
   choriocapillaris: '#e04850',
-  'choriocap-endo': '#c73a44',
+  'choriocap-endo': '#ee9aa4',
   bruch: '#9ccce8',
   // S1-cornea: 5 distinct layers + limbus
   'cornea-epi': '#9b6bc6',

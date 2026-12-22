@@ -248,48 +248,74 @@ AG-6 master'da ✅ ekanini 10.3 taxtadan tekshir, bo'lmasa to'xta.
    Commit (o'zbekcha, batafsil), git push -u origin ag/AG-8, foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
 ```
 
-### AG (Antigravity, papka: ~/Documents/Loyihalar/organum-visus-ag) — CX-10 (AG ga o'tkazildi, 2026-12-22)
-```
-Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — AG.
-Vazifang: CX-10 (AI.md 10.2): ko'z olmasi, gavhar, qovoq realizmi. Bu vazifa Codex'dan senga o'tkazildi. Yangi chat.
-1) git fetch origin && git switch -c ag/CX-10 origin/master && npm i
-2) Tegadigan fayllar: src/scenes/S0-bulbus/**, src/scenes/S1-lens/**, src/scenes/S1-adnexa/**, src/cells/lens-*.ts,
-   docs/qa/CX-10*, docs/handoff/CX-10.md. Engine, kontrakt, registry, S0-development va boshqa sahnalarga tegma (kerak bo'lsa handoff'da so'ra).
-3) Har sahna alohida commit, shu tartibda:
-   a) S0-bulbus: silliq profil, sklera teksturasi, episkleral tomirlar, ko'ruv nervi qobiqlari, mushak paylarining kalta bo'laklari.
-      sclera va tunica-vasculosa dan zoomTo → S1-wall ni handoff'da so'ra (sahna CX-9 da quriladi, hozir qo'shma).
-   b) S1-lens: kapsula, kubsimon epiteliy (faqat oldingi yuzada), ekvatorda yadro kamoni, tolalar olti burchakli kesimda qatorlashgan.
-      src/cells/lens-fibers.ts da olti burchakli kesim ko'rinsin.
-   c) S1-adnexa: haqiqiy qovoq profili, Meybomiy bezi atsinuslari, kipriklar follikulalari bilan.
-   Har birida hujayralar oynasi, qavat qavslari (layers), organic.ts dan foydalan; tekis plita yo'q; hujayralar Poisson + jitter.
-4) Eski xato: S0-bulbus (processus-ciliares / corpus-ciliare) va S1-lens (m-ciliaris / corpus-ciliare) da shakllar bir-biriga kirgan,
-   preparatda bosilgan nom rasmga mos kelmaydi. Shakllarni ajrat yoki to'liq ichma-ich qil.
-5) O'lchamlar: docs/research/dimensions.md + To'xtayev (../organum-visus-sources/toxtayev/toxtayev_eye.txt); yangi o'lcham manbasi bilan.
-6) Tekshir: 4 rejim, H&E + kesim (Z va X, slayder chetdan chetgacha, oq bo'shliq yo'q), Hujayralar kesimdan OLDIN va KEYIN yoqilganda,
-   preparatda bosilgan nom, hujayra ko'ruvchi, 390×844, konsol 0, ≥ 50 fps, kesim bilan ≤ 300k uchburchak.
-   Screenshotlar docs/qa/CX-10-*.jpg (≤ 300 KB, har sahnaga kamida Real, Rangli, H&E + kesim, Hujayralar).
-7) docs/handoff/CX-10.md; npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs
-   Commit (o'zbekcha, batafsil), git push -u origin ag/CX-10, foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
-```
+### Taqsimot (2026-12-22, Codex qaytgach)
+CX-9b va CX-10a bir vaqtda ketadi, fayllari alohida. CX-10b CX-9b dan keyin, YANGI Codex chatida. Hammasi `cl/CX-9a` dan boshlanadi
+(unda `S1-wall`, yangi taxta va promptlar bor; AG va CL bitta repo, Codex uni lokal papkadan oladi).
 
-### CX (Codex, papka: ~/Documents/Loyihalar/organum-visus-cx/CX-7-work, YANGI chat) — CX-9b (limit qaytgach)
-CX-8 ni CL yakunladi, eski CX-8 chati davom ettirilmaydi. Papkadagi commit qilinmagan CX-8 ishi master'ga kirgan (1-qadam uni stash qiladi).
+### CX (Codex, papka: ~/Documents/Loyihalar/organum-visus-cx/CX-7-work, YANGI chat) — CX-9b
 ```
 Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — CX.
-Vazifang: CX-9b (AI.md 10.2, CX-9 ning S1-uvea qismi): tomirli parda old qismi. S1-wall ni CL qiladi. Internet yo'q, hammasi lokal.
-1) git stash push -u -m "CX-8 eski ish, master'ga kirgan"
-   git fetch /Users/apple/Documents/Loyihalar/organum-visus master && git switch -c cx/CX-9b FETCH_HEAD
-2) Tegadigan fayllar: src/scenes/S1-uvea/**, docs/qa/CX-9b*, docs/handoff/CX-9b.md. Kontrakt, registry, engine va boshqa sahnalarga tegma.
-3) S1-uvea: BITTA yaxlit meridional bo'lak (20–30° sektor): rangdor parda 5 qavati → ildizi → kiprikli tana (kesimda uchburchak,
-   mushakning 3 yo'nalishi) → yassi qism → ora serrata; kiprikli o'simtalar, Sinn tolalari, gavhar cheti, tashqarida sklera va limb.
-   Qorachiq animatsiyalari saqlansin; xorioideya zoomTo → S1-wall. "Uchib yurgan" alohida bloklar bo'lmasin.
-4) CX-8 saboqlari (namuna: src/scenes/S1-cornea): masshtab bir xil; hujayralar oynasi 0-kesimga tushsin, yoqilganda preparatda oq bo'shliq
-   qolmasin; tana va yadro yopiq va qopqoqli; hujayralar bir-biriga tegib tursin (Poisson, jitter ±15%); qo'shni qavatlar bitta umumiy sirtdan;
-   yashirin ikkinchi ko'rinish — userData.altView = true; preparat qatlamidagi qo'shimcha mesh yorug'liksiz materialda. Kesim bilan ≤ 300k
-   uchburchak, layers hamma qavatga.
-5) O'lchamlar: docs/research/dimensions.md + To'xtayev 387, 395–399-betlar; yangi o'lcham manbasi bilan.
-6) docs/handoff/CX-9b.md; tsc + build + validator; lokal commit (o'zbekcha, batafsil; push kerak emas), hash'ni foydalanuvchiga ber.
-   Brauzer ochilmasa "CL tekshiradi" deb yoz. Javoblar o'zbekcha.
+Vazifang: CX-9b: S1-uvea ni qaytadan qurish (tomirli parda old qismi). Internet yo'q, hammasi lokal.
+1) git status. Commit qilinmagan CX-8 ishi bo'lsa: git stash push -u -m "CX-8 eski ish, master'ga kirgan"
+   git fetch /Users/apple/Documents/Loyihalar/organum-visus cl/CX-9a && git switch -c cx/CX-9b FETCH_HEAD
+2) Tegadigan fayllar: src/scenes/S1-uvea/**, docs/qa/CX-9b*, docs/handoff/CX-9b.md. Boshqasiga tegma, kerak bo'lsa handoff'da so'ra.
+3) Hozirgi halqa va "uchib yurgan" bloklar o'rniga BITTA yaxlit meridional bo'lak (20–30° sektor), old tomondan orqaga:
+   a) rangdor parda: 5 qavat, sfinkter (qorachiq chetida) va dilatator (orqa yuzada), ildizi kiprikli tanaga ulanadi;
+   b) kiprikli tana: kesimda uchburchak; mushak 3 yo'nalishda (meridional tashqarida, radial o'rtada, sirkulyar ichkarida),
+      kesimda tolalar yo'nalishi ko'rinsin; o'simtalar markazida kapillyar, ustida ikki qavat epiteliy (tashqisi pigmentli);
+   c) yassi qism → ora serrata → xorioideya boshlanishi (zoomTo → S1-wall);
+   d) atrofi: tashqarida sklera va limb, ichkarida Sinn tolalari va gavhar cheti.
+   Qorachiq torayish/kengayish animatsiyalari saqlansin: to'xtaganda geometriya va kamera boshlang'ich holatga qaytsin.
+4) Namuna kod: src/scenes/S1-wall (umumiy qavat sirtlari — layout.ts, yopiq geometriya — geometry.ts, tomir — vessels.ts) va
+   src/scenes/S1-cornea. Nusxa ko'chirma, kerakli funksiyani import qil. Shart:
+   - 1 birlik = 10 mkm (yoki bitta boshqa masshtab, butun sahnada bir xil), qo'shni qavatlar bitta umumiy sirtdan, ustma-ust kirmasin;
+   - har mesh yopiq hajm, uchburchak yo'nalishi tashqariga; bezak bo'rtma: userData.noCap = true;
+   - tomir ichidagi qon: userData.stain = 'retinal-vessels', nomi sid bo'yicha qoladi;
+   - hujayralar oynasi 0-kesimga tushsin, tana + yadro yopiq, tegib tursin (Poisson, jitter ±15%), preparatda oq bo'shliq qolmasin;
+   - layers hamma asosiy qavatga; kesim bilan ≤ 300k uchburchak (engine kesilgan meshni stencil uchun yana 2 marta sanaydi: kesimsiz ~150k ol).
+5) O'lchamlar: docs/research/dimensions.md + To'xtayev 395–399-betlar; yangi o'lcham manbasi bilan. Manbada yo'q narsani "sxematik" deb yoz.
+6) docs/handoff/CX-9b.md (nima qilindi, fayllar, tekshiruv, manbalar, soddalashtirishlar);
+   npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs
+   Har bosqichdan (a, b, c+d) keyin lokal commit, limit tugasa ish yo'qolmasin. Push kerak emas, oxirgi hash'ni foydalanuvchiga ber.
+   Brauzer ochilmasa "vizual tekshiruvni CL qiladi" deb yoz, tekshirilmagan narsani tekshirildi dema. Javoblar o'zbekcha.
+```
+
+### AG (Antigravity, papka: ~/Documents/Loyihalar/organum-visus-ag, YANGI chat) — CX-10a
+```
+Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — AG.
+Vazifang: CX-10a: ko'z olmasi (S0-bulbus) va qovoq (S1-adnexa) realizmi. Gavharni Codex qiladi, S1-lens ga tegma.
+1) git status toza bo'lsin; git switch -c ag/CX-10a cl/CX-9a && npm i   (cl/CX-9a shu repodagi lokal branch)
+2) Tegadigan fayllar: src/scenes/S0-bulbus/**, src/scenes/S1-adnexa/**, docs/qa/CX-10a*, docs/handoff/CX-10a.md.
+   Engine, kontrakt, registry, content va boshqa sahnalarga tegma, kerak bo'lsa handoff'da so'ra.
+3) S0-bulbus (alohida commit): silliq profil, sklera teksturasi, episkleral tomirlar, ko'ruv nervi qobiqlari bilan, mushak paylarining kalta
+   bo'laklari. zoomTo dagi sclera / choroidea / tunica-vasculosa → 'S1-wall' qatori tayyor, o'zgartirma.
+   Eski xato: processus-ciliares va corpus-ciliare bir-biriga kirgan, preparatda bosilgan nom rasmga mos kelmaydi. Shakllarni ajrat.
+4) S1-adnexa (alohida commit): haqiqiy qovoq profili, teri, ko'z doiraviy mushagi, tog'ay plastinka (tarzal), Meybomiy bezi atsinuslari va
+   umumiy chiqaruv yo'li, kipriklar follikulalari bilan, konyunktiva; ko'z yoshi bezi atsinuslari. Hujayralar oynasi va layers.
+5) Namuna: src/scenes/S1-wall va S1-cornea. Qo'shni qavatlar bitta umumiy sirtdan, har mesh yopiq hajm, bezak bo'rtma noCap,
+   tomir ichidagi qon userData.stain = 'retinal-vessels', hujayralar Poisson + jitter ±15%, tekis plita yo'q.
+6) O'lchamlar: docs/research/dimensions.md + To'xtayev (../organum-visus-sources/toxtayev/toxtayev_eye.txt); yangi o'lcham manbasi bilan.
+   Kitob rasmlarini repoga ko'chirma.
+7) Brauzerda tekshir: 4 rejim; H&E + kesim Z va X, slayder chetdan chetgacha, oq bo'shliq yo'q; Hujayralar kesimdan OLDIN va KEYIN;
+   preparatda kamida 20 nuqta bosib nomini solishtir; ajratish; 390×844; konsol 0; ≥ 50 fps; kesim bilan ≤ 300k uchburchak.
+   Screenshotlar docs/qa/CX-10a-*.jpg (≤ 300 KB, har sahnaga Real, Rangli, H&E + kesim, Hujayralar).
+8) docs/handoff/CX-10a.md; npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs
+   Commit (o'zbekcha, batafsil), git push -u origin ag/CX-10a, foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
+```
+
+### CX (Codex, o'sha papka, YANGI chat) — CX-10b (CX-9b commit bo'lgach)
+```
+Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni). Sen — CX.
+Vazifang: CX-10b: gavhar (S1-lens) realizmi. Internet yo'q, hammasi lokal.
+1) git status toza bo'lsin; git switch -c cx/CX-10b cx/CX-9b   (gavhar cheti, Sinn tolalari va kiprikli tana S1-uvea bilan bir xil o'lchamda bo'lsin)
+2) Tegadigan fayllar: src/scenes/S1-lens/**, src/cells/lens-*.ts, docs/qa/CX-10b*, docs/handoff/CX-10b.md.
+3) Gavhar: kapsula (oldda qalinroq), kubsimon epiteliy FAQAT oldingi yuzada, ekvatorda yadro kamoni (cho'zilayotgan, yadrosi ichkariga
+   siljiyotgan hujayralar), po'stloq tolalari olti burchakli kesimda qator-qator, markazda yadrosiz zich yadro qismi, Sinn tolalari kapsulaga birikadi.
+   src/cells/lens-fibers.ts da olti burchakli kesim ko'rinsin. Akkomodatsiya va boshqa mavjud animatsiyalar saqlansin.
+4) Eski xato: m-ciliaris va corpus-ciliare bir-biriga kirgan, preparatda bosilgan nom rasmga mos kelmaydi. Ajrat yoki to'liq ichma-ich qil.
+5) CX-9b promptining 4-bandidagi texnik shartlar bu yerda ham amal qiladi (docs/PROMPTS.md). O'lchamlar manbali (dimensions.md + To'xtayev).
+6) docs/handoff/CX-10b.md; npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs
+   Lokal commit, push kerak emas, hash'ni foydalanuvchiga ber. Tekshirilmagan narsani tekshirildi dema. Javoblar o'zbekcha.
 ```
 
 ### Umumiy shablon (CX-8, CX-9, CX-10, AG-6, AG-7)

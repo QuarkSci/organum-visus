@@ -295,7 +295,7 @@ export class Engine {
 
     // Pickables: meshes that carry (or inherit) a sid; not engine-internal helpers.
     this.pickables = []
-    const capped: { object: THREE.Mesh; sid: string }[] = []
+    const capped: { object: THREE.Mesh; sid: string; stain?: string }[] = []
     const sids = new Set<string>()
     let hasCells = false
     this.root.traverse((o) => {
@@ -308,7 +308,7 @@ export class Engine {
       const mesh = o as THREE.Mesh
       const g = mesh.geometry
       if (g.index ? g.index.count / 3 > 4000 : (g.attributes.position?.count ?? 0) / 3 > 4000) g.computeBoundsTree()
-      if (!o.userData.noCap) capped.push({ object: mesh, sid })
+      if (!o.userData.noCap) capped.push({ object: mesh, sid, stain: o.userData.stain })
     })
     this.caps.build(capped, size * 4, this.colorOf)
     this.ao.radius = Math.max(0.5, size * 0.04)

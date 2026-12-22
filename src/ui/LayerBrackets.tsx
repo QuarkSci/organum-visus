@@ -19,12 +19,12 @@ function cleanLayerName(name: string): string {
 
 /**
  * Badge per layer. Retinal layers keep their textbook number (registry name "9. ...") in every scene, so the nerve
- * fibre layer is 9 in the fovea too; unnumbered neighbours (choroid, sclera) get their initial. Scenes without
- * numbered layers are simply counted 1, 2, 3...
+ * fibre layer is 9 in the fovea too; unnumbered neighbours (choroid, sclera) get their initial. Scenes where
+ * most layers have no number (cornea, eye wall) are simply counted 1, 2, 3...
  */
 function layerBadges(numbered: string[], shown: string[]): string[] {
   const nums = numbered.map((n) => /^(\d+)\.\s/.exec(n)?.[1])
-  if (!nums.some(Boolean)) return shown.map((_, i) => String(i + 1))
+  if (nums.filter(Boolean).length * 2 < nums.length) return shown.map((_, i) => String(i + 1))
   return shown.map((n, i) => nums[i] ?? n.charAt(0).toUpperCase())
 }
 
