@@ -8,7 +8,7 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { RotateCcw, X } from 'lucide-react'
-import type { CellCtx, CellModel } from '@/contract'
+import type { CellCtx, CellModel, ViewMode } from '@/contract'
 import { loadCellModel } from '@/cells'
 import { l10n } from '@/content/load'
 import { createTissueMaterial } from '@/engine/materials'
@@ -27,6 +27,8 @@ interface PartAnchor {
 export function CellViewer() {
   const sid = useOV((s) => s.cellView)
   const lang = useOV((s) => s.lang)
+  const mode = useOV((s) => s.mode)
+  const cellMode: ViewMode = mode === 'atlas' ? 'atlas' : 'real'
   const [model, setModel] = useState<CellModel | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [activePart, setActivePart] = useState<string | null>(null)
@@ -87,11 +89,12 @@ export function CellViewer() {
     if (!model || !hostRef.current) return
     const host = hostRef.current
 
+    const isAtlas = cellMode === 'atlas'
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false })
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
     renderer.outputColorSpace = THREE.SRGBColorSpace
-    renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 0.88
+    renderer.toneMapping = isAtlas ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping
+    renderer.toneMappingExposure = isAtlas ? 0.92 : 0.88
     renderer.setClearColor(0x000000, 0)
     host.appendChild(renderer.domElement)
 
@@ -117,10 +120,10 @@ export function CellViewer() {
     }
     controls.addEventListener('start', stopRotate)
 
-    const hemi = new THREE.HemisphereLight('#fffaf5', '#4b5263', 0.34)
-    const key = new THREE.DirectionalLight('#fff5ea', 1.2)
+    const hemi = new THREE.HemisphereLight('#fffaf5', '#4b5263', isAtlas ? 0.52 : 0.34)
+    const key = new THREE.DirectionalLight('#fff5ea', isAtlas ? 1.1 : 1.2)
     key.position.set(1.1, 1.3, 0.8)
-    const rim = new THREE.DirectionalLight('#b8d4ff', 0.6)
+    const rim = new THREE.DirectionalLight('#b8d4ff', isAtlas ? 0.36 : 0.6)
     rim.position.set(-0.95, 0.5, -0.85)
     camera.add(key, rim)
     scene.add(camera, hemi)
@@ -134,7 +137,7 @@ export function CellViewer() {
       THREE,
       root,
       material(matSid, opts) {
-        const m = createTissueMaterial(matSid, 'real', opts)
+        const m = createTissueMaterial(matSid, cellMode, opts)
         ownMats.push(m)
         return m
       },
@@ -393,7 +396,7 @@ export function CellViewer() {
       renderer.dispose()
       el.remove()
     }
-  }, [model])
+  }, [model, cellMode])
 
   if (!sid) return null
   const S = t(lang)

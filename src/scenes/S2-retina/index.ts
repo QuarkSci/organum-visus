@@ -1,5 +1,5 @@
 import type * as THREE_NS from 'three'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { SceneCtx, SceneModule } from '@/contract'
 import {
   cellHexPrism,
@@ -57,6 +57,18 @@ function mergeParts(THREE: typeof THREE_NS, parts: THREE_NS.BufferGeometry[]): T
   if (!merged) throw new Error('S2-retina: mergeGeometries failed')
   merged.computeVertexNormals()
   return merged
+}
+
+/** Watertight, smooth-shaded 20-triangle icosahedron for dense nuclear layers (capped cleanly within <= 300k tris). */
+function smoothNucleusGeo(THREE: typeof THREE_NS): THREE_NS.BufferGeometry {
+  const raw = new THREE.IcosahedronGeometry(1, 0)
+  // Delete flat normals & UVs before welding vertices so mergeVertices collapses all 12 shared corners cleanly.
+  raw.deleteAttribute('normal')
+  raw.deleteAttribute('uv')
+  const welded = mergeVertices(raw, 1e-4)
+  raw.dispose()
+  welded.computeVertexNormals()
+  return welded
 }
 
 /**
@@ -328,11 +340,10 @@ function buildPhotoreceptorsAndOnl(
     }
   }
 
-  const nucGeo = new THREE.SphereGeometry(1, 6, 4) // 48 smooth-shaded tris per nucleus
+  const nucGeo = smoothNucleusGeo(THREE) // 20 smooth-shaded tris per nucleus, watertight for solid section caps
   const onlNucMesh = instanceCells(nucGeo, ctx.material('r04-onl'), onlAllPts, {
     sid: 'r04-onl',
     cellLayer: true,
-    noCap: true,
     y: (_x, _z, i) => onlAllY[i],
     scale: [3.65, 3.95, 3.65],
     jitter: 0.15,
@@ -376,12 +387,11 @@ function buildInlInterneurons(
       inlAllY.push(baseY + (rnd() - 0.5) * 2.0)
     }
   }
-  const inlNucGeo = new THREE.SphereGeometry(1, 6, 4)
+  const inlNucGeo = smoothNucleusGeo(THREE)
   inlGroup.add(
     instanceCells(inlNucGeo, ctx.material('r06-inl'), inlAllPts, {
       sid: 'r06-inl',
       cellLayer: true,
-      noCap: true,
       y: (_x, _z, i) => inlAllY[i],
       scale: [3.8, 4.1, 3.8],
       jitter: 0.15,

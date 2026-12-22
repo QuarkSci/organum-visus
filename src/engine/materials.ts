@@ -44,6 +44,7 @@ const PROFILE_BY_CLASS: Record<StainClass, TissueProfile> = {
 }
 
 const WARM_SUBSURFACE = new THREE.Color('#ffd8c8')
+const PURE_WHITE = new THREE.Color('#ffffff')
 
 let sharedNormalMap: THREE.DataTexture | null = null
 
@@ -165,7 +166,7 @@ export function applyMaterialMode(mat: THREE.MeshPhysicalMaterial, mode: ViewMod
   mat.color.set(hex)
   mat.clearcoat = 0
 
-  if (mode === 'real' || mode === 'atlas') {
+  if (mode === 'real') {
     const p = tissueProfile(sid)
     mat.roughness = p.roughness
     mat.sheen = p.sheen
@@ -175,6 +176,16 @@ export function applyMaterialMode(mat: THREE.MeshPhysicalMaterial, mode: ViewMod
     const ns = mat.transparent && mat.opacity < 0.5 ? p.normalScale * 0.3 : p.normalScale
     mat.normalScale.set(ns, ns)
     mat.envMapIntensity = p.envMapIntensity
+  } else if (mode === 'atlas') {
+    // Illustrated atlas: lower envMap and subtle own-hue sheen so rich textbook colors never wash out.
+    const p = tissueProfile(sid)
+    mat.roughness = Math.min(0.74, p.roughness + 0.06)
+    mat.sheen = p.sheen * 0.25
+    mat.sheenRoughness = 0.72
+    mat.sheenColor.set(hex).lerp(PURE_WHITE, 0.2)
+    const ns = mat.transparent && mat.opacity < 0.5 ? p.normalScale * 0.2 : p.normalScale * 0.55
+    mat.normalScale.set(ns, ns)
+    mat.envMapIntensity = p.envMapIntensity * 0.42
   } else if (mode === 'he') {
     // H&E: matte, flat slide look so calibrated hematoxylin/eosin hues read cleanly.
     mat.roughness = 0.9
