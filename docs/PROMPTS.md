@@ -232,6 +232,20 @@ Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq. Sen — CX. Va
    foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
 ```
 
+### AG (Antigravity, papka: ~/Documents/Loyihalar/organum-visus-ag) — AG-8 (AG-6 master'ga tushgach)
+```
+Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq. Sen — AG. Vazifang: AG-8 ("Rangli" rejimi, AI.md 10.2).
+AG-6 master'da ✅ ekanini 10.3 taxtadan tekshir, bo'lmasa to'xta.
+1) git fetch origin && git switch -c ag/AG-8 origin/master && npm i
+2) src/engine/palette.ts dagi TODO(AG-8): 'atlas' rejimi uchun to'qima turlari bo'yicha rangli atlas palitrasi. Yonma-yon qavatlar aniq
+   ajralsin; Real, H&E, Sxema ranglari o'zgarmasin. materials.ts / Engine.applyMode: ranglar oqarib ketmasin. CellViewer 'atlas' ga ergashsin.
+   Kontrakt, Header va sahnalarga tegma. Kitob rasmlarini repoga ko'chirma — faqat rang etaloni sifatida qara.
+3) Hamma sahna × 4 rejim: konsol 0, FPS ≥ 50. Screenshotlar docs/qa/AG-8-*.jpg (≤ 300 KB; Real va Rangli yonma-yon: shox parda, to'r parda,
+   uvea, hujayra ko'ruvchi, 390×844).
+4) docs/handoff/AG-8.md; npx tsc -p tsconfig.app.json --noEmit && npm run build && rm -rf dist && node scripts/validate-content.mjs
+   Commit (o'zbekcha, batafsil), git push -u origin ag/AG-8, foydalanuvchiga 5 qatorlik xulosa. Javoblar o'zbekcha.
+```
+
 ### Umumiy shablon (CX-8, CX-9, CX-10, AG-6, AG-7)
 ```
 Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — <CX|AG>.

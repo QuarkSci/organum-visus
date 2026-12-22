@@ -41,6 +41,7 @@ function ModeSeg() {
   const S = t(lang)
   const modes: [ViewMode, string][] = [
     ['real', S.modeReal],
+    ['atlas', S.modeAtlas],
     ['he', S.modeHE],
     ['schema', S.modeSchema],
   ]

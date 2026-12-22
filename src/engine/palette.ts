@@ -208,6 +208,7 @@ export function colorFor(sid: string, mode: ViewMode): string {
   const cls = CLASS_OF[sid]
   if (mode === 'he') return heColor(sid)
   if (mode === 'schema') return SCHEMA[(schemaIndex.get(sid) ?? hash(sid)) % SCHEMA.length]
+  // TODO(AG-8): 'atlas' gets its own illustrated-atlas palette; until then it falls back to the 'real' colours.
   return REAL_OVERRIDE[sid] ?? (cls ? REAL[cls] : '#cfc6c0')
 }
 

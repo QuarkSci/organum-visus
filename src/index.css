@@ -493,8 +493,12 @@ button { cursor: pointer; }
 @media (pointer: coarse) and (max-width: 767px) {
   .seg > button { padding: 0 9px; }
 }
-@media (pointer: coarse) and (max-width: 379px) {
-  .seg > button { padding: 0 7px; }
+/* Four view modes + three languages have to share one phone-wide bar. */
+@media (max-width: 430px) {
+  .view-group .seg > button { padding: 0 6px; font-size: 12px; }
+}
+@media (max-width: 379px) {
+  .view-group .seg > button { padding: 0 4px; font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .inspector, .anim-card, .menu, .toast, .slide-panel, .viewer, .tour-card { animation: none; }
