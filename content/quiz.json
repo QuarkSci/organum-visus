@@ -3179,5 +3179,340 @@
         "quote": "aylanadi. Qadahning ichki dеvoridan xususiy to‘r parda"
       }
     ]
+  },
+  {
+    "id": "cx7-001",
+    "sid": "episclera",
+    "type": "mcq",
+    "q": {
+      "uz": "Episklerani qo‘shni zich stromadan qaysi belgi ajratadi?"
+    },
+    "options": [
+      {
+        "uz": "Siyrak tutamlar va mayda tomirlar"
+      },
+      {
+        "uz": "Ko‘p qavatli epiteliy"
+      },
+      {
+        "uz": "Tartibli shaffof lamellalar"
+      },
+      {
+        "uz": "Fenestrali endoteliy"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Skleraning eng tashqi qavatini hosil qiladi."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx7-002",
+    "sid": "sclera-propria",
+    "type": "mcq",
+    "q": {
+      "uz": "Sklera xususiy moddasida qaysi hujayralar kollagen tutamlari orasida yotadi?"
+    },
+    "options": [
+      {
+        "uz": "Tayoqchalar"
+      },
+      {
+        "uz": "Yassi fibroblastlar"
+      },
+      {
+        "uz": "Kolbachalar"
+      },
+      {
+        "uz": "Pigmentsiz epiteliotsitlar"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Tutamlar orasida yassi fibroblastlar yotadi."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 387,
+        "quote": "kollagеn tolalar tutamlari orasida yassilashgan fibroblastlar va alohida-alohida"
+      }
+    ]
+  },
+  {
+    "id": "cx7-003",
+    "sid": "lamina-fusca",
+    "type": "mcq",
+    "q": {
+      "uz": "Qo‘ng‘ir plastinka skleraning qaysi tomonida joylashadi?"
+    },
+    "options": [
+      {
+        "uz": "Kon’yunktivaga qaragan yuzasida"
+      },
+      {
+        "uz": "Episklera tashqarisida"
+      },
+      {
+        "uz": "Xorioideyaga qaragan yuzasida"
+      },
+      {
+        "uz": "Gavhar kapsulasi ichida"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Skleraning ichki yuzasida joylashgan."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx7-004",
+    "sid": "ciliary-supra",
+    "type": "mcq",
+    "q": {
+      "uz": "Qaysi qavat sklera bilan kiprikli mushak orasida yotadi?"
+    },
+    "options": [
+      {
+        "uz": "Bazal plastinka"
+      },
+      {
+        "uz": "Pigmentli epiteliy"
+      },
+      {
+        "uz": "Tomirli stroma"
+      },
+      {
+        "uz": "Kiprikli tana usti plastinkasi"
+      }
+    ],
+    "answer": 3,
+    "explain": {
+      "uz": "Skleraning ichki yuzasi bilan kiprikli mushak orasida yotadi."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx7-005",
+    "sid": "ciliary-stroma",
+    "type": "mcq",
+    "q": {
+      "uz": "Kiprikli tana stromasida qaysi tarkibiy qismlar ko‘p?"
+    },
+    "options": [
+      {
+        "uz": "Fotoretseptorlar va disklar"
+      },
+      {
+        "uz": "Qon tomirlari va pigment hujayralari"
+      },
+      {
+        "uz": "Gavhar tolalari va kristallinlar"
+      },
+      {
+        "uz": "Shoxlangan neyronlar va sinapslar"
+      }
+    ],
+    "answer": 1,
+    "explain": {
+      "uz": "Stromada qon tomirlari va pigment hujayralari ko‘p."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 396,
+        "quote": "qon tomirlari va pigmеnt hujayralariga boy"
+      }
+    ]
+  },
+  {
+    "id": "cx7-006",
+    "sid": "ciliary-basal",
+    "type": "mcq",
+    "q": {
+      "uz": "Stroma tomonidagi bazal plastinkaga qaysi hujayralar bevosita tayanadi?"
+    },
+    "options": [
+      {
+        "uz": "Pigmentli epiteliy"
+      },
+      {
+        "uz": "Pigmentsiz epiteliy"
+      },
+      {
+        "uz": "Gavhar tolalari"
+      },
+      {
+        "uz": "Keratositlar"
+      }
+    ],
+    "answer": 0,
+    "explain": {
+      "uz": "Stroma va pigmentli epiteliy chegarasida joylashadi."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx7-007",
+    "sid": "sclera",
+    "type": "order-layers",
+    "q": {
+      "uz": "Sklera qavatlarini tashqaridan ichkariga tartiblang."
+    },
+    "options": [
+      {
+        "uz": "Xususiy modda"
+      },
+      {
+        "uz": "Qo‘ng‘ir plastinka"
+      },
+      {
+        "uz": "Episklera"
+      }
+    ],
+    "answer": [
+      2,
+      0,
+      1
+    ],
+    "explain": {
+      "uz": "Episklera → Xususiy modda → Qo‘ng‘ir plastinka."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx7-008",
+    "sid": "m-ciliaris",
+    "type": "order-layers",
+    "q": {
+      "uz": "Kiprikli mushak tutamlarini sklera tomonidan ichkariga tartiblang."
+    },
+    "options": [
+      {
+        "uz": "Sirkulyar"
+      },
+      {
+        "uz": "Meridional"
+      },
+      {
+        "uz": "Radial"
+      }
+    ],
+    "answer": [
+      1,
+      2,
+      0
+    ],
+    "explain": {
+      "uz": "Meridional → Radial → Sirkulyar."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 397,
+        "quote": "halqasimon mushak qavatini hosil qiluvchi o‘rta radial va sirkulyar"
+      },
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx7-009",
+    "sid": "corpus-ciliare",
+    "type": "order-layers",
+    "q": {
+      "uz": "Kiprikli o‘simta markazidan orqa kamera tomon tuzilmalarni tartiblang."
+    },
+    "options": [
+      {
+        "uz": "Pigmentsiz epiteliy"
+      },
+      {
+        "uz": "Tomirli stroma"
+      },
+      {
+        "uz": "Pigmentli epiteliy"
+      },
+      {
+        "uz": "Pigmentli epiteliyning bazal plastinkasi"
+      }
+    ],
+    "answer": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "explain": {
+      "uz": "Tomirli stroma → Pigmentli epiteliyning bazal plastinkasi → Pigmentli epiteliy → Pigmentsiz epiteliy."
+    },
+    "src": [
+      {
+        "book": "ross",
+        "chapter": "Ross 8e, Ch 24 Eye"
+      }
+    ]
+  },
+  {
+    "id": "cx7-010",
+    "sid": "m-ciliaris",
+    "type": "mcq",
+    "q": {
+      "uz": "Meridional kesimda bevosita sklera ostida kiprikli mushakning qaysi tutamlari yotadi?"
+    },
+    "options": [
+      {
+        "uz": "Sirkulyar"
+      },
+      {
+        "uz": "Radial"
+      },
+      {
+        "uz": "Meridional"
+      },
+      {
+        "uz": "Qorachiq sfinkteri tutamlari"
+      }
+    ],
+    "answer": 2,
+    "explain": {
+      "uz": "Tashqi meridional tutamlar skleraga eng yaqin joylashgan."
+    },
+    "src": [
+      {
+        "book": "toxtayev",
+        "page": 397,
+        "quote": "sklеraning ostida joylashgan tashqi mеridional mushak tutamlari"
+      }
+    ]
   }
 ]

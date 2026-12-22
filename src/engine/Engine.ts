@@ -218,7 +218,7 @@ export class Engine {
 
   private applyMode(mode: ViewMode) {
     for (const m of this.mats.values()) applyMaterialMode(m, mode)
-    const isReal = mode === 'real'
+    const isReal = mode === 'real' || mode === 'atlas' // 'atlas' shares the studio lighting, only colours differ
     const isHE = mode === 'he'
     this.scene.environment = isReal ? this.envRT.texture : null
     this.renderer.toneMapping = isReal ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping
@@ -629,7 +629,7 @@ export class Engine {
     this.caps.sync()
     this.renderer.render(this.scene, this.camera)
     const st = useOV.getState()
-    if (st.mode === 'real') this.ao.apply(this.renderer, this.scene, this.camera, this.caps.group)
+    if (st.mode === 'real' || st.mode === 'atlas') this.ao.apply(this.renderer, this.scene, this.camera, this.caps.group)
     this.projectLayers()
     if (st.clip.on && this.slide.attached) {
       if (this.anim) this.slide.invalidate() // modules move things during their animations

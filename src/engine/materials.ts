@@ -165,7 +165,7 @@ export function applyMaterialMode(mat: THREE.MeshPhysicalMaterial, mode: ViewMod
   mat.color.set(hex)
   mat.clearcoat = 0
 
-  if (mode === 'real') {
+  if (mode === 'real' || mode === 'atlas') {
     const p = tissueProfile(sid)
     mat.roughness = p.roughness
     mat.sheen = p.sheen

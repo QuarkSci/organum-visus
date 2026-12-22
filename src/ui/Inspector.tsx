@@ -113,7 +113,7 @@ export function Inspector() {
           {mode !== 'he' && (
             <span className="pill">
               <span className="sw" style={{ background: colorFor(sid, mode) }} />
-              {mode === 'real' ? S.modeReal : S.modeSchema}
+              {mode === 'real' ? S.modeReal : mode === 'atlas' ? S.modeAtlas : S.modeSchema}
             </span>
           )}
         </div>

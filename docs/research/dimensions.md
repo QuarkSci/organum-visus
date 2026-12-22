@@ -186,3 +186,11 @@ Parafoveal soha (fovea markazidan `~1.0–1.5 mm` uzoqlikda) to'r pardaning **ba
 32. **Mandal SK, Majumdar B, Ganguly P, et al.** *Total or subtotal replacement of tarsal plate by novel silicone plate for upper eyelid reconstruction in malignant tumors.* Indian J Ophthalmol. 2021;69(10):2788–2793. PMID: `34571636` · DOI: `10.4103/ijo.ijo_2822_20`
 33. **To'xtayev Q.R.** *Gistologiya, sitologiya va embriologiya.* Toshkent, 2019 — XI bob ("Ko'ruv a'zosi"), 382–416-betlar.
 34. **Yushkantseva S.I., Bykov V.L.** *Gistologiya, sitologiya va embriologiya atlasi* (o'zbekcha nashri) — 59–62-betlar, 125–132-rasmlar.
+
+### CX-7 — hujayra va plastinka masshtabi
+
+| Tuzilma | O‘lchanadigan belgi | O‘lcham | Manba |
+|---|---|---|---|
+| `stroma-lamella` | Inson shox pardasi stromasidagi bitta kollagen plastinkasining qalinligi | 1–3 mkm | [Inson shox pardasining lamellyar tuzilishi, SHG mikroskopiyasi, 2023](https://doi.org/10.1038/s41377-023-01224-0) |
+| `limbal-stem` | Limb epiteliysidagi kam differensiallashgan ildiz hujayrasi diametri | ≤12 mkm | [Limb epitelial ildiz hujayralari, 2024](https://doi.org/10.1186/s12967-024-05603-y) |
+| `suprachoroid` | Xorioideyaning skleraga tutash tashqi plastinkasi qalinligi | ≈30 mkm | To‘xtayev, 399-bet, «qalinligi 30 mkm atrofida» |

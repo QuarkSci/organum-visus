@@ -427,6 +427,20 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   M4 GPU'da konsol 0, `_example` 147k uchburchak, S1-cornea H&E va S0-bulbus Sxema master bilan bir xil. Tuzatish (AG, AG-6 boshida): hujayra
   ko'ruvchida model oynaga sig'dirilmagan (~20%) va yon tomondan ko'rinadi; `_example` da hujayralar butun hajmda — 10.1.2 "oyna" yo'q.
   CX-7 A (`4addbcc`) CL tomonidan lokal tekshirildi (112/112, To'xtayev 5/5, xalqaro 2/3 — `ciliary-basal` noaniq), push kutilmoqda.
+- 2026-12-21 — ✅ CX-7 A master'da (merge --no-ff, `4addbcc`): 17 id kontenti (wall, uvea, cornea), 10 yangi savol, dimensions.md. Codex muhitida
+  github.com DNS yo'q → branch push qilinmadi, CL lokal klondan (`organum-visus-cx/CX-7-work`) oldi. Qamrov ✅ (registry'da faqat `pending` va `tox`),
+  tsc + build ✅, validator 112/112, 0 pending, 105 savol; To'xtayev 5/5 (387, 396, 398-betlar), xalqaro 3/3 — `ciliary-basal` 3-fakti CL tuzatdi
+  ("Brux membranasiga (bazal kompleks) davom etadi"). B qism (14 hujayra modeli) Codex'da lokal davom etadi, CL lokal papkadan oladi.
+- 2026-12-21 — ✅ CX-7 B master'da (merge --no-ff, lokal `5231825`, push yo'q — Codex'da DNS): 14 hujayra modeli `src/cells/*.ts`, kontakt varaq
+  `docs/qa/CX-7-cells.jpg`. CL: qamrov ✅, tsc + build ✅, validator 112/112, AG-6 bilan birga konfliktsiz. Kichik (CX-8/CX-10 da): `lens-fibers` olti
+  burchakli kesim ko'rinmaydi, `cornea-epi-wing` qanotlari ellips, 6 modelda `size` bo'sh.
+- 2026-12-21 — 🔧 AG-6 qaytarildi (`origin/ag/AG-6`, `a34f5cc`): AG-5 tuzatishlari, 7 hujayra modeli, organik qavatlar, 1–10 qavslar, H&E ✅; M4 GPU'da
+  10/10 sahna, konsol 0, S2-retina 154k. ❌ hujayralar hali muntazam katak (`for … += 22`, Poisson yo'q), zich binafsha yadro qatorlari yo'q;
+  qavslarda raqam ikki marta ("1 1. Pigmentli qavat"). Ro'yxat: `docs/handoff/AG-6-review.md`. Foydalanuvchi qarori: yangi **"Rangli"** ko'rinish
+  rejimi (atlas illyustratsiyasi ranglari) qo'shiladi — CL kontrakt, AG palitra/material.
+- 2026-12-22 — ✅ "Rangli" rejimi kontrakti (CL): `ViewMode` + `'atlas'`, header'da 4-tugma, Inspector yorlig'i; ranglar AG-8 gacha Real bilan bir xil.
+  M4 GPU'da 9/9 sahna, konsol 0. To'rtinchi tugma telefonda header'ni toshirardi → ≤ 430 px da tugmalar ixchamlashtirildi (360–1110 px, uz/en ✅).
+  Yangi vazifa: **AG-8** (palitra, material, hujayra ko'ruvchi).
 
 ---
 
@@ -543,6 +557,19 @@ kipriklar follikulalari bilan. Hujayralar oynasi har birida. `S0-development` o'
 ko'ruvchi (tashqi segment disklari, bog'lovchi kiprik, ichki segment mitoxondriyalari, yadro, tola, sinaptik tana). Fovea va
 fotoretseptor sahnalari yangi materiallar bilan sayqallanadi.
 
+#### AG-8 — "Rangli" rejimi: atlas illyustratsiyasi ranglari   · Bog'liq: AG-6 (tuzatishlar master'da)
+Kontrakt tayyor (CL): `ViewMode` = `'real' | 'atlas' | 'he' | 'schema'`, tugma "Rangli" (en "Atlas"). Hozir `'atlas'` Real ranglarini
+ko'rsatadi (`palette.ts` → `TODO(AG-8)`), yorug'lik va AO Real bilan bir xil.
+- `src/engine/palette.ts`: `ATLAS` — `StainClass` bo'yicha to'yingan, yumshoq ranglar (yadro binafsha, kollagen pushti, mushak qizg'ish,
+  pigment qo'ng'ir, nerv lilac, membrana oqish-ko'k, qon qizil, suyuqlik och ko'k) + kerakli `sid` lar uchun `ATLAS_OVERRIDE`. Yonma-yon
+  qavatlar bir-biridan aniq ajralsin (shox parda 5, to'r parda 10, ko'z devori qavatlari). H&E, Real va Sxema ranglari o'zgarmaydi.
+- `src/engine/materials.ts`, `Engine.ts` (faqat `applyMode`): ACES ranglarni oqartirmasin (exposure / sheen / envMap `'atlas'` uchun alohida).
+- `src/ui/CellViewer.tsx`: hozir doim `'real'` — `'atlas'` tanlangan bo'lsa shu rejim ranglarida ochilsin.
+- **Tayyor mezoni:** hamma sahna × Rangli konsol 0, 4 rejim almashganda eski ranglar tiklanadi, FPS ≥ 50; Real va Rangli yonma-yon
+  screenshotlar (`docs/qa/AG-8-*.jpg`: shox parda, to'r parda, uvea, hujayra ko'ruvchi, 390×844).
+- **Tegadigan fayllar:** `src/engine/palette.ts`, `src/engine/materials.ts`, `src/engine/Engine.ts`, `src/ui/CellViewer.tsx`,
+  `docs/qa/AG-8*`, `docs/handoff/AG-8.md`. Kontrakt, Header va sahnalarga tegilmaydi.
+
 #### AG-7 — v2 yakuniy QA   · Bog'liq: hammasi
 Jonli saytda 10 sahna × (Real, H&E + kesim, Hujayralar, hujayra ko'ruvchi) × 4 o'lcham; FPS; konsol; 10.1 mezonlari bo'yicha
 jadval. Faqat hisobot.
@@ -553,13 +580,14 @@ jadval. Faqat hisobot.
 |---|---|
 | CL-5 kontrakt + registry | ✅ (2026-12-21) |
 | AG-5 vizual poydevor | ✅ (2026-12-21; 2 ta kichik tuzatish AG-6 boshida — handoff) |
-| CX-7 kontent + hujayra modellari | ⏳ (A qism darhol) |
+| CX-7 kontent + hujayra modellari | ✅ (2026-12-21) |
 | CX-8 shox parda | ⏳ |
 | CX-9 tomirli parda + ko'z devori | ⏳ |
 | CX-10 bulbus, gavhar, qovoq | ⏳ |
-| AG-6 to'r parda hujayralari | ⏳ |
+| AG-6 to'r parda hujayralari | 🔧 (ko'rik: `docs/handoff/AG-6-review.md`) |
+| AG-8 "Rangli" rejimi | ⏳ (kontrakt ✅; AG-6 dan keyin) |
 | AG-7 yakuniy QA | ⏳ |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
-→ CX-10 → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
+→ AG-8 (AG-6 dan keyin) → CX-10 → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
 ko'z devori va to'r parda hujayralari qisqartirilmaydi.**

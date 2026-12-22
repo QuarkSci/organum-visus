@@ -1087,5 +1087,85 @@
         ]
       }
     ]
+  },
+  {
+    "id": "stroma-lamella",
+    "tissue": {
+      "uz": "Kollagenli plastinka"
+    },
+    "histology": [
+      {
+        "uz": "Plastinkalar shox parda yuzasiga parallel yotadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "plastinkalar muguz parda yuzasiga parallеl holda"
+          }
+        ]
+      },
+      {
+        "uz": "Qo‘shni plastinkalardagi kollagen yo‘nalishlari kesishadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 389,
+            "quote": "o‘zaro burchak ostida kеsishib joylashgan yupqa gomogеn plastinkalaridan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kollagen fibrillalarining tartibli joylashuvi yorug‘lik sochilishini kamaytiradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#e6b4c3",
+      "look_uz": "Yupqa pushti qatlamlar orasidan yassi keratosit yadrolari ko‘rinadi."
+    }
+  },
+  {
+    "id": "limbal-stem",
+    "tissue": {
+      "uz": "Bazal epitelial hujayra"
+    },
+    "histology": [
+      {
+        "uz": "Shox parda chekkasida, limb epiteliysining bazal qatlamida joylashadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Bo‘linib, shox parda yuzasidagi eskirgan epiteliy o‘rnini to‘ldiruvchi avlod hujayralarini beradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#865d87",
+      "look_uz": "Bazal qatordagi mayda hujayralar orasida yotadi. H&E bo‘yog‘i ildiz hujayrasini alohida tasdiqlamaydi."
+    }
   }
 ]

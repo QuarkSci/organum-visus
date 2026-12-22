@@ -111,7 +111,8 @@ export interface Micrograph {
 
 export type SceneId = 'S0-bulbus' | 'S1-cornea' | 'S1-uvea' | 'S1-lens' | 'S2-retina' | 'S2-fovea' | 'S3-photoreceptor' | 'S1-adnexa' | 'S0-development' | 'S1-wall'
 
-export type ViewMode = 'real' | 'he' | 'schema'
+/** 'atlas' = "Rangli": illustrated-atlas colours with the lighting of 'real'. Scenes treat it like 'real' (same geometry). */
+export type ViewMode = 'real' | 'atlas' | 'he' | 'schema'
 
 /** Provided by the engine (Claude Code, CL-0). Modules never create their own renderer/camera. */
 export interface SceneCtx {
@@ -120,7 +121,7 @@ export interface SceneCtx {
   camera: THREE.PerspectiveCamera
   /** Shared material factory: same sid → consistent colors across modules and modes. */
   material(sid: string, opts?: { transparent?: boolean; opacity?: number }): THREE.Material
-  /** Current mode; subscribe to react to 'he' / 'schema' switches. */
+  /** Current mode; subscribe to react to 'atlas' / 'he' / 'schema' switches. */
   mode(): ViewMode
   onMode(cb: (m: ViewMode) => void): () => void
   /** Clip plane controlled by the engine (cut / H&E section). Pass to custom materials if you make any. */

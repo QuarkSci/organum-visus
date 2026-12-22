@@ -827,5 +827,414 @@
       "he": "#8e508d",
       "look_uz": "kiprikli o‘simtalar yuzasida pigmentli va pigmentsiz hujayralar qatori"
     }
+  },
+  {
+    "id": "m-ciliaris-merid",
+    "tissue": {
+      "uz": "Silliq mushak"
+    },
+    "histology": [
+      {
+        "uz": "Skleraga eng yaqin tutamlar meridian bo‘ylab yo‘naladi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 397,
+            "quote": "Bеvosita sklеraning ostida joylashgan tashqi mеridional mushak"
+          }
+        ]
+      },
+      {
+        "uz": "Tutamlar silliq mushak hujayralaridan tuzilgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 397,
+            "quote": "joylashgan silliq mushak hujayralar tutamlaridan tashkil topgan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Qisqarganda xorioideyaning old qismini oldinga tortadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#cb8594",
+      "look_uz": "Meridional kesimda chetdagi cho‘zinchoq pushti tutamlar ko‘rinadi."
+    }
+  },
+  {
+    "id": "m-ciliaris-radial",
+    "tissue": {
+      "uz": "Silliq mushak"
+    },
+    "histology": [
+      {
+        "uz": "Radial tutamlar mushakning o‘rta qismini egallaydi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 397,
+            "quote": "halqasimon mushak qavatini hosil qiluvchi o‘rta radial"
+          }
+        ]
+      },
+      {
+        "uz": "Tutamlar silliq mushak hujayralaridan tuzilgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 397,
+            "quote": "silliq mushak hujayralar tutamlaridan tashkil topgan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Boshqa tutamlar bilan birga qisqarib, kiprikli belbog‘ tolalarining tarangligini kamaytiradi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 397,
+            "quote": "Siliar mushakning qisqarishi gavharning aylana bog‘lami tolalari – kiprikli bеlbog‘ning bo‘shashishiga"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#cb8594",
+      "look_uz": "O‘rta sohada turli burchak ostida kesilgan pushti tutamlar ko‘rinadi."
+    }
+  },
+  {
+    "id": "m-ciliaris-circ",
+    "tissue": {
+      "uz": "Silliq mushak"
+    },
+    "histology": [
+      {
+        "uz": "Ichki tutamlar gavhar ekvatorini halqa kabi o‘raydi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "Tutamlar silliq mushak hujayralaridan tuzilgan.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 397,
+            "quote": "mushak hujayralar tutamlaridan tashkil topgan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Qisqarganda kiprikli halqaning ichki diametri kichrayadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#cb8594",
+      "look_uz": "Meridional kesimda ichki tutamlarning ko‘ndalang profillari ko‘rinadi."
+    }
+  },
+  {
+    "id": "process-capillary",
+    "tissue": {
+      "uz": "Fenestrali kapillyar"
+    },
+    "histology": [
+      {
+        "uz": "O‘simtaning biriktiruvchi to‘qimali o‘zagida fenestrali kapillyarlar ko‘p.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "Ularning markazi fеnеstrlangan kapillyarlarga boy biriktiruvchi"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Endoteliydagi fenestralar suv va kichik erigan moddalarning stromaga o‘tishini osonlashtiradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#cd7b80",
+      "look_uz": "O‘simta markazida eritrotsitli bo‘shliqlar ko‘rinadi. Fenestralar elektron mikroskopda ajratiladi."
+    }
+  },
+  {
+    "id": "ciliary-pig-epi",
+    "tissue": {
+      "uz": "Pigmentli epiteliy"
+    },
+    "histology": [
+      {
+        "uz": "Stromaga yondosh bir qator ustunsimon hujayralarda melanin to‘planadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "bir qavat mеlaninga boy ustunsimon hujayralar"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Pigmentsiz epiteliy bilan birga suvsimon suyuqlik hosil bo‘lishida qatnashadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "suvsimon suyuqlikni hosil bo‘lishida qatnashadi"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#684c45",
+      "look_uz": "Stroma bo‘ylab jigarrang donali tasma ko‘rinadi."
+    }
+  },
+  {
+    "id": "ciliary-npe",
+    "tissue": {
+      "uz": "Pigmentsiz epiteliy"
+    },
+    "histology": [
+      {
+        "uz": "Ikkinchi qator pigmentsiz ustunsimon hujayralardan iborat.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "pigmеnt tutmaydigan ustunsimon hujayralardan tashkil topgan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Qo‘shni hujayralarning zich kontaktlari qon va suvsimon suyuqlik orasidagi to‘siqning bir qismini hosil qiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#dab3cb",
+      "look_uz": "Pigmentli tasma yonida yadrolari aniq, och sitoplazmali qator ko‘rinadi."
+    }
+  },
+  {
+    "id": "ciliary-supra",
+    "tissue": {
+      "uz": "Siyrak biriktiruvchi to‘qima"
+    },
+    "histology": [
+      {
+        "uz": "Skleraning ichki yuzasi bilan kiprikli mushak orasida yotadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "Orqaga tomon xorioideyaning tomirlar usti plastinkasiga davom etadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "Yupqa biriktiruvchi to‘qima qatlamlari orasida pigment hujayralari uchraydi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Kiprikli tana bilan sklera orasida siljishga imkon beruvchi tutashuv hosil qiladi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#bf9c99",
+      "look_uz": "Zich pushti sklera va mushak orasida siyrak tolali tor soha ajraladi."
+    }
+  },
+  {
+    "id": "ciliary-stroma",
+    "tissue": {
+      "uz": "Tomirli biriktiruvchi to‘qima"
+    },
+    "histology": [
+      {
+        "uz": "Siyrak tolali to‘qima kiprikli mushakni o‘rab turadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "kiprikli mushakni o‘rab turgan siyrak tolali biriktiruvchi"
+          }
+        ]
+      },
+      {
+        "uz": "Stromada qon tomirlari va pigment hujayralari ko‘p.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 396,
+            "quote": "qon tomirlari va pigmеnt hujayralariga boy"
+          }
+        ]
+      },
+      {
+        "uz": "Biriktiruvchi to‘qima kiprikli o‘simtaning markazigacha davom etadi.",
+        "tier": "exam",
+        "src": [
+          {
+            "book": "toxtayev",
+            "page": 398,
+            "quote": "kapillyarlarga boy biriktiruvchi to‘qimali asosdan tashkil topgan"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Stromadagi tomirlar ustki epiteliyga oziq moddalar yetkazadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#d9a4a2",
+      "look_uz": "Mushak bilan epiteliy orasida tomirlar va pigment hujayrali och pushti to‘qima ko‘rinadi."
+    }
+  },
+  {
+    "id": "ciliary-basal",
+    "tissue": {
+      "uz": "Bazal membrana"
+    },
+    "histology": [
+      {
+        "uz": "Stroma va pigmentli epiteliy chegarasida joylashadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "Pigmentli hujayralarning bazal yuzasiga tegib turadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      },
+      {
+        "uz": "Orqada xorioideyaning Brux membranasiga (bazal kompleks) davom etadi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "function": [
+      {
+        "uz": "Pigmentli epiteliy qatlamiga tayanch beradi.",
+        "tier": "extra",
+        "src": [
+          {
+            "book": "ross",
+            "chapter": "Ross 8e, Ch 24 Eye"
+          }
+        ]
+      }
+    ],
+    "stain": {
+      "he": "#dfaebd",
+      "look_uz": "Stroma bilan pigmentli qator chegarasida yotadi. Yupqa membrana H&E kesmada qiyin ajraladi."
+    }
   }
 ]
