@@ -441,6 +441,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
 - 2026-12-22 — ✅ "Rangli" rejimi kontrakti (CL): `ViewMode` + `'atlas'`, header'da 4-tugma, Inspector yorlig'i; ranglar AG-8 gacha Real bilan bir xil.
   M4 GPU'da 9/9 sahna, konsol 0. To'rtinchi tugma telefonda header'ni toshirardi → ≤ 430 px da tugmalar ixchamlashtirildi (360–1110 px, uz/en ✅).
   Yangi vazifa: **AG-8** (palitra, material, hujayra ko'ruvchi).
+- 2026-12-22 — ✅ AG-6 master'da (`7fd6dbe`, merge --no-ff): S2-retina Poisson-disk, zich ONL (9) / INL (5) / GCL (2) qatorlari, 7 hujayra modeli, qavslar,
+  telefon. CL: 5/5 band ✅, tsc + build + validator ✅, 10 sahna × 4 rejim konsol 0, 61 fps, S2-retina 137k. CL tuzatdi: S3 da 5–6-qavs chegaralari
+  (akson perikarionga kirib qolgan edi); qavs raqami endi To'xtayev raqami (S2-fovea: 9, 8, 6, 4, 1; xorioideya/sklera — bosh harf).
+  Ochiq (AG-8 boshida): AO nuqtali to'ri (AG-5 dan beri master'da, CL o'tkazib yuborgan), H&E kesimida yadrolar ichi bo'sh.
 
 ---
 
@@ -557,7 +561,11 @@ kipriklar follikulalari bilan. Hujayralar oynasi har birida. `S0-development` o'
 ko'ruvchi (tashqi segment disklari, bog'lovchi kiprik, ichki segment mitoxondriyalari, yadro, tola, sinaptik tana). Fovea va
 fotoretseptor sahnalari yangi materiallar bilan sayqallanadi.
 
-#### AG-8 — "Rangli" rejimi: atlas illyustratsiyasi ranglari   · Bog'liq: AG-6 (tuzatishlar master'da)
+#### AG-8 — "Rangli" rejimi: atlas illyustratsiyasi ranglari   · Bog'liq: AG-6 ✅
+**Birinchi commit — tuzatishlar** (`docs/handoff/AG-6-review.md`, 2-ko'rik): (a) AO nuqtali to'ri: Real/Rangli'da sirtlarda katak-nuqta naqsh,
+DPR 1 da aniq (`ao.ts`; AO o'chsa yo'qoladi) → blur yoki to'g'ri depth/bias, hamma sahnada silliq; (b) S2-retina kesimida `noCap` yadrolar ichi
+bo'sh qobiq bo'lib ko'rinadi → kesilgan yadro yopiq ko'rinsin (byudjet ≤ 300k).
+
 Kontrakt tayyor (CL): `ViewMode` = `'real' | 'atlas' | 'he' | 'schema'`, tugma "Rangli" (en "Atlas"). Hozir `'atlas'` Real ranglarini
 ko'rsatadi (`palette.ts` → `TODO(AG-8)`), yorug'lik va AO Real bilan bir xil.
 - `src/engine/palette.ts`: `ATLAS` — `StainClass` bo'yicha to'yingan, yumshoq ranglar (yadro binafsha, kollagen pushti, mushak qizg'ish,
@@ -567,8 +575,9 @@ ko'rsatadi (`palette.ts` → `TODO(AG-8)`), yorug'lik va AO Real bilan bir xil.
 - `src/ui/CellViewer.tsx`: hozir doim `'real'` — `'atlas'` tanlangan bo'lsa shu rejim ranglarida ochilsin.
 - **Tayyor mezoni:** hamma sahna × Rangli konsol 0, 4 rejim almashganda eski ranglar tiklanadi, FPS ≥ 50; Real va Rangli yonma-yon
   screenshotlar (`docs/qa/AG-8-*.jpg`: shox parda, to'r parda, uvea, hujayra ko'ruvchi, 390×844).
-- **Tegadigan fayllar:** `src/engine/palette.ts`, `src/engine/materials.ts`, `src/engine/Engine.ts`, `src/ui/CellViewer.tsx`,
-  `docs/qa/AG-8*`, `docs/handoff/AG-8.md`. Kontrakt, Header va sahnalarga tegilmaydi.
+- **Tegadigan fayllar:** `src/engine/palette.ts`, `src/engine/materials.ts`, `src/engine/Engine.ts`, `src/engine/ao.ts`, `src/ui/CellViewer.tsx`,
+  `src/scenes/S2-retina/index.ts` (faqat (b) uchun),
+  `docs/qa/AG-8*`, `docs/handoff/AG-8.md`. Kontrakt, Header va boshqa sahnalarga tegilmaydi.
 
 #### AG-7 — v2 yakuniy QA   · Bog'liq: hammasi
 Jonli saytda 10 sahna × (Real, H&E + kesim, Hujayralar, hujayra ko'ruvchi) × 4 o'lcham; FPS; konsol; 10.1 mezonlari bo'yicha
@@ -584,8 +593,8 @@ jadval. Faqat hisobot.
 | CX-8 shox parda | ⏳ |
 | CX-9 tomirli parda + ko'z devori | ⏳ |
 | CX-10 bulbus, gavhar, qovoq | ⏳ |
-| AG-6 to'r parda hujayralari | 🔧 (ko'rik: `docs/handoff/AG-6-review.md`) |
-| AG-8 "Rangli" rejimi | ⏳ (kontrakt ✅; AG-6 dan keyin) |
+| AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
+| AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ⏳ (boshlasa bo'ladi) |
 | AG-7 yakuniy QA | ⏳ |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)

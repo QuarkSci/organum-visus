@@ -1,4 +1,19 @@
-# AG-6 — CL ko'rigi (2026-12-21): 🔧 tuzatish kerak
+# AG-6 — CL ko'rigi
+
+## 2-ko'rik (2026-12-22, `7fd6dbe`): ✅ birlashtirildi
+1-ko'rikdagi 5/5 band bajarilgan. 10 sahna × 4 rejim konsol 0, 61 fps, S2-retina 137k uchburchak; 390×844 da 10/10 yorliq ko'rinadi.
+
+CL birlashtirishda tuzatdi:
+- `S3-photoreceptor` qavslari: perikarion [61, −2], akson va sinaps [−6, −122] (oldin 5-qavs aksonni qamragan, 6-qavs bo'sh joyda edi).
+- `LayerBrackets`: raqam registry nomidan olinadi — S2-fovea'da 9, 8, 6, 4, 1 (oldin 1–5); raqamsiz qavat bosh harf bilan.
+
+AG-8 ning birinchi commitida tuzating:
+1. **AO nuqtali to'ri** (`src/engine/ao.ts`, AG-5 dan beri): Real/Rangli'da sirtlarda katak-nuqta naqsh, DPR 1 da eng aniq, 2 da ham bor.
+   `__engine.ao.enabled = false` bo'lsa yo'qoladi. Yaqin zoomda, DPR 1 va 2 da screenshot bilan isbotlang.
+2. **Ichi bo'sh yadrolar** (S2-retina, H&E + Z-kesim): ONL/INL yadrolari `noCap: true`, kesilganda yarim oy shaklidagi qobiq ko'rinadi.
+   Kesilgan yadro yopiq ko'rinsin, byudjet ≤ 300k.
+
+## 1-ko'rik (2026-12-21): 🔧 tuzatish kerak
 
 Branch: `ag/AG-6` (`a34f5cc`). Tekshiruv: Apple M4 GPU, 1280×760 va tor panel, master + CX-7 B bilan birga.
 
