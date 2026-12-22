@@ -8,7 +8,7 @@ import { angles, cells, HALF_ANGLE, polar, range, REST_PUPIL, shell, solid, vess
 const fractions = [0, 0.02, 0.16, 0.79, 0.93, 0.95, 1]
 const sids = ['iris-ant-epi', 'iris-ext-limit', 'iris-vasc', 'iris-int-limit', 'm-dilatator-pupillae', 'iris-pig-epi']
 const SF = 80 / 420
-const radial = [...range(0, SF, 8), ...range(SF, 1, 32).slice(1)]
+const radial = [...range(0, SF, 6), ...range(SF, 1, 18).slice(1)]
 const wave = wavy(1.5, 0.04, 395)
 
 export function irisPoint(t: number, a: number, f: number) {
@@ -76,8 +76,8 @@ export function buildIris(ctx: SceneCtx) {
   band(sids[0], 0, .02)
   band(sids[1], .02, .16)
   band(sids[2], .16, .54)
-  band('m-sphincter-pupillae', .54, .765, radial.slice(0, 9))
-  band(sids[2], .54, .765, radial.slice(8))
+  band('m-sphincter-pupillae', .54, .765, radial.slice(0, 7))
+  band(sids[2], .54, .765, radial.slice(6))
   band(sids[2], .765, .79)
   band(sids[3], .79, .93)
   band(sids[4], .93, .95)

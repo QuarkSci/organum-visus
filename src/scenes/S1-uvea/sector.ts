@@ -8,7 +8,7 @@ export const HALF_ANGLE = 12.5 * Math.PI / 180
 export const REST_PUPIL = 180
 export const polar = (r: number, y: number, a: number): V3 => [r * Math.cos(a) - 600, y, r * Math.sin(a)]
 export const range = (a: number, b: number, count: number) => Array.from({ length: count + 1 }, (_, i) => a + (b - a) * i / count)
-export const angles = range(-HALF_ANGLE, HALF_ANGLE, 36)
+export const angles = range(-HALF_ANGLE, HALF_ANGLE, 40)
 export type Surface = (s: number, a: number) => V3
 
 /** Orient each closed solid outwards, including the meridional end faces. */

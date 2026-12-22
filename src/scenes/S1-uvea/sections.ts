@@ -1,136 +1,151 @@
-import type { BufferGeometry } from 'three'
-import type { SceneCtx } from '@/contract'
+import * as T from 'three'
+import type { SceneCtx, SceneModule } from '@/contract'
+import { scatter2D, wavy } from '@/engine/organic'
+import { HALF_ANGLE, polar, range, shell, solid, cells, vessels, type Spot, type Surface } from './sector'
 
-type Point = [x: number, y: number]
+// Globe radius and arc length are in 10 µm units; s = 0 at the iris root.
+// The wall turns continuously from limbus toward ora serrata.
+const R = 1200
+export const ORA = 600
+export const PROCESS_END = 200
+export const angleAt = (s: number) => Math.PI / 3 - s / R
+const wallWave = wavy(1.1, .025, 396)
+export function wallPoint(s: number, a: number, depth: number) {
+  const angle = angleAt(s)
+  const relief = wallWave(s, 600 * a) * Math.min(1, Math.abs(s) / 25)
+  return polar(600 + R * (Math.cos(angle) - .5) - (depth + relief) * Math.cos(angle),
+    R * (Math.sin(angle) - Math.sqrt(3) / 2) - (depth + relief) * Math.sin(angle), a)
+}
+// Ciliary body thickness measured normal to the wall: 460 µm at root,
+// 700 µm maximum in the anterior body, tapering into the pars plana.
+export function bodyDepth(s: number, a: number) {
+  const base = s <= 60 ? 46 + 24 * Math.sin(Math.PI * s / 120)
+    : s <= 300 ? 13 + 57 * Math.cos(Math.PI / 2 * (s - 60) / 240) ** 2 : 13
+  return base + .65 * Math.sin(s * .055) * Math.cos(a * 24) * Math.sin(Math.PI * s / ORA)
+}
+const supra = () => 3
+const merid = (s: number, a: number) => 3 + (bodyDepth(s, a) - 6) * .34
+const radial = (s: number, a: number) => 3 + (bodyDepth(s, a) - 6) * .60
+const circ = (s: number, a: number) => 3 + (bodyDepth(s, a) - 6) * .80
+// All interfaces are generated once and reused by the two adjacent solids.
+const core = (s: number, a: number) => bodyDepth(s, a) - 2.7 - .35
+const basal = (s: number, a: number) => bodyDepth(s, a) - 2.4
 
-function mesh(ctx: SceneCtx, sid: string, geometry: BufferGeometry, opacity = 1) {
-  const object = new ctx.THREE.Mesh(geometry, ctx.material(sid, { opacity }))
-  object.userData.sid = sid
-  ctx.root.add(object)
-  return object
+// Five full ridges in this 25° sector (~72 in the complete circumference).
+// The length and height of the folds are respectively 2.0 mm and 0.8 mm.
+export const crestAngles = [-2, -1, 0, 1, 2].map(i => i * 2 * HALF_ANGLE / 5)
+export function fold(s: number, a: number) {
+  if (s <= 0 || s >= PROCESS_END) return 0
+  const f = Math.sin(Math.PI * s / PROCESS_END) ** 1.5
+  // Small rounded valleys make a continuous corrugated epithelium.
+  return 80 * f * Math.cos(Math.PI * a / (2 * HALF_ANGLE / 5)) ** 6
+}
+export const processDepth = (s: number, a: number) => basal(s, a) + fold(s, a)
+const processCore = (s: number, a: number) => processDepth(s, a) - .3
+const pig = (s: number, a: number) => processDepth(s, a) + 1.2
+const npe = (s: number, a: number) => processDepth(s, a) + 2.4
+
+type Depth = (s: number, a: number) => number
+const face = (fn: Depth): Surface => (s, a) => wallPoint(s, a, fn(s, a))
+const constant = (x: number) => () => x
+// Dense angular samples capture the 5 radial ridges, including the zero section.
+const foldAngles = range(-HALF_ANGLE, HALF_ANGLE, 40)
+const anterior = range(0, PROCESS_END, 12)
+const posterior = range(PROCESS_END, ORA, 10)
+const all = [...anterior, ...posterior.slice(1)]
+const muscleBands = [
+  { sid: 'm-ciliaris-merid', lo: supra, hi: merid },
+  { sid: 'm-ciliaris-radial', lo: merid, hi: radial },
+  { sid: 'm-ciliaris-circ', lo: radial, hi: circ },
+] as const
+const band = (ctx: SceneCtx, sid: string, lo: Depth, hi: Depth, ss = all, aa = foldAngles) =>
+  solid(ctx, sid, shell(ss, aa, face(lo), face(hi)))
+
+export const ciliaryLayers: NonNullable<SceneModule['layers']> = [
+  { sid: 'ciliary-supra', lo: constant(0), hi: supra },
+  ...muscleBands,
+  { sid: 'ciliary-stroma', lo: circ, hi: core },
+  { sid: 'ciliary-basal', lo: processCore, hi: processDepth },
+  { sid: 'ciliary-pig-epi', lo: processDepth, hi: pig },
+  { sid: 'ciliary-npe', lo: pig, hi: npe },
+].map(({ sid, lo, hi }) => ({
+  sid, a: wallPoint(65, HALF_ANGLE, lo(65, HALF_ANGLE)), b: wallPoint(65, HALF_ANGLE, hi(65, HALF_ANGLE)),
+}))
+
+function muscleCells(ctx: SceneCtx) {
+  muscleBands.forEach(({ sid, lo, hi }, n) => {
+    const spots: Spot[] = []
+    for (const [u, v] of scatter2D({ w: 36, d: 13, minDist: 1.8, seed: 397 + n })) {
+      const s = 66 + u, a = 0
+      const low = lo(s, a), high = hi(s, a)
+      const depth = (low + high) / 2 + v * Math.min(1, (high - low - 1.4) / 13)
+      const h = angleAt(s)
+      const axis: Spot['axis'] = n === 0 ? [Math.sin(h), -Math.cos(h), 0]
+        : n === 1 ? [Math.sin(h - .8), -Math.cos(h - .8), 0] : [0, 0, 1]
+      spots.push({ p: wallPoint(s, a, depth), axis, size: [2.6, .43, .43] })
+    }
+    cells(ctx, 'm-ciliaris', spots, 185 + n, sid)
+    // Long, oblique and end-on bundle profiles are visible even without the cell toggle.
+    const profiles: Spot[] = scatter2D({ w: 98, d: 19, minDist: 4.1, seed: 60 + n }).map(([u,v]) => {
+      const s = 85 + u, h = angleAt(s), low = lo(s, 0), high = hi(s, 0)
+      const depth = (low + high) / 2 + v * Math.min(.8, (high - low - 3) / 19)
+      return { p: wallPoint(s, 0, depth), axis: n === 0 ? [Math.sin(h), -Math.cos(h), 0]
+        : n === 1 ? [Math.sin(h - .75), -Math.cos(h - .75), 0] : [0, 0, 1], size: [5.0, 1.0, 1.0] }
+    })
+    const mesh = new T.InstancedMesh(new T.SphereGeometry(1, 6, 4), ctx.material('m-ciliaris'), profiles.length)
+    const o = new T.Object3D(), x = new T.Vector3(1,0,0)
+    profiles.forEach((p,i) => {
+      o.position.fromArray(p.p); o.scale.fromArray(p.size)
+      o.quaternion.setFromUnitVectors(x, new T.Vector3(...p.axis).normalize())
+      o.updateMatrix(); mesh.setMatrixAt(i,o.matrix)
+    })
+    mesh.instanceMatrix.needsUpdate = true
+    mesh.userData.sid = sid
+    mesh.userData.stain = 'm-ciliaris'
+    ctx.root.add(mesh)
+  })
 }
 
-function prism(ctx: SceneCtx, sid: string, outline: Point[], depth: number, front: number, opacity = 1) {
-  const { THREE } = ctx
-  const shape = new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, y)))
-  const object = mesh(ctx, sid, new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false }), opacity)
-  object.position.z = front - depth
-  return object
+function epithelialCells(ctx: SceneCtx) {
+  // Central meridional window in both epithelium layers, on a crest and pars plana.
+  for (const [sid, lo, hi, seed] of [
+    ['ciliary-pig-epi', processDepth, pig, 101],
+    ['ciliary-npe', pig, npe, 102],
+  ] as const) {
+    const spots: Spot[] = []
+    for (const center of [106, 354]) {
+      for (const [u, v] of scatter2D({ w: 28, d: 4, minDist: 1.05, seed: seed + center })) {
+        const s = center + u, a = v / 680
+        const d = (lo(s, a) + hi(s, a)) / 2
+        const h = angleAt(s)
+        spots.push({ p: wallPoint(s, a, d), axis: [Math.cos(h), Math.sin(h), 0], size: [.52,.52,.52] })
+      }
+    }
+    cells(ctx, sid, spots, seed)
+  }
 }
 
 export function buildCiliaryBody(ctx: SceneCtx) {
-  const { THREE, root } = ctx
-  prism(ctx, 'corpus-ciliare',
-    [[326, 104], [472, 118], [610, 137], [795, 168], [902, 176], [915, 124], [889, 103]],
-    180, 90)
-
-  // One section exposes long profiles, oblique profiles and circular bundles cut across.
-  const anatomy = [
-    { count: 27, start: 500, step: 13.8, y: 107, spread: 7, length: 76, yaw: 0, tilt: Math.PI / 2 },
-    { count: 24, start: 596, step: 11.0, y: 122, spread: 11, length: 42, yaw: 0, tilt: 0.83 },
-    { count: 27, start: 800, step: 3.65, y: 131, spread: 16, length: 32, yaw: Math.PI / 2, tilt: 0 },
-  ]
-  const muscle = new THREE.InstancedMesh(new THREE.CylinderGeometry(3.2, 2.9, 1, 8),
-    ctx.material('m-ciliaris'), anatomy.reduce((n, group) => n + group.count, 0))
-  muscle.userData.sid = 'm-ciliaris'
-  const transform = new THREE.Object3D()
-  let index = 0
-  for (const { count, start, step, y, spread, length, yaw, tilt } of anatomy) {
-    for (let i = 0; i < count; i++) {
-      transform.position.set(start + i * step, y + (i % 3) * spread / 3, yaw ? 84 : 91 + (i % 2) * 3)
-      transform.rotation.set(yaw, 0, tilt)
-      transform.scale.set(1, length - (i % 3) * 5, 1)
-      transform.updateMatrix()
-      muscle.setMatrixAt(index++, transform.matrix)
-    }
-  }
-  muscle.instanceMatrix.needsUpdate = true
-  root.add(muscle)
-
-  const crest: Point[] = Array.from({ length: 141 }, (_, i) => {
-    const t = i / 140
-    const x = 591 + 310 * t
-    const y = 136 + 41 * t + (59 + 16 * t) * Math.sin(Math.PI * t * 5) ** 2
-    return [x, y]
-  })
-  const band = (thickness: number, offset: number): Point[] => [
-    ...crest.map(([x, y]): Point => [x, y + offset]),
-    ...crest.slice().reverse().map(([x, y]): Point => [x, y + offset + thickness]),
-  ]
-  prism(ctx, 'processus-ciliares', [...crest, [900, 166], [787, 158], [594, 128]], 138, 86)
-  prism(ctx, 'ciliary-epi', band(1.2, 0), 142, 89)
-  prism(ctx, 'ciliary-epi', band(1.2, 1.2), 145, 90, 0.56)
-
-  const zonule = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.8, 0.8, 1, 6), ctx.material('zonula'), 56)
-  zonule.userData.sid = 'zonula'
-  zonule.userData.noCap = true
-  const up = new THREE.Vector3(0, 1, 0)
-  const from = new THREE.Vector3()
-  const to = new THREE.Vector3()
-  const direction = new THREE.Vector3()
-  for (let i = 0; i < zonule.count; i++) {
-    const row = i % 7
-    const depth = -56 + Math.floor(i / 7) * 20
-    from.set(608 + row * 2, 161 + row * 5.2, depth)
-    to.set(473 + row * 2, 228 + row * 3.15, depth * 0.85)
-    direction.subVectors(to, from)
-    transform.position.copy(from).lerp(to, 0.5)
-    transform.scale.set(1, direction.length(), 1)
-    transform.quaternion.setFromUnitVectors(up, direction.normalize())
-    transform.updateMatrix()
-    zonule.setMatrixAt(i, transform.matrix)
-  }
-  zonule.instanceMatrix.needsUpdate = true
-  root.add(zonule)
+  band(ctx, 'ciliary-supra', constant(0), supra)
+  for (const { sid, lo, hi } of muscleBands) band(ctx, sid, lo, hi)
+  band(ctx, 'ciliary-stroma', circ, core)
+  // The corrugated stromal core starts exactly on the base surface.
+  // A small positive base thickness avoids zero-volume endpoints and valley creases.
+  // The base stroma already ends at core; the folded layer is placed on the next shared interface.
+  // A thin 0.3 unit basal lamina follows the full folded top.
+  band(ctx, 'processus-ciliares', core, processCore, anterior)
+  band(ctx, 'ciliary-stroma', core, processCore, posterior)
+  band(ctx, 'ciliary-basal', processCore, processDepth)
+  band(ctx, 'ciliary-pig-epi', processDepth, pig)
+  band(ctx, 'ciliary-npe', pig, npe)
+  // Fenestrated capillaries are schematically represented as closed blood-filled vascular cores.
+  const paths = crestAngles.flatMap((a, i) => [-.0035, .0035].map((delta, j) =>
+    range(30, 170, 22).map(s => wallPoint(s, a + delta + .002 * Math.sin(s * .08 + i + j),
+      basal(s, a) + fold(s, a + delta) * .58))))
+  vessels(ctx, 'process-capillary', paths, .65, .75)
+  muscleCells(ctx)
+  epithelialCells(ctx)
 }
 
-export function buildChoroid(ctx: SceneCtx) {
-  const { THREE } = ctx
-  const left = 379
-  const right = 915
-  const scleralSide = -158
-  const vascularTop = scleralSide - 3
-  const vascularBottom = vascularTop - 24.2
-  const retinaSide = vascularBottom - 1
+// Added in the final context stage.
 
-  const layer = (sid: string, x: number, width: number, y: number, height: number, depth: number) => {
-    const object = mesh(ctx, sid, new THREE.BoxGeometry(width, height, depth))
-    object.position.set(x + width / 2, y - height / 2, 0)
-  }
-  const width = right - left
-  const depth = 225
-  layer('choroidea', left - 55, 51, scleralSide, 28.5, depth)
-  layer('suprachoroid', left, width, scleralSide, 3, depth)
-  layer('choriocapillaris', left, width, vascularBottom, 1, depth + 6)
-
-  const outline = [
-    [left, vascularTop], [left, vascularBottom], [right, vascularBottom], [right, vascularTop],
-  ] as const
-  const shape = new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, y)))
-  function lumen(x: number, y: number, rx: number, ry: number, phase: number) {
-    const hole = new THREE.Path()
-    for (let i = 0; i <= 16; i++) {
-      const angle = 2 * Math.PI * i / 16
-      const r = 1 + 0.09 * Math.sin(3 * angle + phase)
-      const xx = x + Math.cos(angle) * rx * r
-      const yy = y + Math.sin(angle) * ry * r
-      if (i === 0) hole.moveTo(xx, yy)
-      else hole.lineTo(xx, yy)
-    }
-    shape.holes.push(hole)
-  }
-  // Haller's large vessels are adjacent to the sclera; Sattler's are nearer the capillary sheet.
-  for (let i = 0; i < 9; i++) {
-    lumen(left + 31 + i * 59, vascularTop - 8.4 + Math.sin(i) * 1.15, 18 + (i * 5) % 7, 5.1, i)
-  }
-  for (let i = 0; i < 17; i++) {
-    lumen(left + 14 + i * 31, vascularBottom + 4.5 + Math.sin(i * 2) * 0.8, 9 + (i * 3) % 5, 2.4, i / 2)
-  }
-  const vessels = mesh(ctx, 'lamina-vasculosa', new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false }))
-  vessels.position.z = -depth / 2
-
-  // The three sheets total 3 µm. A stepped edge exposes their surfaces under magnification.
-  for (let sheet = 0; sheet < 3; sheet++) {
-    layer('bruch', left, width, retinaSide - 0.1 * sheet, 0.1, depth + 10 + sheet * 7)
-  }
-}
