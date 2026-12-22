@@ -100,22 +100,26 @@ const example: ExampleModule = {
     addLayer(
       'cornea-stroma',
       organicSlab({ w: W, d: D, top: sEpiBot, bottom: sEndoTop, bevel: 1.1, seg: 28 }),
-      { transparent: true, opacity: 0.78 },
+      { transparent: true, opacity: 0.86 },
     )
     addLayer(
       'cornea-endo',
       organicSlab({ w: W, d: D, top: sEndoTop, bottom: sEndoBot, bevel: 0.25, seg: 24 }),
     )
 
-    // 2) Cell-level window near the front cut face (z in [D/2 - 14, D/2 - 1.5]), toggled by "Hujayralar".
-    // 2a) Basal columnar + surface squamous epithelial cells along the front rim.
+    // 2) Cell-level "window" near the front cut face only (AI.md 10.1.2: ~60 µm = 6 units deep from z = +D/2),
+    //    leaving the rest of the volume as clean organic tissue surface to preserve triangle budget.
+    const WIN_D = 6 // 60 µm depth window from the front cut face
+    const WIN_Z_CENTER = D / 2 - WIN_D * 0.5 - 0.8
+
+    // 2a) Basal columnar + surface squamous epithelial cells in the front window.
     const basalPts = scatter2D({
       w: W - 6,
-      d: 14,
-      minDist: 2.3,
+      d: WIN_D,
+      minDist: 2.2,
       seed: 101,
-      maxCount: 140,
-    }).map(([x, z]): [number, number] => [x, D / 2 - 8 + z])
+      maxCount: 85,
+    }).map(([x, z]): [number, number] => [x, WIN_Z_CENTER + z])
 
     const basalPair = cellColumnar({ radius: 0.68, height: 2.4 })
     root.add(
@@ -130,11 +134,11 @@ const example: ExampleModule = {
 
     const squamPts = scatter2D({
       w: W - 6,
-      d: 14,
-      minDist: 3.6,
+      d: WIN_D,
+      minDist: 3.4,
       seed: 103,
-      maxCount: 70,
-    }).map(([x, z]): [number, number] => [x, D / 2 - 8 + z])
+      maxCount: 45,
+    }).map(([x, z]): [number, number] => [x, WIN_Z_CENTER + z])
 
     const squamPair = cellSquamous({ radius: 1.45, height: 0.5 })
     root.add(
@@ -147,16 +151,16 @@ const example: ExampleModule = {
       }),
     )
 
-    // 2b) Stromal keratocytes (stellate cells with radiating processes) across 7 lamellae.
-    //     Picking any keratocyte enables "Hujayrani ko'rish" in Inspector → opens src/cells/_example.ts!
+    // 2b) Stromal keratocytes (stellate cells with radiating processes) restricted to the front window
+    //     across 7 lamellae. Picking any keratocyte enables "Hujayrani ko'rish" → opens src/cells/_example.ts.
     const keraPair = cellStellate({ radius: 2.2, height: 0.65, arms: 5, seed: 19 })
     const keraPts: [number, number][] = []
     const keraLamella: number[] = []
     const LAMELLAE = 7
     for (let l = 0; l < LAMELLAE; l++) {
-      const pts = scatter2D({ w: W - 8, d: D - 8, minDist: 7.5, seed: 200 + l * 17, maxCount: 42 })
-      for (const pt of pts) {
-        keraPts.push(pt)
+      const pts = scatter2D({ w: W - 8, d: WIN_D + 2, minDist: 6.2, seed: 200 + l * 17, maxCount: 16 })
+      for (const [x, z] of pts) {
+        keraPts.push([x, WIN_Z_CENTER + z])
         keraLamella.push(l)
       }
     }
@@ -174,14 +178,14 @@ const example: ExampleModule = {
       }),
     )
 
-    // 2c) Endothelial hexagonal mosaic along the bottom front window.
+    // 2c) Endothelial hexagonal mosaic in the front window.
     const endoPts = scatter2D({
       w: W - 6,
-      d: 16,
-      minDist: 2.6,
+      d: WIN_D,
+      minDist: 2.4,
       seed: 301,
-      maxCount: 130,
-    }).map(([x, z]): [number, number] => [x, D / 2 - 9 + z])
+      maxCount: 75,
+    }).map(([x, z]): [number, number] => [x, WIN_Z_CENTER + z])
 
     const endoPair = cellHexPrism({ radius: 1.2, height: 0.72 })
     root.add(

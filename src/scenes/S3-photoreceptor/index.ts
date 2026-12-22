@@ -309,7 +309,15 @@ const scene: SceneModule = {
   id: 'S3-photoreceptor',
   title: { uz: 'Tayoqcha va kolbacha', la: 'Bacillus et conus', en: 'Rod and cone' },
   scale: '1 birlik = 0.1 mkm',
-  frame: { position: [150, 280, 1560], target: [0, 215, 0] }, // lifted + pulled back: the animation caption no longer covers the pedicle
+  frame: { position: [150, 280, 1560], target: [35, 215, 0] }, // lifted + pulled back + room for right-side zone brackets
+  layers: [
+    { sid: RPE, a: [95, 595, 0], b: [95, 505, 0] },
+    { sid: CONE, a: [95, 500, 0], b: [95, 370, 0] },
+    { sid: CILIUM, a: [95, 368, 0], b: [95, 355, 0] },
+    { sid: INNER, a: [95, 350, 0], b: [95, 66, 0] },
+    { sid: SOMA, a: [95, 61, 0], b: [95, -2, 0] },
+    { sid: SYNAPSE, a: [95, -6, 0], b: [95, -122, 0] },
+  ],
   build,
   update(dt) {
     update?.tick(dt)

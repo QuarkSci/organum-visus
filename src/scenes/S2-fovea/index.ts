@@ -114,12 +114,24 @@ const explode: Record<string, [number, number, number]> = {
 }
 LAYER_SIDS.forEach((sid, i) => (explode[sid] = [0, i * 6, 0]))
 
+const FOVEA_BRACKET_X = X1 - 6
+const FOVEA_BRACKET_P = profile(FOVEA_BRACKET_X, 0)
+
 const scene: SceneModule = {
   id: 'S2-fovea',
   title: { uz: "Sariq dog' va ko'r dog'", en: 'Macula, fovea and optic disc', la: 'Macula lutea et discus nervi optici' },
   scale: '1 birlik = 10 mkm',
-  // Pulled back 1.35× and re-centred (CL, AG-4): the block's left end was cut even at the authored 1280 × 760.
-  frame: { position: [42, 346, 596], target: [150, -25, -45] },
+  // Pulled back + shifted slightly right so the full fovea–disc strip and right-side brackets fit cleanly.
+  frame: { position: [78, 372, 668], target: [200, -25, -45] },
+  layers: [
+    { sid: 'r09-nfl', a: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.y[10], 0], b: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.y[8], 0] },
+    { sid: 'r08-gcl', a: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.y[8], 0], b: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.y[7], 0] },
+    { sid: 'r06-inl', a: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.y[6], 0], b: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.y[5], 0] },
+    { sid: 'r04-onl', a: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.y[4], 0], b: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.y[3], 0] },
+    { sid: 'r01-rpe', a: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.y[1], 0], b: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.y[0], 0] },
+    { sid: 'choroidea', a: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.chTop, 0], b: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.chBot, 0] },
+    { sid: 'sclera', a: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.chBot, 0], b: [FOVEA_BRACKET_X, FOVEA_BRACKET_P.scBot, 0] },
+  ],
   zoomTo: {
     cone: 'S3-photoreceptor',
     rod: 'S3-photoreceptor',
@@ -323,6 +335,7 @@ const scene: SceneModule = {
       m.instanceMatrix.needsUpdate = true
       m.computeBoundingSphere()
       m.userData.noCap = true
+      m.userData.cellLayer = true
       add(m, sid)
     }
     inst(coneGeo, 'cone', cones)
