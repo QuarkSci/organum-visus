@@ -287,8 +287,11 @@ export class Engine {
 
   private afterBuild(mod: AnyScene, key: SceneKey) {
     this.root.updateMatrixWorld(true)
-    this.bounds.setFromObject(this.root)
-    const size = this.bounds.getSize(new THREE.Vector3()).length() || 1
+    const size = new THREE.Box3().setFromObject(this.root).getSize(new THREE.Vector3()).length() || 1
+    // The cut slider spans the main view only: a scene may hold a second, usually hidden view of another size
+    // (a direct child of root with userData.altView, e.g. the whole anterior segment shown during a cornea animation).
+    this.bounds.makeEmpty()
+    for (const o of this.root.children) if (!o.userData.altView) this.bounds.expandByObject(o)
 
     // Pickables: meshes that carry (or inherit) a sid; not engine-internal helpers.
     this.pickables = []
