@@ -185,6 +185,139 @@ const REAL_OVERRIDE: Record<string, string> = {
   retina: '#e6b8a8',
 }
 
+/**
+ * Illustrated histology atlas palette ('atlas' / "Rangli" mode, AG-8).
+ * Saturated, harmonious textbook hues grouped by tissue StainClass, with per-structure overrides
+ * so every pair of adjacent layers (cornea 5, retina 10, eye wall, uvea, lens, adnexa) separates cleanly.
+ */
+const ATLAS: Record<StainClass, string> = {
+  collagen: '#f0b3c0', // warm rose-pink dense collagenous CT
+  membrane: '#a8d5f2', // crisp pale sky-blue basement & limiting membranes
+  cells: '#8e5cb8', // rich violet-purple cellular / epithelial bands
+  nuclei: '#5c3196', // deep royal purple nuclei & somata
+  neuropil: '#f3c4a4', // warm apricot-peach plexiform / synaptic neuropil
+  nerve: '#b89ee0', // soft lilac neural bundles & optic nerve
+  pigment: '#754326', // rich chestnut-brown melanin pigment
+  blood: '#d93b44', // vivid crimson vessels & capillaries
+  muscle: '#d65660', // warm terracotta-red smooth & skeletal muscle
+  loose: '#ebb894', // warm sandy-peach loose CT / stroma
+  lens: '#f4d67c', // golden-amber crystalline lens fibres
+  fluid: '#90cbe8', // pastel sky-blue aqueous / vitreous fluid
+}
+
+const ATLAS_OVERRIDE: Record<string, string> = {
+  // S0-bulbus / fibrous tunic
+  sclera: '#f2c4ce',
+  'tunica-fibrosa': '#f2c4ce',
+  cornea: '#b4def4',
+  // S1-wall: sclera 3 layers + choroid 4 layers + Bruch + RPE
+  episclera: '#f7d8df',
+  'sclera-propria': '#ebaab8',
+  'scleral-fibroblast': '#5c3196',
+  'lamina-fusca': '#9c6b4a',
+  choroidea: '#7d4029',
+  suprachoroid: '#8f5536',
+  'lamina-vasculosa': '#b84642',
+  'melanocyte-choroid': '#59301a',
+  choriocapillaris: '#e04850',
+  'choriocap-endo': '#c73a44',
+  bruch: '#9ccce8',
+  // S1-cornea: 5 distinct layers + limbus
+  'cornea-epi': '#9b6bc6',
+  'cornea-epi-basal': '#7b4ca8',
+  'cornea-epi-wing': '#a67bd0',
+  'cornea-epi-squam': '#c9a9e6',
+  bowman: '#a8d5f2',
+  'cornea-stroma': '#f2b8c6',
+  'stroma-lamella': '#e8a2b4',
+  keratocyte: '#5c3196',
+  descemet: '#7ec4e8',
+  'cornea-endo': '#7c56b2',
+  limbus: '#e59ea8',
+  'trabecular-meshwork': '#e2b98a',
+  schlemm: '#d64550',
+  'limbal-stem': '#6d3ea3',
+  // S1-uvea: iris 5 layers + ciliary body & muscle
+  iris: '#c98a5b',
+  'iris-ant-epi': '#a278cc',
+  'iris-ext-limit': '#d9a06c',
+  'iris-vasc': '#e09e82',
+  'iris-int-limit': '#c2d6ea',
+  'iris-pig-epi': '#5e321a',
+  'm-sphincter-pupillae': '#d94e5a',
+  'm-dilatator-pupillae': '#e37468',
+  'melanocyte-iris': '#6e3c20',
+  'corpus-ciliare': '#cc666a',
+  'ciliary-supra': '#9e684c',
+  'm-ciliaris': '#d4525c',
+  'm-ciliaris-merid': '#c94450',
+  'm-ciliaris-radial': '#de656d',
+  'm-ciliaris-circ': '#eb8488',
+  'ciliary-stroma': '#e8ae96',
+  'ciliary-basal': '#9ccce8',
+  'processus-ciliares': '#df8d7e',
+  'process-capillary': '#dc3b44',
+  'ciliary-epi': '#8e5cb8',
+  'ciliary-pig-epi': '#6b3b20',
+  'ciliary-npe': '#a67ed1',
+  // S2-retina: 10 clearly separated layers + 7 distinct cell types + RPE + vessels
+  'r01-rpe': '#6e3d22',
+  'rpe-cell': '#7d4829',
+  'r02-photoreceptor-layer': '#f2cf88',
+  'r03-olm': '#b7ddf5',
+  'r04-onl': '#6738a3',
+  'r05-opl': '#f2b9a2',
+  'r06-inl': '#8b52ba',
+  'r07-ipl': '#f5cbb0',
+  'r08-gcl': '#7b46b0',
+  'r09-nfl': '#bba4e3',
+  'r10-ilm': '#a6d4f0',
+  rod: '#4a89c8',
+  cone: '#e68a45',
+  bipolar: '#4ca67a',
+  horizontal: '#d97a38',
+  amacrine: '#c9528b',
+  ganglion: '#5d3099',
+  muller: '#e0b84c',
+  'retinal-vessels': '#d93842',
+  // S2-fovea & S3-photoreceptor
+  macula: '#f0c869',
+  fovea: '#e6a84c',
+  'discus-n-optici': '#d6c2f0',
+  'lamina-cribrosa': '#e8a8b8',
+  'n-opticus': '#bda4e3',
+  'rod-outer-segment': '#4a89c8',
+  'cone-outer-segment': '#e68a45',
+  'connecting-cilium': '#9ccce8',
+  'inner-segment': '#f0c48d',
+  'photoreceptor-perikaryon': '#62349e',
+  'photoreceptor-synapse': '#c996d9',
+  // S1-lens & chambers
+  lens: '#f5da84',
+  'lens-capsule': '#a8d5f2',
+  'lens-epi': '#9364bf',
+  'lens-bow': '#7b48ad',
+  'lens-fibers': '#f2cf72',
+  'lens-nucleus': '#e3b44f',
+  zonula: '#b5dcf2',
+  vitreous: '#bce0f2',
+  'canalis-hyaloideus': '#8fc5e8',
+  'camera-anterior': '#a8d8f0',
+  'camera-posterior': '#96ceeb',
+  // S1-adnexa
+  'palpebra-skin': '#e8b49e',
+  'm-orbicularis': '#d6545e',
+  'm-levator': '#e06e72',
+  tarsus: '#e8a8b8',
+  meibomian: '#f0cf7a',
+  zeis: '#e6be6a',
+  moll: '#a67bd0',
+  cilia: '#593420',
+  conjunctiva: '#e39aa8',
+  'glandula-lacrimalis': '#9a6ec4',
+  'lacrimal-ducts': '#b6d8f0',
+}
+
 /** Schema: clear categorical colors (Okabe–Ito based, color-blind safe), assigned by registry order inside a scene. */
 const SCHEMA = ['#56b4e9', '#e69f00', '#009e73', '#f0e442', '#0072b2', '#d55e00', '#cc79a7', '#8fd3c8', '#b39ddb', '#ffb38a', '#9ccc65', '#90a4ae']
 
@@ -208,7 +341,7 @@ export function colorFor(sid: string, mode: ViewMode): string {
   const cls = CLASS_OF[sid]
   if (mode === 'he') return heColor(sid)
   if (mode === 'schema') return SCHEMA[(schemaIndex.get(sid) ?? hash(sid)) % SCHEMA.length]
-  // TODO(AG-8): 'atlas' gets its own illustrated-atlas palette; until then it falls back to the 'real' colours.
+  if (mode === 'atlas') return ATLAS_OVERRIDE[sid] ?? (cls ? ATLAS[cls] : '#d6b8c4')
   return REAL_OVERRIDE[sid] ?? (cls ? REAL[cls] : '#cfc6c0')
 }
 
