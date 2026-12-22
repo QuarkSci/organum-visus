@@ -41,6 +41,12 @@ const CAP_STENCIL = {
 
 const UP = new THREE.Vector3(0, 0, 1)
 
+/** Is the object really on screen? A hidden ancestor hides it too, while its own `visible` stays true. */
+export function isShown(o: THREE.Object3D | null): boolean {
+  for (let x = o; x; x = x.parent) if (!x.visible) return false
+  return true
+}
+
 export class Caps {
   readonly group = new THREE.Group()
   private entries: Entry[] = []
@@ -140,7 +146,7 @@ export class Caps {
     raycaster.set(p, dir)
     for (let i = this.entries.length - 1; i >= 0; i--) {
       const e = this.entries[i]
-      if (!e.object.visible) continue
+      if (!isShown(e.object)) continue
       const back = raycaster.intersectObject(e.stencil[0], false)
       const front = raycaster.intersectObject(e.stencil[1], false)
       if (e.stencil[0] instanceof THREE.InstancedMesh) {
@@ -169,7 +175,9 @@ export class Caps {
   setVisible(on: boolean) {
     this.visible = on
     for (const e of this.entries) {
-      e.cap.visible = on && e.object.visible
+      // Not tied to the object's own visibility, which may change while the cut is on (cell layer, animations): a hidden
+      // object leaves the stencil at zero, so its cap draws nothing.
+      e.cap.visible = on
       for (const s of e.stencil) s.visible = on
     }
   }
