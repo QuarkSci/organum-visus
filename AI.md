@@ -454,6 +454,8 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   rejim konsol 0, ranglar tiklanadi, ~60 fps, AO DPR 1/2 da master bilan solishtirildi. CL tuzatdi: qirrali yadrolar → 64 uchburchakli shar;
   byudjet uchun engine kesimda faqat tekislikdagi nusxalarni chizadi (S2-retina H&E + kesim 286k); kesim slayderi `userData.altView` guruhni
   hisoblamaydi. 🔧 CX-8 2-ko'rik (lokal `c51c901`): asosiy 4 band ✅, 3 ta kichik band qoldi. CX-10 AG ga o'tkazildi (AG bo'sh, fayllari alohida).
+- 2026-12-22 — ✅ CX-8 master'da (`cl/CX-8-yakun`, merge --no-ff): shox parda va limb qayta qurildi. Codex limiti tugagach yakunini CL qildi
+  (`docs/handoff/CX-8-review.md`, 3-ko'rik): preparat nomlari 8/8, 60 fps, 10 sahnada regressiya yo'q. CX-9 ikkiga bo'lindi: `S1-wall` CL, `S1-uvea` Codex.
 
 ---
 
@@ -600,13 +602,14 @@ jadval. Faqat hisobot.
 | CL-5 kontrakt + registry | ✅ (2026-12-21) |
 | AG-5 vizual poydevor | ✅ (2026-12-21; 2 ta kichik tuzatish AG-6 boshida — handoff) |
 | CX-7 kontent + hujayra modellari | ✅ (2026-12-21) |
-| CX-8 shox parda | 🔧 (lokal `c51c901`: 2-ko'rik, 3 ta kichik band; `docs/handoff/CX-8-review.md`) |
-| CX-9 tomirli parda + ko'z devori | ⏳ |
+| CX-8 shox parda | ✅ (2026-12-22; yakunini CL qildi, `cl/CX-8-yakun`) |
+| CX-9a ko'z devori (`S1-wall`) | ⏳ **CL** (Codex limiti tugagani uchun, vaqtincha) |
+| CX-9b tomirli parda (`S1-uvea`) | ⏳ Codex qaytganda |
 | CX-10 bulbus, gavhar, qovoq | ⏳ (**AG bajaradi**, branch `ag/CX-10`; CX-8/CX-9 bilan parallel) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
 | AG-7 yakuniy QA | ⏳ |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
-→ AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-8 yakuni → CX-9 (Codex) ∥ CX-10 (AG) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
+→ AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-9a (CL) ∥ CX-10 (AG) ∥ CX-9b (Codex qaytgach) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
 ko'z devori va to'r parda hujayralari qisqartirilmaydi.**

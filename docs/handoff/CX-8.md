@@ -1,34 +1,35 @@
 # CX-8 — Shox parda va limb
 
-CX · `cx/CX-8` · 2026-12-22 · CL uchun. Vizual qabul tekshiruvi ochiq.
+CX, yakunini CL qildi (Codex limiti tugagani uchun) · `cl/CX-8-yakun` · 2026-12-22. Brauzerda tekshirilgan.
 
 ## Nima qilindi
 
 Birinchi ko‘rinish periferik shox parda va unga tutash limb kesimini ochadi. Besh qavat bir-birining sirtini davom ettiradi. Boumen limbga yaqin tugaydi, epiteliy qalinlashadi. Stroma ichida 30 ta lamella, almashinuvchi ikki yo‘nalishdagi kollagen tutamlari va plastinkalar orasidagi o‘simtali keratositlar bor. Dessemet bir jinsli, endoteliy hujayralari olti qirrali.
 
-Hujayralar yoqilganda old kesim yonidagi 360 × 100 mkm oynaning to‘qima to‘ldirgichlari yashiriladi. Bazal, ikki qanotli va ikki yuzaki qatorning har biri alohida Poisson tanlanmasidan foydalanadi. Tana va yadro bir xil urug‘ bilan joylashtiriladi. Yuzaki hujayralarda mikrovorsinkalar, limbning bazal qismida ildiz hujayralari bor. Qanotli hujayraning alohida modelida ham pastga egilib ingichkalashuvchi o‘simta ishlatilgan.
+Hujayralar yoqilganda old kesim yonidagi 140 × 230 mkm oynaning to‘qima to‘ldirgichlari yashiriladi. Bazal, ikki qanotli va ikki yuzaki qatorning har biri alohida Poisson tanlanmasidan foydalanadi. Tana va yadro bir xil urug‘ bilan joylashtiriladi. Yuzaki hujayralarda mikrovorsinkalar, limbning bazal qismida ildiz hujayralari bor. Qanotli hujayraning alohida modelida ham pastga egilib ingichkalashuvchi o‘simta ishlatilgan.
 
-Trabekula plastinkalari teshilgan. Shlemm kanalining kesimi ochiq va ichki devorida yupqa endotelial qoplama bor. Oqim yoki ochiq burchakli glaukoma animatsiyasi boshlanganda butun old segment ko‘rsatiladi. Bu umumiy ko‘rinish gistologik kesimga nisbatan 0,215 masshtabda. To‘xtatilganda kesim va uning qavslari qaytadi.
+Trabekula plastinkalari teshilgan. Shlemm kanalining kesimi ochiq va ichki devorida yupqa endotelial qoplama bor. Oqim yoki ochiq burchakli glaukoma animatsiyasi boshlanganda butun old segment ko‘rsatiladi. Bu umumiy ko‘rinish ham haqiqiy o‘lchamda (1 birlik = 10 mkm), kamera uzoqlashadi. To‘xtatilganda kesim va uning qavslari qaytadi.
 
 ## O‘zgargan fayllar
 
-- `src/scenes/S1-cornea/{index,surfaces,histology,limbus,overview,wing}.ts`
+- `src/scenes/S1-cornea/{index,surfaces,histology,epithelium,nuclear-section,limbus,overview,wing}.ts`
 - `src/cells/cornea-epi-wing.ts`
-- `docs/qa/CX-8-check.mjs`, `docs/handoff/CX-8.md`
+- `docs/qa/CX-8-{check,geometry}.mjs`, `docs/qa/CX-8-*.jpg`, `docs/handoff/CX-8.md`
+- CL: `src/engine/palette.ts` (`limbal-stem` → hujayra bo‘yog‘i), `src/engine/Engine.ts` (`startAnim` tugallanmagan kamera harakatini yakunlaydi)
 
-## Tekshiruv
+## Tekshiruv (CL, Chrome + Metal, Apple M4, 2026-12-22)
 
 | Tekshiruv | Natija |
 |---|---|
-| TypeScript, production build, kontent validatori | O‘tdi. 112/112 ID, 0 pending, 105 savol. Vite asosiy JS to‘plami uchun hajm ogohlantirishini berdi. |
-| Three.js sahna geometriyasi | Instanslar bilan jami 168 420 uchburchak. Oddiy kesimda 85 868, hujayralar ochilganda 136 012 uchburchak ko‘rinadigan obyektlarga tegishli. Hisobga engine render paytida yaratadigan stencil nusxalari kirmaydi. |
-| Hujayra oynasi | 113 bazal, 87 qanotli, 34 yuzaki hujayra, 50 endoteliy hujayrasi, 329 keratosit va 19 limbal ildiz hujayrasi. |
-| Kanal kesimi | Uchta nur bilan tekshirildi. Markazdan o‘tgan nur bo‘shliqdan o‘tdi, ichki chetda endotelial qoplama, yuqoriroqda limb to‘qimasi aniqlandi. |
-| Animatsiyalar | Oqim va glaukoma 480 tadan vaqt qadami bilan bajarildi. To‘xtatilganda avvalgi kesimning ko‘rinadigan geometriya soni tiklandi. |
-| Palitra | Besh qavat, limb ildiz hujayrasi, lamella va kanal uchun to‘rt rejimning ranglari tekshirildi. Real va Rangli teng. |
-| Brauzer, JPEG va FPS | Muhit 3032-portni ochishni va Chromium ishga tushishini chekladi. Ichki brauzer mahalliy HTML’ni ochishni blokladi. Besh JPEG, 390 × 844 kadr, WebGL konsoli va M4 FPS hali tasdiqlanmagan. |
+| tsc, build, validator | O‘tdi (112/112 id, 0 pending, 105 savol) |
+| Bosilgan nom va rasm (Z va X, pos 0 va 0,65, hujayralar bilan va hujayralarsiz) | 8/8 holatda 100% mos |
+| Trabekula plastinkalari Shlemm kanali ichida | 0 nuqta (4 + 6 plastinka) |
+| Uchburchak | Kesim va hujayralar bilan ekranda ≤ 150k, nazariy yuqori chegara 250 824 |
+| Bazal hujayralar | 247 ta, o‘rtacha eni 11,4 mkm |
+| FPS | 60 (Real, H&E + kesim, animatsiya + kesim) |
+| Konsol, 4 rejim, 390 × 844 (animatsiya bilan) | 0 xato, kadrga sig‘adi |
 
-Mahalliy Mac’da `CX-7-work` ichidan `node docs/qa/CX-8-check.mjs` ishga tushiriladi. Skript shu nusxani 3032-portda ochadi, beshta JPEG yozadi, har biri ≤ 300 000 baytligini, to‘rt rejimni, ko‘ruvchini va brauzer xatolarini tekshiradi. FPS hujayralar yoqilgan asosiy sahnada 180 kadr orqali o‘lchanadi.
+Qayta ishga tushirish: `node docs/qa/CX-8-geometry.mjs` va `node docs/qa/CX-8-check.mjs` (yoki ishlab turgan server bilan: `CX8_URL=http://localhost:3030`).
 
 ## Manbalar bo‘yicha eslatma
 
@@ -39,9 +40,11 @@ Mahalliy Mac’da `CX-7-work` ichidan `node docs/qa/CX-8-check.mjs` ishga tushir
 
 ## Ochiq savollar / qolgan ishlar
 
-CL ko‘rigidan oldin beshta JPEG va apparatdagi FPS natijasini qo‘shish kerak.
+Ochiq ish yo‘q.
 
-## Ko‘rib chiqish (CL to‘ldiradi)
+## Ko‘rib chiqish (CL)
+
+`docs/handoff/CX-8-review.md` (3-ko‘rik). Quyidagi "Tuzatishlar" Codex’ning oraliq qaydi, sonlari o‘sha versiyaga tegishli.
 
 ## Tuzatishlar
 

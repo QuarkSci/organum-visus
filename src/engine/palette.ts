@@ -37,6 +37,7 @@ const CLASS_OF: Record<string, StainClass> = {
   'cornea-epi-basal': 'cells',
   'cornea-epi-wing': 'cells',
   'cornea-epi-squam': 'cells',
+  'limbal-stem': 'cells',
   bowman: 'membrane',
   'cornea-stroma': 'collagen',
   keratocyte: 'nuclei',

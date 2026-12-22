@@ -33,7 +33,7 @@ export function epithelium(ctx: SceneCtx, left: number, right: number, back: num
   const levels = [0, 0.34, 0.56, 0.78, 0.90, 1]
   for (let row = 0; row < 5; row++) {
     const sid = row === 0 ? 'cornea-epi-basal' : row < 3 ? 'cornea-epi-wing' : 'cornea-epi-squam'
-    const spacing = row === 0 ? 1.35 : row < 3 ? 2.25 : 3.25
+    const spacing = row === 0 ? 0.88 : row < 3 ? 2.25 : 3.25
     const seed = 301 + 17 * row
     const sites: Point[] = scatter2D({ w: right-left, d: front-back, minDist: spacing, seed })
       .map(([x,z]) => [x + (left+right)/2, z + (back+front)/2])
@@ -72,6 +72,7 @@ export function epithelium(ctx: SceneCtx, left: number, right: number, back: num
       sid, seed, jitter: 0.15, tilt: 0.035, scale: [spacing*0.64, row === 0 ? 1 : row < 3 ? 0.72 : 0.32, spacing*0.56],
       y: (x,z) => (height(x,z,row) + height(x,z,row+1)) / 2,
     })
+    nucleus.userData.nucleus = true
     ctx.root.add(nucleus)
     if (row === 4) {
       const tips: Point[] = sites.flatMap(([x,z]) => [[x,z], [x+0.18,z], [x,z+0.18]] as Point[])

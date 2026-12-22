@@ -5,7 +5,7 @@ import type { SceneCtx } from '@/contract'
 import { bounds, endoTop, epithelialBase, front, junction, lamella, layers, left, posterior, right, stromalBase, stromalTop, surface } from './surfaces'
 import { epithelium } from './epithelium'
 
-const windowLeft = 17, windowRight = 34, windowBack = -4
+const windowLeft = 20, windowRight = 34, windowBack = -4
 
 function joined(parts: T.BufferGeometry[]) {
   const flat = parts.map(g => {
@@ -101,13 +101,16 @@ function cellField(ctx: SceneCtx, sid: string, spacing: number, scale: [number, 
   const body = instanceCells(cellBody(sid), ctx.material(sid, { opacity: 0.68 }), points, opts)
   const nucleusShape = new T.IcosahedronGeometry(0.27).scale(1, 0.86, 1)
   const nucleus = instanceCells(nucleusShape, ctx.material('keratocyte'), points, opts)
+  nucleus.userData.nucleus = true
   ctx.root.add(body, nucleus)
 }
 
 export function histology(ctx: SceneCtx) {
   const plugs = [sheetWithWindow(ctx, layers[0], surface, epithelialBase, right),
     sheetWithWindow(ctx, layers[4], endoTop, posterior, junction)]
-  tissue(ctx, 'bowman', slab(left, junction, -front, front, epithelialBase, stromalTop))
+  // Overlap both neighbours by less than 1 µm: the sheets are sampled on different grids.
+  tissue(ctx, 'bowman', slab(left, junction, -front, front,
+    (x, z) => epithelialBase(x, z) + 0.08, (x, z) => stromalTop(x, z) - 0.05))
   // Fine, cell-free collagen at the exposed edge; stop before Bowman's taper.
   const fibrils = scatter2D({ w: junction - left - 9, d: 0.65, minDist: 0.48, pad: 0.1, seed: 389 })
   const fibers = instanceCells(new T.IcosahedronGeometry(0.5), ctx.material('bowman'), fibrils, {

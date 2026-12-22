@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type { SceneCtx } from '@/contract'
-import { scatter2D, instanceCells } from '@/engine/organic'
+import { scatter2D, instanceCells, organicSlab } from '@/engine/organic'
 import { epithelialBase, junction, right, front, posterior } from './surfaces'
 
 export function perforatedPlate(length: number, seed: number) {
@@ -46,41 +46,47 @@ export function buildLimbus(ctx: SceneCtx) {
     const pos = geo.attributes.position
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), z = pos.getZ(i) - front
-      pos.setXYZ(i, x, yAt(x, z, pos.getY(i)), z)
+      const fraction = pos.getY(i)
+      pos.setXYZ(i, x, fraction === 1 ? 12 : yAt(x, z, fraction), z)
     }
     geo.computeVertexNormals()
     const mesh = new T.Mesh(geo, ctx.material(sid))
     mesh.userData.sid = sid
     ctx.root.add(mesh)
-    return geo
   }
   volume('limbus', outline)
+  // Continue the planar roof with a sampled cap following the epithelial base.
+  // The overlap also covers the bevel at the exposed edge of the epithelium.
+  const center = (junction + right) / 2
+  const roof = organicSlab({
+    w: right - junction, d: 2 * front, bevel: 0, segX: 21, segZ: 10,
+    top: (x, z) => epithelialBase(x + center, z) + 0.24, bottom: () => 11.98,
+  }).translate(center, 0, 0)
+  const roofMesh = new T.Mesh(roof, ctx.material('limbus'))
+  roofMesh.userData.sid = 'limbus'
+  ctx.root.add(roofMesh)
   const lining = new T.Shape()
   lining.absellipse(sinusX, sinusY, rx, ry, 0, 2 * Math.PI, false, 0)
   const bore = new T.Path()
   bore.absellipse(sinusX, sinusY, rx - 0.42, ry - 0.006, 0, 2 * Math.PI, true, 0)
   lining.holes.push(bore)
-  const wall = volume('schlemm', lining)
-  wall.computeBoundingBox()
-  const plateCeiling = wall.boundingBox!.min.y - 0.1
+  volume('schlemm', lining)
 
-  // Fenestrated plates run toward the sinus. Pores in successive sheets are offset.
+  // All four fenestrated sheets approach the corneal side of the wall.
+  // The ellipse and its lining lie entirely beyond x = sinusX - rx at every z.
+  const tip = sinusX - rx - 0.12
   for (let k = 0; k < 4; k++) {
-    const length = 16.5 - 1.3 * k
+    const start = 29 + k
+    const length = tip - start
     const geo = perforatedPlate(length, 391 + k)
-    geo.rotateZ(0.42)
-    const x = 39 + 2.75 * k
-    geo.translate(x, yAt(x, 0, 0.097 + k * 0.033), 0)
-    // Shorten the inclined sheet about its inlet. A planar bound holds between
-    // vertices too, including along every pore edge and through the full depth.
-    geo.computeBoundingBox()
-    const box = geo.boundingBox!.clone()
-    if (box.max.y > plateCeiling) {
-      const factor = (plateCeiling - box.min.y) / (box.max.y - box.min.y)
-      geo.translate(-box.min.x, -box.min.y, 0)
-      geo.scale(factor, factor, 1)
-      geo.translate(box.min.x, box.min.y, 0)
+    const pos = geo.attributes.position
+    for (let i = 0; i < pos.count; i++) {
+      const t = pos.getX(i) / length + 0.5
+      const x = start + t * length, z = pos.getZ(i)
+      const fraction = T.MathUtils.lerp(0.035 + k * 0.038, 0.238 + k * 0.01, t)
+      pos.setXYZ(i, x, yAt(x, z, fraction) + pos.getY(i), z)
     }
+    geo.computeVertexNormals()
     const mesh = new T.Mesh(geo, ctx.material('trabecular-meshwork'))
     mesh.userData.sid = 'trabecular-meshwork'
     ctx.root.add(mesh)
@@ -90,5 +96,6 @@ export function buildLimbus(ctx: SceneCtx) {
     sid: 'schlemm', scale: [1.45, 0.32, 1.05], noCap: false,
     y: (x, z) => yAt(x, z, sinusY - (ry - 0.006) * Math.sqrt(1 - ((x - sinusX) / (rx - 0.42)) ** 2)),
   })
+  liningCells.userData.nucleus = true
   ctx.root.add(liningCells)
 }

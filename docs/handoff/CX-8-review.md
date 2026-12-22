@@ -1,5 +1,14 @@
 # CX-8 — CL ko'rigi
 
+## 3-ko'rik va yakun (2026-12-22, `cl/CX-8-yakun`): tayyor
+Codex 5 soatlik limitga tegdi. CL uning commit qilinmagan ishini alohida nusxaga olib tekshirdi va yakunladi (Codex papkasiga tegilmadi).
+- Codex: 4 plastinka kanal devoridan oldin tugaydi; limb usti epiteliy ostidan olingan qopqoq bilan yopilgan (oq tirqish yo'q); zich bazal
+  qavat; kesilgan yadrolar yadro bo'yog'ida.
+- CL: `altView` belgisi (tekislikni qayta hisoblash faqat animatsiya paytida); yadro kesimlari preparatda qora chiqardi → yorug'liksiz
+  gematoksilin; animatsiya kadri header, chizg'ich va izohga tegmaydi; Boumen chegarasidagi qil tirqishlar yopildi; limb ildiz hujayrasi
+  hujayra bo'yog'ida; engine: sahna ochilayotganda animatsiya bosilsa kamera ortga qaytib ketmaydi.
+- Natijalar jadvali: `docs/handoff/CX-8.md`.
+
 ## 2-ko'rik (2026-12-22, lokal `c51c901`): deyarli tayyor, 3 ta kichik band
 Yangi master (AG-8 + engine) bilan qo'shilgan nusxada, Chrome + Metal. 1-ko'rikdagi 1–4-bandlar ✅: plastinkalar kanal ichida 0 nuqta;
 umumiy ko'rinish masshtabi 1, kamera qaytadi; pos 0 va 0,65 da preparat to'la; epiteliy uzluksiz. Bosilgan nom 8/8 holatda mos, konsol 0.

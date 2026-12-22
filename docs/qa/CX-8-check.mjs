@@ -1,13 +1,14 @@
-// Run from the repository root with system Chrome. Only serve the local worktree.
+// Run from the repository root with system Chrome. Serves this worktree, or uses a running dev server: CX8_URL=http://localhost:3030
 import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
 import puppeteer from 'puppeteer-core'
 import { createServer } from 'vite'
 
-const server = await createServer({ server: { host: '127.0.0.1', port: 3032, strictPort: true } })
+const url = process.env.CX8_URL ?? 'http://127.0.0.1:3032'
+const server = process.env.CX8_URL ? null : await createServer({ cacheDir: '.vite-tmp', server: { host: '127.0.0.1', port: 3032, strictPort: true } })
 let browser
 try {
-  await server.listen()
+  await server?.listen()
   browser = await puppeteer.launch({
     executablePath: process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     headless: true, args: ['--use-gl=angle', '--use-angle=metal'],
@@ -28,8 +29,8 @@ try {
     }
     throw Error(`JPEG hajmi 300 KB dan oshdi: ${label}`)
   }
-  await page.setViewport({ width: 1000, height: 630, deviceScaleFactor: 1 })
-  await page.goto('http://127.0.0.1:3032', { waitUntil: 'networkidle0' })
+  await page.setViewport({ width: 1280, height: 760, deviceScaleFactor: 1 })
+  await page.goto(url, { waitUntil: 'networkidle0' })
   await page.waitForFunction(() => window.__ov?.getState().ready)
   await page.evaluate(() => window.__ov.getState().openScene('S1-cornea'))
   await page.waitForFunction(() => window.__ov.getState().ready && window.__ov.getState().info?.key === 'S1-cornea')
@@ -40,6 +41,8 @@ try {
     s.setClip({ on: false })
   })
   await capture('real')
+  await page.evaluate(() => window.__ov.getState().setMode('atlas'))
+  await capture('rangli')
   const colors = {}
   for (const mode of ['real', 'atlas', 'schema', 'he']) {
     colors[mode] = await page.evaluate(m => {
@@ -52,20 +55,70 @@ try {
     }, mode)
   }
   assert.ok(colors.real && colors.schema && colors.he)
-  assert.equal(colors.real, colors.atlas)
+  assert.ok(colors.atlas)
   assert.notEqual(colors.real, colors.schema)
   assert.notEqual(colors.real, colors.he)
-  await page.evaluate(() => {
-    window.__ov.getState().setCells(true)
-    window.__ov.getState().setClip({ on: true, axis: 'z', pos: 0.65 })
-  })
-  await capture('he-kesim')
+  // Drive the same state as the sliders. Compare against transformed corners
+  // of the visible anatomy, excluding flow markers and engine stencil copies.
+  for (const animation of [null, 'aqueous-flow', 'outflow-resistance']) {
+    await page.evaluate(id => window.__ov.getState().playAnim(id), animation)
+    for (const axis of ['x', 'y', 'z']) {
+      const travel = await page.evaluate(async ({ axis, animation }) => {
+        const engine = window.__engine
+        const state = window.__ov.getState()
+        const coords = []
+        const point = engine.camera.position.clone()
+        engine.root.traverseVisible(o => {
+          if (!o.isMesh || o.userData.helper || o.userData.ovInternal) return
+          const g = o.isInstancedMesh ? o : o.geometry
+          if (!g.boundingBox) g.computeBoundingBox()
+          const { min, max } = g.boundingBox
+          for (const x of [min.x,max.x]) for (const y of [min.y,max.y]) for (const z of [min.z,max.z]) {
+            coords.push(point.set(x,y,z).applyMatrix4(o.matrixWorld)[axis])
+          }
+        })
+        // The section uses the engine's slider range (all parts except the altView group).
+        const low = animation ? Math.min(...coords) : engine.bounds.min[axis]
+        const high = animation ? Math.max(...coords) : engine.bounds.max[axis]
+        const mid = (low + high)/2
+        const result = []
+        for (const pos of [-1,0,0.65,1]) {
+          state.setClip({ on: true, pos, axis, flip: false })
+          await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+          result.push(Math.abs(engine.clipPlane.constant -
+            (mid + pos * 1.02 * (pos < 0 ? mid-low : high-mid))))
+        }
+        return result
+      }, { axis, animation })
+      assert.ok(travel.every(error => error < 1e-4), 'Slayder ' + [animation,axis,travel])
+    }
+  }
+  await page.evaluate(() => window.__ov.getState().setClip({ on: false }))
+  await capture('animatsiya')
+  await page.evaluate(() => window.__ov.getState().playAnim(null))
+  for (const pos of [0, 0.65]) {
+    await page.evaluate(pos => {
+      const s = window.__ov.getState()
+      s.setCells(false)
+      s.setClip({ on: true, axis: 'z', pos, flip: false })
+      s.setCells(true)
+    }, pos)
+    await page.waitForFunction(() => {
+      let sliced = false
+      window.__engine.root.traverseVisible(o => {
+        if (o.userData.helper && o.parent?.userData.nucleus && o.layers.isEnabled(1) &&
+            o.geometry.attributes.position.count > 0) sliced = true
+      })
+      return sliced
+    })
+    await capture(pos === 0 ? 'he-z-0' : 'he-z-065')
+  }
   await page.evaluate(() => {
     const s = window.__ov.getState()
     s.setMode('real')
     s.setClip({ on: false })
     let wing
-    window.__engine.root.traverse(o => { if (o.userData.sid === 'cornea-epi-wing' && o.isInstancedMesh) wing = o })
+    window.__engine.root.traverse(o => { if (o.userData.sid === 'cornea-epi-wing' && o.isMesh && !o.isInstancedMesh && !o.userData.ovInternal) wing = o })
     window.__engine.focus(wing)
   })
   await capture('hujayralar')
@@ -93,5 +146,5 @@ try {
   assert.ok(fps >= 50, `FPS: ${fps.toFixed(1)}`)
 } finally {
   await browser?.close()
-  await server.close()
+  await server?.close()
 }

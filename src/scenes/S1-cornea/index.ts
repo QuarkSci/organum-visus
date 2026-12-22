@@ -1,45 +1,52 @@
-import { Vector3, type PerspectiveCamera, type Group } from 'three'
+import { Box3, Vector3, type Mesh, type InstancedMesh, type Plane, type PerspectiveCamera, type Group } from 'three'
+import { useOV } from '@/store/useOV'
 import type { SceneCtx, SceneModule } from '@/contract'
 import { buildFlow, disposeFlow, flowAnimations, updateFlow } from './flow'
+import { nuclearSection } from './nuclear-section'
 import { histology } from './histology'
 import { buildLimbus } from './limbus'
 import { drainageAngle } from './overview'
 import { bounds, front, layers, left } from './surfaces'
 
-let sceneRoot: Group | undefined
+let clipPlane: Plane | undefined
+const extent = new Box3()
+const transformed = new Box3()
+let solids: Mesh[] = []
+let profiles: ReturnType<typeof nuclearSection>[] = []
 let overview: Group | undefined
 let specimenLayers: Group[] = []
 let detachCells: (() => void) | undefined
 
 type Point = [number, number, number]
-const overviewX = -382
+// The wide view is raised to stay between the header and the caption of the animation.
+const overviewX = -382, overviewY = 29
 let camera: PerspectiveCamera | undefined
 let sectionPosition: Vector3 | undefined
 const axialDepths = [0, 5.3, 6.4, 52.1, 53, 53.5]
 
 function brackets(wide: boolean): NonNullable<SceneModule['layers']> {
   const anchor = (i: number): Point => wide
-    ? [overviewX, 223.5 - axialDepths[i], 21]
+    ? [overviewX, overviewY + 223.5 - axialDepths[i], 21]
     : [left, bounds[i](left, front), front]
   return layers.map((sid, i) => ({ sid, a: anchor(i), b: anchor(i + 1) }))
 }
 
 function showOverview(wide: boolean) {
   specimenLayers.forEach(layer => { layer.visible = !wide })
-  if (overview) {
-    if (wide && !overview.parent) sceneRoot?.add(overview)
-    overview.visible = wide
-  }
+  if (overview) overview.visible = wide
   if (camera && wide && !sectionPosition) {
     sectionPosition = camera.position.clone()
     const halfFov = Math.tan(camera.fov * Math.PI / 360)
-    const distance = 32 + Math.max(255, 418 / camera.aspect) / halfFov
+    const distance = 32 + Math.max(300, 418 / camera.aspect) / halfFov
     camera.position.set(0, 0, distance)
   } else if (camera && !wide && sectionPosition) {
     camera.position.copy(sectionPosition)
     sectionPosition = undefined
   }
   scene.layers = brackets(wide)
+  // Invalidate a stationary virtual slide when the active extent changes.
+  const state = useOV.getState()
+  if (state.clip.on) state.setClip({})
 }
 
 const scene: SceneModule = {
@@ -59,20 +66,20 @@ const scene: SceneModule = {
     stop() { animation.stop(); showOverview(false) },
   })),
   build(ctx) {
-    sceneRoot = ctx.root
+    clipPlane = ctx.clipPlanes[0]
     const specimen = new ctx.THREE.Group()
     overview = new ctx.THREE.Group()
     const section: SceneCtx = { ...ctx, root: specimen }
-    const toggleTissue = histology(section)
+    detachCells = histology(section)
     buildLimbus(section)
     const overviewCtx = { ...ctx, root: overview }
     drainageAngle(overviewCtx)
     buildFlow(overviewCtx)
     camera = ctx.camera
-    overview.position.x = overviewX
+    overview.position.set(overviewX, overviewY, 0)
     overview.visible = false
+    overview.userData.altView = true // the cut slider spans the section only
     const groups = new Map<string, Group>()
-    const cellGroups = new Map<string, Group>()
     for (const part of [...specimen.children]) {
       const sid = part.userData.sid as string
       let group = groups.get(sid)
@@ -81,32 +88,37 @@ const scene: SceneModule = {
         group.userData.sid = sid
         groups.set(sid, group)
       }
-      if (part.userData.cellLayer) {
-        let cells = cellGroups.get(sid)
-        if (!cells) {
-          cells = new ctx.THREE.Group()
-          cells.userData.cellLayer = true
-          cellGroups.set(sid, cells)
-          group.add(cells)
-        }
-        cells.add(part)
-      } else group.add(part)
+      group.add(part)
     }
-    // Keep cap sources eligible even when a cut starts with cells switched off.
-    // The parent controls visibility of the body and its stencil children together.
-    const toggleCells = ctx.onCells(() => {
-      for (const group of cellGroups.values()) {
-        for (const part of group.children) part.visible = true
-      }
-    })
-    detachCells = () => { toggleCells(); toggleTissue() }
     specimenLayers = [...groups.values()]
     ctx.root.add(...specimenLayers, overview)
+    ctx.root.traverse(object => {
+      const mesh = object as Mesh
+      if (mesh.isMesh && !mesh.userData.helper) solids.push(mesh)
+    })
+    profiles = solids.filter(mesh => mesh.userData.nucleus)
+      .map(mesh => nuclearSection(ctx, mesh as InstancedMesh))
   },
   update(dt) {
-    // The slide fits all meshes attached to the root, even in hidden groups.
-    // Detach the wide view after the engine registers its pickables and caps.
-    if (overview && !overview.visible && overview.parent) overview.removeFromParent()
+    const clip = useOV.getState().clip
+    if (clip.on && clipPlane && overview?.visible) {
+      // The engine fits the slider to the section (altView). While the wide view
+      // is shown, remap the shared plane to it before caps and slide are drawn.
+      extent.makeEmpty()
+      for (const mesh of solids) {
+        if (!mesh.visible || !mesh.parent?.visible) continue
+        mesh.updateWorldMatrix(true, false)
+        const instanced = mesh as InstancedMesh
+        const source = instanced.isInstancedMesh ? instanced : mesh.geometry
+        if (!source.boundingBox) source.computeBoundingBox()
+        extent.union(transformed.copy(source.boundingBox!).applyMatrix4(mesh.matrixWorld))
+      }
+      const axis = clip.axis
+      const mid = (extent.min[axis] + extent.max[axis]) / 2
+      const reach = clip.pos < 0 ? mid - extent.min[axis] : extent.max[axis] - mid
+      clipPlane.constant = (clip.flip ? -1 : 1) * (mid + clip.pos * reach * 1.02)
+    }
+    for (const profile of profiles) profile(clip.on ? clipPlane : undefined)
     updateFlow(dt)
   },
   dispose() {
@@ -116,10 +128,10 @@ const scene: SceneModule = {
     camera = undefined
     disposeFlow()
     specimenLayers = []
-    // Return detached geometry to the engine for normal disposal.
-    if (overview && !overview.parent) sceneRoot?.add(overview)
     overview = undefined
-    sceneRoot = undefined
+    profiles = []
+    solids = []
+    clipPlane = undefined
   },
 }
 
