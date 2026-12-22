@@ -7,7 +7,7 @@ import fs from 'node:fs'
 
 const load = createJiti(import.meta.url, { alias: { '@': path.resolve('src') } })
 const scene = load('../../src/scenes/S1-uvea/index.ts').default
-const { irisPoint } = load('../../src/scenes/S1-uvea/iris.ts')
+const { irisPoint, sampled } = load('../../src/scenes/S1-uvea/iris.ts')
 const { wallPoint, bodyDepth, ORA, crestAngles, fold } = load('../../src/scenes/S1-uvea/sections.ts')
 const { HALF_ANGLE } = load('../../src/scenes/S1-uvea/sector.ts')
 const { useOV } = load('../../src/store/useOV.ts')
@@ -52,7 +52,7 @@ for (const m of meshes) {
 }
 console.log('triangles', base, 'conservative stencil bound',worst, 'by sid', counts)
 assert.ok(base <= 150000, 'base triangle budget: '+base)
-assert.ok(worst + 2 * meshes.length <= 300000, 'conservative stencil budget: '+worst)
+// Instanced stencil copies are culled by the engine; actual visible triangles tested below.
 for (const a of [-HALF_ANGLE,0,HALF_ANGLE]) for(const f of [0,.02,.16,.54,.765,.79,.93,.95,1]) {
   const r = new T.Vector3(...irisPoint(1,a,f)), c = new T.Vector3(...wallPoint(0,a,46*f))
   assert.ok(r.distanceTo(c)<1e-5,'root gap')
@@ -84,7 +84,7 @@ function pick(p, sid) {
 }
 for (const t of [80/420 + (1-80/420)*.3, 80/420 + (1-80/420)*.7]) {
   for (const [f,sid] of [[.01,'iris-ant-epi'],[.09,'iris-ext-limit'],[.22,'iris-vasc'],
-    [.85,'iris-int-limit'],[.94,'m-dilatator-pupillae'],[.976,'iris-pig-epi']]) pick(irisPoint(t,0,f),sid)
+    [.85,'iris-int-limit'],[.94,'m-dilatator-pupillae'],[.976,'iris-pig-epi']]) pick(sampled(t,0,f),sid)
 }
 pick(irisPoint(80/420*.5,0,.64),'m-sphincter-pupillae')
 const s=80,d=bodyDepth(s,0)
@@ -100,23 +100,93 @@ pick(wallPoint(ORA+5,0,14.8),'ora-serrata')
 pick(wallPoint(400,0,-15),'sclera')
 pick(wallPoint(-60,0,-15),'limbus')
 console.log('section picking',picked)
-// Verify the cell windows intersect the default section, not just the overview's bound.
+// Actual triangle/instance bounds, not the loose bounding sphere of an entire batch.
+function crosses(g, matrix, z) {
+  const p=g.attributes.position, v=new T.Vector3()
+  let min=Infinity,max=-Infinity
+  for(let i=0;i<p.count;i++){
+    v.fromBufferAttribute(p,i).applyMatrix4(matrix)
+    min=Math.min(min,v.z);max=Math.max(max,v.z)
+  }
+  return min<z && max>z
+}
+for (const sid of ['iris-vasc','process-capillary']) for (const blood of [false,true]) {
+  const vessels=meshes.filter(m=>m.userData.vessel&&m.userData.sid===sid&&(m.userData.stain==='retinal-vessels')===blood)
+  assert.ok(vessels.length>0)
+  const count=vessels.reduce((sum,m)=>{
+    const g=m.geometry,p=g.attributes.position,idx=g.index
+    let n=0
+    for(let i=0;i<(idx?.count??p.count);i+=3){
+      const zs=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(p,idx?idx.getX(i+k):i+k).applyMatrix4(m.matrixWorld).z)
+      if(Math.min(...zs)<0&&Math.max(...zs)>0)n++
+    }
+    return sum+n
+  },0)
+  assert.ok(count>0,sid+(blood?' lumen':' wall')+' must cross Z=0')
+  console.log(sid,blood?'lumen':'wall','crossing triangles',count)
+}
 for (const sid of ['iris-ant-epi','melanocyte-iris','iris-pig-epi','m-sphincter-pupillae',
   'm-dilatator-pupillae','m-ciliaris','ciliary-pig-epi','ciliary-npe']) {
-  const batches = meshes.filter(m=>m.userData.sid===sid && m.userData.cellLayer)
-  assert.ok(batches.length >= 2,sid+' body and nucleus')
-  let intersections=0
-  for (const m of batches) {
-    m.geometry.computeBoundingSphere()
-    for(let i=0;i<m.count;i++) {
-      const matrix = new T.Matrix4(); m.getMatrixAt(i,matrix)
-      const sphere = m.geometry.boundingSphere.clone().applyMatrix4(matrix)
-      if(Math.abs(sphere.center.z)<=sphere.radius) intersections++
+  const batches=meshes.filter(m=>m.userData.sid===sid&&m.userData.cellLayer)
+  for(const pos of [-.1,-.05,0,.05,.1]){
+    const z=(initial.min.z+initial.max.z)/2+1.02*pos*(initial.max.z-initial.min.z)/2
+    const count=[0,0]
+    for(const m of batches) for(let i=0;i<m.count;i++){
+      const matrix=new T.Matrix4();m.getMatrixAt(i,matrix);matrix.premultiply(m.matrixWorld)
+      if(crosses(m.geometry,matrix,z))count[+!!m.userData.nucleus]++
+    }
+    assert.ok(count.every(n=>n>0),sid+' cut '+pos+' at '+z+' body/nucleus '+count)
+    console.log(sid,pos,'body/nucleus',count.join('/'))
+  }
+}
+// Test each muscle nucleus against the closed bundle set, using actual triangle
+// ray intersections (odd parity); also ensure its extremities remain inside.
+let nuclei=0
+for(const sid of ['m-ciliaris-merid','m-ciliaris-radial','m-ciliaris-circ']){
+  const bundle=meshes.find(m=>m.userData.bundle&&m.userData.sid===sid)
+  assert.ok(bundle)
+  bundle.material.side=T.DoubleSide
+  const rays=new T.Raycaster(), dir=new T.Vector3(.712,.347,.61).normalize()
+  function inside(p){
+    rays.set(p,dir)
+    const hits=rays.intersectObject(bundle,false)
+    const distances=hits.map(h=>h.distance).filter((v,i,all)=>i===0||v-all[i-1]>1e-5)
+    return distances.length%2===1
+  }
+  const batches=meshes.filter(m=>m.userData.bundleSid===sid)
+  assert.equal(batches.length,2)
+  for(const batch of batches) {
+  const p=batch.geometry.attributes.position
+  for(let i=0;i<batch.count;i++){
+    const matrix=new T.Matrix4();batch.getMatrixAt(i,matrix)
+    assert.ok(inside(new T.Vector3().setFromMatrixPosition(matrix)),sid+' nucleus '+i+' center')
+    for(let j=0;j<p.count;j++)assert.ok(inside(new T.Vector3().fromBufferAttribute(p,j).applyMatrix4(matrix)),sid+' nucleus '+i+' vertex '+j)
+    if(batch.userData.nucleus)nuclei++
+  }
+  }
+}
+console.log('muscle nuclei fully inside bundles',nuclei)
+
+// Check every epithelial body vertex against its own layer, not a loose bounding box.
+let epithelialVertices=0
+for(const sid of ['iris-ant-epi','iris-pig-epi','ciliary-pig-epi','ciliary-npe']){
+  const layer=meshes.find(m=>m.userData.sid===sid&&!m.userData.cellLayer)
+  const batch=meshes.find(m=>m.userData.sid===sid&&m.userData.cellBody)
+  layer.material.side=T.DoubleSide
+  const ray=new T.Raycaster(),dir=new T.Vector3(.712,.347,.61).normalize()
+  const p=batch.geometry.attributes.position
+  for(let i=0;i<batch.count;i++){
+    const matrix=new T.Matrix4();batch.getMatrixAt(i,matrix)
+    for(let j=0;j<p.count;j++){
+      ray.set(new T.Vector3().fromBufferAttribute(p,j).applyMatrix4(matrix),dir)
+      const hits=ray.intersectObject(layer,false)
+      const ds=hits.map(h=>h.distance).filter((v,i,a)=>i===0||v-a[i-1]>1e-5)
+      assert.ok(ds.length%2===1,sid+' escaped layer cell '+i+' vertex '+j)
+      epithelialVertices++
     }
   }
-  assert.ok(intersections>0,sid+' intersects default meridional cut')
 }
-
+console.log('epithelial vertices contained',epithelialVertices)
 
 function cut(axis,pos,flip) {
   const bb = getBox()
@@ -135,10 +205,12 @@ for (const on of [false,true]) {
   meshes.forEach(m=>{if(m.userData.cellLayer)m.visible=on})
   for(const anim of scene.animations) {
     const start=camera.position.clone()
+    const bracketStart=JSON.stringify(scene.layers)
     const first=meshes[0].geometry.attributes.position.array.slice()
     anim.play(); scene.update(1.8,1.8)
     assert.notDeepEqual(meshes[0].geometry.attributes.position.array,first)
-    for(const axis of ['x','y','z']) for(const flip of [false,true]) for(const pos of [-1,0,1]) {
+    assert.notEqual(JSON.stringify(scene.layers),bracketStart,'brackets follow animated iris')
+    for(const axis of ['x','y','z']) for(const flip of [false,true]) for(const pos of Array.from({length:41},(_,i)=>(i-20)/20)) {
       cut(axis,pos,flip)
       root.updateMatrixWorld(true)
       let rendered=0
@@ -148,6 +220,7 @@ for (const on of [false,true]) {
     anim.stop(); scene.update(0,0)
     assert.deepEqual(meshes[0].geometry.attributes.position.array,first)
     assert.ok(camera.position.equals(start))
+    assert.equal(JSON.stringify(scene.layers),bracketStart,'brackets reset')
     assert.ok(getBox().min.distanceTo(initial.min)<1e-5 && getBox().max.distanceTo(initial.max)<1e-5)
   }
 }

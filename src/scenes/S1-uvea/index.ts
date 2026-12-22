@@ -7,7 +7,8 @@ import { buildCiliaryBody, ciliaryLayers, buildContext, contextLayers } from './
 
 let active: SceneCtx | undefined
 let wasAnimated = false
-const bounds = new T.Box3(), local = new T.Box3()
+const bounds = new T.Box3(),
+  local = new T.Box3()
 // The engine caches rest bounds; a changing pupil can extend beyond that box.
 // Remap the active cut to the live geometry while moving, then restore its rest extent.
 function updateCut() {
@@ -37,22 +38,38 @@ const scene: SceneModule = {
   animations: pupilAnimations,
   layers: [...irisLayers, ...ciliaryLayers, ...contextLayers],
   explode: {
-    'iris-ant-epi': [0, 35, 0], 'iris-ext-limit': [0, 25, 0],
-    'iris-vasc': [0, 10, 0], 'm-sphincter-pupillae': [0, 10, 0],
-    'iris-int-limit': [0, -10, 0], 'm-dilatator-pupillae': [0, -20, 0],
+    'iris-ant-epi': [0, 35, 0],
+    'iris-ext-limit': [0, 25, 0],
+    'iris-vasc': [0, 10, 0],
+    'm-sphincter-pupillae': [0, 10, 0],
+    'iris-int-limit': [0, -10, 0],
+    'm-dilatator-pupillae': [0, -20, 0],
     'iris-pig-epi': [0, -30, 0],
-    'ciliary-supra': [18, 12, 0], 'm-ciliaris-merid': [10, 6, 0],
-    'm-ciliaris-circ': [-10, -6, 0], 'ciliary-stroma': [-20, -12, 0],
-    'ciliary-basal': [-28, -20, 0], 'ciliary-pig-epi': [-36, -26, 0], 'ciliary-npe': [-44, -32, 0],
+    'ciliary-supra': [18, 12, 0],
+    'm-ciliaris-merid': [10, 6, 0],
+    'm-ciliaris-circ': [-10, -6, 0],
+    'ciliary-stroma': [-20, -12, 0],
+    'ciliary-basal': [-28, -20, 0],
+    'ciliary-pig-epi': [-36, -26, 0],
+    'ciliary-npe': [-44, -32, 0],
   },
   zoomTo: { zonula: 'S1-lens', choroidea: 'S1-wall' },
-  build(ctx) { active = ctx; buildIris(ctx); buildCiliaryBody(ctx); buildContext(ctx) },
+  build(ctx) {
+    active = ctx
+    buildIris(ctx)
+    buildCiliaryBody(ctx)
+    buildContext(ctx)
+  },
   update(dt) {
     updateIris(dt)
     const moving = irisAnimating()
     if (moving || wasAnimated) updateCut()
     wasAnimated = moving
   },
-  dispose() { disposeIris(); active = undefined; wasAnimated = false },
+  dispose() {
+    disposeIris()
+    active = undefined
+    wasAnimated = false
+  },
 }
 export default scene

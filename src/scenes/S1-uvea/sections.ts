@@ -1,7 +1,8 @@
 import * as T from 'three'
+import { Builder } from '../S1-wall/geometry'
 import type { SceneCtx, SceneModule } from '@/contract'
-import { scatter2D, wavy } from '@/engine/organic'
-import { HALF_ANGLE, polar, range, sampleFace, shell, solid, cells, vessels, type Spot, type Surface } from './sector'
+import { wavy } from '@/engine/organic'
+import { HALF_ANGLE, angles, atZ, sectionZ, epitheliumStrip, outward, polar, range, sampleFace, shell, solid, cells, vessels, type Spot, type Surface } from './sector'
 
 // Globe radius and arc length are in 10 µm units; s = 0 at the iris root.
 // The wall turns continuously from limbus toward ora serrata.
@@ -9,60 +10,60 @@ const R = 1200
 export const ORA = 600
 export const PROCESS_END = 200
 export const angleAt = (s: number) => Math.PI / 3 - s / R
-const wallWave = wavy(1.1, .025, 396)
+const wallWave = wavy(1.1, 0.025, 396)
 export function wallPoint(s: number, a: number, depth: number) {
   // Anterior retinal margin is serrated, without detaching its neighbours.
-  const tooth = 8 * Math.cos(a * Math.PI * 12 / (2 * HALF_ANGLE)) * Math.max(0, 1 - Math.abs(s - ORA) / 75)
+  const tooth = 8 * Math.cos((a * Math.PI * 12) / (2 * HALF_ANGLE)) * Math.max(0, 1 - Math.abs(s - ORA) / 75)
   const angle = angleAt(s + tooth)
   const relief = wallWave(s, 600 * a) * Math.min(1, Math.abs(s) / 25)
-  return polar(600 + R * (Math.cos(angle) - .5) - (depth + relief) * Math.cos(angle),
-    R * (Math.sin(angle) - Math.sqrt(3) / 2) - (depth + relief) * Math.sin(angle), a)
+  return polar(600 + R * (Math.cos(angle) - 0.5) - (depth + relief) * Math.cos(angle), R * (Math.sin(angle) - Math.sqrt(3) / 2) - (depth + relief) * Math.sin(angle), a)
 }
 // Ciliary body thickness measured normal to the wall: 460 µm at root,
 // 700 µm maximum in the anterior body, tapering into the pars plana.
 export function bodyDepth(s: number, a: number) {
-  const base = s <= 60 ? 46 + 24 * Math.sin(Math.PI * s / 120)
-    : s <= 300 ? 13 + 57 * Math.cos(Math.PI / 2 * (s - 60) / 240) ** 2 : 13
-  return base + .65 * Math.sin(s * .055) * Math.cos(a * 24) * Math.sin(Math.PI * s / ORA)
+  const base = s <= 60 ? 46 + 24 * Math.sin((Math.PI * s) / 120) : s <= 300 ? 13 + 57 * Math.cos(((Math.PI / 2) * (s - 60)) / 240) ** 2 : 13
+  return base + 0.65 * Math.sin(s * 0.055) * Math.cos(a * 24) * Math.sin((Math.PI * s) / ORA)
 }
 const supra = () => 3
-const taperMuscle = (s: number) => s < 180 ? 1 : .04 + .96 * Math.cos(Math.PI / 2 * (s - 180) / (ORA - 180)) ** 2
-const merid = (s: number, a: number) => 3 + (bodyDepth(s, a) - 6) * .34 * taperMuscle(s)
-const radial = (s: number, a: number) => 3 + (bodyDepth(s, a) - 6) * .60 * taperMuscle(s)
-const circ = (s: number, a: number) => 3 + (bodyDepth(s, a) - 6) * .80 * taperMuscle(s)
+const taperMuscle = (s: number) => (s < 180 ? 1 : 0.04 + 0.96 * Math.cos(((Math.PI / 2) * (s - 180)) / (ORA - 180)) ** 2)
+const merid = (s: number, a: number) => 3 + (bodyDepth(s, a) - 6) * 0.34 * taperMuscle(s)
+const radial = (s: number, a: number) => 3 + (bodyDepth(s, a) - 6) * 0.6 * taperMuscle(s)
+const circ = (s: number, a: number) => 3 + (bodyDepth(s, a) - 6) * 0.8 * taperMuscle(s)
 // All interfaces are generated once and reused by the two adjacent solids.
-const core = (s: number, a: number) => bodyDepth(s, a) - 2.7 - .35
+const core = (s: number, a: number) => bodyDepth(s, a) - 2.7 - 0.35
 const basal = (s: number, a: number) => bodyDepth(s, a) - 2.4
 
 // Five full ridges in this 25° sector (~72 in the complete circumference).
 // The length and height of the folds are respectively 2.0 mm and 0.8 mm.
-export const crestAngles = [-2, -1, 0, 1, 2].map(i => i * 2 * HALF_ANGLE / 5)
+export const crestAngles = [-2, -1, 0, 1, 2].map((i) => (i * 2 * HALF_ANGLE) / 5)
 export function fold(s: number, a: number) {
   if (s <= 0 || s >= PROCESS_END) return 0
-  const f = Math.sin(Math.PI * s / PROCESS_END) ** 1.5
+  const f = Math.sin((Math.PI * s) / PROCESS_END) ** 1.5
   // Small rounded valleys make a continuous corrugated epithelium.
-  return 80 * f * Math.cos(Math.PI * a / (2 * HALF_ANGLE / 5)) ** 6
+  return 80 * f * Math.cos((Math.PI * a) / ((2 * HALF_ANGLE) / 5)) ** 6
 }
 export const processDepth = (s: number, a: number) => basal(s, a) + fold(s, a)
-const processCore = (s: number, a: number) => processDepth(s, a) - .3
+const processCore = (s: number, a: number) => processDepth(s, a) - 0.3
 const pig = (s: number, a: number) => processDepth(s, a) + 1.2
 const npe = (s: number, a: number) => processDepth(s, a) + 2.4
 
 type Depth = (s: number, a: number) => number
-const face = (fn: Depth): Surface => (s, a) => wallPoint(s, a, fn(s, a))
+const face =
+  (fn: Depth): Surface =>
+  (s, a) =>
+    wallPoint(s, a, fn(s, a))
 const constant = (x: number) => () => x
 // Dense angular samples capture the 5 radial ridges, including the zero section.
-const foldAngles = range(-HALF_ANGLE, HALF_ANGLE, 40)
-const anterior = range(0, PROCESS_END, 10)
-const posterior = range(PROCESS_END, ORA, 6)
+const foldAngles = angles
+const anterior = range(0, PROCESS_END, 20)
+const posterior = range(PROCESS_END, ORA, 12)
 const all = [...anterior, ...posterior.slice(1)]
 const muscleBands = [
   { sid: 'm-ciliaris-merid', lo: supra, hi: merid },
   { sid: 'm-ciliaris-radial', lo: merid, hi: radial },
   { sid: 'm-ciliaris-circ', lo: radial, hi: circ },
 ] as const
-const band = (ctx: SceneCtx, sid: string, lo: Depth, hi: Depth, ss = all, aa = foldAngles) =>
-  solid(ctx, sid, shell(ss, aa, face(lo), face(hi)))
+const band = (ctx: SceneCtx, sid: string, lo: Depth, hi: Depth, ss = all, aa = foldAngles) => solid(ctx, sid, shell(ss, aa, face(lo), face(hi)))
 
 export const ciliaryLayers: NonNullable<SceneModule['layers']> = [
   { sid: 'ciliary-supra', lo: constant(0), hi: supra },
@@ -73,70 +74,104 @@ export const ciliaryLayers: NonNullable<SceneModule['layers']> = [
   { sid: 'ciliary-pig-epi', lo: processDepth, hi: pig },
   { sid: 'ciliary-npe', lo: pig, hi: npe },
 ].map(({ sid, lo, hi }) => ({
-  sid, a: wallPoint(80, crestAngles[2], lo(80, crestAngles[2])), b: wallPoint(80, crestAngles[2], hi(80, crestAngles[2])),
+  sid,
+  a: wallPoint(80, crestAngles[2], lo(80, crestAngles[2])),
+  b: wallPoint(80, crestAngles[2], hi(80, crestAngles[2])),
 }))
 
+// The connective tissue is the background of each directional zone. Rounded
+// bundle profiles tile its meridional cross-section; all cell positions are
+// interpolated inside the same closed bundle, not scattered into the background.
 function muscleCells(ctx: SceneCtx) {
   muscleBands.forEach(({ sid, lo, hi }, n) => {
-    const spots: Spot[] = []
-    for (const [u, v] of scatter2D({ w: 28, d: 10, minDist: 1.8, seed: 397 + n })) {
-      const s = 66 + u, a = 0
-      const low = lo(s, a), high = hi(s, a)
-      const depth = (low + high) / 2 + v * Math.min(1, (high - low - 1.4) / 13)
-      const h = angleAt(s)
-      const axis: Spot['axis'] = n === 0 ? [Math.sin(h), -Math.cos(h), 0]
-        : n === 1 ? [Math.sin(h - .8), -Math.cos(h - .8), 0] : [0, 0, 1]
-      spots.push({ p: wallPoint(s, a, depth), axis, size: [2.6, .43, .43] })
+    const b = new Builder(),
+      spots: Spot[] = []
+    const point = (s: number, f: number, z: number) => atZ(s, z, (u, a) => sampleFace(all, foldAngles, u, a, (v, w) => wallPoint(v, w, lo(v, w) + (hi(v, w) - lo(v, w)) * f)))
+    const step = [27, 14, 6][n]
+    const count = Math.ceil(300 / step)
+    for (let k = 0; k < count; k++) {
+      const s0 = (k * 300) / count,
+        s1 = ((k + 1) * 300) / count,
+        center = (s0 + s1) / 2
+      const thickness = hi(center, 0) - lo(center, 0)
+      const rows = Math.max(1, Math.floor(thickness / [4, 5.8, 5][n]))
+      for (let j = 0; j < rows; j++) {
+        const f = (j + 0.5) / rows
+        const coords =
+          n === 1
+            ? [
+                [-0.46, -0.32],
+                [-0.28, -0.48],
+                [0.1, -0.48],
+                [0.46, -0.12],
+                [0.46, 0.32],
+                [0.28, 0.48],
+                [-0.1, 0.48],
+                [-0.46, 0.12],
+              ]
+            : [
+                [-0.46, -0.3],
+                [-0.32, -0.46],
+                [0.32, -0.46],
+                [0.46, -0.3],
+                [0.46, 0.3],
+                [0.32, 0.46],
+                [-0.32, 0.46],
+                [-0.46, 0.3],
+              ]
+        const zs = [-31, 0, 31]
+        const rings = zs.map((z) => coords.map(([u, v]) => b.vertex(...point(center + u * (s1 - s0), f + v / rows, z))))
+        for (let p = 0; p < 2; p++)
+          for (let i = 0; i < 8; i++) {
+            const m = (i + 1) % 8
+            b.quad(rings[p][i], rings[p][m], rings[p + 1][m], rings[p + 1][i])
+          }
+        for (let i = 1; i < 7; i++) {
+          b.tri(rings[0][0], rings[0][i + 1], rings[0][i])
+          b.tri(rings[2][0], rings[2][i], rings[2][i + 1])
+        }
+        // Sample a subset of the bundles in the detail window. Each cell is
+        // concentric with its bundle and aligned with its long direction.
+        if (k % Math.max(1, Math.round(count / 3)) === 1 && j === Math.floor(rows / 2)) {
+          const p0 = new T.Vector3(...point(center, f, -31)),
+            p1 = new T.Vector3(...point(center, f, 0)),
+            p2 = new T.Vector3(...point(center, f, 31))
+          for (const z of [...sectionZ, -18.4, -6.13, 6.13, 18.4]) {
+            const p = z < 0 ? p1.clone().lerp(p0, -z / 31) : p1.clone().lerp(p2, z / 31)
+            const h = angleAt(center)
+            const axis: Spot['axis'] = n === 0 ? [Math.sin(h), -Math.cos(h), 0] : n === 1 ? [Math.sin(h - 0.8), -Math.cos(h - 0.8), 0] : [0, 0, 1]
+            const width = Math.max(0.08, Math.min(0.3, (thickness / rows) * 0.12))
+            spots.push({ p: p.toArray(), axis, size: [n === 2 ? 1.6 : Math.min(1.3, (thickness / rows) * 0.28), width, width] })
+          }
+        }
+      }
     }
-    cells(ctx, 'm-ciliaris', spots, 185 + n, sid)
-    // Long, oblique and end-on bundle profiles are visible even without the cell toggle.
-    const profiles: Spot[] = scatter2D({ w: 80, d: 16, minDist: 4.1, seed: 60 + n }).map(([u,v]) => {
-      const s = 85 + u, h = angleAt(s), low = lo(s, 0), high = hi(s, 0)
-      const depth = (low + high) / 2 + v * Math.min(.8, (high - low - 3) / 19)
-      return { p: wallPoint(s, 0, depth), axis: n === 0 ? [Math.sin(h), -Math.cos(h), 0]
-        : n === 1 ? [Math.sin(h - .75), -Math.cos(h - .75), 0] : [0, 0, 1], size: [5.0, 1.0, 1.0] }
-    })
-    const mesh = new T.InstancedMesh(new T.SphereGeometry(1, 6, 4), ctx.material('m-ciliaris'), profiles.length)
-    const o = new T.Object3D(), x = new T.Vector3(1,0,0)
-    profiles.forEach((p,i) => {
-      o.position.fromArray(p.p); o.scale.fromArray(p.size)
-      o.quaternion.setFromUnitVectors(x, new T.Vector3(...p.axis).normalize())
-      o.updateMatrix(); mesh.setMatrixAt(i,o.matrix)
-    })
-    mesh.instanceMatrix.needsUpdate = true
-    mesh.userData.sid = sid
-    mesh.userData.stain = 'm-ciliaris'
-    ctx.root.add(mesh)
+    const mesh = solid(ctx, sid, outward(b.build()), 'm-ciliaris')
+    mesh.userData.bundle = true
+    const pairs = cells(ctx, 'm-ciliaris', spots, 185 + n, sid)
+    pairs.forEach((m) => (m.userData.bundleSid = sid))
   })
 }
 
-function epithelialCells(ctx: SceneCtx) {
-  // Central meridional window in both epithelium layers, on a crest and pars plana.
+function epithelialCells(ctx: SceneCtx, layers: T.Mesh[]) {
   for (const [sid, lo, hi, seed] of [
     ['ciliary-pig-epi', processDepth, pig, 101],
     ['ciliary-npe', pig, npe, 102],
   ] as const) {
-    const spots: Spot[] = []
-    for (const center of [106, 354]) {
-      for (const [u, v] of scatter2D({ w: 25, d: 3, minDist: 1.05, seed: seed + center })) {
-        const s = center + u, a = v / 680
-        const p = sampleFace(all, foldAngles, s, a, (u,v) => wallPoint(u,v,(lo(u,v)+hi(u,v))/2))
-        const h = angleAt(s)
-        spots.push({ p, axis: [Math.cos(h), Math.sin(h), 0], size: [.52,.52,.52] })
-      }
-    }
-    for (const [u,v] of scatter2D({ w: 17, d: 1.8, minDist: 1.05, seed: seed + 15 })) {
-      const s = 352 + u, a = HALF_ANGLE - (.6 + Math.abs(v))/850, h = angleAt(s)
-      const p = sampleFace(all, foldAngles, s, a, (x,z) => wallPoint(x,z,(lo(x,z)+hi(x,z))/2))
-      spots.push({ p, axis: [Math.cos(h),Math.sin(h),0], size: [.52,.52,.52] })
-    }
-    cells(ctx, sid, spots, seed)
+    const surface =
+      (fn: Depth): Surface =>
+      (s, a) =>
+        sampleFace(all, foldAngles, s, a, face(fn))
+    cells(ctx, sid, epitheliumStrip(106, 1.05, surface(lo), surface(hi), seed, layers.find((m) => m.userData.sid === sid)!.geometry), seed)
   }
 }
 
 export function buildCiliaryBody(ctx: SceneCtx) {
   band(ctx, 'ciliary-supra', constant(0), supra)
-  for (const { sid, lo, hi } of muscleBands) band(ctx, sid, lo, hi)
+  for (const { sid, lo, hi } of muscleBands) {
+    const mesh = solid(ctx, sid, shell(all, foldAngles, face(lo), face(hi)), 'ciliary-stroma')
+    mesh.userData.muscleMatrix = true
+  }
   band(ctx, 'ciliary-stroma', circ, core, anterior)
   band(ctx, 'corpus-ciliare', circ, core, posterior)
   // The corrugated stromal core starts exactly on the base surface.
@@ -146,15 +181,22 @@ export function buildCiliaryBody(ctx: SceneCtx) {
   band(ctx, 'processus-ciliares', core, processCore, anterior)
   band(ctx, 'ciliary-stroma', core, processCore, posterior)
   band(ctx, 'ciliary-basal', processCore, processDepth)
-  band(ctx, 'ciliary-pig-epi', processDepth, pig)
-  band(ctx, 'ciliary-npe', pig, npe)
+  const epiLayers = [band(ctx, 'ciliary-pig-epi', processDepth, pig), band(ctx, 'ciliary-npe', pig, npe)]
   // Fenestrated capillaries are schematically represented as closed blood-filled vascular cores.
-  const paths = crestAngles.flatMap((a, i) => [-.0035, .0035].map((delta, j) =>
-    range(30, 170, 9).map(s => wallPoint(s, a + delta + .002 * Math.sin(s * .08 + i + j),
-      basal(s, a) + fold(s, a + delta) * .58))))
-  vessels(ctx, 'process-capillary', paths, .65, .75)
+  // Each crest contains a central trunk and two curved tributaries.
+  // The central crest has transverse loops crossing the actual Z=0 plane.
+  const paths = crestAngles.flatMap((a, i) => [
+    range(24, 176, 12).map((s) => wallPoint(s, a, basal(s, a) + fold(s, a) * 0.52)),
+    ...[0.34, 0.7].map((f, j) =>
+      range(-0.01, 0.01, 8).map((delta) => {
+        const s = 75 + j * 48 + 8 * Math.cos(delta * 130 + i)
+        return wallPoint(s, a + delta, basal(s, a + delta) + fold(s, a + delta) * (0.52 + ((f - 0.52) * Math.abs(delta)) / 0.01))
+      }),
+    ),
+  ])
+  vessels(ctx, 'process-capillary', paths, 0.72, 0.8)
   muscleCells(ctx)
-  epithelialCells(ctx)
+  epithelialCells(ctx, epiLayers)
 }
 
 // Small posterior continuation, not a second detached choroid block.
@@ -175,24 +217,35 @@ export function buildContext(ctx: SceneCtx) {
   // 9.4 mm equatorial diameter, 4 mm axial thickness; centre location schematic.
   const lensY = -225
   const lensR = (s: number) => 470 * Math.sqrt(1 - ((s - lensY) / 200) ** 2)
-  const lensSurface = (off: number): Surface => (y, a) => polar(lensR(y) - off, y, a)
-  const yy = range(lensY - 106, lensY + 106, 12)
-  solid(ctx, 'lens', shell(yy, foldAngles, lensSurface(.7), (y,a) => polar(390,y,a)))
-  solid(ctx, 'lens-capsule', shell(yy, foldAngles, lensSurface(0), lensSurface(.7)))
-  const fibers = new T.InstancedMesh(new T.CylinderGeometry(.24, .24, 1, 6), ctx.material('zonula', { opacity: .72 }), crestAngles.length * 12)
-  const o = new T.Object3D(), up = new T.Vector3(0,1,0)
+  const lensSurface =
+    (off: number): Surface =>
+    (y, a) =>
+      polar(lensR(y) - off, y, a)
+  const yy = range(lensY - 106, lensY + 106, 22)
+  solid(
+    ctx,
+    'lens',
+    shell(yy, foldAngles, lensSurface(0.7), (y, a) => polar(390, y, a)),
+  )
+  solid(ctx, 'lens-capsule', shell(yy, foldAngles, lensSurface(0), lensSurface(0.7)))
+  const fibers = new T.InstancedMesh(new T.CylinderGeometry(0.24, 0.24, 1, 6), ctx.material('zonula', { opacity: 0.72 }), crestAngles.length * 12)
+  const o = new T.Object3D(),
+    up = new T.Vector3(0, 1, 0)
   let n = 0
-  for (const a of crestAngles) for (let i = 0; i < 12; i++) {
-    const s = 62 + (i % 6) * 14, az = a + (i - 5.5) * .0018
-    const start = new T.Vector3(...wallPoint(s, az, npe(s,az)))
-    const y = lensY + (i < 6 ? 1 : -1) * (20 + (i % 6) * 12)
-    const end = new T.Vector3(...lensSurface(0)(y, az * .94))
-    const d = end.clone().sub(start)
-    o.position.copy(start).lerp(end,.5)
-    o.quaternion.setFromUnitVectors(up,d.clone().normalize())
-    o.scale.set(1,d.length(),1); o.updateMatrix()
-    fibers.setMatrixAt(n++,o.matrix)
-  }
+  for (const a of crestAngles)
+    for (let i = 0; i < 12; i++) {
+      const s = 62 + (i % 6) * 14,
+        az = a + (i - 5.5) * 0.0018
+      const start = new T.Vector3(...wallPoint(s, az, npe(s, az)))
+      const y = lensY + (i < 6 ? 1 : -1) * (20 + (i % 6) * 12)
+      const end = new T.Vector3(...lensSurface(0)(y, az * 0.94))
+      const d = end.clone().sub(start)
+      o.position.copy(start).lerp(end, 0.5)
+      o.quaternion.setFromUnitVectors(up, d.clone().normalize())
+      o.scale.set(1, d.length(), 1)
+      o.updateMatrix()
+      fibers.setMatrixAt(n++, o.matrix)
+    }
   fibers.instanceMatrix.needsUpdate = true
   Object.assign(fibers.userData, { sid: 'zonula', noCap: true })
   ctx.root.add(fibers)
