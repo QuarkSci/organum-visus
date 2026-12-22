@@ -24,6 +24,9 @@ interface Entry {
   capMat: THREE.MeshBasicMaterial
   /** Virtual-slide material (CL-1): same stencil test, procedural H&E texture. */
   slideMat: THREE.ShaderMaterial | null
+  /** Source instances held by the stencil copies now, and the source matrix version they were copied from. */
+  cut: number[]
+  cutVersion: number
 }
 
 /** Layer that the virtual-slide camera renders: stencil copies + caps only. */
@@ -77,6 +80,10 @@ export class Caps {
     this.planeGeo = new THREE.PlaneGeometry(size, size)
     sorted.forEach(({ object, sid }, i) => {
       const order = 1 + i * 2
+      // Both stencil copies share one matrix buffer that holds only the instances on the plane (see cullInstances).
+      const src = object as THREE.InstancedMesh
+      const cutMatrix = src.isInstancedMesh ? new THREE.InstancedBufferAttribute(new Float32Array(src.instanceMatrix.array.length), 16) : null
+      cutMatrix?.setUsage(THREE.DynamicDrawUsage)
       const stencil = [THREE.BackSide, THREE.FrontSide].map((side) => {
         const op = side === THREE.BackSide ? THREE.IncrementWrapStencilOp : THREE.DecrementWrapStencilOp
         const m = new THREE.MeshBasicMaterial({
@@ -92,10 +99,9 @@ export class Caps {
           clippingPlanes: this.planes,
         })
         let s: THREE.Mesh
-        if ((object as THREE.InstancedMesh).isInstancedMesh) {
-          const src = object as THREE.InstancedMesh
-          const im = new THREE.InstancedMesh(src.geometry, m, src.count)
-          im.instanceMatrix = src.instanceMatrix
+        if (cutMatrix) {
+          const im = new THREE.InstancedMesh(object.geometry, m, 0)
+          im.instanceMatrix = cutMatrix
           s = im
         } else s = new THREE.Mesh(object.geometry, m)
         s.frustumCulled = false
@@ -132,7 +138,7 @@ export class Caps {
       cap.onAfterRender = (r) => r.clearStencil()
       cap.visible = this.visible
       this.group.add(cap)
-      this.entries.push({ sid, object, stencil, cap, capMat, slideMat })
+      this.entries.push({ sid, object, stencil, cap, capMat, slideMat, cut: [], cutVersion: -1 })
     })
     this.sync()
   }
@@ -167,9 +173,39 @@ export class Caps {
     for (const e of this.entries) {
       e.cap.position.copy(p)
       e.cap.quaternion.copy(q)
-      // Instance count may change at runtime (modules can grow/shrink instanced sets).
-      for (const s of e.stencil) if ((s as THREE.InstancedMesh).isInstancedMesh) (s as THREE.InstancedMesh).count = (e.object as THREE.InstancedMesh).count
+      if (this.visible && (e.object as THREE.InstancedMesh).isInstancedMesh && isShown(e.object)) this.cullInstances(e)
     }
+  }
+
+  private m4 = new THREE.Matrix4()
+  private sphere = new THREE.Sphere()
+
+  /**
+   * An instance that the plane does not touch adds nothing to the stencil (its faces cancel out, or all are clipped),
+   * so only the instances on the plane are drawn. Runs every frame: the plane, explode offsets, instance matrices and
+   * instance count may all change; the buffer is uploaded only when the result does.
+   */
+  private cullInstances(e: Entry) {
+    const src = e.object as THREE.InstancedMesh
+    if (!src.geometry.boundingSphere) src.geometry.computeBoundingSphere()
+    src.updateWorldMatrix(true, false)
+    const cut: number[] = []
+    for (let i = 0; i < src.count; i++) {
+      this.m4.fromArray(src.instanceMatrix.array, i * 16).premultiply(src.matrixWorld)
+      this.sphere.copy(src.geometry.boundingSphere!).applyMatrix4(this.m4)
+      if (Math.abs(this.plane.distanceToPoint(this.sphere.center)) <= this.sphere.radius) cut.push(i)
+    }
+    const version = src.instanceMatrix.version
+    if (version === e.cutVersion && cut.length === e.cut.length && cut.every((v, k) => v === e.cut[k])) return
+    e.cut = cut
+    e.cutVersion = version
+    const [a, b] = e.stencil as THREE.InstancedMesh[]
+    cut.forEach((i, k) => {
+      for (let j = 0; j < 16; j++) a.instanceMatrix.array[k * 16 + j] = src.instanceMatrix.array[i * 16 + j]
+    })
+    a.instanceMatrix.needsUpdate = true
+    a.count = b.count = cut.length
+    a.boundingSphere = b.boundingSphere = null // raycast() caches it
   }
 
   setVisible(on: boolean) {

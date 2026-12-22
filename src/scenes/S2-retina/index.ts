@@ -328,11 +328,10 @@ function buildPhotoreceptorsAndOnl(
     }
   }
 
-  const nucGeo = new THREE.SphereGeometry(1, 6, 4) // 48 smooth-shaded tris per nucleus
+  const nucGeo = new THREE.SphereGeometry(1, 8, 5) // 64 smooth-shaded tris; closed, so the section cap is solid
   const onlNucMesh = instanceCells(nucGeo, ctx.material('r04-onl'), onlAllPts, {
     sid: 'r04-onl',
     cellLayer: true,
-    noCap: true,
     y: (_x, _z, i) => onlAllY[i],
     scale: [3.65, 3.95, 3.65],
     jitter: 0.15,
@@ -376,12 +375,11 @@ function buildInlInterneurons(
       inlAllY.push(baseY + (rnd() - 0.5) * 2.0)
     }
   }
-  const inlNucGeo = new THREE.SphereGeometry(1, 6, 4)
+  const inlNucGeo = new THREE.SphereGeometry(1, 8, 5)
   inlGroup.add(
     instanceCells(inlNucGeo, ctx.material('r06-inl'), inlAllPts, {
       sid: 'r06-inl',
       cellLayer: true,
-      noCap: true,
       y: (_x, _z, i) => inlAllY[i],
       scale: [3.8, 4.1, 3.8],
       jitter: 0.15,

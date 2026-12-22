@@ -450,6 +450,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   ✅ Engine (CL): preparatda yashirin guruh bosilmaydi va kadrga kirmaydi, kesimdan keyin yoqilgan hujayralar qopqog'i ko'rinadi. 10 sahna × Z/X ×
   hujayra yoqilgan/o'chirilgan = 40 holatda bosilgan nom rasm bilan solishtirildi, konsol 0, 60 fps. Oldin S2-retina'da ham yashirin
   hujayralar bosilardi. Kichik, eskidan: S0-bulbus, S1-lens, S3 da bir-biriga kirgan 3 juft shaklda 1–4 nuqta farq (CX-10 da shakllar ajratilsin).
+- 2026-12-22 — ✅ AG-8 master'da (`152aa46`, merge --no-ff): "Rangli" palitrasi, AO nuqtali to'rsiz, S2-retina yadrolari kesimda yopiq. CL: 10 sahna × 4
+  rejim konsol 0, ranglar tiklanadi, ~60 fps, AO DPR 1/2 da master bilan solishtirildi. CL tuzatdi: qirrali yadrolar → 64 uchburchakli shar;
+  byudjet uchun engine kesimda faqat tekislikdagi nusxalarni chizadi (S2-retina H&E + kesim 286k); kesim slayderi `userData.altView` guruhni
+  hisoblamaydi. 🔧 CX-8 2-ko'rik (lokal `c51c901`): asosiy 4 band ✅, 3 ta kichik band qoldi. CX-10 AG ga o'tkazildi (AG bo'sh, fayllari alohida).
 
 ---
 
@@ -480,7 +484,8 @@ tomirli qavat, bazal plastinka, pigmentli/pigmentsiz epiteliy), kiprikli o'simta
 2. **Hujayralar haqiqiy o'lchamda va zichlikda** (`docs/research/dimensions.md` + To'xtayev; yo'q bo'lsa handoff'da manbasi bilan).
    InstancedMesh (tur bo'yicha bitta + yadrolar alohida), har nusxada ±15% o'lcham, burilish, Poisson-disk joylashuv — "katak"
    qatorlar emas. Ko'p hujayrali qavatlarda hujayralar **kesim yuzasi yaqinidagi "oyna"da** (masalan 300 × 300 mkm), qolgan
-   qism to'qima sirti (byudjet uchun). Hujayra meshlari: `userData.cellLayer = true` va `userData.sid = <hujayra turi id>`.
+   qism to'qima sirti (byudjet uchun). Ikkinchi, odatda yashirin ko'rinish (boshqa o'lchamda) — root'ning bevosita bolasi,
+   `userData.altView = true`: kesim slayderi uni hisobga olmaydi. Hujayra meshlari: `userData.cellLayer = true` va `userData.sid = <hujayra turi id>`.
 3. **Ranglar:** Real rejim — tirik to'qimaga yaqin yumshoq ranglar; H&E — atlas etaloni (`palette.ts`); Sxema — o'zgarmaydi.
    Material faqat `ctx.material(sid)` (yoki AG-5 dagi `organic` variantlari), `clearcoat: 0`.
 4. **Qavat qavslari:** `SceneModule.layers` (kontrakt) — atlasdagidek raqamlangan qavslar, kesim yuzasi yonida.
@@ -595,13 +600,13 @@ jadval. Faqat hisobot.
 | CL-5 kontrakt + registry | ✅ (2026-12-21) |
 | AG-5 vizual poydevor | ✅ (2026-12-21; 2 ta kichik tuzatish AG-6 boshida — handoff) |
 | CX-7 kontent + hujayra modellari | ✅ (2026-12-21) |
-| CX-8 shox parda | 🔧 (lokal `c85a0cb`; `docs/handoff/CX-8-review.md`) |
+| CX-8 shox parda | 🔧 (lokal `c51c901`: 2-ko'rik, 3 ta kichik band; `docs/handoff/CX-8-review.md`) |
 | CX-9 tomirli parda + ko'z devori | ⏳ |
-| CX-10 bulbus, gavhar, qovoq | ⏳ |
+| CX-10 bulbus, gavhar, qovoq | ⏳ (**AG bajaradi**, branch `ag/CX-10`; CX-8/CX-9 bilan parallel) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
-| AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ⏳ (boshlasa bo'ladi) |
+| AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
 | AG-7 yakuniy QA | ⏳ |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
-→ AG-8 (AG-6 dan keyin) → CX-10 → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
+→ AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-8 yakuni → CX-9 (Codex) ∥ CX-10 (AG) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
 ko'z devori va to'r parda hujayralari qisqartirilmaydi.**

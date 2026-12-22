@@ -1,5 +1,19 @@
 # CX-8 — CL ko'rigi
 
+## 2-ko'rik (2026-12-22, lokal `c51c901`): deyarli tayyor, 3 ta kichik band
+Yangi master (AG-8 + engine) bilan qo'shilgan nusxada, Chrome + Metal. 1-ko'rikdagi 1–4-bandlar ✅: plastinkalar kanal ichida 0 nuqta;
+umumiy ko'rinish masshtabi 1, kamera qaytadi; pos 0 va 0,65 da preparat to'la; epiteliy uzluksiz. Bosilgan nom 8/8 holatda mos, konsol 0.
+
+Tuzating:
+1. **Kesim oralig'i.** Engine yashirin umumiy ko'rinishni ham hisoblagani uchun Z 0,65 da preparat bo'sh edi. CL engine'ga belgi qo'shdi:
+   `index.ts` da `overview.userData.altView = true` yozing (overview — root'ning bevosita bolasi). Shu qator bilan sinovda X, Y, Z slayderi
+   chetdan chetgacha ishladi. `update()` dagi `removeFromParent` hiylasi endi kerak emas — olib tashlang.
+2. **Oq tirqish** limb epiteliysi ostida, preparatning o'ng chetida hali bor: epiteliy osti va limb usti bitta sirtdan olinsin.
+3. **Animatsiya kadri:** 1280×760 da shox parda cho'qqisi header ostida, 1–5 qavslar chizg'ich ustiga tushadi. Kamera biroz uzoqroq yoki pastroq.
+
+Commit qilinmagan ishingiz (`nuclear-section.ts` va boshqalar) bu ko'rikka kirmagan — uni ham tugatib commit qiling.
+Screenshot, 390×844 va FPS — CL da (390×844 da kadrga sig'adi).
+
 ## 1-ko'rik (2026-12-22, lokal `c85a0cb`, branch `cx/CX-8`): 🔧 tuzatish kerak
 Tekshiruv: `cx/CX-8` (`2d31019` = `c85a0cb` + master) nusxasi, Chrome + Metal (Apple M4), 1280×760. Fayl va qator raqamlari shu commit bo'yicha.
 
