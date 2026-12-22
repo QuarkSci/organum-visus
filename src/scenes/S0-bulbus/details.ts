@@ -18,22 +18,20 @@ export function buildScleraTexture(ctx: SceneCtx) {
   const rnd = mulberry32(387)
   const parts: THREE.BufferGeometry[] = []
 
-  // Meridional & oblique collagenous fiber bands hugging the outer sclera.
-  for (let i = 0; i < 28; i++) {
-    const phi0 = 0.08 + rnd() * (Math.PI - 0.16)
-    const thStart = 18 + rnd() * 55
-    const thEnd = Math.min(144, thStart + 35 + rnd() * 45)
-    const drift = (rnd() - 0.5) * 0.42
+  for (let i = 0; i < 24; i++) {
+    const phi0 = 0.1 + rnd() * (Math.PI - 0.2)
+    const thStart = 20 + rnd() * 52
+    const thEnd = Math.min(143, thStart + 34 + rnd() * 42)
+    const drift = (rnd() - 0.5) * 0.34
     const pts: [number, number, number][] = []
-    const steps = 10
+    const steps = 12
     for (let k = 0; k <= steps; k++) {
       const u = k / steps
       const th = thStart + (thEnd - thStart) * u
-      const phi = Math.max(0.05, Math.min(Math.PI - 0.05, phi0 + drift * Math.sin(u * Math.PI)))
-      pts.push(spherePt(th, phi, OUTER_RADIUS + 0.015))
+      const phi = Math.max(0.06, Math.min(Math.PI - 0.06, phi0 + drift * Math.sin(u * Math.PI)))
+      pts.push(spherePt(th, phi, OUTER_RADIUS + 0.014))
     }
-    const g = closedTube(pts, (t) => 0.055 * (0.35 + 0.65 * Math.sin(t * Math.PI)), 10, 5)
-    parts.push(g)
+    parts.push(closedTube(pts, (t) => 0.05 * (0.35 + 0.65 * Math.sin(t * Math.PI)), 12, 5))
   }
 
   const merged = mergeGeometries(parts, false)
@@ -46,56 +44,78 @@ export function buildScleraTexture(ctx: SceneCtx) {
 }
 
 /**
- * Branching episcleral vessels on the outer globe surface (anterior ciliary & posterior ciliary branches).
- * `sid: 'sclera'` with `stain: 'retinal-vessels'` so they render crimson/blood in all modes while belonging to sclera.
+ * Smooth dendritic episcleral vessels curving organically along the scleral sphere (z ≤ 0)
+ * in non-overlapping azimuthal sectors with smooth Catmull-Rom tapering and acute forks.
  */
 export function buildEpiscleralVessels(ctx: SceneCtx) {
-  const rnd = mulberry32(412)
   const parts: THREE.BufferGeometry[] = []
 
-  const growBranch = (th0: number, phi0: number, dTh: number, dPhi: number, r0: number, depth: number) => {
-    const pts: [number, number, number][] = []
-    let th = th0
-    let phi = phi0
-    const steps = 8
-    for (let k = 0; k <= steps; k++) {
-      pts.push(spherePt(th, phi, OUTER_RADIUS + 0.045))
-      th += dTh + (rnd() - 0.5) * 2.2
-      phi += dPhi + (rnd() - 0.5) * 0.09
-      if (th < 12 || th > 147 || phi < 0.06 || phi > Math.PI - 0.06) break
+  const addSphericalTree = (
+    thStart: number,
+    thEnd: number,
+    phiBase: number,
+    phiSweep: number,
+    r0: number,
+    r1: number,
+    wavePhase: number,
+    branches: { u: number; dTh: number; dPhi: number; rFrac: number }[],
+  ) => {
+    const sampleMain = (u: number): [number, number] => {
+      const th = thStart + (thEnd - thStart) * u
+      const phi = Math.max(0.08, Math.min(Math.PI - 0.08, phiBase + phiSweep * u + 0.045 * Math.sin(u * Math.PI * 2 + wavePhase)))
+      return [th, phi]
     }
-    if (pts.length < 3) return
-    parts.push(closedTube(pts, (t) => r0 * (1 - 0.45 * t), Math.max(6, pts.length * 2), 6))
-    if (depth > 0 && pts.length >= 4) {
-      const forkIdx = Math.floor(pts.length * (0.45 + rnd() * 0.35))
-      const forkTh = th0 + (th - th0) * (forkIdx / pts.length)
-      const forkPhi = phi0 + (phi - phi0) * (forkIdx / pts.length)
-      for (const s of [-1, 1]) {
-        growBranch(
-          forkTh,
-          forkPhi,
-          dTh * (0.7 + rnd() * 0.25),
-          dPhi + s * (0.055 + rnd() * 0.04),
-          r0 * 0.65,
-          depth - 1,
-        )
+    const mainPts: [number, number, number][] = []
+    const steps = 14
+    for (let k = 0; k <= steps; k++) {
+      const [th, phi] = sampleMain(k / steps)
+      mainPts.push(spherePt(th, phi, OUTER_RADIUS + 0.038))
+    }
+    parts.push(closedTube(mainPts, (t) => r0 + (r1 - r0) * t, 22, 6))
+
+    for (const br of branches) {
+      const [th0, phi0] = sampleMain(br.u)
+      const rStart = (r0 + (r1 - r0) * br.u) * br.rFrac
+      const bPts: [number, number, number][] = []
+      const bSteps = 8
+      for (let k = 0; k <= bSteps; k++) {
+        const v = k / bSteps
+        const th = Math.max(14, Math.min(146, th0 + br.dTh * v))
+        const phi = Math.max(0.08, Math.min(Math.PI - 0.08, phi0 + br.dPhi * Math.pow(v, 0.85) + 0.02 * Math.sin(v * Math.PI)))
+        bPts.push(spherePt(th, phi, OUTER_RADIUS + 0.036))
       }
+      parts.push(closedTube(bPts, (t) => rStart * (1 - 0.55 * t), 14, 5))
     }
   }
 
-  // Anterior ciliary vessels emerging near rectus insertions and branching toward limbus
-  const roots: [number, number, number, number, number][] = [
-    [102, 0.25, 5.2, 0.03, 0.085],
-    [104, 0.95, 5.0, -0.02, 0.09],
-    [100, 1.55, 5.4, 0.01, 0.095],
-    [105, 2.25, 4.8, -0.03, 0.085],
-    [103, 2.85, 5.0, -0.02, 0.08],
-    // Posterior ciliary branches radiating from posterior pole
-    [28, 0.65, 6.2, 0.04, 0.09],
-    [30, 1.65, 6.0, -0.02, 0.095],
-    [32, 2.45, 5.8, -0.04, 0.085],
+  // 5 non-overlapping anterior ciliary trunks radiating smoothly toward the limbus
+  const anteriorSpecs: [number, number, number][] = [
+    [0.24, 0.04, 0.5],
+    [0.84, -0.05, 1.7],
+    [1.54, 0.03, 2.9],
+    [2.24, -0.04, 4.1],
+    [2.82, -0.03, 5.2],
   ]
-  for (const [th, phi, dTh, dPhi, r] of roots) growBranch(th, phi, dTh, dPhi, r, 2)
+  for (const [phi, sweep, phase] of anteriorSpecs) {
+    addSphericalTree(98, 145, phi, sweep, 0.075, 0.024, phase, [
+      { u: 0.32, dTh: 24, dPhi: 0.14, rFrac: 0.72 },
+      { u: 0.52, dTh: 19, dPhi: -0.13, rFrac: 0.65 },
+      { u: 0.72, dTh: 12, dPhi: 0.09, rFrac: 0.55 },
+    ])
+  }
+
+  // 3 smooth posterior ciliary trunks curving forward from posterior pole in distinct sectors
+  const posteriorSpecs: [number, number, number][] = [
+    [0.54, 0.06, 0.9],
+    [1.62, -0.04, 2.4],
+    [2.56, -0.05, 3.8],
+  ]
+  for (const [phi, sweep, phase] of posteriorSpecs) {
+    addSphericalTree(26, 86, phi, sweep, 0.082, 0.028, phase, [
+      { u: 0.35, dTh: 26, dPhi: 0.15, rFrac: 0.7 },
+      { u: 0.6, dTh: 22, dPhi: -0.14, rFrac: 0.62 },
+    ])
+  }
 
   const merged = mergeGeometries(parts, false)
   parts.forEach((p) => p.dispose())
@@ -108,42 +128,46 @@ export function buildEpiscleralVessels(ctx: SceneCtx) {
 }
 
 /**
- * Short stumps of the extraocular rectus muscle tendons inserting ~6–7.5 mm behind the limbus
- * (Spiral of Tillaux: superior, inferior, and lateral recti on the z ≤ 0 hemisphere).
+ * Extraocular rectus muscle stumps as thin, flat curved anatomical ribbons strictly within z ≤ 0:
+ * Pale aponeurotic tendon blends smoothly onto the sclera (0.03 → 0.24 mm) and continues directly
+ * into the fleshy muscle belly (0.24 → 0.42 mm) with a shared musculotendinous cross-section.
  */
 export function buildRectusTendons(ctx: SceneCtx) {
-  // phi = 0 is +Y (superior), phi = PI/2 is -Z (lateral/temporal), phi = PI is -Y (inferior).
-  const recti: { phi: number; insertDeg: number; halfWidth: number }[] = [
-    { phi: 0.18, insertDeg: 112, halfWidth: 0.26 }, // superior rectus (~7.7 mm from limbus)
-    { phi: Math.PI * 0.5, insertDeg: 115, halfWidth: 0.30 }, // lateral rectus (~6.9 mm from limbus)
-    { phi: Math.PI - 0.18, insertDeg: 116, halfWidth: 0.26 }, // inferior rectus (~6.5 mm from limbus)
+  // phi ∈ [0.008, Math.PI - 0.008] strictly enforces sin(phi) > 0 → z ≤ 0 everywhere.
+  const recti: { phiMin: number; phiMax: number; insertDeg: number }[] = [
+    { phiMin: 0.008, phiMax: 0.36, insertDeg: 112 }, // superior rectus
+    { phiMin: Math.PI * 0.5 - 0.22, phiMax: Math.PI * 0.5 + 0.22, insertDeg: 115 }, // lateral rectus
+    { phiMin: Math.PI - 0.36, phiMax: Math.PI - 0.008, insertDeg: 116 }, // inferior rectus
   ]
 
   const tendonGeos: THREE.BufferGeometry[] = []
   const bellyGeos: THREE.BufferGeometry[] = []
 
-  const buildStrap = (phiCenter: number, halfW: number, thA: number, thB: number, liftA: number, liftB: number, thick: number) => {
-    const segU = 10
-    const segV = 8
+  // Shared ribbon builder: u ∈ [0, 1] along full length; split at u = 0.46 so tendon & muscle share exact vertices.
+  const buildRibbonSegment = (phiMin: number, phiMax: number, insertDeg: number, uStart: number, uEnd: number, segU: number) => {
+    const segV = 10
     const pos: number[] = []
     const uv: number[] = []
     const idx: number[] = []
 
     const sample = (u: number, v: number, outer: boolean): [number, number, number] => {
-      const th = thA + (thB - thA) * u
-      const phi = phiCenter + (v * 2 - 1) * halfW * (1 - 0.12 * u)
-      const lift = liftA + (liftB - liftA) * (u * u)
-      const taper = Math.sin(Math.PI * Math.min(1, Math.max(0.05, v))) ** 0.35
-      const r = OUTER_RADIUS + lift + (outer ? thick * taper : 0.02)
+      const th = insertDeg - u * 27 // runs smoothly posteriorly ~5.6 mm along globe
+      const phi = phiMin + (phiMax - phiMin) * v
+      // Gentle tangential lift away from globe only on the posterior half
+      const lift = 0.015 + 0.46 * Math.pow(Math.max(0, u - 0.25) / 0.75, 2.0)
+      // Thin flat anatomical strap profile: tapers to 0.03 mm at scleral insertion (u=0) and at lateral margins
+      const edgeTaper = Math.pow(Math.sin(Math.PI * Math.min(0.98, Math.max(0.02, v))), 0.35)
+      const axialThick = 0.03 + 0.42 * Math.pow(u, 0.75)
+      const r = OUTER_RADIUS + lift + (outer ? axialThick * edgeTaper : 0)
       return spherePt(th, phi, r)
     }
 
     const stride = segV + 1
-    // Outer + inner sheets
     for (const outer of [true, false]) {
       for (let i = 0; i <= segU; i++) {
+        const u = uStart + ((uEnd - uStart) * i) / segU
         for (let j = 0; j <= segV; j++) {
-          const p = sample(i / segU, j / segV, outer)
+          const p = sample(u, j / segV, outer)
           pos.push(p[0], p[1], p[2])
           uv.push(i / segU, j / segV)
         }
@@ -164,7 +188,7 @@ export function buildRectusTendons(ctx: SceneCtx) {
         idx.push(ia, ib, id, ib, ic, id)
       }
     }
-    // Stitch 4 side borders to close the strap
+    // Close all 4 edges
     for (let i = 0; i < segU; i++) {
       const l0 = i * stride
       const l1 = (i + 1) * stride
@@ -187,11 +211,10 @@ export function buildRectusTendons(ctx: SceneCtx) {
     return geo
   }
 
-  for (const { phi, insertDeg, halfWidth } of recti) {
-    // Pale fibrous tendon insertion (aponeurotic attachment onto sclera)
-    tendonGeos.push(buildStrap(phi, halfWidth, insertDeg, insertDeg - 13, 0.0, 0.14, 0.42))
-    // Short fleshy muscle belly stump extending posteriorly
-    bellyGeos.push(buildStrap(phi, halfWidth * 1.05, insertDeg - 12, insertDeg - 28, 0.14, 0.72, 0.78))
+  for (const { phiMin, phiMax, insertDeg } of recti) {
+    // Tendon (u: 0 → 0.44) seamlessly joins fleshy muscle belly (u: 0.44 → 1.0)
+    tendonGeos.push(buildRibbonSegment(phiMin, phiMax, insertDeg, 0, 0.44, 8))
+    bellyGeos.push(buildRibbonSegment(phiMin, phiMax, insertDeg, 0.44, 1.0, 10))
   }
 
   const tMerged = mergeGeometries(tendonGeos, false)
@@ -215,12 +238,13 @@ export function buildRectusTendons(ctx: SceneCtx) {
 }
 
 /**
- * Optic nerve with meningeal sheaths (dura continuous with sclera, pial/neural trunk)
- * and central retinal artery/vein emerging onto the inner retinal surface.
+ * Optic nerve with meningeal sheaths (dura continuous with sclera, pial/neural trunk),
+ * central retinal artery/vein, and smooth branching retinal vascular arcades starting
+ * directly from the optic disc center (always visible — NOT hidden under cellLayer).
  */
 export function buildOpticNerveAndVessels(ctx: SceneCtx) {
   const nerveY = -2.65
-  // 1) Outer dural sheath continuous with sclera (watertight half-revolution)
+  // 1) Outer dural sheath continuous with sclera
   const dura = hemiMesh(
     ctx,
     'sclera',
@@ -240,7 +264,7 @@ export function buildOpticNerveAndVessels(ctx: SceneCtx) {
   )
   dura.position.y = nerveY
 
-  // 2) Inner optic nerve trunk (axons + pia mater, cleanly inside dura — zero overlap)
+  // 2) Inner optic nerve trunk
   const trunk = hemiMesh(
     ctx,
     'n-opticus',
@@ -258,13 +282,13 @@ export function buildOpticNerveAndVessels(ctx: SceneCtx) {
   )
   trunk.position.y = nerveY
 
-  // 3) Central retinal artery & vein inside optic nerve trunk (watertight, blood stain)
+  // 3) Central retinal artery & vein inside optic nerve trunk
   const cra = closedTube(
     [
       [-15.8, nerveY - 0.12, -0.35],
       [-14.2, nerveY - 0.06, -0.25],
       [-12.4, nerveY, -0.18],
-      [-10.45, nerveY, -0.14],
+      [-10.42, nerveY, -0.12],
     ],
     0.13,
     16,
@@ -275,7 +299,7 @@ export function buildOpticNerveAndVessels(ctx: SceneCtx) {
       [-15.8, nerveY + 0.16, -0.45],
       [-14.2, nerveY + 0.12, -0.35],
       [-12.4, nerveY + 0.08, -0.24],
-      [-10.45, nerveY + 0.06, -0.18],
+      [-10.42, nerveY + 0.06, -0.16],
     ],
     0.15,
     16,
@@ -291,26 +315,50 @@ export function buildOpticNerveAndVessels(ctx: SceneCtx) {
     ctx.root.add(centralMesh)
   }
 
-  // 4) Retinal vascular arcades radiating from optic disc across inner retinal surface (noCap, cellLayer detail)
+  // 4) Smooth retinal vascular arcades starting directly from optic disc center (angle ≈ 14.3°, phi = PI, y = -2.65)
   const arcades: THREE.BufferGeometry[] = []
-  const discPt: [number, number, number] = [-10.32, nerveY, -0.16]
-  const arcadeSpecs: { targetPhi: number; maxTh: number; bend: number }[] = [
-    { targetPhi: 0.22, maxTh: 112, bend: 0.18 }, // superior temporal arcade
-    { targetPhi: 0.78, maxTh: 108, bend: 0.12 }, // superior nasal branch
-    { targetPhi: 1.55, maxTh: 104, bend: -0.05 }, // mid-peripheral branch
-    { targetPhi: 2.35, maxTh: 110, bend: -0.14 }, // inferior arcade
-    { targetPhi: 2.88, maxTh: 105, bend: -0.18 }, // inferior temporal arcade
+  const discR = retinalInner(14.3) - 0.05
+  // Optic disc center in spherical coordinates on inner retina: theta = 14.3°, phi = Math.PI - 0.02
+  const discTh = 14.3
+  const discPhi = Math.PI - 0.02
+
+  const arcadeSpecs: { endPhi: number; endTh: number; bendPhi: number; branchPhi: number }[] = [
+    { endPhi: 0.24, endTh: 112, bendPhi: 0.22, branchPhi: 0.52 }, // superior temporal arcade
+    { endPhi: 0.85, endTh: 108, bendPhi: 0.14, branchPhi: 1.18 }, // superior nasal branch
+    { endPhi: 1.58, endTh: 104, bendPhi: -0.06, branchPhi: 1.88 }, // mid-peripheral arcade
+    { endPhi: 2.32, endTh: 108, bendPhi: -0.14, branchPhi: 2.02 }, // inferior nasal branch
+    { endPhi: 2.86, endTh: 105, bendPhi: -0.12, branchPhi: 2.55 }, // inferior temporal arcade
   ]
-  for (const { targetPhi, maxTh, bend } of arcadeSpecs) {
-    const pts: [number, number, number][] = [discPt]
-    for (let k = 1; k <= 10; k++) {
-      const u = k / 10
-      const th = 14 + (maxTh - 14) * u
-      const phi = Math.max(0.08, Math.min(Math.PI - 0.08, targetPhi + bend * Math.sin(u * Math.PI)))
-      pts.push(spherePt(th, phi, retinalInner(th) - 0.06))
+
+  for (const { endPhi, endTh, bendPhi, branchPhi } of arcadeSpecs) {
+    const pts: [number, number, number][] = []
+    const steps = 16
+    for (let k = 0; k <= steps; k++) {
+      const u = k / steps
+      // Smooth ease-out interpolation from optic disc center onto inner retina (zero kink!)
+      const e = u * u * (3 - 2 * u)
+      const th = discTh + (endTh - discTh) * u
+      const phi = Math.max(0.08, Math.min(Math.PI - 0.02, discPhi + (endPhi - discPhi) * e + bendPhi * Math.sin(u * Math.PI)))
+      const r = k === 0 ? discR : retinalInner(th) - 0.05
+      pts.push(spherePt(th, phi, r))
     }
-    arcades.push(closedTube(pts, (t) => 0.085 * (1 - 0.65 * t), 16, 5))
+    arcades.push(closedTube(pts, (t) => 0.085 * (1 - 0.65 * t), 20, 5))
+
+    // Smooth secondary fork around mid-course
+    const forkPts: [number, number, number][] = []
+    const u0 = 0.46
+    const e0 = u0 * u0 * (3 - 2 * u0)
+    const th0 = discTh + (endTh - discTh) * u0
+    const phi0 = Math.max(0.08, Math.min(Math.PI - 0.02, discPhi + (endPhi - discPhi) * e0 + bendPhi * Math.sin(u0 * Math.PI)))
+    for (let k = 0; k <= 8; k++) {
+      const v = k / 8
+      const th = th0 + (endTh - th0) * 0.72 * v
+      const phi = Math.max(0.08, Math.min(Math.PI - 0.06, phi0 + (branchPhi - phi0) * Math.pow(v, 0.85)))
+      forkPts.push(spherePt(th, phi, retinalInner(th) - 0.05))
+    }
+    arcades.push(closedTube(forkPts, (t) => 0.048 * (1 - 0.55 * t), 12, 5))
   }
+
   const arcadeMerged = mergeGeometries(arcades, false)
   arcades.forEach((g) => g.dispose())
   if (arcadeMerged) {
@@ -318,14 +366,14 @@ export function buildOpticNerveAndVessels(ctx: SceneCtx) {
     m.userData.sid = 'retina'
     m.userData.stain = 'retinal-vessels'
     m.userData.noCap = true
-    m.userData.cellLayer = true
+    // Always visible (anatomical retinal vessels, not cellLayer)
     ctx.root.add(m)
   }
 }
 
 /**
- * Fine ciliary process radial plicae (~36 on the hemisphere) and delicate zonular fibers
- * spanning from ciliary processes to the lens equator (`noCap`, `cellLayer` for micro-detail).
+ * Ciliary process radial plicae (~34 on the hemisphere) and delicate zonular fibers
+ * spanning from ciliary processes to the lens equator (always visible, `noCap`).
  */
 export function buildCiliaryAndZonuleDetails(ctx: SceneCtx) {
   const plicae: THREE.BufferGeometry[] = []
@@ -335,21 +383,19 @@ export function buildCiliaryAndZonuleDetails(ctx: SceneCtx) {
     const phi = 0.07 + ((Math.PI - 0.14) * i) / (count - 1)
     const c = Math.cos(phi)
     const s = Math.sin(phi)
-    // Ciliary process crest ridge
     plicae.push(
       closedTube(
         [
           [8.34, 6.68 * c, -6.68 * s],
           [8.22, 5.95 * c, -5.95 * s],
           [8.46, 5.26 * c, -5.26 * s],
-          [8.80, 5.22 * c, -5.22 * s],
+          [8.8, 5.22 * c, -5.22 * s],
         ],
         (t) => 0.095 * (0.45 + 0.55 * Math.sin(t * Math.PI)),
         8,
         5,
       ),
     )
-    // Anterior and posterior zonular fibers attaching to lens equator
     zonules.push(
       closedTube(
         [
@@ -390,11 +436,11 @@ export function buildCiliaryAndZonuleDetails(ctx: SceneCtx) {
   const zMerged = mergeGeometries(zonules, false)
   zonules.forEach((g) => g.dispose())
   if (zMerged) {
-    const m = new THREE.Mesh(zMerged, ctx.material('zonula', { opacity: 0.65 }))
+    const m = new THREE.Mesh(zMerged, ctx.material('zonula', { opacity: 0.62 }))
     m.userData.sid = 'processus-ciliares'
     m.userData.stain = 'zonula'
     m.userData.noCap = true
-    m.userData.cellLayer = true
+    // Always visible (zonular fibers, not cellLayer)
     ctx.root.add(m)
   }
 }

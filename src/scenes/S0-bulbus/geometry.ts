@@ -28,7 +28,7 @@ export function scleralThickness(angle: number): number {
 
 export const scleralInner = (angle: number) => OUTER_RADIUS - scleralThickness(angle)
 export const choroidalInner = (angle: number) => scleralInner(angle) - (0.28 - 0.14 * (angle / LIMBAL_ANGLE))
-export const retinalInner = (angle: number) => choroidalInner(angle) - (0.30 - 0.14 * (angle / LIMBAL_ANGLE))
+export const retinalInner = (angle: number) => choroidalInner(angle) - (0.3 - 0.14 * (angle / LIMBAL_ANGLE))
 
 export function wallPoint(angle: number, radius: number): MeridianPoint {
   return [-radius * Math.cos(radians(angle)), radius * Math.sin(radians(angle))]
@@ -146,12 +146,7 @@ export function band(
 }
 
 /** Build a closed watertight tube along a 3D Catmull-Rom curve (capped at both ends). */
-export function closedTube(
-  points: [number, number, number][],
-  radius: number | ((t: number) => number),
-  tubularSegments = 20,
-  radialSegments = 8,
-): THREE.BufferGeometry {
+export function closedTube(points: [number, number, number][], radius: number | ((t: number) => number), tubularSegments = 20, radialSegments = 8): THREE.BufferGeometry {
   const curve = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(x, y, z)))
   const frames = curve.computeFrenetFrames(tubularSegments, false)
   const rFn = typeof radius === 'function' ? radius : () => radius
@@ -172,7 +167,9 @@ export function closedTube(
       const a = (j / radialSegments) * Math.PI * 2
       const ca = Math.cos(a)
       const sa = Math.sin(a)
-      v.copy(pt).addScaledVector(N, ca * r).addScaledVector(B, sa * r)
+      v.copy(pt)
+        .addScaledVector(N, ca * r)
+        .addScaledVector(B, sa * r)
       pos.push(v.x, v.y, v.z)
       uv.push(t, j / radialSegments)
     }
