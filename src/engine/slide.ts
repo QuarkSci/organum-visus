@@ -177,8 +177,9 @@ export class SlideRenderer {
 
     // Frame: the part of the model's bounds that lies in the cut plane, fitted into the canvas.
     const box = new THREE.Box3()
-    root.traverse((o) => {
-      if ((o as THREE.Mesh).isMesh && !o.userData.ovInternal && !o.userData.helper && o.visible) box.expandByObject(o)
+    // traverseVisible skips whole hidden groups (cell layer off, a scene's alternative view), not just hidden meshes.
+    root.traverseVisible((o) => {
+      if ((o as THREE.Mesh).isMesh && !o.userData.ovInternal && !o.userData.helper) box.expandByObject(o)
     })
     if (box.isEmpty()) return
     this.n.copy(plane.normal) // kept side is +n

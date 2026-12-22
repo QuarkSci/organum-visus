@@ -13,7 +13,7 @@ import { useOV, type SceneInfo } from '@/store/useOV'
 import { colorFor } from './palette'
 import { applyMaterialMode, createTissueMaterial } from './materials'
 import { LightAO } from './ao'
-import { Caps } from './caps'
+import { Caps, isShown } from './caps'
 import { SlideRenderer } from './slide'
 import { PointerTap } from './PointerTap'
 
@@ -720,11 +720,6 @@ export class Engine {
 function sidOf(o: THREE.Object3D | null): string | null {
   for (let x = o; x; x = x.parent) if (typeof x.userData.sid === 'string') return x.userData.sid
   return null
-}
-
-function isShown(o: THREE.Object3D | null): boolean {
-  for (let x = o; x; x = x.parent) if (!x.visible) return false
-  return true
 }
 
 function easeInOut(t: number) {
