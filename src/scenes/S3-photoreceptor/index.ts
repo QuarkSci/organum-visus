@@ -158,7 +158,7 @@ const scene: SceneModule = {
   id: 'S3-photoreceptor',
   title: { uz: 'Tayoqcha va kolbacha', la: 'Bacillus et conus', en: 'Rod and cone' },
   scale: '1 birlik = 0.1 mkm',
-  frame: { position: [150, 245, 1560], target: [35, 195, 0] }, // lifted + pulled back + room for right-side zone brackets
+  frame: { position: [150, 257, 1560], target: [35, 207, 0] }, // lifted + pulled back + room for right-side zone brackets
   layers: [
     { sid: RPE, a: [95, 595, 0], b: [95, 505, 0] },
     { sid: CONE, a: [95, 500, 0], b: [95, 320, 0] },

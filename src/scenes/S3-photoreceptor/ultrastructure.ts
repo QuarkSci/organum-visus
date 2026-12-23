@@ -12,6 +12,8 @@ type V3 = [number, number, number]
 type Profile = [number, number][]
 type Ctx = CellCtx | SceneCtx
 type Spec = { at: V3; size: V3; angle?: number; tone?: number }
+/** Below 0.5 the engine draws no cut face (see caps.ts): the cell would vanish in a section and leave its organelles floating. */
+const CLEAR = 0.5
 type Segment = 'outer' | 'cilium' | 'inner' | 'soma' | 'synapse'
 export const layout = {
   rod: { x: -5.5, base: 24, tip: 50, radius: 0.95, innerBase: -2.2, somaY: -5.6, somaR: 3.35, somaH: 3.5, terminalY: -16 },
@@ -57,6 +59,7 @@ export function builder(ctx: Ctx, root: THREE.Group, scene = false) {
   const T = ctx.THREE
   const dummy = new T.Object3D()
   const sphere = new T.SphereGeometry(1, scene ? 12 : 20, scene ? 8 : 14)
+  const smooth = new T.SphereGeometry(1, 28, 18)
   const small = new T.SphereGeometry(1, scene ? 8 : 12, scene ? 4 : 8)
   const tag = (o: THREE.Mesh, sid: string, name: string, stain: string, detail: boolean) => {
     o.userData.sid = sid
@@ -86,15 +89,16 @@ export function builder(ctx: Ctx, root: THREE.Group, scene = false) {
   function shell(sid: string, name: string, x: number, p: Profile, opacity: number, stain = sid, detail = false, sides = 24) {
     return mesh(sid, name, new T.LatheGeometry(p.map(([r,y]) => new T.Vector2(r,y)), sides), [x,0,0], [1,1,1], opacity, stain, detail)
   }
-  return { T, mesh, batch, shell, sphere, small, dummy, cellsOn: () => !('cells' in ctx) || ctx.cells() }
+  return { T, mesh, batch, shell, sphere, smooth, small, dummy, cellsOn: () => !('cells' in ctx) || ctx.cells() }
 }
 type Builder = ReturnType<typeof builder>
 
-export function outer(b: Builder, kind: Kind, x: number, base: number, tip: number, r: number, count = 176) {
+export function outer(b: Builder, kind: Kind, x: number, base: number, tip: number, r: number, count = 88) {
   const { T, shell, batch, dummy } = b
   const sid = ids[kind], h = tip-base
+  // Schematic count: real discs (up to 1000) would be thinner than a pixel and shimmer.
   if (kind === 'rod') {
-    shell(sid, 'membrane', x, [[0,base],[r*.82,base],[r,base+.15],[r,tip-.18],[r*.83,tip],[0,tip]], .25)
+    shell(sid, 'membrane', x, [[0,base],[r*.82,base],[r,base+.15],[r,tip-.18],[r*.83,tip],[0,tip]], CLEAR)
     const pitch = (h-.4)/count
     const geo = new T.CylinderGeometry(.98, 1, 1, 16)
     const specs: Spec[] = Array.from({length:count},(_,i)=>({at:[x,base+.2+(i+.5)*pitch,0],size:[r*.87,pitch*.52,r*.87],tone:i%5===0?.96:.72}))
@@ -136,7 +140,7 @@ export function outer(b: Builder, kind: Kind, x: number, base: number, tip: numb
 export function cilium(b:Builder,x:number,base:number) {
   const {T,mesh,batch,shell}=b, sid=ids.cilium
   const y=base-.6
-  mesh(sid,'ciliary-membrane',new T.CylinderGeometry(.15,.15,1.2,20),[x,y,0],[1,1,1],.27)
+  mesh(sid,'ciliary-membrane',new T.CylinderGeometry(.15,.15,1.2,20),[x,y,0],[1,1,1],CLEAR)
   // Hollow tubules: nine peripheral doublets, with a third basal-body tubule per triplet.
   const tube=new T.LatheGeometry([[0.64,-.5],[1,-.5],[1,.5],[.64,.5],[.64,-.5]].map(([r,h])=>new T.Vector2(r,h)),8)
   const doubles: Spec[]=[], basal: Spec[]=[]
@@ -150,15 +154,15 @@ export function cilium(b:Builder,x:number,base:number) {
     }
   }
   batch(sid,'doublets',tube,doubles,'r04-onl')
-  shell(sid,'basal-body',x,[[0,base-1.59],[.16,base-1.59],[.16,base-1.19],[0,base-1.19]],.3,sid,true,18)
+  shell(sid,'basal-body',x,[[0,base-1.59],[.16,base-1.59],[.16,base-1.19],[0,base-1.19]],CLEAR,sid,true,18)
   batch(sid,'basal-body',tube,basal,'r04-onl')
 }
 
 export function inner(b:Builder,kind:Kind,x:number,low:number,high:number) {
   const {T,shell,batch,mesh,sphere,small}=b, sid=ids.inner
   const r=kind==='rod'?1.13:2.72, h=high-low, mid=low+h*.43
-  shell(sid,'myoid',x,[[0,low],[r*.4,low],[r*.48,low+h*.12],[r*.65,mid-.4],[r*.71,mid],[0,mid]],.33)
-  shell(sid,'ellipsoid',x,[[0,mid],[r*.71,mid],[r*.93,mid+1.2],[r,mid+h*.28],[r*.86,high-1.3],[r*.37,high],[0,high]],.32)
+  shell(sid,'myoid',x,[[0,low],[r*.4,low],[r*.48,low+h*.12],[r*.65,mid-.4],[r*.71,mid],[0,mid]],CLEAR)
+  shell(sid,'ellipsoid',x,[[0,mid],[r*.71,mid],[r*.93,mid+1.2],[r,mid+h*.28],[r*.86,high-1.3],[r*.37,high],[0,high]],CLEAR)
   const mitos:Spec[]=[], cristae:Spec[]=[]
   const rows=3, per=kind==='rod'?5:9
   for(let row=0;row<rows;row++) for(let i=0;i<per;i++){
@@ -172,7 +176,7 @@ export function inner(b:Builder,kind:Kind,x:number,low:number,high:number) {
       cristae.push({at:[at[0],at[1]+j*l*.18,at[2]],size:[w*.79*edge,l*.045,w*.7*edge],angle:(j%2)*.045})
     }
   }
-  batch(sid,'mitochondria',sphere,mitos,'m-ciliaris',.38)
+  batch(sid,'mitochondria',sphere,mitos,'m-ciliaris',CLEAR)
   // Thin flattened cristae are inside the translucent mitochondrial envelope.
   const lamella=small.clone()
   const lp=lamella.attributes.position
@@ -206,9 +210,9 @@ export function inner(b:Builder,kind:Kind,x:number,low:number,high:number) {
 }
 
 export function soma(b:Builder,kind:Kind,x:number,y:number,r:number,h:number) {
-  const {mesh,batch,sphere,small}=b, sid=ids.soma
-  mesh(sid,'perikaryon',sphere,[x,y,0],[r,h,r*.93],.30,kind)
-  mesh(sid,'nuclear-envelope',sphere,[x,y,0],[r*.88,h*.85,r*.82],.39,sid,true)
+  const {mesh,batch,sphere,smooth,small}=b, sid=ids.soma
+  mesh(sid,'perikaryon',smooth,[x,y,0],[r,h,r*.93],CLEAR,kind)
+  mesh(sid,'nuclear-envelope',smooth,[x,y,0],[r*.88,h*.85,r*.82],CLEAR,sid,true)
   const granules:Spec[]=[]
   const n=kind==='rod'?92:46
   for(let i=0;i<n;i++){
@@ -217,8 +221,8 @@ export function soma(b:Builder,kind:Kind,x:number,y:number,r:number,h:number) {
     const scale=r*(kind==='rod'?.13:.085)*(1+.15*Math.sin(i*7))
     granules.push({at:[x+r*rr*Math.cos(a)*shell,y+h*v*shell,r*rr*Math.sin(a)*shell],size:[scale,scale*.85,scale*.95],tone:.65+(i%4)*.08})
   }
-  batch(sid,'chromatin',small,granules,'r04-onl')
-  mesh(sid,'nucleolus',sphere,[x-r*.16,y+h*.09,r*.06],[r*.21,r*.22,r*.21],1,'r04-onl',true)
+  batch(sid,'chromatin',small,granules)
+  mesh(sid,'nucleolus',sphere,[x-r*.16,y+h*.09,r*.06],[r*.21,r*.22,r*.21],1,sid,true)
 }
 
 export function synapse(b:Builder,kind:Kind,x:number,top:number,base:number) {
@@ -228,7 +232,7 @@ export function synapse(b:Builder,kind:Kind,x:number,top:number,base:number) {
   shell(sid,'axon',x,[[0,base+height-.15],[neck,base+height-.15],[neck*.87,top],[0,top]],.85)
   // An invaginated base, rounded rod terminal and broad, flattened cone footplate.
   shell(sid,kind==='rod'?'spherule':'pedicle',x,
-    [[0,base+.65],[r*.22,base+.62],[r*.36,base+.10],[r*.70,base],[r*.93,base+.35],[r,base+height*.48],[r*.85,base+height*.73],[neck*1.25,base+height],[0,base+height]],.36)
+    [[0,base+.65],[r*.22,base+.62],[r*.36,base+.10],[r*.70,base],[r*.93,base+.35],[r,base+height*.48],[r*.85,base+height*.73],[neck*1.25,base+height],[0,base+height]],CLEAR)
   const ribbons:Spec[]=[], vesicles:Spec[]=[]
   const n=kind==='rod'?1:5
   for(let k=0;k<n;k++){
@@ -256,18 +260,32 @@ export function buildSegment(b:Builder,kind:Kind,segment:Segment,x:number) {
     case 'synapse': return synapse(b,kind,x,l.somaY-l.somaH+.25,l.terminalY)
   }
 }
+/** In a side-by-side model the body of each cell carries its own name, so the two can be told apart while it turns. */
+const bodies: Partial<Record<Segment, [string, CellPart, CellPart]>> = {
+  inner: ['ellipsoid', part('ellipsoid-rod', 'Tayoqcha ellipsoidi', 'Ellipsoideum bacilli', 'Rod ellipsoid'), part('ellipsoid-cone', 'Kolbacha ellipsoidi', 'Ellipsoideum coni', 'Cone ellipsoid')],
+  soma: ['perikaryon', part('perikaryon-rod', 'Tayoqcha perikarioni', 'Perikaryon bacilli', 'Rod perikaryon'), part('perikaryon-cone', 'Kolbacha perikarioni', 'Perikaryon coni', 'Cone perikaryon')],
+}
 export function modelParts(kind:Kind, segments:Segment[]) {
   return segments.flatMap(s=>partSets[s].filter(p=>!(kind==='rod' && ['folds','lipid','pedicle'].includes(p.id)) && !(kind==='cone' && ['discs','membrane','spherule'].includes(p.id))))
 }
 export function makeModel(sid:string,title:CellModel['title'],size:string,kind:Kind,segments:Segment[],compare=false):CellModel {
-  const parts=compare ? [...new Map([...modelParts('rod',segments),...modelParts('cone',segments)].map(p=>[p.id,p])).values()] : modelParts(kind,segments)
+  const parts=compare ? [...new Map([...modelParts('rod',segments),...modelParts('cone',segments)].map(p=>[p.id,p])).values()].flatMap(p=>{
+    const own=segments.map(s=>bodies[s]).find(b=>b?.[0]===p.id)
+    return own ? [own[1],own[2]] : [p]
+  }) : modelParts(kind,segments)
   return {sid,title,size,parts,build(ctx){
     const group=new ctx.THREE.Group()
     ctx.root.add(group)
     const b=builder(ctx,group)
     for(const s of segments){
       buildSegment(b,kind,s,compare?-5:0)
-      if(compare) buildSegment(b,'cone',s,5)
+      if(!compare) continue
+      const rodMeshes=group.children.length
+      buildSegment(b,'cone',s,5)
+      const body=bodies[s]
+      group.children.forEach((o,i)=>{
+        if(body && o.userData.part===body[0]) o.userData.part=body[i<rodMeshes?1:2].id
+      })
     }
     group.updateMatrixWorld(true)
     const box=new ctx.THREE.Box3().setFromObject(group), center=box.getCenter(new ctx.THREE.Vector3()), extent=box.getSize(new ctx.THREE.Vector3())

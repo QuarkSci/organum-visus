@@ -42,3 +42,12 @@
 - Git staging bloklandi: worktree Git katalogi asosiy repoda joylashgan, `index.lock` yaratishda Operation not permitted. Commit va push bajarilmadi. Ish fayllari `cx/CX-11a` worktree'ida saqlangan (bazasi 7a2636e; ish davomida origin/master 2 commit oldinga siljidi, AG parallel ishiga tegilmagan); ruxsat berilgan fayllarnigina nomma-nom stage/commit/push qilish kerak.
 
 ## Ko‘rib chiqish (CL to‘ldiradi)
+
+2026-12-24, CL. Qamrov toza, manbaga mos (To'xtayev 403–405, 11.9-rasm; atlas 130-rasm; dimensions.md §8). CL tuzatdi (`cl/cx11a`):
+- Kesimda hujayra qobiqlari yo'qolardi: shaffoflik 0.25–0.39 edi, dvigatel 0.5 dan pastga kesim yuzasi chizmaydi → hammasi 0.5.
+- 176 disk / 106 burma ekranda muar berardi → 88 / 53. Shunda disk yangilanishi siljishi (4 qadam ≈ 1.15 mkm) yangi disklar bilan mos.
+- Yadro Real'da bej va ko'pburchak edi → perikarion bo'yog'i, silliq sfera.
+- Yonma-yon modellarda qaysi biri tayoqcha, qaysi biri kolbacha ekani yozildi; kadr sahna nomiga tegmaydi.
+
+Tekshirildi: 4 rejim × 2 fon × kesim, 8 hujayra modeli × 2 fon, 3 animatsiya, 1440/1280/768/390, konsol 0, 60 fps (alohida, 1440×900@2x),
+ko'pi bilan 186 638 uchburchak, tsc, build, validator 112/112. Rasmlar: `docs/qa/CX-11a-*.jpg`.
