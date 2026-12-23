@@ -132,6 +132,18 @@ float roundNuc(vec2 p, float cell, float r, float prob) {
   return smoothstep(r, r * 0.7, d);
 }
 
+// Packed round nuclei, one per cell. x = coverage, y = chromatin noise, z = cell id; 'core' = solid part of the radius.
+// When too small to resolve, spacing and nucleus grow together (their ratio is what the eye reads as density); far
+// beyond that the grain fades to 'mean', the average coverage, as a real section does at low power, instead of
+// drawing nuclei hundreds of micrometres wide.
+vec3 packedNuc(vec2 p, float cell, float r, float core, float mean) {
+  float k = max(1.0, 0.6 * uMinFeat / r);
+  vec4 c = cells(p / (cell * k));
+  float cover = smoothstep(r * k, r * k * core, c.x * cell * k);
+  float far = 0.75 * smoothstep(2.0, 8.0, k);
+  return vec3(mix(cover, mean, far), fbm(p / sz(0.9)), mix(c.w, 0.5, far));
+}
+
 void main() {
   vec3 base = uColor;
   vec3 col = base;
@@ -152,19 +164,13 @@ void main() {
     col = base * (1.0 + 0.04 * grain);
   } else if (uPattern == 3) { // cells: pink-lilac cytoplasm, one round nucleus per cell
     vec3 cyto = mix(base, vec3(0.93, 0.66, 0.74), 0.5);
-    vec4 c = cells(p / sz(10.0));
-    float d = c.x * sz(10.0);
-    float nuc = smoothstep(sz(3.2), sz(3.2) * 0.7, d);
-    float chrom = fbm(p / sz(0.9));
-    col = cyto * (0.95 + 0.1 * c.w);
-    col = mix(col, uHem * (0.8 + 0.35 * chrom), nuc);
+    vec3 n = packedNuc(p, 10.0, 3.2, 0.7, 0.25);
+    col = cyto * (0.95 + 0.1 * n.z);
+    col = mix(col, uHem * (0.8 + 0.35 * n.y), n.x);
   } else if (uPattern == 4) { // dense: packed hematoxylin nuclei with little eosin between them
-    vec4 c = cells(p / sz(5.6));
-    float d = c.x * sz(5.6);
-    float nuc = smoothstep(sz(2.6), sz(2.6) * 0.6, d);
-    float chrom = fbm(p / sz(0.8));
+    vec3 n = packedNuc(p, 5.6, 2.6, 0.6, 0.55);
     vec3 between = mix(base, vec3(0.92, 0.6, 0.68), 0.55);
-    col = mix(between, uHem * (0.75 + 0.4 * chrom), nuc);
+    col = mix(between, uHem * (0.75 + 0.4 * n.y), n.x);
   } else if (uPattern == 5) { // nucleus: chromatin speckle
     float chrom = fbm(p / sz(0.8));
     col = base * (0.8 + 0.45 * chrom);

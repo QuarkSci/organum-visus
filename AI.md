@@ -471,6 +471,9 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   Qoldi: CX-10a-2 (AG) — to'r parda tomirlari diskdan bir dasta bo'lib pastga ketadi, arkadalar yo'li noto'g'ri.
 - 2026-12-23 — ✅ CX-10a-2 master'da (`b97146d`, merge --no-ff): to'r parda tomirlari diskdan darrov tarqaladi, temporal arkadalar sariq dog'ni
   aylanib o'tadi (markazidan 1,5 mm). 60 fps, kesimda ko'pi bilan 251 172 uchburchak. Kichik qoldiq: yuqorida mayda shoxlar kesishadi.
+- 2026-12-23 — ✅ Preparat naqshi master'da (`dd03844`, `cl/slide-naqsh`, merge --no-ff): `cells` va `dense` naqshlarida yadro bilan birga oralig'i
+  ham kattalashadi, juda kichik masshtabda o'rtacha rang. Epiteliy va yadroli qavatlar endi yaxlit binafsha emas; nomlar 12/12 mos.
+  Yuqoridagi ochiq (CL) `cells` bandi yopildi. AG-7 uchun: Meybomiy atsinuslari preparatda hali binafsharoq (aslida och, ko'piksimon).
 
 ---
 
@@ -610,6 +613,7 @@ ko'rsatadi (`palette.ts` → `TODO(AG-8)`), yorug'lik va AO Real bilan bir xil.
 #### AG-7 — v2 yakuniy QA   · Bog'liq: hammasi
 Jonli saytda 10 sahna × (Real, H&E + kesim, Hujayralar, hujayra ko'ruvchi) × 4 o'lcham; FPS; konsol; 10.1 mezonlari bo'yicha
 jadval. Faqat hisobot.
+Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparatda binafsharoq; `S0-bulbus` da tomir shoxlari yuqorida kesishadi.
 
 ### 10.3 Taxta (v2)
 
