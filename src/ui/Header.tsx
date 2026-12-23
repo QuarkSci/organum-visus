@@ -8,7 +8,7 @@ import { useOV } from '@/store/useOV'
 import { startTour } from './DemoTour'
 import { t } from './strings'
 
-const sceneTitle = (key: SceneKey) => (key === '_example' ? 'Namuna' : (sceneMeta[key]?.uz ?? key))
+const sceneTitle = (key: SceneKey) => (key === '_example' ? 'Namuna' : (sceneMeta[key]?.uz.replace(/ \(ixtiyoriy.*\)$/, '') ?? key)) // planning note of the registry
 
 export function Header() {
   const lang = useOV((s) => s.lang)
@@ -108,7 +108,7 @@ function Identity() {
     window.addEventListener('pointerdown', close)
     return () => window.removeEventListener('pointerdown', close)
   }, [open])
-  const keys: SceneKey[] = [...sceneOrder, ...(availableScenes().includes('_example') ? (['_example'] as SceneKey[]) : [])]
+  const keys: SceneKey[] = [...sceneOrder, ...(import.meta.env.DEV && availableScenes().includes('_example') ? (['_example'] as SceneKey[]) : [])] // the template is for developers only
   return (
     <div className="identity" ref={ref}>
       <button className="identity-mark glass lens" title={S.scenes} onClick={() => setOpen(!open)}>

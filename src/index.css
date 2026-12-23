@@ -142,8 +142,6 @@
   --fa-muted: color-mix(in oklab, var(--ink) 62%, transparent);
   --fa-line: color-mix(in oklab, var(--ink) 12%, transparent);
   --fa-fill: color-mix(in oklab, var(--ink) 13%, transparent);
-  --exam: #f5b14c;
-  --extra: #7cc4ff;
   --edge: 12px;
   --bar-h: 44px;
   --tab-h: 36px;
@@ -273,8 +271,6 @@ button { cursor: pointer; }
 .insp-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 18px 18px; scrollbar-width: thin; scrollbar-color: var(--fa-line) transparent; }
 .insp-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .pill { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 500; background: var(--fa-fill); color: color-mix(in oklab, var(--foreground) 88%, transparent); white-space: nowrap; }
-.pill.exam { background: color-mix(in oklab, var(--exam) 22%, transparent); color: var(--exam); }
-.pill.extra { background: color-mix(in oklab, var(--extra) 20%, transparent); color: var(--extra); }
 .pill .sw { width: 10px; height: 10px; border-radius: 3px; box-shadow: 0 0 0 0.5px color-mix(in oklab, #fff 40%, transparent); }
 .insp-section { margin-top: 14px; }
 .insp-section h3 { font-size: 11.5px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fa-muted); margin-bottom: 6px; }

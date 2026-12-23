@@ -6,6 +6,8 @@
 // is added later (CX-7 B), it automatically takes precedence over `_example.ts`.
 
 import type { CellModel } from '@/contract'
+import { isChunkError, reloadStaleTab } from '@/lib/staleTab'
+import { useOV } from '@/store/useOV'
 
 const loaders = import.meta.glob<CellModel>('./*.ts', { import: 'default' })
 
@@ -34,7 +36,12 @@ export function hasCellModel(sid: string | null | undefined): boolean {
 export async function loadCellModel(sid: string): Promise<CellModel> {
   const load = bySid.get(sid)
   if (!load) throw new Error(`No cell model registered for sid "${sid}"`)
-  return await load()
+  try {
+    return await load()
+  } catch (e) {
+    if (isChunkError(e)) reloadStaleTab(useOV.getState().scene)
+    throw e
+  }
 }
 
 export function availableCellModels(): string[] {

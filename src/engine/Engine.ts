@@ -10,6 +10,8 @@ import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from 'three-
 import type { Lang, SceneAnimation, SceneCtx, ViewMode } from '@/contract'
 import { hasScene, loadScene, type AnyScene, type SceneKey } from '@/scenes'
 import { useOV, type SceneInfo } from '@/store/useOV'
+import { isChunkError, reloadStaleTab } from '@/lib/staleTab'
+import { t } from '@/ui/strings'
 import { colorFor } from './palette'
 import { applyMaterialMode, createTissueMaterial, setHighlight } from './materials'
 import { LightAO } from './ao'
@@ -270,7 +272,11 @@ export class Engine {
     try {
       mod = await loadScene(key)
     } catch (e) {
-      if (seq === this.openSeq) useOV.setState({ loading: false, error: String((e as Error).message ?? e) })
+      if (seq !== this.openSeq) return
+      const stale = isChunkError(e)
+      if (stale && reloadStaleTab(key)) return // keeps "loading" on screen until the page is back
+      console.error(e)
+      useOV.setState({ loading: false, error: t(useOV.getState().lang)[stale ? 'loadFailed' : 'sceneFailed'] })
       return
     }
     if (seq !== this.openSeq) return

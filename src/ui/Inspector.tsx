@@ -25,7 +25,6 @@ function SrcChips({ src }: { src: SourceRef[] }) {
 
 function Facts({ title, facts, lang }: { title: string; facts?: Fact[]; lang: Lang }) {
   if (!facts?.length) return null
-  const S = t(lang)
   return (
     <section className="insp-section">
       <h3>{title}</h3>
@@ -33,7 +32,6 @@ function Facts({ title, facts, lang }: { title: string; facts?: Fact[]; lang: La
         <div key={i} className="fact">
           {(lang === 'en' && f.en) || f.uz}
           <div className="row">
-            <span className={`pill ${f.tier}`}>{f.tier === 'exam' ? S.exam : S.extra}</span>
             <SrcChips src={f.src} />
           </div>
         </div>

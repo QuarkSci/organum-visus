@@ -6,7 +6,7 @@
   transform: translateX(-50%);
   display: grid;
   gap: 6px;
-  width: min(440px, calc(100% - 32px));
+  width: min(480px, calc(100% - 32px));
   padding: 10px 14px;
   border-radius: 18px;
   font-size: 13px;
@@ -25,6 +25,62 @@
   accent-color: #7fb4ff;
 }
 
+.development-control-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.development-play {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.development-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 42px;
+}
+
+.development-ticks button {
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--fa-muted);
+  cursor: pointer;
+}
+
+.development-ticks button.active {
+  color: var(--foreground);
+  background: var(--accent);
+}
+
+.development-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--fa-muted);
+}
+
+.development-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.development-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 35%);
+}
+
 .development-control output {
   color: var(--fa-muted);
   line-height: 1.35;
@@ -40,7 +96,7 @@
   }
 }
 
-.development-control input:focus-visible {
+.development-control :is(input, button):focus-visible {
   outline: 2px solid #8abaff;
   outline-offset: 3px;
   border-radius: 4px;

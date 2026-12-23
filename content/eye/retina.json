@@ -846,7 +846,7 @@
             }
           ]
         },
-        "note_uz": "Imtihonda To‘xtayevdagi 625 nm qiymatini ayting. L-kolbachaning eng yuqori sezgirligi taxminan 560 nm atrofida.",
+        "note_uz": "To‘xtayevda 625 nm. L-kolbachaning eng yuqori sezgirligi taxminan 560 nm atrofida.",
         "kind": "number"
       }
     ],
@@ -1343,7 +1343,7 @@
             }
           ]
         },
-        "note_uz": "Imtihonda To‘xtayev ta’rifini ayting. Zamonaviy tasnifda fagotsitoz qiluvchi bu hujayralar pigmentli epiteliyga kiradi.",
+        "note_uz": "To‘xtayev bu hujayralarni MNS makrofaglariga kiritadi. Zamonaviy tasnifda fagotsitoz qiluvchi bu hujayralar pigmentli epiteliyga kiradi.",
         "kind": "outdated"
       }
     ],
