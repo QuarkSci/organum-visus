@@ -231,7 +231,8 @@ function lensTissue(ctx: SceneCtx) {
   const o = new T.Object3D()
   for (let j = 0; j < 25; j++)
     for (let i = 0; i < 30; i++) {
-      const z = (j - 12) * 0.675
+      // 0.4 mm off the default Z cut, where the bundle would cross the nuclear bow as a stray bar.
+      const z = 40 + (j - 12) * 0.675
       o.position.set(-600 + 410 + (i - 14.5) * 0.2 + (j % 2) * 0.1, -225, z)
       o.scale.set(0.98, 1 + 0.12 * (rng() - 0.5), 0.98)
       o.updateMatrix()
