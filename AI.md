@@ -469,6 +469,8 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   o'ralgan uchburchaklar tuzatildi (qovoq chetidagi tirqish, ko'rinmagan Meybomiy yo'llari). 60 fps, kesimda ko'pi bilan 250 272 uchburchak.
   ✅ Engine (`7e3a7e2`): AO kesim yuzasini hisobga oladi, qopqoqlar scissor bilan cheklandi: 2x ekranda `S1-uvea` 25 → 60 fps.
   Qoldi: CX-10a-2 (AG) — to'r parda tomirlari diskdan bir dasta bo'lib pastga ketadi, arkadalar yo'li noto'g'ri.
+- 2026-12-23 — ✅ CX-10a-2 master'da (`b97146d`, merge --no-ff): to'r parda tomirlari diskdan darrov tarqaladi, temporal arkadalar sariq dog'ni
+  aylanib o'tadi (markazidan 1,5 mm). 60 fps, kesimda ko'pi bilan 251 172 uchburchak. Kichik qoldiq: yuqorida mayda shoxlar kesishadi.
 
 ---
 
@@ -620,7 +622,7 @@ jadval. Faqat hisobot.
 | CX-9a ko'z devori (`S1-wall`) | ✅ (2026-12-22; CL qildi, `cl/CX-9a`) |
 | CX-9b tomirli parda (`S1-uvea`) | ✅ (2026-12-22) |
 | CX-10a bulbus, qovoq | ✅ (2026-12-23) |
-| CX-10a-2 to'r parda tomirlari yo'li (`S0-bulbus`) | ⏳ **AG** (`ag/CX-10a-2`) |
+| CX-10a-2 to'r parda tomirlari yo'li (`S0-bulbus`) | ✅ (2026-12-23) |
 | CX-10b gavhar (`S1-lens`) | ⏳ **CX** (`cx/CX-10b`; CX-9b dan keyin) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
