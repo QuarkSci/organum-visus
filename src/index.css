@@ -564,6 +564,74 @@ button { cursor: pointer; }
 @media (max-width: 379px) {
   .view-group .seg > button { padding: 0 4px; font-size: 11.5px; }
 }
+/* ── Light theme (AG-9, NeuroAtlas tokens + WCAG AA contrast ≥ 4.5:1) ────── */
+.studio.light {
+  --ink: #0d1524;
+  --background: oklch(0.955 0.006 250);
+  --foreground: oklch(0.19 0.02 255);
+  --card: oklch(0.99 0.002 250);
+  --popover: oklch(0.99 0.002 250);
+  --fa-accent: #0066cc;
+  --fa-accent-soft: color-mix(in oklab, var(--fa-accent) 14%, transparent);
+  --fa-muted: color-mix(in oklab, var(--ink) 70%, transparent);
+  --fa-line: color-mix(in oklab, var(--ink) 13%, transparent);
+  --fa-fill: color-mix(in oklab, var(--ink) 8%, transparent);
+  color: var(--foreground);
+  color-scheme: light;
+
+  --lg-fill: color-mix(in oklab, #fff 54%, transparent);
+  --lg-through: brightness(1.04) saturate(1.4);
+  --lg-rim: 1.25px 0 0 -0.75px color-mix(in oklab, #fff 90%, transparent), -1.25px 0 0 -0.75px color-mix(in oklab, #fff 90%, transparent), 0 0 0 0.5px color-mix(in oklab, #0d1524 13%, transparent);
+  --lg-drop: 0 8px 22px color-mix(in oklab, #1d2a44 12%, transparent);
+  --lg-dome:
+    inset 0 1px 0.5px -0.25px color-mix(in oklab, #fff 95%, transparent),
+    inset 0 5px 7px -5px color-mix(in oklab, #fff 70%, transparent),
+    inset 0 -1px 0.5px -0.25px color-mix(in oklab, #fff 60%, transparent),
+    inset 0 -7px 9px -6px color-mix(in oklab, #1d2a44 14%, transparent),
+    inset 0 0 7px 0 color-mix(in oklab, #1d2a44 5%, transparent);
+
+  /* Soft cool-slate studio backdrop so white tissues (sclera, cornea, lens) stand out crisply. */
+  background: radial-gradient(ellipse at 50% 42%, #dde3ec 0%, #c6d0de 78%);
+}
+.studio.light[data-mode='he'] {
+  background: radial-gradient(ellipse at 50% 42%, #ede4e7 0%, #d8cbd0 78%);
+}
+.studio.light .glass.dense,
+.studio.light .tool-strip {
+  background: linear-gradient(180deg, color-mix(in oklab, #fff 84%, transparent), color-mix(in oklab, #f4f6fa 76%, transparent));
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+.studio.light .seg > button.active {
+  background: #fff;
+  color: var(--foreground);
+  box-shadow: 0 1px 3px color-mix(in oklab, #0d1524 15%, transparent);
+}
+.studio.light .seg.he-on > button.active.he {
+  background: #b8577a;
+  color: #fff;
+}
+.studio.light .tab.active {
+  background: #fff;
+  color: var(--fa-accent);
+  box-shadow: 0 1px 3px color-mix(in oklab, #0d1524 14%, transparent);
+}
+.studio.light .pill .sw {
+  box-shadow: 0 0 0 0.5px color-mix(in oklab, #0d1524 35%, transparent);
+}
+.studio.light .quiz-verdict.ok { background: color-mix(in oklab, #12804c 12%, transparent); }
+.studio.light .quiz-verdict.ok b,
+.studio.light .quiz-correct { color: #0e6b3f; }
+.studio.light .quiz-verdict.bad { background: color-mix(in oklab, #c42b2b 11%, transparent); }
+.studio.light .quiz-verdict.bad b { color: #b42323; }
+.studio.light .quiz-opt.ok,
+.studio.light .quiz-order li.ok { background: color-mix(in oklab, #12804c 15%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, #12804c 55%, transparent); }
+.studio.light .quiz-opt.bad,
+.studio.light .quiz-order li.bad { background: color-mix(in oklab, #c42b2b 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, #c42b2b 55%, transparent); }
+.studio.light .diff-card { background: color-mix(in oklab, #d98200 12%, transparent); box-shadow: inset 0 0 0 0.5px color-mix(in oklab, #9a5b00 40%, transparent); }
+.studio.light .diff-go { color: #8c5200; }
+.studio.light .viewer { background: color-mix(in oklab, #0d1524 45%, transparent); }
+.studio.light .sidebar-backdrop { background: color-mix(in oklab, #0d1524 26%, transparent); }
+
 @media (prefers-reduced-motion: reduce) {
   .inspector, .anim-card, .menu, .toast, .slide-panel, .viewer, .tour-card { animation: none; }
   .seg > button, .icon-button, .strip-btn, .primary-action { transition: background 0.18s, color 0.18s; scale: 1 !important; }

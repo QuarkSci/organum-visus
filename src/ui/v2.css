@@ -321,6 +321,87 @@
   scale: 0.97;
 }
 
+/* ── Light theme overrides for LayerBrackets & CellViewer (AG-9) ─────────── */
+.studio.light .lb-path {
+  stroke: rgba(15, 23, 42, 0.48);
+}
+.studio.light .lb-path.active {
+  stroke: var(--fa-accent);
+}
+.studio.light .lb-label {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+.studio.light .lb-label:hover,
+.studio.light .lb-label.active {
+  border-color: var(--fa-accent);
+  background: #ffffff;
+  color: var(--fa-accent);
+}
+.studio.light .lb-num {
+  background: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+.studio.light .lb-label.active .lb-num {
+  background: var(--fa-accent);
+  color: #ffffff;
+}
+.studio.light .layer-brackets[data-compact='true'] .lb-text {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+.studio.light .cell-backdrop {
+  background: rgba(15, 23, 42, 0.36);
+}
+.studio.light .cell-size {
+  background: rgba(15, 23, 42, 0.08);
+}
+.studio.light .cell-stage {
+  background: radial-gradient(ellipse at 50% 45%, #e2e7f0 0%, #c9d3e2 78%);
+}
+.studio.light .cell-leader {
+  stroke: rgba(15, 23, 42, 0.46);
+}
+.studio.light .cell-leader.active {
+  stroke: var(--fa-accent);
+}
+.studio.light .cell-dot {
+  fill: rgba(15, 23, 42, 0.72);
+}
+.studio.light .cell-dot.active {
+  fill: var(--fa-accent);
+}
+.studio.light .cell-callout {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+.studio.light .cell-callout:hover,
+.studio.light .cell-callout.active {
+  border-color: var(--fa-accent);
+  background: #ffffff;
+  color: var(--fa-accent);
+}
+.studio.light .cell-foot {
+  background: rgba(255, 255, 255, 0.68);
+}
+.studio.light .cell-note {
+  color: #0f172a;
+}
+.studio.light .cell-action-btn {
+  color: #0055b3;
+  background: linear-gradient(135deg, rgba(0, 102, 204, 0.12), rgba(99, 68, 220, 0.12));
+  border-color: rgba(0, 102, 204, 0.34);
+}
+.studio.light .cell-action-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 102, 204, 0.2), rgba(99, 68, 220, 0.2));
+  border-color: rgba(0, 102, 204, 0.55);
+}
+
 @media (max-width: 640px) {
   .cell-backdrop { padding: 8px; }
   .cell-modal { width: 100%; height: calc(100dvh - 16px); border-radius: 18px; }

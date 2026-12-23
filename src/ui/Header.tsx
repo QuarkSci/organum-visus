@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronRight, Clapperboard, Ellipsis, Languages, Layers, PanelLeft, RotateCcw, Search } from 'lucide-react'
+import { ChevronRight, Clapperboard, Ellipsis, Languages, Layers, PanelLeft, RotateCcw, Search, SunMoon } from 'lucide-react'
 import type { Lang } from '@/contract'
 import { ancestry, l10n, nameOf, sceneMeta } from '@/content/load'
 import { getEngine } from '@/engine/instance'
@@ -105,9 +105,10 @@ function TabBar() {
   )
 }
 
-/** Top-right controls: reset view and "⋯" menu (language, demo). */
+/** Top-right controls: reset view and "⋯" menu (theme, language, demo). */
 function ViewGroup() {
   const lang = useOV((s) => s.lang)
+  const theme = useOV((s) => s.theme)
   const tour = useOV((s) => s.tour)
   const [open, setOpen] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
@@ -148,6 +149,19 @@ function ViewGroup() {
       </div>
       {open && (
         <div className="menu glass dense" role="menu" aria-label={S.more}>
+          <div className="menu-row">
+            <span className="menu-label">
+              <SunMoon size={15} /> {S.theme}
+            </span>
+            <div className="seg" role="group" aria-label={S.theme}>
+              <button className={theme === 'dark' ? 'active' : ''} aria-pressed={theme === 'dark'} onClick={() => useOV.getState().setTheme('dark')}>
+                {S.themeDark}
+              </button>
+              <button className={theme === 'light' ? 'active' : ''} aria-pressed={theme === 'light'} onClick={() => useOV.getState().setTheme('light')}>
+                {S.themeLight}
+              </button>
+            </div>
+          </div>
           <div className="menu-row">
             <span className="menu-label">
               <Languages size={15} /> {S.language}

@@ -173,7 +173,7 @@ export class Engine {
 
     this.unsub = useOV.subscribe((s, prev) => {
       if (s.scene !== prev.scene && s.scene) void this.open(s.scene)
-      if (s.mode !== prev.mode) this.applyMode(s.mode)
+      if (s.mode !== prev.mode || s.theme !== prev.theme) this.applyMode(s.mode)
       if (s.cells !== prev.cells) this.applyCells(s.cells)
       if (s.selected !== prev.selected || s.hovered !== prev.hovered) this.applyHighlight()
       if (s.selected !== prev.selected) this.slide.invalidate()
@@ -234,16 +234,29 @@ export class Engine {
     const isReal = mode === 'real'
     const isAtlas = mode === 'atlas'
     const isHE = mode === 'he'
+    const isLight = useOV.getState().theme === 'light'
     this.scene.environment = isReal || isAtlas ? this.envRT.texture : null
     // Real: ACESFilmic for soft fresh-tissue rolloff; Atlas: NeutralToneMapping so rich illustration hues never wash out.
     this.renderer.toneMapping = isReal ? THREE.ACESFilmicToneMapping : isAtlas ? THREE.NeutralToneMapping : THREE.NoToneMapping
-    this.renderer.toneMappingExposure = isReal ? 0.86 : isAtlas ? 0.92 : 1.0
-    // Real: studio PMREM + oblique key + cool rim for sculptural depth without blowing out light tissues.
-    // Atlas: clean studio fill with gentler rim so saturated atlas hues stay crisp and distinct.
-    // H&E: flatter light, no tone-mapping shift so stain colors read as on a slide.
-    this.hemi.intensity = isHE ? 2.9 : isReal ? 0.32 : isAtlas ? 0.52 : 1.55
-    this.key.intensity = isHE ? 1.1 : isReal ? 1.18 : isAtlas ? 1.08 : 1.75
-    this.rim.intensity = isHE ? 0 : isReal ? 0.55 : isAtlas ? 0.34 : 0.35
+    if (isLight) {
+      // Light room: slightly deeper ground fill and balanced exposure so white tissues (sclera, cornea, lens) keep crisp form.
+      this.renderer.toneMappingExposure = isReal ? 0.82 : isAtlas ? 0.9 : 1.0
+      this.hemi.color.set(isHE ? '#fff8fa' : '#f8fafd')
+      this.hemi.groundColor.set(isHE ? '#887882' : isReal ? '#5e6a7e' : '#748096')
+      this.hemi.intensity = isHE ? 2.45 : isReal ? 0.34 : isAtlas ? 0.48 : 1.35
+      this.key.intensity = isHE ? 1.05 : isReal ? 1.12 : isAtlas ? 1.04 : 1.65
+      this.rim.color.set('#7fa8e0')
+      this.rim.intensity = isHE ? 0 : isReal ? 0.42 : isAtlas ? 0.3 : 0.32
+    } else {
+      // Dark studio: unchanged from master.
+      this.renderer.toneMappingExposure = isReal ? 0.86 : isAtlas ? 0.92 : 1.0
+      this.hemi.color.set('#fffaf5')
+      this.hemi.groundColor.set('#4b5263')
+      this.hemi.intensity = isHE ? 2.9 : isReal ? 0.32 : isAtlas ? 0.52 : 1.55
+      this.key.intensity = isHE ? 1.1 : isReal ? 1.18 : isAtlas ? 1.08 : 1.75
+      this.rim.color.set('#b8d4ff')
+      this.rim.intensity = isHE ? 0 : isReal ? 0.55 : isAtlas ? 0.34 : 0.35
+    }
     this.applyHighlight()
     for (const cb of this.modeSubs) cb(mode)
   }

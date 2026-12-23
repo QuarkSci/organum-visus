@@ -6,6 +6,7 @@ import type { Lang, L10n, SceneId, ViewMode } from '@/contract'
 import type { SceneKey } from '@/scenes'
 
 export type ClipAxis = 'x' | 'y' | 'z'
+export type Theme = 'dark' | 'light'
 
 export interface LayerSpec {
   sid: string
@@ -46,6 +47,8 @@ interface OVState {
   selected: string | null
   hovered: string | null
   mode: ViewMode
+  /** UI & 3D theme: dark studio (default) or light room. Persisted in ov:theme. */
+  theme: Theme
   /** v2 cell level: show meshes tagged userData.cellLayer (cells inside the layers). */
   cells: boolean
   lang: Lang
@@ -74,6 +77,7 @@ interface OVState {
   back(index: number): void
   select(sid: string | null): void
   setMode(m: ViewMode): void
+  setTheme(t: Theme): void
   setCells(on: boolean): void
   setLang(l: Lang): void
   setClip(c: Partial<OVState['clip']>): void
@@ -107,6 +111,18 @@ const save = (k: string, v: string) => {
 
 const isPhone = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
 
+const applyTheme = (theme: Theme) => {
+  if (typeof document === 'undefined') return
+  document.documentElement.classList.toggle('dark', theme === 'dark')
+  document.documentElement.dataset.theme = theme
+}
+
+const initialTheme = (): Theme => {
+  const theme: Theme = saved('theme') === 'light' ? 'light' : 'dark'
+  applyTheme(theme)
+  return theme
+}
+
 const initialSidebar = (): boolean => {
   const s = saved('sidebar')
   if (s !== null) return s === '1' && !isPhone()
@@ -123,6 +139,7 @@ export const useOV = create<OVState>((set, get) => ({
   selected: null,
   hovered: null,
   mode: (saved('mode') as ViewMode) || 'real',
+  theme: initialTheme(),
   cells: saved('cells') !== '0',
   lang: (saved('lang') as Lang) || 'uz',
   clip: { on: false, axis: 'z', pos: 0, flip: false },
@@ -159,6 +176,11 @@ export const useOV = create<OVState>((set, get) => ({
   setMode(m) {
     save('mode', m)
     set({ mode: m })
+  },
+  setTheme(t) {
+    save('theme', t)
+    applyTheme(t)
+    set({ theme: t })
   },
   setLang(l) {
     save('lang', l)

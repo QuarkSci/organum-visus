@@ -25,6 +25,7 @@ function initialScene(): SceneKey {
 
 export default function App() {
   const mode = useOV((s) => s.mode)
+  const theme = useOV((s) => s.theme)
   const loading = useOV((s) => s.loading)
   const error = useOV((s) => s.error)
   const toast = useOV((s) => s.toast)
@@ -68,7 +69,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className="studio dark" data-mode={mode}>
+    <div className={`studio ${theme === 'dark' ? 'dark' : 'light'}`} data-mode={mode} data-theme={theme}>
       <SceneView />
       {(loading || error) && <div className="status">{error ?? t(lang).loading}</div>}
       <Sidebar />

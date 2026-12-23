@@ -107,3 +107,17 @@
 .studio:has(.development-control) .slide-scale {
   display: none;
 }
+
+.studio.light .development-play {
+  background: var(--fa-fill);
+  color: var(--foreground);
+}
+
+.studio.light .development-ticks button.active {
+  background: var(--fa-accent-soft);
+  color: var(--fa-accent);
+}
+
+.studio.light .development-legend i {
+  border-color: rgb(15 23 42 / 30%);
+}
