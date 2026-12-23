@@ -504,6 +504,8 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   qidiruv, yorug' rejim. CL tuzatdi: telefonda ikki marta bosish (12/12), chap panel modelni yopishi, telefonda qavat raqamlari, kontrast; "Atlas" →
   "3D model", 41 ta takror eslatma va 149 ta qolip izoh. Tekshirildi: 10 sahna × 4 rejim × 2 mavzu konsol 0, ≤ 298k uchburchak, 60 fps, validator 112/112.
   Ochiq: 768 px da preparat + ma'lumot oynasi birga ochilsa bitta nom 4 px yopiladi; yorug' rejimda gavhar och; haqiqiy iPhone/iPad (foydalanuvchi).
+- 2026-12-24 — ✅ Chap panel nomlari master'da (`cl/panel-kodlar` `b1f5172`, merge --no-ff, foydalanuvchi "ha" dedi): "S2-retina" kabi ichki kodlar olindi,
+  uzun sahna nomi kesilmaydi, ikkinchi qatorga o'tadi. Tekshirildi: 4 o'lcham, konsol 0, tsc, build, validator 112/112.
 
 ---
 

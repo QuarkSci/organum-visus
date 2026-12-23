@@ -81,7 +81,7 @@ export function Sidebar() {
                   }}
                 >
                   <span className="side-item-label">{sceneTitle(k)}</span>
-                  <span className="side-item-meta">{built ? k : S.notBuilt}</span>
+                  {!built && <span className="side-item-meta">{S.notBuilt}</span>}
                 </button>
               )
             })}
