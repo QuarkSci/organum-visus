@@ -477,6 +477,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
 - 2026-12-23 — ✅ CX-10b master'da (`2c4da12` + CL tuzatishi `c950acd`, merge --no-ff, 2-ko'rik): gavhar qayta qurildi — kapsula, old epiteliy
   (90 hujayra), yadro kamoni (102 yadro, atlas 127-rasm), olti burchakli tolalar, Sinn tolalari, akkomodatsiya. CL tolalar bo'lagini Z = 0 kesimdan
   chetga surdi. Nomlar 8/8, 60 fps, kesimda ko'pi bilan 276 894 uchburchak. Barcha qurish vazifalari tugadi, faqat AG-7 qoldi.
+- 2026-12-23 — ✅ AG-7 hisoboti master'da (`970818c`, merge --no-ff; faqat hisobot va 15 rasm). CL qayta sinadi: gavhar animatsiyadan keyin
+  qaytmaydi va 768 px da sahna nomi "…"siz kesiladi — tasdiqlandi; `S0-bulbus` telefonda kesilishi — aslida engine: oyna o'lchami o'zgarsa kamera
+  qayta moslashmaydi (yangi ochilganda sig'adi). CL qo'shimcha topdi: animatsiya qo'lda to'xtatilsa ajratish rangi qoladi; preparat oynasi qavat
+  nomlarini yopadi. Beshtasini CL `cl/ag7-fix` da tuzatadi. Tekshirilmagan: haqiqiy iPhone/iPad.
 
 ---
 
@@ -634,7 +638,7 @@ Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparat
 | CX-10b gavhar (`S1-lens`) | ✅ (2026-12-23) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
-| AG-7 yakuniy QA | ⏳ **AG** (boshlash mumkin) |
+| AG-7 yakuniy QA | ✅ hisobot (2026-12-23); topilgan 5 ta kamchilik — **CL**, `cl/ag7-fix` |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
 → AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-9b (CX) ∥ CX-10a (AG) → CX-10b (CX) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
