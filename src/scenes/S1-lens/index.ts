@@ -23,17 +23,18 @@ function updateCut() {
   active.clipPlanes[0].constant = (clip.flip ? -1 : 1) * ((bounds.min[axis] + bounds.max[axis]) / 2 + (1.02 * clip.pos * (bounds.max[axis] - bounds.min[axis])) / 2)
 }
 let current = 0
-let change: { from: number; to: number; elapsed: number } | null = null
+let change: { from: number; to: number; elapsed: number; dur: number } | null = null
 
 const start = (to: number) => () => {
   if (to === current) {
     current = 1 - to
     applyAccommodation?.(current)
   }
-  change = { from: current, to, elapsed: 0 }
+  change = { from: current, to, elapsed: 0, dur: 3.5 }
 }
+/** Stopped or finished: ease back to the resting (far) shape, so the scene is left as it was built. */
 const stop = () => {
-  change = null
+  change = current === 0 ? null : { from: current, to: 0, elapsed: 0, dur: 1.2 }
 }
 
 const animations: SceneAnimation[] = [
@@ -123,14 +124,14 @@ const scene: SceneModule = {
       return
     }
     change.elapsed += dt
-    const t = Math.min(1, change.elapsed / 3.5)
+    const t = Math.min(1, change.elapsed / change.dur)
     current = change.from + (change.to - change.from) * t * t * (3 - 2 * t)
     applyAccommodation?.(current)
     updateCut()
-    if (t === 1) stop()
+    if (t === 1) change = null // hold the final shape until the engine stops the animation
   },
   dispose() {
-    stop()
+    change = null
     applyAccommodation = null
     active = undefined
     current = 0

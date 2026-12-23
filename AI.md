@@ -481,6 +481,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   qaytmaydi va 768 px da sahna nomi "…"siz kesiladi — tasdiqlandi; `S0-bulbus` telefonda kesilishi — aslida engine: oyna o'lchami o'zgarsa kamera
   qayta moslashmaydi (yangi ochilganda sig'adi). CL qo'shimcha topdi: animatsiya qo'lda to'xtatilsa ajratish rangi qoladi; preparat oynasi qavat
   nomlarini yopadi. Beshtasini CL `cl/ag7-fix` da tuzatadi. Tekshirilmagan: haqiqiy iPhone/iPad.
+- 2026-12-23 — AG-7 tuzatishlari (`cl/ag7-fix`): (1) `S1-lens` to'xtaganda/tugaganda 1,2 s da tinch shaklga qaytadi; (2) engine: oyna o'lchami
+  o'zgarsa sahna qayta kadrlanadi, foydalanuvchi burgan ko'rinish saqlanadi; (3) animatsiya to'xtaganda ajratish rangi tozalanadi; (4) sahna nomi "…"
+  bilan qisqaradi, 900 px gacha Viktorina/Manbalar farqi/Demo menyuda; (5) qavat nomlari preparat oynasining o'ng chetiga suriladi.
+  Kontentda `identify-3d` turidagi savol yo'q (0/105), shuning uchun bu tur sinalmagan.
 
 ---
 

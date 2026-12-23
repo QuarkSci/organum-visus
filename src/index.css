@@ -200,9 +200,9 @@ button { cursor: pointer; }
 .identity-meta { font-size: 11.5px; color: var(--fa-muted); }
 
 .crumbs { margin: 0 auto; min-width: 0; display: flex; align-items: center; gap: 2px; height: var(--bar-h); padding: 4px 6px; border-radius: 999px; overflow: hidden; }
-.crumb { display: inline-flex; align-items: center; height: var(--tab-h); padding: 0 12px; border-radius: 999px; font-size: 13.5px; font-weight: 500; color: color-mix(in oklab, var(--foreground) 80%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 240px; flex-shrink: 1; }
+.crumb { display: inline-flex; align-items: center; height: var(--tab-h); padding: 0 12px; border-radius: 999px; font-size: 13.5px; font-weight: 500; color: color-mix(in oklab, var(--foreground) 80%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 240px; flex-shrink: 2; }
 .crumb:hover:not(.current) { background: var(--fa-fill); }
-.crumb.current { color: var(--foreground); font-weight: 600; cursor: default; flex-shrink: 0; max-width: 200px; }
+.crumb.current { color: var(--foreground); font-weight: 600; cursor: default; flex-shrink: 1; max-width: 200px; }
 .crumb.sub { color: var(--fa-accent); font-weight: 500; }
 .crumb-sep { color: var(--fa-muted); flex-shrink: 0; }
 .crumb-level { font-size: 10.5px; font-weight: 600; color: var(--fa-muted); margin-right: 6px; }
@@ -457,11 +457,14 @@ button { cursor: pointer; }
   .tool-btn { padding: 0 9px; }
   .tool-slider { width: clamp(90px, 10vw, 130px); }
 }
-@media (max-width: 767px) {
+/* Up to an upright iPad the tools move into the menu, so the breadcrumb keeps room for the scene name. */
+@media (max-width: 900px) {
   .tools-group { display: none; }
   .menu-tools { display: flex; gap: 4px; padding: 2px 2px 6px; margin-bottom: 4px; border-bottom: 1px solid var(--fa-line); }
   .menu-tools .tool-btn span { display: inline; }
   .menu-tools .tool-btn { padding: 0 10px; }
+}
+@media (max-width: 767px) {
   .tour-card { top: auto; bottom: 200px; left: var(--edge); right: var(--edge); width: auto; }
   /* Quiz / differences on a phone: a bottom sheet; the tool dock is hidden while it is open. */
   .studio:has(.quiz-panel, .diff-panel) .bottom-dock { display: none; }
