@@ -465,6 +465,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
 - 2026-12-22 — ✅ CX-9b master'da (`75e5064`, merge --no-ff, 3-ko'rik): `S1-uvea` — rangdor pardadan ora serrata gacha yaxlit 25° sektor, qorachiq
   animatsiyalari. Nomlar 8/8, 60 fps, kesimda 293 692 uchburchak (chegara 300k). Kichik qoldiq: markaziy kesimda kapillyarlar bitta chiziqda.
   Ochiq (CL): AO kesim yuzasini hisobga olmaydi, ichki soya kesimga tushadi. CX-10b (Codex, yangi chat) boshlanishi mumkin.
+- 2026-12-23 — ✅ CX-10a master'da (`81c26a1` + CL tuzatishi `b1f52d4`, merge --no-ff, 2-ko'rik): `S0-bulbus` va `S1-adnexa` realizmi. Teskari
+  o'ralgan uchburchaklar tuzatildi (qovoq chetidagi tirqish, ko'rinmagan Meybomiy yo'llari). 60 fps, kesimda ko'pi bilan 250 272 uchburchak.
+  ✅ Engine (`7e3a7e2`): AO kesim yuzasini hisobga oladi, qopqoqlar scissor bilan cheklandi: 2x ekranda `S1-uvea` 25 → 60 fps.
+  Qoldi: CX-10a-2 (AG) — to'r parda tomirlari diskdan bir dasta bo'lib pastga ketadi, arkadalar yo'li noto'g'ri.
 
 ---
 
@@ -615,7 +619,8 @@ jadval. Faqat hisobot.
 | CX-8 shox parda | ✅ (2026-12-22; yakunini CL qildi, `cl/CX-8-yakun`) |
 | CX-9a ko'z devori (`S1-wall`) | ✅ (2026-12-22; CL qildi, `cl/CX-9a`) |
 | CX-9b tomirli parda (`S1-uvea`) | ✅ (2026-12-22) |
-| CX-10a bulbus, qovoq | 🔧 **AG** (`8e14e40` qaytarildi 2026-12-22: qovoq yoriqlari, bezlar, tomirlar) |
+| CX-10a bulbus, qovoq | ✅ (2026-12-23) |
+| CX-10a-2 to'r parda tomirlari yo'li (`S0-bulbus`) | ⏳ **AG** (`ag/CX-10a-2`) |
 | CX-10b gavhar (`S1-lens`) | ⏳ **CX** (`cx/CX-10b`; CX-9b dan keyin) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |

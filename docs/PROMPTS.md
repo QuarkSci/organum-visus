@@ -318,6 +318,19 @@ Vazifang: CX-10b: gavhar (S1-lens) realizmi. Internet yo'q, hammasi lokal.
    Lokal commit, push kerak emas, hash'ni foydalanuvchiga ber. Tekshirilmagan narsani tekshirildi dema. Javoblar o'zbekcha.
 ```
 
+### AG (Antigravity) — CX-10a-2
+```
+Organum Visus v2. AI.md 2, 4 va 10-bo'limni o'qi. Sen — AG. Vazifa: CX-10a-2, faqat S0-bulbus to'r parda tomirlari.
+1) git fetch origin && git switch -c ag/CX-10a-2 origin/master
+2) Fayl: src/scenes/S0-bulbus/details.ts (buildOpticNerveAndVessels, arcadeSpecs). Boshqasiga tegma.
+3) Xato: hamma tomir diskdan bitta dasta bo'lib pastga tushib, keyin yuqoriga buriladi. Kerak: disk markazidan
+   darrov tarqalsin; temporal arkadalar sariq dog'ni aylanib o'tsin (fovea ustidan tomir o'tmasin), nazal tomirlar
+   qarama-qarshi tomonga ketsin. Sfera bo'ylab silliq yo'l, z <= 0, uchiga qarab ingichkalashsin.
+4) closedTube uchburchak tartibini o'zgartirma (CL tuzatgan).
+5) Yaqin plan screenshotlar docs/qa/CX-10a-2-*.jpg, docs/handoff/CX-10a-2.md, prettier + tsc + build + validator,
+   commit va push. Javoblar o'zbekcha.
+```
+
 ### Umumiy shablon (CX-8, CX-9, CX-10, AG-6, AG-7)
 ```
 Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — <CX|AG>.

@@ -7,6 +7,7 @@
 // - Renders a single half-resolution depth pass with clippingPlanes enabled, keeping FPS >= 50 on Apple M4.
 
 import * as THREE from 'three'
+import type { Caps } from './caps'
 
 const AO_VERT = /* glsl */ `
 varying vec2 vUv;
@@ -265,13 +266,13 @@ export class LightAO {
     this.blurRT?.dispose()
 
     const depthTexture = new THREE.DepthTexture(hw, hh)
-    depthTexture.format = THREE.DepthFormat
-    depthTexture.type = THREE.UnsignedIntType
+    depthTexture.format = THREE.DepthStencilFormat // the stencil draws the section caps
+    depthTexture.type = THREE.UnsignedInt248Type
     depthTexture.minFilter = THREE.NearestFilter
     depthTexture.magFilter = THREE.NearestFilter
     this.depthRT = new THREE.WebGLRenderTarget(hw, hh, {
       depthBuffer: true,
-      stencilBuffer: false,
+      stencilBuffer: true,
       depthTexture,
       minFilter: THREE.NearestFilter,
       magFilter: THREE.NearestFilter,
@@ -293,13 +294,13 @@ export class LightAO {
   }
 
   /** Render half-res depth + AO + separable bilateral blur, then multiply-composite onto the main framebuffer. */
-  apply(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, capsGroup: THREE.Group) {
+  apply(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, caps: Caps) {
     if (!this.enabled || this.intensity <= 0.001 || !this.depthRT || !this.aoRT || !this.blurRT) return
 
-    // Hide section caps and highly transparent fluid meshes so they never cast false opaque AO.
+    // Hide section caps (added below, with their stencil) and highly transparent fluid meshes so they never cast false opaque AO.
     const hidden: THREE.Object3D[] = []
-    const prevCapsVis = capsGroup.visible
-    capsGroup.visible = false
+    const prevCapsVis = caps.group.visible
+    caps.group.visible = false
     scene.traverse((o) => {
       if (!o.visible) return
       const m = o as THREE.Mesh
@@ -324,13 +325,18 @@ export class LightAO {
     scene.overrideMaterial = this.depthMat
     renderer.setRenderTarget(this.depthRT)
     renderer.autoClear = true
-    renderer.clear(true, true, false)
+    renderer.clear(true, true, true)
     renderer.render(scene, camera)
 
     // Restore scene visibility and override material.
     scene.overrideMaterial = prevOverride
-    capsGroup.visible = prevCapsVis
+    caps.group.visible = prevCapsVis
     for (const o of hidden) o.visible = true
+
+    // Cut faces are solid tissue: without them the hollow inside of a clipped mesh would shade its own section.
+    renderer.autoClear = false
+    caps.renderDepth(renderer, scene, camera)
+    renderer.autoClear = true
 
     // 2. Half-res raw AO pass.
     this.aoMat.uniforms.uRadius.value = this.radius

@@ -23,12 +23,17 @@ interface Entry {
   object: THREE.Mesh
   stencil: THREE.Mesh[]
   cap: THREE.Mesh
+  /** Bounds of the section in the plane's own (u, v) axes: only this part of the cap is drawn. */
+  area: THREE.Box2
   capMat: THREE.MeshBasicMaterial
   /** Virtual-slide material (CL-1): same stencil test, procedural H&E texture. */
   slideMat: THREE.ShaderMaterial | null
   /** Source instances held by the stencil copies now, and the source matrix version they were copied from. */
   cut: number[]
   cutVersion: number
+  /** Local bounds of a plain mesh, and the position version they were measured from (animations move vertices). */
+  box: THREE.Box3
+  boxVersion: number
 }
 
 /** Layer that the virtual-slide camera renders: stencil copies + caps only. */
@@ -138,10 +143,15 @@ export class Caps {
       cap.userData.sid = sid
       cap.layers.enable(SLIDE_LAYER)
       cap.raycast = () => {}
-      cap.onAfterRender = (r) => r.clearStencil()
+      const area = new THREE.Box2()
+      cap.onBeforeRender = (r, _s, cam) => this.scissor(r, cam, area)
+      cap.onAfterRender = (r) => {
+        r.state.setScissorTest(false)
+        r.clearStencil()
+      }
       cap.visible = this.visible
       this.group.add(cap)
-      this.entries.push({ sid, stain: stainSid, object, stencil, cap, capMat, slideMat, cut: [], cutVersion: -1 })
+      this.entries.push({ sid, stain: stainSid, object, stencil, cap, area, capMat, slideMat, cut: [], cutVersion: -1, box: new THREE.Box3(), boxVersion: -1 })
     })
     this.sync()
   }
@@ -169,15 +179,91 @@ export class Caps {
     return null
   }
 
-  /** Follow the clip plane. Call after the plane changes. */
+  private q = new THREE.Quaternion()
+  private u = new THREE.Vector3()
+  private v = new THREE.Vector3()
+  private p = new THREE.Vector3()
+  /** Bounds of the current section in the plane's own (u, v) axes. */
+  private rect = new THREE.Box2()
+  private corner = new THREE.Vector2()
+
+  /**
+   * Follow the clip plane. Runs every frame. Each cap is drawn only where its own object is cut (see scissor), and
+   * objects off the plane draw nothing: dozens of quads larger than the screen, multisampled at DPR 2, cost most of
+   * the frame. The quads themselves stay identical, so all caps have exactly the same depth and never z-fight.
+   */
   sync() {
-    const p = this.plane.coplanarPoint(new THREE.Vector3())
-    const q = new THREE.Quaternion().setFromUnitVectors(UP, this.plane.normal)
+    if (!this.visible) return
+    this.q.setFromUnitVectors(UP, this.plane.normal)
+    this.u.set(1, 0, 0).applyQuaternion(this.q)
+    this.v.set(0, 1, 0).applyQuaternion(this.q)
+    this.plane.coplanarPoint(this.origin)
     for (const e of this.entries) {
-      e.cap.position.copy(p)
-      e.cap.quaternion.copy(q)
-      if (this.visible && (e.object as THREE.InstancedMesh).isInstancedMesh && isShown(e.object)) this.cullInstances(e)
+      this.rect.makeEmpty()
+      if (isShown(e.object)) {
+        if ((e.object as THREE.InstancedMesh).isInstancedMesh) this.cullInstances(e)
+        else this.boundMesh(e)
+      }
+      const on = !this.rect.isEmpty()
+      e.cap.visible = on
+      for (const s of e.stencil) s.visible = on
+      if (!on) continue
+      e.area.copy(this.rect)
+      e.cap.quaternion.copy(this.q)
+      e.cap.position.copy(this.origin)
     }
+  }
+
+  private origin = new THREE.Vector3()
+  private view = new THREE.Vector4()
+
+  /** Limits the next draw to the screen rectangle around a section (no limit when it reaches behind the camera). */
+  private scissor(r: THREE.WebGLRenderer, cam: THREE.Camera, area: THREE.Box2) {
+    let x0 = 1
+    let y0 = 1
+    let x1 = -1
+    let y1 = -1
+    for (let i = 0; i < 4; i++) {
+      this.p
+        .copy(this.plane.normal)
+        .multiplyScalar(-this.plane.constant)
+        .addScaledVector(this.u, i & 1 ? area.max.x : area.min.x)
+        .addScaledVector(this.v, i & 2 ? area.max.y : area.min.y)
+        .applyMatrix4(cam.matrixWorldInverse)
+      if ((cam as THREE.PerspectiveCamera).isPerspectiveCamera && this.p.z > -(cam as THREE.PerspectiveCamera).near) return
+      this.p.applyMatrix4(cam.projectionMatrix)
+      x0 = Math.min(x0, this.p.x)
+      y0 = Math.min(y0, this.p.y)
+      x1 = Math.max(x1, this.p.x)
+      y1 = Math.max(y1, this.p.y)
+    }
+    const { x, y, z: w, w: h } = r.getCurrentViewport(this.view)
+    const px = (t: number, o: number, n: number) => o + ((Math.min(1, Math.max(-1, t)) + 1) / 2) * n
+    const l = Math.max(0, Math.floor(px(x0, x, w)) - 2) // two spare pixels cover multisampled edges
+    const b = Math.max(0, Math.floor(px(y0, y, h)) - 2)
+    this.view.set(l, b, Math.max(1, Math.ceil(px(x1, x, w)) + 2 - l), Math.max(1, Math.ceil(px(y1, y, h)) + 2 - b))
+    r.state.scissor(this.view)
+    r.state.setScissorTest(true)
+  }
+
+  /** Section bounds of a plain mesh: its box projected on the plane, or nothing when the plane misses the box. */
+  private boundMesh(e: Entry) {
+    const pos = e.object.geometry.attributes.position as THREE.BufferAttribute
+    if (e.boxVersion !== pos.version) {
+      e.box.setFromBufferAttribute(pos)
+      e.boxVersion = pos.version
+    }
+    e.object.updateWorldMatrix(true, false)
+    let lo = Infinity
+    let hi = -Infinity
+    for (let i = 0; i < 8; i++) {
+      this.p.set(i & 1 ? e.box.max.x : e.box.min.x, i & 2 ? e.box.max.y : e.box.min.y, i & 4 ? e.box.max.z : e.box.min.z).applyMatrix4(e.object.matrixWorld)
+      const d = this.plane.distanceToPoint(this.p)
+      lo = Math.min(lo, d)
+      hi = Math.max(hi, d)
+      this.rect.expandByPoint(this.corner.set(this.p.dot(this.u), this.p.dot(this.v)))
+    }
+    if (lo > 0 || hi < 0) this.rect.makeEmpty()
   }
 
   private m4 = new THREE.Matrix4()
@@ -196,7 +282,14 @@ export class Caps {
     for (let i = 0; i < src.count; i++) {
       this.m4.fromArray(src.instanceMatrix.array, i * 16).premultiply(src.matrixWorld)
       this.sphere.copy(src.geometry.boundingSphere!).applyMatrix4(this.m4)
-      if (Math.abs(this.plane.distanceToPoint(this.sphere.center)) <= this.sphere.radius) cut.push(i)
+      if (Math.abs(this.plane.distanceToPoint(this.sphere.center)) <= this.sphere.radius) {
+        cut.push(i)
+        const { center, radius } = this.sphere
+        const x = center.dot(this.u)
+        const y = center.dot(this.v)
+        this.rect.expandByPoint(this.corner.set(x - radius, y - radius))
+        this.rect.expandByPoint(this.corner.set(x + radius, y + radius))
+      }
     }
     const version = src.instanceMatrix.version
     if (version === e.cutVersion && cut.length === e.cut.length && cut.every((v, k) => v === e.cut[k])) return
@@ -213,12 +306,9 @@ export class Caps {
 
   setVisible(on: boolean) {
     this.visible = on
-    for (const e of this.entries) {
-      // Not tied to the object's own visibility, which may change while the cut is on (cell layer, animations): a hidden
-      // object leaves the stencil at zero, so its cap draws nothing.
-      e.cap.visible = on
-      for (const s of e.stencil) s.visible = on
-    }
+    // sync() shows them one by one, every frame, because an object may appear or move while the cut is on.
+    for (const e of this.entries) for (const o of [e.cap, ...e.stencil]) o.visible = false
+    this.sync()
   }
 
   /** Swap every cap to its slide material for one render (the slide pass), then back. */
@@ -228,6 +318,24 @@ export class Caps {
       fn()
     } finally {
       for (const e of this.entries) e.cap.material = e.capMat
+    }
+  }
+
+  /**
+   * Adds the cut faces to a depth buffer that already holds the clipped scene (AO pass; the target needs a stencil).
+   * Caps that are see-through on screen write no depth, so the shading of what lies behind them stays.
+   */
+  renderDepth(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera) {
+    if (!this.visible) return
+    const clear = this.entries.filter((e) => e.capMat.colorWrite === false && e.capMat.depthWrite)
+    const layers = camera.layers.mask
+    for (const e of clear) e.capMat.depthWrite = false
+    camera.layers.set(SLIDE_LAYER)
+    try {
+      renderer.render(scene, camera)
+    } finally {
+      camera.layers.mask = layers
+      for (const e of clear) e.capMat.depthWrite = true
     }
   }
 
