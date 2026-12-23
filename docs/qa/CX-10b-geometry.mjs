@@ -20,7 +20,9 @@ scene.build({
   clipPlanes: [clip],
   material: (sid, opts) => {
     assert.ok(ids.has(sid))
-    return new T.MeshPhysicalMaterial(opts)
+    const material = new T.MeshPhysicalMaterial(opts)
+    material.userData.sid = sid
+    return material
   },
   cells: () => true,
   onCells: () => () => {},
@@ -64,6 +66,13 @@ function validate(g, label) {
 for (const m of meshes) {
   assert.ok(ids.has(m.userData.sid))
   validate(m.geometry, m.userData.sid)
+  if (m.isInstancedMesh) {
+    const matrix = new T.Matrix4()
+    for (let i = 0; i < m.count; i++) {
+      m.getMatrixAt(i, matrix)
+      assert.ok(matrix.determinant() > 0, m.userData.sid + ' instance winding')
+    }
+  }
 }
 for (const id of ['lens-fibers', 'lens-epi']) {
   const model = load('../../src/cells/' + id + '.ts').default
@@ -146,25 +155,43 @@ function cutCount(m, axis, z) {
   }
   return n
 }
+const bow = meshes.find((m) => m.userData.sid === 'lens-bow' && !m.userData.cellLayer)
+assert.equal(bow.userData.stain, 'lens-fibers')
+assert.equal(bow.material.userData.sid, 'lens-fibers')
+const bowHosts = [bow, ...meshes.filter((m) => m.userData.sid === 'lens-fibers' && !m.userData.cellLayer)]
 for (const sid of ['lens-epi', 'lens-bow']) {
-  const body = meshes.find((m) => m.userData.sid === sid && m.userData.cellBody),
-    nucleus = meshes.find((m) => m.userData.sid === sid && m.userData.nucleus)
-  const counts = [cutCount(body, 'z', 0), cutCount(nucleus, 'z', 0)]
+  const batches = meshes.filter((m) => m.userData.sid === sid && m.userData.cellLayer)
+  const counts = ['cellBody', 'nucleus'].map((part) => batches.filter((m) => m.userData[part]).reduce((sum, m) => sum + cutCount(m, 'z', 0), 0))
   assert.ok(
-    counts.every((n) => n >= 25),
+    counts.every((n) => n >= 80),
     sid + ' ' + counts,
   )
+  if (sid === 'lens-bow') {
+    assert.ok(counts.every((n) => n <= 120))
+    const nuclei = batches.filter((m) => m.userData.nucleus)
+    assert.ok(nuclei.length >= 3, 'bow inside multiple cortical hosts')
+    for (const m of nuclei) {
+      assert.equal(m.userData.stain, 'lens-bow')
+      assert.equal(m.material.userData.sid, 'lens-bow')
+    }
+    const perHost = nuclei.map((m) => cutCount(m, 'z', 0))
+    assert.ok(
+      perHost.every((n, i) => i === 0 || n < perHost[i - 1]),
+      'bow density must decrease inward',
+    )
+    console.log('bow nuclear counts by host', perHost)
+  }
   console.log(sid, 'section bodies/nuclei', counts)
-}
-// Each microscopic cell belongs to its own tissue, not a floating inset.
-for (const sid of ['lens-epi', 'lens-bow']) {
-  const layer = meshes.find((m) => m.userData.sid === sid && !m.userData.cellLayer)
-  const bvh = new MeshBVH(layer.geometry, { indirect: true })
+  // Each microscopic cell belongs to its own tissue, not a floating inset.
+  // Cortical hosts explicitly exclude the central, anucleate lens nucleus.
   const dir = new T.Vector3(0.712, 0.347, 0.61).normalize(),
     matrix = new T.Matrix4(),
     v = new T.Vector3()
   let tested = 0
-  for (const batch of meshes.filter((m) => m.userData.sid === sid && m.userData.cellLayer)) {
+  for (const batch of batches) {
+    const layer = sid === 'lens-epi' ? epi : bowHosts[batch.userData.bowHost]
+    assert.ok(layer && layer.userData.sid !== 'lens-nucleus')
+    const bvh = new MeshBVH(layer.geometry, { indirect: true })
     const p = batch.geometry.attributes.position
     for (let i = 0; i < batch.count; i++) {
       batch.getMatrixAt(i, matrix)
@@ -175,7 +202,8 @@ for (const sid of ['lens-epi', 'lens-bow']) {
           .map((h) => h.distance)
           .sort((a, b) => a - b)
           .filter((x, k, a) => k === 0 || x - a[k - 1] > 1e-7)
-        assert.ok(ds.length % 2 === 1, sid + ' outside own tissue: ' + i + '/' + j)
+        assert.ok(ds.length % 2 === 1, sid + ' outside own tissue: ' + batch.userData.bowHost + '/' + i + '/' + j)
+        if (sid === 'lens-epi') assert.ok(v.y >= 0, 'posterior epithelial cell')
         tested++
       }
     }
@@ -183,8 +211,36 @@ for (const sid of ['lens-epi', 'lens-bow']) {
   console.log(sid, 'contained vertices', tested)
 }
 const hex = meshes.find((m) => m.userData.hexWindow)
+const membrane = meshes.find((m) => m.userData.hexMembrane)
+assert.equal(membrane.userData.sid, 'lens-fibers')
+assert.equal(membrane.userData.stain, 'keratocyte')
+assert.equal(membrane.material.userData.sid, 'keratocyte')
+membrane.geometry.computeBoundingBox()
+const size = membrane.geometry.boundingBox.getSize(new T.Vector3())
+assert.ok(Math.abs(size.z / size.x - 4.5) < 1e-5, '9:2 µm ratio')
 assert.equal(cutCount(hex, 'y', -22.5), hex.count)
 console.log('transverse hexagonal profiles', hex.count)
+// Test actual section picking at every central nucleus, including the
+// cortical extensions, not just the tissue-level names with cells disabled.
+meshes.forEach((m) => {
+  if (m.userData.cellLayer) m.visible = true
+})
+caps.sync()
+root.updateMatrixWorld(true)
+let picked = 0
+for (const batch of meshes.filter((m) => m.userData.nucleus && ['lens-bow', 'lens-epi'].includes(m.userData.sid))) {
+  const matrix = new T.Matrix4()
+  for (let i = 0; i < batch.count; i++) {
+    batch.getMatrixAt(i, matrix)
+    const center = new T.Vector3().setFromMatrixPosition(matrix).applyMatrix4(batch.matrixWorld)
+    if (Math.abs(center.z) > 1e-5) continue
+    center.z = 0
+    pick(center.toArray(), batch.userData.sid)
+    picked++
+  }
+}
+assert.equal(picked, 192)
+console.log('central nucleus picking', picked)
 const zonula = meshes.find((m) => m.userData.sid === 'zonula')
 const mat = new T.Matrix4(),
   point = new T.Vector3()
@@ -201,6 +257,37 @@ for (let i = 0; i < strands.length; i++) {
 }
 const base = meshes.reduce((s, m) => s + triangles(m), 0)
 assert.ok(base <= 150000)
+// Conservative all-position bound, including slider values between samples.
+// Every capped instance uses the same lens transform. Inflate its local
+// sphere by max axial / min radial accommodation scale; this overestimates
+// the engine sphere culling interval throughout both animations.
+const capped = meshes.filter((m) => !m.userData.noCap)
+let guaranteed = 0
+for (const axis of ['x', 'y', 'z']) {
+  const events = []
+  for (const m of capped.filter((m) => m.isInstancedMesh)) {
+    m.geometry.computeBoundingSphere()
+    const matrix = new T.Matrix4()
+    const weight = triangles(m) / m.count
+    for (let i = 0; i < m.count; i++) {
+      m.getMatrixAt(i, matrix)
+      const sphere = m.geometry.boundingSphere.clone().applyMatrix4(matrix)
+      const radius = sphere.radius * (1.115 / 0.9532)
+      events.push([sphere.center[axis] - radius, weight], [sphere.center[axis] + radius, -weight])
+    }
+  }
+  events.sort((a, b) => a[0] - b[0] || b[1] - a[1])
+  let sum = 0
+  let maxCut = 0
+  for (const [, delta] of events) {
+    sum += delta
+    maxCut = Math.max(maxCut, sum)
+  }
+  guaranteed = Math.max(guaranteed, base + 2 * capped.filter((m) => !m.isInstancedMesh).reduce((sum, m) => sum + triangles(m), 0) + 2 * capped.length + 2 * maxCut)
+}
+console.log('conservative all-position triangle bound', guaranteed)
+assert.ok(guaranteed <= 300000)
+
 let max = 0
 const bounds = new T.Box3()
 for (const on of [false, true]) {

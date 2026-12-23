@@ -120,7 +120,7 @@ function lensTissue(ctx: SceneCtx) {
   }
   layer('lens-capsule', grid, outer, capsuleInner)
   const epi = layer('lens-epi', anterior, capsuleInner, epiInner)
-  layer('lens-bow', bowGrid, epiInner, cortexOuter)
+  layer('lens-bow', bowGrid, epiInner, cortexOuter, 'lens-fibers')
   // Broad concentric growth shells, with a single shared interface between
   // each pair. These summarize many microscopic fibre layers.
   const lamella =
@@ -139,26 +139,73 @@ function lensTissue(ctx: SceneCtx) {
     (fn: Surface): Surface =>
     (t, a) =>
       sampleFace(anterior, lensAngles, t, a, fn)
-  result.push(...cells(ctx, 'lens-epi', epitheliumStrip(0.82, 0.0032, sampled(capsuleInner), sampled(epiInner), 392, epi.geometry), 392))
-  // Equatorial arc: deeper generations extend farther posteriorly and inward.
-  const rng = mulberry32(393),
-    spots: Spot[] = []
-  for (const z of range(-12, 12, 20))
-    for (let i = 0; i < 28; i++) {
-      const f = (i + 0.5) / 28,
-        t = 1.39 + 0.245 * f + 0.002 * (rng() - 0.5)
-      const mid: Surface = (u, a) => {
-        const p = sampleFace(grid, lensAngles, u, a, epiInner),
-          q = sampleFace(grid, lensAngles, u, a, cortexOuter)
-        const k = 0.12 + 0.73 * f
-        return p.map((x, j) => x + (q[j] - x) * k) as Spot['p']
-      }
-      const p = atZ(t, z, mid)
-      const tangent: Spot['axis'] = [R * Math.cos(t), -H * Math.sin(t), 0]
-      spots.push({ p, axis: tangent, size: [1.0 + 1.4 * f, 0.39, 0.49] })
+  // Three adjoining 30-cell strips. Retain three Z rows in the detail
+  // window, rather than spending the triangle budget on the distant rows.
+  const epithelium: Spot[] = []
+  const epiRng = mulberry32(392)
+  const step = 0.005
+  let width = 0
+  for (let i = 0; i < 210; i++) {
+    const w = step * (0.85 + epiRng() * 0.3)
+    if (i >= 180) width += w
+  }
+  for (let strip = -1; strip <= 1; strip++) {
+    const spots = epitheliumStrip(1.305 + strip * width, step, sampled(capsuleInner), sampled(epiInner), 392, epi.geometry)
+    epithelium.push(...spots.filter((_, i) => Math.abs(Math.floor(i / 30) - 6) <= 1))
+  }
+  // Pink cell interiors against the purple epithelial layer; the small gaps
+  // between packed cuboidal bodies outline each cell in Real and H&E.
+  result.push(...cells(ctx, 'lens-epi', epithelium, 392, 'lens-fibers'))
+
+  // The nuclear bow runs from the anterior equatorial epithelium inward,
+  // through the pink growth zone and cortical lamellae. Each batch is wholly
+  // inside one closed substrate; the picking ID remains lens-bow.
+  const rng = mulberry32(393)
+  const rows = [10, 8, 7, 5, 4]
+  const hosts = [epiInner, ...shells]
+  const orientation = new T.Quaternion()
+  const axis = new T.Vector3(1, 0, 0)
+  const matrix = new T.Matrix4()
+  const position = new T.Vector3()
+  const scale = new T.Vector3()
+  for (let h = 0; h < rows.length; h++) {
+    const n = rows[h]
+    const count = n * 3 * 3
+    const body = new T.InstancedMesh(new T.OctahedronGeometry(1), ctx.material('lens-fibers'), count)
+    const nucleus = new T.InstancedMesh(new T.SphereGeometry(1, 6, 4), ctx.material('lens-bow'), count)
+    let i = 0
+    for (const z of [-1.6, 0, 1.6])
+      for (let row = 0; row < 3; row++)
+        for (let j = 0; j < n; j++) {
+          // Stagger individual rows radially, gradually spacing nuclei out.
+          const f = (j + 0.55 + (row - 1) * 0.2) / n
+          const k = 0.07 + 0.86 * f
+          const depth = (h + k) / rows.length
+          const t = 1.545 + 0.025 * depth - 0.11 * depth ** 2 + (row - 1) * 0.019 + (rng() - 0.5) * 0.004
+          const mid: Surface = (u, a) => {
+            const p = sampleFace(grid, lensAngles, u, a, hosts[h])
+            const q = sampleFace(grid, lensAngles, u, a, hosts[h + 1])
+            return p.map((x, l) => x + (q[l] - x) * k) as Spot['p']
+          }
+          position.fromArray(atZ(t, z, mid))
+          orientation.setFromUnitVectors(axis, new T.Vector3(R * Math.cos(t), -H * Math.sin(t), 0).normalize())
+          const shrink = 1 - 0.46 * depth
+          scale.set(2.25, 0.78, 0.66).multiplyScalar(shrink * (0.85 + 0.3 * rng()))
+          body.setMatrixAt(i, matrix.compose(position, orientation, scale))
+          // Oval nuclei are enclosed in their elongated octahedral cell bodies.
+          scale.multiply(new T.Vector3(0.7, 0.49, 0.49))
+          nucleus.setMatrixAt(i++, matrix.compose(position, orientation, scale))
+        }
+    for (const [mesh, stain, part] of [
+      [body, 'lens-fibers', 'cellBody'],
+      [nucleus, 'lens-bow', 'nucleus'],
+    ] as const) {
+      Object.assign(mesh.userData, { sid: 'lens-bow', stain, cellLayer: true, bowHost: h, [part]: true })
+      mesh.instanceMatrix.needsUpdate = true
+      ctx.root.add(mesh)
+      result.push(mesh)
     }
-  // Keep the nuclei as the germinative-zone pickable; fibres have no nuclei.
-  result.push(...cells(ctx, 'lens-bow', spots, 394))
+  }
   // At the equator the long axis is meridional (Y). Hexagons are visible
   // in a transverse Y slice; a Z slice shows the same fibres lengthwise.
   const shape = new T.Shape()
@@ -177,8 +224,8 @@ function lensTissue(ctx: SceneCtx) {
   const count = 30 * 25
   // A narrow membrane rim makes the packed hexagonal profiles legible
   // even when the surrounding H&E fibre tissue has the same stain.
-  const membrane = new T.InstancedMesh(prism, ctx.material('lens-capsule'), count)
-  Object.assign(membrane.userData, { sid: 'lens-fibers', stain: 'lens-capsule', cellLayer: true, hexMembrane: true })
+  const membrane = new T.InstancedMesh(prism, ctx.material('keratocyte'), count)
+  Object.assign(membrane.userData, { sid: 'lens-fibers', stain: 'keratocyte', cellLayer: true, hexMembrane: true })
   const fibres = new T.InstancedMesh(prism.clone().scale(0.83, 0.999, 0.83), ctx.material('lens-fibers'), count)
   Object.assign(fibres.userData, { sid: 'lens-fibers', cellLayer: true, hexWindow: true })
   const o = new T.Object3D()
