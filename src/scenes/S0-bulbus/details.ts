@@ -315,48 +315,170 @@ export function buildOpticNerveAndVessels(ctx: SceneCtx) {
     ctx.root.add(centralMesh)
   }
 
-  // 4) Smooth retinal vascular arcades starting directly from optic disc center (angle ≈ 14.3°, phi = PI, y = -2.65)
+  // 4) Radiating retinal vascular tree starting directly from optic disc center ([-10.35, -2.65, -0.06]):
+  //    - Branches fan out immediately from the disc in all directions (no shared downward bundle).
+  //    - Temporal arcades arch smoothly AROUND the macula ([-10.52, 1.35, -0.04]), leaving the fovea avascular.
+  //    - Nasal trunks radiate in the opposite (-Y / -Z) direction.
+  //    - Parallel-transported geodesic curves stay strictly on the inner retinal sphere (z <= 0) and taper smoothly.
   const arcades: THREE.BufferGeometry[] = []
-  const discR = retinalInner(14.3) - 0.05
-  // Optic disc center in spherical coordinates on inner retina: theta = 14.3°, phi = Math.PI - 0.02
-  const discTh = 14.3
-  const discPhi = Math.PI - 0.02
+  const discDir = new THREE.Vector3(-10.35, nerveY, -0.1).normalize()
+  const maculaDir = new THREE.Vector3(-10.52, 1.35, -0.04).normalize()
 
-  const arcadeSpecs: { endPhi: number; endTh: number; bendPhi: number; branchPhi: number }[] = [
-    { endPhi: 0.24, endTh: 112, bendPhi: 0.22, branchPhi: 0.52 }, // superior temporal arcade
-    { endPhi: 0.85, endTh: 108, bendPhi: 0.14, branchPhi: 1.18 }, // superior nasal branch
-    { endPhi: 1.58, endTh: 104, bendPhi: -0.06, branchPhi: 1.88 }, // mid-peripheral arcade
-    { endPhi: 2.32, endTh: 108, bendPhi: -0.14, branchPhi: 2.02 }, // inferior nasal branch
-    { endPhi: 2.86, endTh: 105, bendPhi: -0.12, branchPhi: 2.55 }, // inferior temporal arcade
+  // Orthonormal tangent basis at optic disc D: uY points toward +Y (macula), uZ points into hemisphere (-Z)
+  const uY = new THREE.Vector3(0, 1, 0).addScaledVector(discDir, -discDir.y).normalize()
+  const uZ = new THREE.Vector3(0, 0, -1)
+    .addScaledVector(discDir, discDir.z)
+    .addScaledVector(uY, -new THREE.Vector3(0, 0, -1).dot(uY))
+    .normalize()
+
+  type StepState = { p: THREE.Vector3; t: THREE.Vector3 }
+
+  const projectToRetina = (p: THREE.Vector3): [number, number, number] => {
+    const thDeg = (Math.acos(Math.max(-1, Math.min(1, -p.x))) * 180) / Math.PI
+    const r = retinalInner(Math.min(131, thDeg)) - 0.05
+    return [p.x * r, p.y * r, Math.min(-0.04, p.z * r)]
+  }
+
+  const traceOnSphere = (p0: THREE.Vector3, t0: THREE.Vector3, arcLen: number, kappa: number, steps: number, avoidMaculaRad: number): StepState[] => {
+    const out: StepState[] = [{ p: p0.clone(), t: t0.clone().normalize() }]
+    const ds = arcLen / steps
+    const p = p0.clone()
+    const t = t0.clone().normalize()
+    const b = new THREE.Vector3()
+    const away = new THREE.Vector3()
+
+    for (let k = 0; k < steps; k++) {
+      // Tangent-plane binormal (p × t)
+      b.crossVectors(p, t).normalize()
+      // Smooth geodesic curvature steering
+      t.addScaledVector(b, kappa * ds).normalize()
+
+      // Smooth repulsion around macula/fovea so temporal arcades arch cleanly around it
+      if (avoidMaculaRad > 0) {
+        const ang = Math.acos(Math.max(-1, Math.min(1, p.dot(maculaDir))))
+        if (ang < avoidMaculaRad) {
+          away.copy(p).sub(maculaDir)
+          away.addScaledVector(p, -away.dot(p)).normalize()
+          const strength = (1 - ang / avoidMaculaRad) * 2.2
+          t.addScaledVector(away, strength * ds).normalize()
+        }
+      }
+
+      // Advance along unit sphere and parallel-transport tangent vector
+      p.multiplyScalar(Math.cos(ds)).addScaledVector(t, Math.sin(ds)).normalize()
+      // Keep strictly inside z <= 0 hemisphere and behind ora serrata (theta <= 122°)
+      if (p.z > -0.012) {
+        p.z = -0.012
+        p.normalize()
+      }
+      t.addScaledVector(p, -t.dot(p)).normalize()
+      if (t.z > 0 && p.z > -0.05) {
+        t.z = Math.min(0, t.z)
+        t.addScaledVector(p, -t.dot(p)).normalize()
+      }
+      const thDeg = (Math.acos(Math.max(-1, Math.min(1, -p.x))) * 180) / Math.PI
+      if (thDeg > 122) break
+      out.push({ p: p.clone(), t: t.clone() })
+    }
+    return out
+  }
+
+  // psi0: departure angle in (uY, uZ) plane at optic disc:
+  //   0 = +Y (toward macula), PI/2 = -Z (deep hemisphere), PI = -Y (nasal/opposite side)
+  const arcadeSpecs: {
+    psi0: number
+    arcLen: number
+    kappa: number
+    r0: number
+    r1: number
+    avoidMacula: number
+    forks: { frac: number; angle: number; len: number; kappa: number; rFrac: number }[]
+  }[] = [
+    // Superotemporal arcade: leaves disc upward & slightly into -Z, arches cleanly around macula, sweeps to superior retina
+    {
+      psi0: 0.42,
+      arcLen: 1.95,
+      kappa: -0.35,
+      r0: 0.088,
+      r1: 0.022,
+      avoidMacula: 0.34,
+      forks: [
+        { frac: 0.38, angle: 0.42, len: 0.85, kappa: 0.25, rFrac: 0.65 },
+        { frac: 0.64, angle: -0.38, len: 0.65, kappa: -0.15, rFrac: 0.58 },
+      ],
+    },
+    // Mid-temporal / macular-border arcade: arches wider around the deeper (-Z) side of the macula
+    {
+      psi0: 0.96,
+      arcLen: 1.9,
+      kappa: -0.45,
+      r0: 0.084,
+      r1: 0.02,
+      avoidMacula: 0.32,
+      forks: [
+        { frac: 0.44, angle: 0.36, len: 0.8, kappa: -0.2, rFrac: 0.64 },
+        { frac: 0.68, angle: -0.35, len: 0.6, kappa: 0.15, rFrac: 0.55 },
+      ],
+    },
+    // Inferotemporal / equatorial branch: radiates into -Z across the mid-lower hemisphere
+    {
+      psi0: 1.58,
+      arcLen: 1.8,
+      kappa: -0.12,
+      r0: 0.082,
+      r1: 0.022,
+      avoidMacula: 0,
+      forks: [
+        { frac: 0.42, angle: 0.38, len: 0.78, kappa: 0.18, rFrac: 0.65 },
+        { frac: 0.66, angle: -0.36, len: 0.58, kappa: -0.12, rFrac: 0.55 },
+      ],
+    },
+    // Inferonasal trunk: radiates immediately in the opposite (-Y / -Z) direction away from macula
+    {
+      psi0: 2.22,
+      arcLen: 1.65,
+      kappa: 0.22,
+      r0: 0.082,
+      r1: 0.022,
+      avoidMacula: 0,
+      forks: [
+        { frac: 0.45, angle: -0.38, len: 0.72, kappa: -0.15, rFrac: 0.64 },
+        { frac: 0.68, angle: 0.34, len: 0.52, kappa: 0.18, rFrac: 0.54 },
+      ],
+    },
+    // Nasal trunk: radiates sharply downward (-Y) along the inferior nasal wall
+    {
+      psi0: 2.74,
+      arcLen: 1.45,
+      kappa: 0.18,
+      r0: 0.076,
+      r1: 0.02,
+      avoidMacula: 0,
+      forks: [{ frac: 0.48, angle: -0.36, len: 0.62, kappa: -0.12, rFrac: 0.62 }],
+    },
   ]
 
-  for (const { endPhi, endTh, bendPhi, branchPhi } of arcadeSpecs) {
-    const pts: [number, number, number][] = []
-    const steps = 16
-    for (let k = 0; k <= steps; k++) {
-      const u = k / steps
-      // Smooth ease-out interpolation from optic disc center onto inner retina (zero kink!)
-      const e = u * u * (3 - 2 * u)
-      const th = discTh + (endTh - discTh) * u
-      const phi = Math.max(0.08, Math.min(Math.PI - 0.02, discPhi + (endPhi - discPhi) * e + bendPhi * Math.sin(u * Math.PI)))
-      const r = k === 0 ? discR : retinalInner(th) - 0.05
-      pts.push(spherePt(th, phi, r))
+  for (const spec of arcadeSpecs) {
+    const t0 = uY.clone().multiplyScalar(Math.cos(spec.psi0)).addScaledVector(uZ, Math.sin(spec.psi0)).normalize()
+    const main = traceOnSphere(discDir, t0, spec.arcLen, spec.kappa, 22, spec.avoidMacula)
+    if (main.length >= 3) {
+      const pts = main.map((s) => projectToRetina(s.p))
+      arcades.push(closedTube(pts, (u) => spec.r0 + (spec.r1 - spec.r0) * u, 24, 5))
     }
-    arcades.push(closedTube(pts, (t) => 0.085 * (1 - 0.65 * t), 20, 5))
 
-    // Smooth secondary fork around mid-course
-    const forkPts: [number, number, number][] = []
-    const u0 = 0.46
-    const e0 = u0 * u0 * (3 - 2 * u0)
-    const th0 = discTh + (endTh - discTh) * u0
-    const phi0 = Math.max(0.08, Math.min(Math.PI - 0.02, discPhi + (endPhi - discPhi) * e0 + bendPhi * Math.sin(u0 * Math.PI)))
-    for (let k = 0; k <= 8; k++) {
-      const v = k / 8
-      const th = th0 + (endTh - th0) * 0.72 * v
-      const phi = Math.max(0.08, Math.min(Math.PI - 0.06, phi0 + (branchPhi - phi0) * Math.pow(v, 0.85)))
-      forkPts.push(spherePt(th, phi, retinalInner(th) - 0.05))
+    for (const f of spec.forks) {
+      const idx = Math.min(main.length - 2, Math.max(2, Math.floor(main.length * f.frac)))
+      const base = main[idx]
+      if (!base) continue
+      const b = new THREE.Vector3().crossVectors(base.p, base.t).normalize()
+      const tf = base.t.clone().multiplyScalar(Math.cos(f.angle)).addScaledVector(b, Math.sin(f.angle)).normalize()
+      const sub = traceOnSphere(base.p, tf, f.len, f.kappa, 12, spec.avoidMacula)
+      if (sub.length >= 3) {
+        const rStart = (spec.r0 + (spec.r1 - spec.r0) * f.frac) * f.rFrac
+        const fPts = sub.map((s) => projectToRetina(s.p))
+        arcades.push(closedTube(fPts, (u) => rStart * (1 - 0.62 * u), 14, 5))
+      }
     }
-    arcades.push(closedTube(forkPts, (t) => 0.048 * (1 - 0.55 * t), 12, 5))
   }
 
   const arcadeMerged = mergeGeometries(arcades, false)
