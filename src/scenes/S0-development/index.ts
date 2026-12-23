@@ -1,141 +1,83 @@
-import type { Mesh } from 'three'
-import type { L10n, SceneCtx, SceneModule } from '@/contract'
-import { l10n } from '@/content/load'
-import { useOV } from '@/store/useOV'
-import './control.css'
+import type { InstancedMesh, Mesh } from 'three'
+import type { SceneCtx, SceneModule } from '@/contract'
+import { mountControl, type Control } from './control'
+import { shapeAt, type PartName, type Ribbon } from './shape'
+import { nucleiOf, sweptGeometry } from './solid'
 
-type Profile = [x: number, y: number][]
-const stages: { name: L10n; detail: L10n }[] = [
-  { name: { uz: 'Ko‘z pufakchasi', en: 'Optic vesicle', la: 'Vesicula optica' },
-    detail: { uz: 'Oldingi miya devoridan chiqqan pufakcha yuzaki ektoderma tomon o‘sadi.',
-      en: 'An outgrowth of the forebrain expands toward the surface ectoderm.' } },
-  { name: { uz: 'Ko‘z qadahi', en: 'Optic cup', la: 'Calix opticus' },
-    detail: { uz: 'Pufakcha ichkariga botib, ikki devorli qadahga aylanadi. Qarshisida gavhar plastinkasi botadi.',
-      en: 'The vesicle folds into a two-walled cup as the lens placode invaginates opposite it.' } },
-  { name: { uz: 'Gavhar pufakchasi', en: 'Lens vesicle', la: 'Vesicula lentis' },
-    detail: { uz: 'Gavhar pufakchasi ektodermadan ajraladi va ko‘z qadahi og‘zida joylashadi.',
-      en: 'The lens vesicle separates from the surface ectoderm and sits in the mouth of the optic cup.' } },
-]
+let control: Control | undefined
 
-let removeControl: (() => void) | undefined
+/** Colour source per tissue: the adult structure it becomes. Every mesh is picked as 'development'. */
+const stainOf: Record<PartName, string> = { stalk: 'n-opticus', outer: 'r01-rpe', inner: 'retina', lens: 'lens-epi', fibres: 'lens-fibers', skin: 'palpebra-skin' }
+const nuclei: Partial<Record<PartName, number>> = { stalk: 28, outer: 72, inner: 96, lens: 60, skin: 84 }
 
-function ellipse(x: number, y: number, rx: number, ry: number): Profile {
-  return Array.from({ length: 40 }, (_, i) => {
-    const t = i / 40 * Math.PI * 2
-    return [x + rx * Math.cos(t), y + ry * Math.sin(t)]
-  })
-}
-
-function buildStages(ctx: SceneCtx) {
+function buildEye(ctx: SceneCtx) {
   const { THREE } = ctx
-  function part(name: string, outline: Profile, z: number, depth: number, opacity: number, cavity?: Profile) {
-    const coords = (points: Profile) => points.map(([x, y]) => new THREE.Vector2(x, y))
-    const shape = new THREE.Shape(coords(outline))
-    if (cavity) shape.holes.push(new THREE.Path(coords(cavity)))
-    const geometry = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false })
-    const mesh = new THREE.Mesh(geometry, ctx.material('development', { opacity }))
-    mesh.userData.sid = 'development'
+  const names = Object.keys(stainOf) as PartName[]
+  const add = <T extends Mesh>(mesh: T, name: string, stain: string) => {
     mesh.name = name
-    mesh.position.z = z
+    mesh.userData.sid = 'development'
+    mesh.userData.stain = stain
     ctx.root.add(mesh)
     return mesh
   }
 
-  const brain = part('forebrain', [
-    [-56, -32], [-54, -40], [-42, -41], [-36, -30], [-35, -19], [-30, -10],
-    [-31, 5], [-35, 14], [-42, 28], [-53, 34], [-57, 29], [-50, 22], [-43, 9],
-    [-42, -13], [-44, -25], [-48, -32],
-  ], -16, 22, 0.73)
-
-  const vesicle = part('optic-vesicle', [
-    [-38, -12], [-21, -11], [-16, -17], [-4, -23], [7, -24], [18, -20],
-    [26, -11], [30, 0], [26, 12], [18, 21], [8, 25], [-2, 25],
-    [-16, 18], [-23, 10], [-39, 8],
-  ], -15, 22, 0.94, [
-    [-33, -5], [-20, -5], [-12, -11], [-3, -17], [9, -18], [18, -14], [23, -7],
-    [24, 1], [20, 10], [15, 15], [7, 18], [-2, 18], [-12, 13], [-17, 6], [-23, 3], [-33, 2],
-  ])
-  const ectoderm: Profile = [[36, -32], [40, -21], [42, -8], [42, 7], [40, 24], [37, 34],
-    [41, 34], [44, 24], [46, 7], [46, -8], [44, -22], [40, -33]]
-  const surface = part('surface-ectoderm', ectoderm, -13, 20, 0.82)
-  const placode = part('invaginating-lens-placode', [
-    [40, -31], [44, -21], [43, -11], [33, -8], [25, -9], [23, -5], [23, 5],
-    [27, 9], [36, 9], [43, 14], [44, 21], [40, 32], [36, 33], [40, 21],
-    [39, 15], [33, 13], [25, 14], [19, 8], [18, 0], [20, -9], [25, -14],
-    [35, -13], [40, -17], [40, -23], [36, -32],
-  ], -12, 20, 0.82)
-  const stalk = part('optic-stalk', [
-    [-42, -10], [-22, -11], [-13, -8], [-12, 4], [-23, 8], [-41, 5],
-  ], -15, 21, 0.91)
-
-  function cupWall(name: string, outer: number, inner: number, depth: number, opacity: number) {
-    const rim = (r: number): Profile => Array.from({ length: 43 }, (_, i) => {
-      const theta = 0.58 + (Math.PI * 2 - 1.16) * i / 42
-      return [5 + r * Math.cos(theta), r * 0.94 * Math.sin(theta)]
-    })
-    return part(name, [...rim(outer), ...rim(inner).reverse()], -15, depth, opacity)
+  // Forebrain: a ring of the neural tube wall, open toward the stalk in front, whole behind it.
+  const ring = (gap: number) => {
+    const [cx, rx, ry, w] = [-62, 21, 34, 6]
+    const from = gap ? Math.asin(gap / ry) : 0
+    const arc = (dx: number, rev: boolean) =>
+      Array.from({ length: 65 }, (_, i) => {
+        const f = from + ((2 * Math.PI - 2 * from) * (rev ? 64 - i : i)) / 64
+        return new THREE.Vector2(cx + (rx + dx) * Math.cos(f), (ry + dx) * Math.sin(f))
+      })
+    if (gap) return new THREE.Shape([...arc(0, false), ...arc(-w, true)])
+    const shape = new THREE.Shape(arc(0, false).slice(0, 64))
+    shape.holes.push(new THREE.Path(arc(-w, false).slice(0, 64)))
+    return shape
   }
-  const cupOuter = cupWall('optic-cup-outer-wall', 33, 29, 22, 0.95)
-  const cupInner = cupWall('optic-cup-inner-wall', 27.5, 22, 23.4, 0.65)
-  const lens = part('lens-vesicle', ellipse(24, 0, 9.5, 11.9), -11, 23, 0.98,
-    ellipse(24, 0, 5.3, 7.7))
-  const anatomy: Mesh[][] = [
-    [brain, vesicle, surface],
-    [brain, stalk, cupOuter, cupInner, placode],
-    [brain, stalk, cupOuter, cupInner, surface, lens],
-  ]
-  const all = new Set(anatomy.flat())
-  return (stage: number) => {
-    for (const part of all) part.visible = anatomy[stage].includes(part)
+  const brainMaterial = ctx.material('n-opticus')
+  const front = add(new THREE.Mesh(new THREE.BufferGeometry(), brainMaterial), 'forebrain-front', 'n-opticus')
+  const behind = add(new THREE.Mesh(new THREE.BufferGeometry(), brainMaterial), 'forebrain', 'n-opticus')
+  let gapNow = -1
+  function updateBrain(gap: number) {
+    if (Math.abs(gap - gapNow) < 0.05) return
+    gapNow = gap
+    const slab = (mesh: Mesh, g: number, z0: number, z1: number) => {
+      mesh.geometry.copy(new THREE.ExtrudeGeometry(ring(g), { depth: z1 - z0, bevelEnabled: false }).translate(0, 0, z0))
+      mesh.geometry.computeBoundingBox()
+      mesh.geometry.computeBoundingSphere()
+    }
+    slab(front, gap, -gap, 0)
+    slab(behind, 0, -30, -gap)
   }
-}
 
-function mountSlider(showStage: (stage: number) => void) {
-  const studio = document.querySelector('.studio')
-  if (!studio) return
-  const panel = document.createElement('section')
-  panel.className = 'development-control glass dense'
-  const heading = document.createElement('div')
-  heading.className = 'development-control-heading'
-  const label = document.createElement('label')
-  label.htmlFor = 'development-stage'
-  const count = document.createElement('span')
-  heading.append(label, count)
-  const slider = document.createElement('input')
-  slider.id = label.htmlFor
-  slider.type = 'range'
-  slider.min = '1'
-  slider.max = String(stages.length)
-  slider.step = '1'
-  slider.value = '1'
-  const caption = document.createElement('output')
-  caption.htmlFor.add(slider.id)
-  caption.setAttribute('aria-live', 'polite')
-  panel.append(heading, slider, caption)
-
-  function renderText() {
-    const { lang } = useOV.getState()
-    const stage = stages[slider.valueAsNumber - 1]
-    label.textContent = l10n(stage.name, lang)
-    slider.setAttribute('aria-label', l10n({ uz: 'Taraqqiyot bosqichi', en: 'Development stage', la: 'Gradus evolutionis' }, lang))
-    slider.setAttribute('aria-valuetext', l10n(stage.name, lang))
-    count.textContent = `${slider.value} / ${stages.length}`
-    caption.textContent = l10n(stage.detail, lang)
-  }
-  slider.addEventListener('input', () => {
-    showStage(slider.valueAsNumber - 1)
-    renderText()
-    const state = useOV.getState()
-    if (state.clip.on) state.setClip({})
+  const first = shapeAt(3.5) // a stage where every part exists
+  const parts = names.map((name) => {
+    const solid = sweptGeometry(ctx, first[name]!.a.length)
+    const mesh = add(new THREE.Mesh(solid.geometry, ctx.material(stainOf[name])), name, stainOf[name])
+    return { name, mesh, update: solid.update }
   })
-  const unsubscribe = useOV.subscribe((state, previous) => {
-    if (state.lang !== previous.lang) renderText()
-  })
-  renderText()
-  studio.append(panel)
-  removeControl = () => {
-    unsubscribe()
-    panel.remove()
+
+  const total = Object.values(nuclei).reduce((s, n) => s + n, 0)
+  const dots: InstancedMesh = add(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), ctx.material('keratocyte'), total), 'nuclei', 'keratocyte')
+  dots.userData.cellLayer = true
+
+  return (t: number) => {
+    const shape = shapeAt(t)
+    let from = 0
+    for (const { name, mesh, update } of parts) {
+      const ribbon: Ribbon | null = shape[name]
+      mesh.visible = !!ribbon
+      update(ribbon ?? shapeAt(3.02)[name]!)
+      const n = nuclei[name]
+      if (n && ribbon) {
+        nucleiOf(ctx, dots, ribbon, from, n, from)
+        from += n
+      }
+    }
+    dots.instanceMatrix.needsUpdate = true
+    dots.computeBoundingSphere()
+    updateBrain(shape.stalk!.a[0][1])
   }
 }
 
@@ -143,15 +85,18 @@ const scene: SceneModule = {
   id: 'S0-development',
   title: { uz: 'Ko‘z taraqqiyoti', en: 'Eye development', la: 'Evolutio oculi' },
   scale: 'sxematik',
-  frame: { position: [0, 11, 192], target: [-5, -14, 0] },
+  frame: { position: [24, 8, 218], target: [-20, -27, 0] },
   build(ctx) {
-    const showStage = buildStages(ctx)
-    showStage(0)
-    mountSlider(showStage)
+    const setStage = buildEye(ctx)
+    setStage(0)
+    control = mountControl(ctx, setStage, stainOf)
+  },
+  update(dt) {
+    control?.tick(dt)
   },
   dispose() {
-    removeControl?.()
-    removeControl = undefined
+    control?.remove()
+    control = undefined
   },
 }
 

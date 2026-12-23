@@ -494,6 +494,12 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   yozilgani uchun build faqat `-webkit-` ni qoldirgan (Chrome uni tanimaydi). Endi faqat prefikssiz yoziladi, prefiksni build qo'shadi. Qavat nomlari
   ochiq oynadan chetda turadi, oyna orqasidagi qavatlarga nom chiqmaydi. Build versiyada tekshirildi (4 o'lcham). Ochiq (telefon): ma'lumot
   oynasi ochilganda model uning orqasida qoladi; `S1-uvea`da pastki tugmalar paneli oynaning quyi qismini yopadi.
+- 2026-12-23 — ✅ v3 1-bosqich (`cl/bosqich1`, merge --no-ff; `cl/oyna-nomlar` ham birlashtirildi, foydalanuvchi "ha" dedi): `S0-development` qayta yozildi —
+  3 ta almashadigan rasm o'rniga bitta uzluksiz shakl (22-kun → 7-hafta; To'xtayev s.384–386, 11.2–11.3-rasmlar): pufakcha botib qadah bo'ladi, plakod
+  gavhar pufakchasiga aylanib ajraladi, tolalar bo'shliqni to'ldiradi; ▶ va bosqich tugmalari. Oraliq kunlar taxminiy (rasm yoshlari orasida interpolatsiya).
+  Eski sahifa: sayt yangilangach fayl topilmasa sahifa bir marta o'zi yuklanadi (`src/lib/staleTab.ts`), yordam bermasa tushunarli xabar.
+  "imtihon"/"qo'shimcha" belgilari va matnlari olib tashlandi (kontraktdagi `tier` qoldi), "Namuna" faqat dev'da.
+  Tekshirildi: tsc, build, validator 112/112, build versiyada eski sahifa taqlidi (1 marta yuklanadi, aylanib qolmaydi), 60 fps, konsol 0.
 
 ---
 
@@ -636,6 +642,37 @@ jadval. Faqat hisobot.
 Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparatda binafsharoq; `S0-bulbus` da tomir shoxlari yuqorida kesishadi;
 `S1-lens` da kamon yadrolari Real'da xira va guruhlari orasida bo'shliq bor; Sinn tolalari 1,45–2,7 mm (manbada 1–1,5 mm), sxematik.
 
+#### AG-9 — Panellar tartibi va yorug' rejim   · Bog'liq: yo'q (CX-11 bilan parallel)
+Etalon: https://quarksci.github.io/neuro-atlas, kodi `/Users/apple/Documents/Loyihalar/neuro-atlas` (**faqat o'qish**: `src/ui/Header.tsx`,
+`src/store/useAtlas.ts`, `src/index.css`, `src/scene/BrainScene.ts`dagi `light` fon va yorug'lik).
+- **Chap panel**, yig'iladi: logo, sahnalar ro'yxati, joriy sahna qavatlari (`info.layers`; bosilsa tanlanadi). Telefonda ustiga ochiladi.
+- **Yuqori o'rtada** bitta kalta panel: [chap panel | Atlas | O'rganish | qidiruv]. "O'rganish" ichida Viktorina va Manbalar farqi. Qidiruv:
+  registry nomlari (uz/la/en), tanlansa sahnasi ochilib tuzilma ajratiladi. Sahna yo'li (breadcrumb) saqlanadi.
+- **O'ngda** ko'rinishni tiklash va "⋯" menyu: Ko'rinish (Qora/Oq), Til (uz/la/en), Demo.
+- **Pastda** bitta panel: [Real|Rangli|H&E|Sxema] [Kesish] [Ajratish] [Hujayralar] [animatsiyalar]. `S0-development` slideri uning ustida turadi.
+- **Yorug' rejim**: `theme: 'dark' | 'light'` store'da, `ov:theme` da saqlanadi, standart — qora. Panellar, qavat nomlari, preparat, hujayra ko'ruvchi,
+  viktorina va 3D fon/yorug'lik (4 rejimda). Oq to'qima (sklera, shox parda, gavhar) och fonda ham aniq ko'rinsin.
+- **Telefon (390×844)**: ma'lumot oynasi ochilganda model yuqoridagi bo'sh joyga suriladi; pastki panel oynani yopmaydi (hozir `S1-uvea`da yopadi).
+- **Tayyor mezoni:** 10 sahna × 2 mavzu × 4 rejim konsol 0; 1440, 1280, 768, 390 px da hech narsa ustma-ust tushmaydi; matn kontrasti ≥ 4,5:1; ≥ 50 fps;
+  qora rejimda 3D ko'rinish o'zgarmaydi; viktorina, demo, kesim, hujayra ko'ruvchi ishlaydi. Screenshotlar `docs/qa/AG-9-*.jpg`.
+- **Tegadigan fayllar:** `src/ui/**`, `src/App.tsx`, `src/index.css`, `src/store/useOV.ts`, `src/engine/Engine.ts` (faqat fon, yorug'lik, kadrlash),
+  `src/scenes/S0-development/control.css`, `docs/qa/AG-9*`, `docs/handoff/AG-9.md`. Kontrakt, registry, boshqa sahnalar va `src/cells/**` ga tegilmaydi.
+
+#### CX-11a — Tayoqcha va kolbacha ichi (`S3-photoreceptor`)   · Bog'liq: yo'q (AG-9 bilan parallel)
+Tashqi segment: tayoqchada membranadan ajralgan disklar, kolbachada membrana bilan tutash burmalar; bog'lovchi kiprikcha (9 juft mikronaycha, bazal tanacha);
+ichki segment: ellipsoidda zich mitoxondriyalar (kristalari bilan), mioidda EPT va Golji; perikarion: yadro, xromatin; sinaps: tayoqcha sferulasi va
+kolbacha oyoqchasi, sinaptik lenta va pufakchalar. `rod.ts` va `cone.ts` hujayra modellari ham shunga mos.
+Yo'q modellar: `rod-outer-segment`, `cone-outer-segment`, `connecting-cilium`, `inner-segment`, `photoreceptor-perikaryon`, `photoreceptor-synapse`.
+Sahnadagi mayda tuzilmalar `userData.cellLayer`. Animatsiyalar saqlanadi. **Tayyor mezoni:** 10.1, kesimda organellalar ochiq ko'rinadi, ≤ 300k, ≥ 50 fps.
+**Tegadigan fayllar:** `src/scenes/S3-photoreceptor/**`, `src/cells/rod.ts`, `cone.ts` va yuqoridagi 6 yangi fayl, `docs/qa/CX-11a*`, `docs/handoff/CX-11a.md`.
+
+#### CX-11b — Modeli yo'q qolgan hujayralar   · Bog'liq: CX-11a
+`src/cells/<sid>.ts`: `limbal-stem`, `melanocyte-iris`, `m-ciliaris-merid`, `m-ciliaris-radial`, `m-ciliaris-circ` (umumiy shakl yordamchidan, farqi — yo'nalishi),
+`process-capillary` (fenestrali), `m-sphincter-pupillae`, `m-dilatator-pupillae` (mioepitelial), `iris-pig-epi`; keyin qovoq: `meibomian`, `conjunctiva`
+(qadahsimon hujayra bilan), `glandula-lacrimalis`. `S1-adnexa` da shu hujayralar oynasi (`userData.cellLayer`). Yangi id kerak bo'lsa — handoff'da so'ra.
+**Tayyor mezoni:** 10.1; ko'ruvchida har model ochiladi, qism nomlari 3 tilda, konsol 0. **Tegadigan fayllar:** yangi `src/cells/*.ts`,
+`src/scenes/S1-adnexa/**`, `docs/qa/CX-11b*`, `docs/handoff/CX-11b.md`.
+
 ### 10.3 Taxta (v2)
 
 | Vazifa | Holat |
@@ -652,6 +689,10 @@ Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparat
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
 | AG-7 yakuniy QA | ✅ (2026-12-23), 5 ta tuzatish va ajratish rangi ham master'da; qoldi: haqiqiy iPhone/iPad'da ko'rish (foydalanuvchi) |
+| CL v3 1-bosqich: taraqqiyot slideri, eski sahifa, belgilar | ✅ (2026-12-23) |
+| AG-9 panellar va yorug' rejim | ⬜ |
+| CX-11a tayoqcha va kolbacha ichi | ⬜ |
+| CX-11b qolgan hujayra modellari | ⬜ (CX-11a dan keyin) |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
 → AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-9b (CX) ∥ CX-10a (AG) → CX-10b (CX) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
