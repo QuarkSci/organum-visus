@@ -11,6 +11,8 @@ import { MicroViewer } from '@/ui/MicroViewer'
 import { Quiz } from '@/ui/Quiz'
 import { ScaleBar } from '@/ui/ScaleBar'
 import { SceneView } from '@/ui/SceneView'
+import { SearchPanel } from '@/ui/SearchPanel'
+import { Sidebar } from '@/ui/Sidebar'
 import { SlidePanel } from '@/ui/SlidePanel'
 import { t } from '@/ui/strings'
 
@@ -23,6 +25,7 @@ function initialScene(): SceneKey {
 
 export default function App() {
   const mode = useOV((s) => s.mode)
+  const theme = useOV((s) => s.theme)
   const loading = useOV((s) => s.loading)
   const error = useOV((s) => s.error)
   const toast = useOV((s) => s.toast)
@@ -46,6 +49,15 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const tag = (e.target as HTMLElement | null)?.tagName
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement | null)?.isContentEditable) return
+        e.preventDefault()
+        const s = useOV.getState()
+        if (s.tour != null) s.setTour(null)
+        s.setPanel(s.panel === 'search' ? null : 'search')
+        return
+      }
       if (e.key !== 'Escape') return
       const s = useOV.getState()
       if (s.tour != null) s.setTour(null)
@@ -57,11 +69,13 @@ export default function App() {
   }, [])
 
   return (
-    <div className="studio dark" data-mode={mode}>
+    <div className={`studio ${theme === 'dark' ? 'dark' : 'light'}`} data-mode={mode} data-theme={theme}>
       <SceneView />
       {(loading || error) && <div className="status">{error ?? t(lang).loading}</div>}
+      <Sidebar />
       <Header />
       <Inspector />
+      <SearchPanel />
       <Quiz />
       <DiffPanel />
       <DemoTour />

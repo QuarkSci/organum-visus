@@ -1,143 +1,192 @@
 import { useEffect, useRef, useState } from 'react'
-import { Clapperboard, ChevronRight, GraduationCap, Layers, RotateCcw, Scale } from 'lucide-react'
-import type { Lang, ViewMode } from '@/contract'
-import { ancestry, l10n, nameOf, sceneMeta, sceneOrder } from '@/content/load'
+import { ChevronRight, Clapperboard, Ellipsis, Languages, Layers, PanelLeft, RotateCcw, Search, SunMoon } from 'lucide-react'
+import type { Lang } from '@/contract'
+import { ancestry, l10n, nameOf, sceneMeta } from '@/content/load'
 import { getEngine } from '@/engine/instance'
-import { availableScenes, hasScene, type SceneKey } from '@/scenes'
+import type { SceneKey } from '@/scenes'
 import { useOV } from '@/store/useOV'
 import { startTour } from './DemoTour'
 import { t } from './strings'
 
-const sceneTitle = (key: SceneKey) => (key === '_example' ? 'Namuna' : (sceneMeta[key]?.uz.replace(/ \(ixtiyoriy.*\)$/, '') ?? key)) // planning note of the registry
+const sceneTitle = (key: SceneKey) => (key === '_example' ? 'Namuna' : (sceneMeta[key]?.uz.replace(/ \(ixtiyoriy.*\)$/, '') ?? key))
 
+/**
+ * Top chrome (NeuroAtlas layout):
+ * - Top-left: brand mark & wordmark when sidebar is closed (clicking opens sidebar)
+ * - Top-center: compact pill [sidebar | 3D model | O'rganish | search], with breadcrumb below
+ * - Top-right: [reset view | ⋯ menu (language, demo; theme added next)]
+ */
 export function Header() {
-  const lang = useOV((s) => s.lang)
-  const S = t(lang)
   return (
-    <header className="topbar">
+    <>
       <Identity />
+      <TabBar />
       <Breadcrumb />
-      <Tools className="tools-group glass lens" />
-      <div className="view-group glass lens">
-        <ModeSeg />
-        <div className="seg">
-          {(['uz', 'la', 'en'] as Lang[]).map((l) => (
-            <button key={l} className={l === lang ? 'active' : ''} onClick={() => useOV.getState().setLang(l)}>
-              {l}
-            </button>
-          ))}
-        </div>
-        <button className="icon-button" title={S.resetView} onClick={() => getEngine()?.reset()}>
-          <RotateCcw size={17} />
-        </button>
-      </div>
-    </header>
+      <ViewGroup />
+    </>
   )
 }
 
-function ModeSeg() {
-  const mode = useOV((s) => s.mode)
-  const lang = useOV((s) => s.lang)
-  const S = t(lang)
-  const modes: [ViewMode, string][] = [
-    ['real', S.modeReal],
-    ['atlas', S.modeAtlas],
-    ['he', S.modeHE],
-    ['schema', S.modeSchema],
-  ]
-  return (
-    <div className={`seg ${mode === 'he' ? 'he-on' : ''}`}>
-      {modes.map(([m, label]) => (
-        <button key={m} className={`${m} ${m === mode ? 'active' : ''}`} onClick={() => useOV.getState().setMode(m)}>
-          {label}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-/** Quiz, source differences, demo tour. In the top bar on wide screens, inside the scene menu on phones. */
-function Tools({ className, onPick }: { className: string; onPick?: () => void }) {
-  const lang = useOV((s) => s.lang)
-  const panel = useOV((s) => s.panel)
-  const tour = useOV((s) => s.tour)
-  const S = t(lang)
-  const toggle = (p: 'quiz' | 'diff') => {
-    const s = useOV.getState()
-    if (s.tour != null) s.setTour(null)
-    s.setPanel(panel === p ? null : p)
-    onPick?.()
-  }
-  const items: [string, string, React.ReactNode, boolean, () => void][] = [
-    ['quiz', S.quiz, <GraduationCap size={17} />, panel === 'quiz', () => toggle('quiz')],
-    ['diff', S.diff, <Scale size={17} />, panel === 'diff', () => toggle('diff')],
-    [
-      'demo',
-      S.demo,
-      <Clapperboard size={17} />,
-      tour != null,
-      () => {
-        if (tour != null) useOV.getState().setTour(null)
-        else startTour()
-        onPick?.()
-      },
-    ],
-  ]
-  return (
-    <div className={className}>
-      {items.map(([k, label, icon, on, act]) => (
-        <button key={k} className={`tool-btn ${on ? 'active' : ''}`} title={label} onClick={act}>
-          {icon}
-          <span>{label}</span>
-        </button>
-      ))}
-    </div>
-  )
-}
-
-/** Logo + scene menu (all registry scenes; unbuilt ones are listed but disabled). */
+/** Wordmark in the top-left corner while the sidebar (which carries its own) is closed. */
 function Identity() {
+  const sidebar = useOV((s) => s.sidebar)
   const lang = useOV((s) => s.lang)
-  const scene = useOV((s) => s.scene)
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
   const S = t(lang)
-  useEffect(() => {
-    if (!open) return
-    const close = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false)
-    window.addEventListener('pointerdown', close)
-    return () => window.removeEventListener('pointerdown', close)
-  }, [open])
-  const keys: SceneKey[] = [...sceneOrder, ...(import.meta.env.DEV && availableScenes().includes('_example') ? (['_example'] as SceneKey[]) : [])] // the template is for developers only
+  if (sidebar) return null
   return (
-    <div className="identity" ref={ref}>
-      <button className="identity-mark glass lens" title={S.scenes} onClick={() => setOpen(!open)}>
+    <div className="identity">
+      <button className="identity-mark glass lens" title={S.sidebar} aria-label={S.sidebar} onClick={() => useOV.getState().setSidebar(true)}>
         <Layers size={19} color="#ec7c7d" />
       </button>
       <div className="identity-text">
         <h1>{S.app}</h1>
         <div className="identity-meta">{S.appMeta}</div>
       </div>
+    </div>
+  )
+}
+
+/** Compact top-center tab bar: [sidebar toggle | 3D model | O'rganish | search]. */
+function TabBar() {
+  const sidebar = useOV((s) => s.sidebar)
+  const panel = useOV((s) => s.panel)
+  const studyTab = useOV((s) => s.studyTab)
+  const lang = useOV((s) => s.lang)
+  const S = t(lang)
+  const isLearn = panel === 'quiz' || panel === 'diff'
+  const isSearch = panel === 'search'
+
+  const openModel = () => {
+    const s = useOV.getState()
+    if (s.panel === 'quiz' || s.panel === 'diff') s.setPanel(null)
+  }
+
+  const openLearn = () => {
+    const s = useOV.getState()
+    if (s.tour != null) s.setTour(null)
+    if (!isLearn) s.setPanel(studyTab)
+  }
+
+  const toggleSearch = () => {
+    const s = useOV.getState()
+    if (s.tour != null) s.setTour(null)
+    s.setPanel(isSearch ? null : 'search')
+  }
+
+  return (
+    <nav className="tab-bar glass lens" aria-label={S.app}>
+      <button
+        className={`bar-icon ${sidebar ? 'active' : ''}`}
+        aria-pressed={sidebar}
+        aria-label={S.sidebar}
+        title={S.sidebar}
+        onClick={() => useOV.getState().setSidebar(!sidebar)}
+      >
+        <PanelLeft size={18} />
+      </button>
+      <div className="tab-group" role="tablist">
+        <button role="tab" className={`tab ${!isLearn ? 'active' : ''}`} aria-selected={!isLearn} onClick={openModel}>
+          {S.tabModel}
+        </button>
+        <button role="tab" className={`tab ${isLearn ? 'active' : ''}`} aria-selected={isLearn} onClick={openLearn}>
+          {S.tabLearn}
+        </button>
+      </div>
+      <button
+        className={`bar-icon ${isSearch ? 'active' : ''}`}
+        aria-pressed={isSearch}
+        aria-label={S.search}
+        title={`${S.search} ( / )`}
+        onClick={toggleSearch}
+      >
+        <Search size={18} />
+      </button>
+    </nav>
+  )
+}
+
+/** Top-right controls: reset view and "⋯" menu (theme, language, demo). */
+function ViewGroup() {
+  const lang = useOV((s) => s.lang)
+  const theme = useOV((s) => s.theme)
+  const tour = useOV((s) => s.tour)
+  const [open, setOpen] = useState(false)
+  const wrap = useRef<HTMLDivElement>(null)
+  const S = t(lang)
+
+  useEffect(() => {
+    if (!open) return
+    const away = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('pointerdown', away)
+    window.addEventListener('keydown', key)
+    return () => {
+      window.removeEventListener('pointerdown', away)
+      window.removeEventListener('keydown', key)
+    }
+  }, [open])
+
+  return (
+    <div className="view-wrap" ref={wrap}>
+      <div className="view-group glass lens" role="toolbar">
+        <button className="bar-icon" title={S.resetView} aria-label={S.resetView} onClick={() => getEngine()?.reset()}>
+          <RotateCcw size={17} />
+        </button>
+        <button
+          className={`bar-icon ${open ? 'active' : ''}`}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-label={S.more}
+          title={S.more}
+          onClick={() => setOpen(!open)}
+        >
+          <Ellipsis size={19} />
+        </button>
+      </div>
       {open && (
-        <div className="menu glass dense">
-          <Tools className="menu-tools" onPick={() => setOpen(false)} />
-          {keys.map((k) => {
-            const built = hasScene(k)
-            return (
-              <button
-                key={k}
-                className={`menu-item ${k === scene ? 'active' : ''}`}
-                disabled={!built}
-                onClick={() => {
-                  useOV.getState().openScene(k, { push: false })
-                  setOpen(false)
-                }}
-              >
-                {sceneTitle(k)}
-                <span className="menu-trail">{built ? k : `${k} · ${S.notBuilt}`}</span>
+        <div className="menu glass dense" role="menu" aria-label={S.more}>
+          <div className="menu-row">
+            <span className="menu-label">
+              <SunMoon size={15} /> {S.theme}
+            </span>
+            <div className="seg" role="group" aria-label={S.theme}>
+              <button className={theme === 'dark' ? 'active' : ''} aria-pressed={theme === 'dark'} onClick={() => useOV.getState().setTheme('dark')}>
+                {S.themeDark}
               </button>
-            )
-          })}
+              <button className={theme === 'light' ? 'active' : ''} aria-pressed={theme === 'light'} onClick={() => useOV.getState().setTheme('light')}>
+                {S.themeLight}
+              </button>
+            </div>
+          </div>
+          <div className="menu-row">
+            <span className="menu-label">
+              <Languages size={15} /> {S.language}
+            </span>
+            <div className="seg" role="group" aria-label={S.language}>
+              {(['uz', 'la', 'en'] as Lang[]).map((l) => (
+                <button key={l} className={l === lang ? 'active' : ''} aria-pressed={l === lang} onClick={() => useOV.getState().setLang(l)}>
+                  {l}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="menu-sep" />
+          <button
+            role="menuitem"
+            className={`menu-item ${tour != null ? 'active' : ''}`}
+            onClick={() => {
+              if (tour != null) useOV.getState().setTour(null)
+              else startTour()
+              setOpen(false)
+            }}
+          >
+            <Clapperboard size={16} />
+            <span>{tour != null ? S.demoStop : S.demo}</span>
+          </button>
         </div>
       )}
     </div>
@@ -195,7 +244,7 @@ function Breadcrumb() {
       )}
       {shown.map((x, i) => (
         <span key={x.key} style={{ display: 'contents' }}>
-          {(i > 0 || collapse) && <ChevronRight size={14} className="crumb-sep" />}
+          {(i > 0 || collapse) && <ChevronRight size={13} className="crumb-sep" />}
           <button className={`crumb ${x.level != null ? 'sub' : ''} ${x.current ? 'current' : ''}`} title={x.label} onClick={x.onClick}>
             {x.level != null && <span className="crumb-level">L{x.level}</span>}
             <span className="crumb-text">{x.label}</span>

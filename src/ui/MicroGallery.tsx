@@ -56,7 +56,7 @@ export function MicroGallery({ sid, lang }: { sid: string; lang: Lang }) {
 
       {links.length > 0 && (
         <div className="micro-links">
-          {shownLinks.map((m) => (
+          {shownLinks.map((m, i) => (
             <a key={m.id} className="micro-link" href={m.url} target="_blank" rel="noopener noreferrer">
               <div className="micro-link-head">
                 <b>{m.site}</b>
@@ -69,7 +69,8 @@ export function MicroGallery({ sid, lang }: { sid: string; lang: Lang }) {
                 <ExternalLink size={13} className="go" />
               </div>
               <div className="micro-link-title">{m.title}</div>
-              {m.caption_uz && <div className="micro-link-cap">{m.caption_uz}</div>}
+              {/* The same caption is not repeated from card to card. */}
+              {m.caption_uz && shownLinks.findIndex((x) => x.caption_uz === m.caption_uz) === i && <div className="micro-link-cap">{m.caption_uz}</div>}
             </a>
           ))}
           {links.length > LINKS && (

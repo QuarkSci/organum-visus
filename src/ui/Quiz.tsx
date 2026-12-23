@@ -121,6 +121,16 @@ function QuizPanel() {
           <X size={17} />
         </button>
       </div>
+      <div className="study-switch">
+        <div className="seg wide" role="tablist" aria-label={S.tabLearn}>
+          <button role="tab" aria-selected="true" className="active" onClick={() => useOV.getState().setPanel('quiz')}>
+            {S.quiz}
+          </button>
+          <button role="tab" aria-selected="false" onClick={() => useOV.getState().setPanel('diff')}>
+            {S.diff}
+          </button>
+        </div>
+      </div>
       <div className="insp-scroll">
         {stage === 'start' && (
           <div className="quiz-start">

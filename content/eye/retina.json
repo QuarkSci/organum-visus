@@ -747,7 +747,7 @@
     ],
     "stain": {
       "he": "#eba0aa",
-      "look_uz": "tashqi yadroviy qavatdagi kichik to‘q yadrolar va pigment qavatga yo‘nalgan segmentlar. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
+      "look_uz": "tashqi yadroviy qavatdagi kichik to‘q yadrolar va pigment qavatga yo‘nalgan segmentlar."
     },
     "numbers": [
       {
@@ -826,7 +826,7 @@
     ],
     "stain": {
       "he": "#eba0aa",
-      "look_uz": "tashqi yadroviy qavatdagi nisbatan yirik yadrolar; individual turini H&E da ajratish qiyin. Atlas 130-rasmi elektron mikroskopik tasvir; alohida tuzilma H&E da aniq ajralmasligi mumkin."
+      "look_uz": "tashqi yadroviy qavatdagi nisbatan yirik yadrolar; individual turini H&E da ajratish qiyin."
     },
     "diff": [
       {
@@ -983,7 +983,7 @@
     ],
     "stain": {
       "he": "#4a1a62",
-      "look_uz": "ichki yadroviy qavatda joylashgan neyron yadrolari. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+      "look_uz": "ichki yadroviy qavatda joylashgan neyron yadrolari; hujayra turini H&E da ajratish qiyin."
     },
     "numbers": [
       {
@@ -1062,7 +1062,7 @@
     ],
     "stain": {
       "he": "#4a1a62",
-      "look_uz": "ichki yadroviy qavatning tashqi tomonidagi neyronlar; turini H&E da aniqlash qiyin. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+      "look_uz": "ichki yadroviy qavatning tashqi tomonidagi neyronlar; turini H&E da aniqlash qiyin."
     }
   },
   {
@@ -1125,7 +1125,7 @@
     ],
     "stain": {
       "he": "#4a1a62",
-      "look_uz": "ichki yadroviy qavatga yaqin hujayra tanalari; individual turini H&E da ajratish qiyin. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+      "look_uz": "ichki yadroviy qavatga yaqin hujayra tanalari; individual turini H&E da ajratish qiyin."
     }
   },
   {
@@ -1188,7 +1188,7 @@
     ],
     "stain": {
       "he": "#4a1a62",
-      "look_uz": "ganglionar qavatda nisbatan yirik, binafsha yadroli hujayralar. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+      "look_uz": "ganglionar qavatda nisbatan yirik, binafsha yadroli hujayralar."
     }
   },
   {
@@ -1250,7 +1250,7 @@
     ],
     "stain": {
       "he": "#eba0aa",
-      "look_uz": "cho‘zilgan glial o‘simtalar retinal qavatlar bo‘ylab o‘tadi; bitta hujayra chegarasi H&E da ravshan emas. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+      "look_uz": "cho‘zilgan glial o‘simtalar retinal qavatlar bo‘ylab o‘tadi; bitta hujayra chegarasi H&E da ravshan emas."
     }
   },
   {
@@ -1323,7 +1323,7 @@
     ],
     "stain": {
       "he": "#5a2a14",
-      "look_uz": "xorioideya bilan fotoretseptorlar orasida qo‘ng‘ir pigmentli hujayralar qatori. Atlas 132-rasmi hujayralar sxemasi; hujayra turini H&E da ajratish cheklangan."
+      "look_uz": "xorioideya bilan fotoretseptorlar orasida qo‘ng‘ir pigmentli hujayralar qatori."
     },
     "diff": [
       {

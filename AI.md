@@ -500,6 +500,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   Eski sahifa: sayt yangilangach fayl topilmasa sahifa bir marta o'zi yuklanadi (`src/lib/staleTab.ts`), yordam bermasa tushunarli xabar.
   "imtihon"/"qo'shimcha" belgilari va matnlari olib tashlandi (kontraktdagi `tier` qoldi), "Namuna" faqat dev'da.
   Tekshirildi: tsc, build, validator 112/112, build versiyada eski sahifa taqlidi (1 marta yuklanadi, aylanib qolmaydi), 60 fps, konsol 0.
+- 2026-12-24 — ✅ AG-9 master'da (`61513a2` + CL `f33993b`, `4ed214d`, merge --no-ff, foydalanuvchi "ha" dedi): chap panel, yuqori va pastki panel,
+  qidiruv, yorug' rejim. CL tuzatdi: telefonda ikki marta bosish (12/12), chap panel modelni yopishi, telefonda qavat raqamlari, kontrast; "Atlas" →
+  "3D model", 41 ta takror eslatma va 149 ta qolip izoh. Tekshirildi: 10 sahna × 4 rejim × 2 mavzu konsol 0, ≤ 298k uchburchak, 60 fps, validator 112/112.
+  Ochiq: 768 px da preparat + ma'lumot oynasi birga ochilsa bitta nom 4 px yopiladi; yorug' rejimda gavhar och; haqiqiy iPhone/iPad (foydalanuvchi).
 
 ---
 
@@ -645,8 +649,11 @@ Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparat
 #### AG-9 — Panellar tartibi va yorug' rejim   · Bog'liq: yo'q (CX-11 bilan parallel)
 Etalon: https://quarksci.github.io/neuro-atlas, kodi `/Users/apple/Documents/Loyihalar/neuro-atlas` (**faqat o'qish**: `src/ui/Header.tsx`,
 `src/store/useAtlas.ts`, `src/index.css`, `src/scene/BrainScene.ts`dagi `light` fon va yorug'lik).
+**So'z qoidasi (hamma vazifalar uchun):** NeuroAtlas'dan tartib va uslub olinadi, so'zlar emas. Har yozuv shu saytning vazifasidan kelib chiqadi.
+Bu sayt "atlas" deb atalmaydi ("3D model"); "atlas" faqat kitob manbasi uchun ("📙 Atlas s.61"). Ekranga ichki eslatma, vazifa kodi (CX-1 va h.k.)
+yoki bir qolipdagi takror gap chiqmaydi.
 - **Chap panel**, yig'iladi: logo, sahnalar ro'yxati, joriy sahna qavatlari (`info.layers`; bosilsa tanlanadi). Telefonda ustiga ochiladi.
-- **Yuqori o'rtada** bitta kalta panel: [chap panel | Atlas | O'rganish | qidiruv]. "O'rganish" ichida Viktorina va Manbalar farqi. Qidiruv:
+- **Yuqori o'rtada** bitta kalta panel: [chap panel | 3D model | O'rganish | qidiruv]. "O'rganish" ichida Viktorina va Manbalar farqi. Qidiruv:
   registry nomlari (uz/la/en), tanlansa sahnasi ochilib tuzilma ajratiladi. Sahna yo'li (breadcrumb) saqlanadi.
 - **O'ngda** ko'rinishni tiklash va "⋯" menyu: Ko'rinish (Qora/Oq), Til (uz/la/en), Demo.
 - **Pastda** bitta panel: [Real|Rangli|H&E|Sxema] [Kesish] [Ajratish] [Hujayralar] [animatsiyalar]. `S0-development` slideri uning ustida turadi.
@@ -690,7 +697,7 @@ Sahnadagi mayda tuzilmalar `userData.cellLayer`. Animatsiyalar saqlanadi. **Tayy
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
 | AG-7 yakuniy QA | ✅ (2026-12-23), 5 ta tuzatish va ajratish rangi ham master'da; qoldi: haqiqiy iPhone/iPad'da ko'rish (foydalanuvchi) |
 | CL v3 1-bosqich: taraqqiyot slideri, eski sahifa, belgilar | ✅ (2026-12-23) |
-| AG-9 panellar va yorug' rejim | ⬜ |
+| AG-9 panellar va yorug' rejim | ✅ (2026-12-24; CL tuzatishlari va so'zlar bilan) |
 | CX-11a tayoqcha va kolbacha ichi | ⬜ |
 | CX-11b qolgan hujayra modellari | ⬜ (CX-11a dan keyin) |
 

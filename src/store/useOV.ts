@@ -6,6 +6,7 @@ import type { Lang, L10n, SceneId, ViewMode } from '@/contract'
 import type { SceneKey } from '@/scenes'
 
 export type ClipAxis = 'x' | 'y' | 'z'
+export type Theme = 'dark' | 'light'
 
 export interface LayerSpec {
   sid: string
@@ -46,6 +47,8 @@ interface OVState {
   selected: string | null
   hovered: string | null
   mode: ViewMode
+  /** UI & 3D theme: dark studio (default) or light room. Persisted in ov:theme. */
+  theme: Theme
   /** v2 cell level: show meshes tagged userData.cellLayer (cells inside the layers). */
   cells: boolean
   lang: Lang
@@ -59,8 +62,12 @@ interface OVState {
   cellView: string | null
   /** "Compare" mode: the H&E slide panel shows a real micrograph next to the virtual slide. */
   compare: boolean
-  /** Right-hand panel that replaces the inspector: quiz or the source-differences list (CL-2). */
-  panel: 'quiz' | 'diff' | null
+  /** Right-hand panel that replaces the inspector: quiz, source differences, or search. */
+  panel: 'quiz' | 'diff' | 'search' | null
+  /** Last opened study sub-tab under "O'rganish". */
+  studyTab: 'quiz' | 'diff'
+  /** Collapsible left sidebar (scenes + current scene layers). */
+  sidebar: boolean
   /** While a quiz question is open, structure names are hidden (hover labels, breadcrumb, inspector). */
   hideNames: boolean
   /** Demo tour: index of the current step, null when not running. */
@@ -70,6 +77,7 @@ interface OVState {
   back(index: number): void
   select(sid: string | null): void
   setMode(m: ViewMode): void
+  setTheme(t: Theme): void
   setCells(on: boolean): void
   setLang(l: Lang): void
   setClip(c: Partial<OVState['clip']>): void
@@ -81,6 +89,7 @@ interface OVState {
   openCell(sid: string | null): void
   setCompare(on: boolean): void
   setPanel(p: OVState['panel']): void
+  setSidebar(on: boolean): void
   setHideNames(on: boolean): void
   setTour(step: number | null): void
 }
@@ -100,6 +109,26 @@ const save = (k: string, v: string) => {
   }
 }
 
+const sidebarIsOverlay = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
+
+const applyTheme = (theme: Theme) => {
+  if (typeof document === 'undefined') return
+  document.documentElement.classList.toggle('dark', theme === 'dark')
+  document.documentElement.dataset.theme = theme
+}
+
+const initialTheme = (): Theme => {
+  const theme: Theme = saved('theme') === 'light' ? 'light' : 'dark'
+  applyTheme(theme)
+  return theme
+}
+
+const initialSidebar = (): boolean => {
+  const s = saved('sidebar')
+  if (s !== null) return s === '1' && !sidebarIsOverlay()
+  return typeof window !== 'undefined' && window.innerWidth >= 1100
+}
+
 export const useOV = create<OVState>((set, get) => ({
   scene: null,
   trail: [],
@@ -110,6 +139,7 @@ export const useOV = create<OVState>((set, get) => ({
   selected: null,
   hovered: null,
   mode: (saved('mode') as ViewMode) || 'real',
+  theme: initialTheme(),
   cells: saved('cells') !== '0',
   lang: (saved('lang') as Lang) || 'uz',
   clip: { on: false, axis: 'z', pos: 0, flip: false },
@@ -120,6 +150,8 @@ export const useOV = create<OVState>((set, get) => ({
   cellView: null,
   compare: false,
   panel: null,
+  studyTab: 'quiz',
+  sidebar: initialSidebar(),
   hideNames: false,
   tour: null,
 
@@ -145,6 +177,11 @@ export const useOV = create<OVState>((set, get) => ({
     save('mode', m)
     set({ mode: m })
   },
+  setTheme(t) {
+    save('theme', t)
+    applyTheme(t)
+    set({ theme: t })
+  },
   setLang(l) {
     save('lang', l)
     set({ lang: l })
@@ -157,7 +194,11 @@ export const useOV = create<OVState>((set, get) => ({
   closeViewer: () => set({ viewer: null }),
   openCell: (sid) => set({ cellView: sid }),
   setCompare: (on) => set({ compare: on }),
-  setPanel: (p) => set({ panel: p, hideNames: false }),
+  setPanel: (p) => set((s) => ({ panel: p, studyTab: p === 'quiz' || p === 'diff' ? p : s.studyTab, hideNames: false })),
+  setSidebar(on) {
+    save('sidebar', on ? '1' : '0')
+    set({ sidebar: on })
+  },
   setHideNames: (on) => set({ hideNames: on }),
   setTour: (step) => set({ tour: step }),
 }))

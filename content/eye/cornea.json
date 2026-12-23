@@ -946,7 +946,7 @@
     ],
     "stain": {
       "he": "#ec7c7d",
-      "look_uz": "shox pardaning epiteliyli va tolali to‘qimasi skleraga o‘tadigan chekka sohasi. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+      "look_uz": "shox pardaning epiteliyli va tolali to‘qimasi skleraga o‘tadigan chekka sohasi."
     }
   },
   {
@@ -1004,7 +1004,7 @@
     ],
     "stain": {
       "he": "#f2b3b5",
-      "look_uz": "kamera burchagida to‘rsimon trabekulalar va ular oralig‘idagi bo‘shliqlar. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "kamera burchagida to‘rsimon trabekulalar va ular oralig‘idagi bo‘shliqlar."
     }
   },
   {
@@ -1067,7 +1067,7 @@
     ],
     "stain": {
       "he": "#f2c870",
-      "look_uz": "limb sohasida endoteliy bilan chegaralangan kanal bo‘shlig‘i. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+      "look_uz": "limb sohasida endoteliy bilan chegaralangan kanal bo‘shlig‘i."
     },
     "clinical": [
       {

@@ -28,6 +28,7 @@ export function CellViewer() {
   const sid = useOV((s) => s.cellView)
   const lang = useOV((s) => s.lang)
   const mode = useOV((s) => s.mode)
+  const theme = useOV((s) => s.theme)
   const cellMode: ViewMode = mode === 'atlas' ? 'atlas' : 'real'
   const [model, setModel] = useState<CellModel | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -120,10 +121,11 @@ export function CellViewer() {
     }
     controls.addEventListener('start', stopRotate)
 
-    const hemi = new THREE.HemisphereLight('#fffaf5', '#4b5263', isAtlas ? 0.52 : 0.34)
-    const key = new THREE.DirectionalLight('#fff5ea', isAtlas ? 1.1 : 1.2)
+    const isLight = theme === 'light'
+    const hemi = new THREE.HemisphereLight(isLight ? '#f8fafd' : '#fffaf5', isLight ? '#647084' : '#4b5263', isLight ? (isAtlas ? 0.5 : 0.36) : isAtlas ? 0.52 : 0.34)
+    const key = new THREE.DirectionalLight('#fff5ea', isLight ? (isAtlas ? 1.04 : 1.12) : isAtlas ? 1.1 : 1.2)
     key.position.set(1.1, 1.3, 0.8)
-    const rim = new THREE.DirectionalLight('#b8d4ff', isAtlas ? 0.36 : 0.6)
+    const rim = new THREE.DirectionalLight(isLight ? '#7fa8e0' : '#b8d4ff', isLight ? (isAtlas ? 0.3 : 0.42) : isAtlas ? 0.36 : 0.6)
     rim.position.set(-0.95, 0.5, -0.85)
     camera.add(key, rim)
     scene.add(camera, hemi)
@@ -396,7 +398,7 @@ export function CellViewer() {
       renderer.dispose()
       el.remove()
     }
-  }, [model, cellMode])
+  }, [model, cellMode, theme])
 
   if (!sid) return null
   const S = t(lang)

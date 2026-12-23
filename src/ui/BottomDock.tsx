@@ -1,23 +1,52 @@
+import { useEffect, useRef } from 'react'
 import { FlipVertical2, Microscope, Play, Scissors, Square, UnfoldVertical } from 'lucide-react'
 import { Slider } from '@/components/ui/slider'
+import type { ViewMode } from '@/contract'
 import { l10n } from '@/content/load'
 import { useOV, type ClipAxis } from '@/store/useOV'
 import { t } from './strings'
 
-/** One strip under the model: cut plane, explode, scene animations; the playing animation's caption card above it. */
+/** Single strip under the model: [Real|Rangli|H&E|Sxema] [Kesish] [Ajratish] [Hujayralar] [animatsiyalar]. */
 export function BottomDock() {
   const info = useOV((s) => s.info)
+  const mode = useOV((s) => s.mode)
   const clip = useOV((s) => s.clip)
   const explode = useOV((s) => s.explode)
   const cells = useOV((s) => s.cells)
   const lang = useOV((s) => s.lang)
   const S = t(lang)
+  const dock = useRef<HTMLDivElement>(null)
+  const shown = !!info
+  // The strip wraps to 2–4 rows on narrow screens: panels that sit on top of it (S0-development) read its real height.
+  useEffect(() => {
+    const el = dock.current
+    const studio = el?.closest<HTMLElement>('.studio')
+    if (!el || !studio) return
+    const ro = new ResizeObserver(() => studio.style.setProperty('--dock-h', `${el.offsetHeight}px`))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [shown])
   if (!info) return null
   const st = useOV.getState()
+  const modes: [ViewMode, string][] = [
+    ['real', S.modeReal],
+    ['atlas', S.modeAtlas],
+    ['he', S.modeHE],
+    ['schema', S.modeSchema],
+  ]
+
   return (
-    <div className="bottom-dock">
+    <div className="bottom-dock" ref={dock}>
       <AnimationCard />
       <div className="tool-strip glass lens">
+        <div className={`seg ${mode === 'he' ? 'he-on' : ''}`}>
+          {modes.map(([m, label]) => (
+            <button key={m} className={`${m} ${m === mode ? 'active' : ''}`} onClick={() => st.setMode(m)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <span className="tool-sep" />
         <div className="tool-group">
           <button className={`strip-btn ${clip.on ? 'active' : ''}`} onClick={() => st.setClip({ on: !clip.on })}>
             <Scissors size={16} /> {S.cut}
@@ -38,16 +67,6 @@ export function BottomDock() {
             </>
           )}
         </div>
-        {info.hasCells && (
-          <>
-            <span className="tool-sep" />
-            <div className="tool-group">
-              <button className={`strip-btn ${cells ? 'active' : ''}`} onClick={() => st.setCells(!cells)}>
-                <Microscope size={16} /> {S.cells}
-              </button>
-            </div>
-          </>
-        )}
         {info.hasExplode && (
           <>
             <span className="tool-sep" />
@@ -55,6 +74,16 @@ export function BottomDock() {
               <UnfoldVertical size={16} />
               <span className="tool-label">{S.explode}</span>
               <Slider className="tool-slider" min={0} max={1} step={0.01} value={[explode]} onValueChange={([v]) => st.setExplode(v)} />
+            </div>
+          </>
+        )}
+        {info.hasCells && (
+          <>
+            <span className="tool-sep" />
+            <div className="tool-group">
+              <button className={`strip-btn ${cells ? 'active' : ''}`} onClick={() => st.setCells(!cells)}>
+                <Microscope size={16} /> {S.cells}
+              </button>
             </div>
           </>
         )}
