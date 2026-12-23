@@ -130,6 +130,29 @@ export function tissueProfile(sid: string): TissueProfile {
   return cls ? PROFILE_BY_CLASS[cls] : DEFAULT_PROFILE
 }
 
+/**
+ * Highlight as a tint of the lit colour (uHi: rgb = tint, a = strength;
+ * uHiShade: 1 = the tint follows the light on the surface, 0 = flat, for lightening toward white). An emissive glow only adds light, so on pale tissue
+ * (sclera, lens capsule, fibres) it was swallowed by white; the tint keeps the shading and shows on light and dark alike.
+ */
+function injectHighlight(this: THREE.Material, shader: { uniforms: Record<string, THREE.IUniform>; fragmentShader: string }) {
+  shader.uniforms.uHi = this.userData.hi as THREE.IUniform
+  shader.uniforms.uHiShade = this.userData.hiShade as THREE.IUniform
+  shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uHi;\nuniform float uHiShade;').replace(
+    '#include <opaque_fragment>',
+    `float hiLum = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));
+    outgoingLight = mix(outgoingLight, uHi.rgb * mix(1.0, 0.3 + 0.45 * min(hiLum, 1.0), uHiShade), uHi.a);
+    diffuseColor.a = min(1.0, diffuseColor.a + 0.3 * uHi.a);
+    #include <opaque_fragment>`,
+  )
+}
+
+/** Set the highlight tint of a tissue material (strength 0 = off). */
+export function setHighlight(mat: THREE.Material, color: THREE.Color, strength: number, shade = 1) {
+  ;(mat.userData.hiShade as { value: number }).value = shade
+  ;(mat.userData.hi as { value: THREE.Vector4 }).value.set(color.r, color.g, color.b, strength)
+}
+
 export interface TissueMaterialOpts {
   transparent?: boolean
   opacity?: number
@@ -155,6 +178,9 @@ export function createTissueMaterial(sid: string, mode: ViewMode, opts?: TissueM
     clipShadows: true,
   })
   mat.userData.sid = sid
+  mat.userData.hi = { value: new THREE.Vector4(0, 0, 0, 0) }
+  mat.userData.hiShade = { value: 1 }
+  mat.onBeforeCompile = injectHighlight
   applyMaterialMode(mat, mode)
   return mat
 }

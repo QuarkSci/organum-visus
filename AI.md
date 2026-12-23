@@ -486,6 +486,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   bilan qisqaradi, 900 px gacha Viktorina/Manbalar farqi/Demo menyuda; (5) qavat nomlari preparat oynasining o'ng chetiga suriladi.
   `identify-3d` savollari (kodda tuziladi) 6 sahnada sinaldi: 24/24 to'g'ri. Kuzatuv: Real'da oq va yupqa tuzilmalarda (gavhar kapsulasi,
   rangdor parda epiteliysi) ajratish rangi xira — savolda qaysi tuzilma yoritilgani qiyin ko'rinadi (ochiq).
+- 2026-12-23 — Ajratish rangi (`cl/ajratish`): yorug'lik qo'shish (emissive) o'rniga yoritilgan rang ko'kka bo'yaladi (`materials.ts` `setHighlight`),
+  oq to'qimada ham ko'rinadi. H&E'da tus o'zgarmaydi, faqat ochartiriladi; Sxema/Rangli'da o'zi ko'k tuzilmalar ham ochartiriladi. O'lchov (10 sahna,
+  4 rejim, ~145 tuzilma): Real'da xira ajratilganlar 109 → 15, o'rtacha farq 11 → 69; hech bir tuzilma sezilarli yomonlashmadi. Qolgan xiralar juda
+  yupqa, kichik yoki shaffof (masalan, `ciliary-basal`, `camera-posterior`).
 
 ---
 

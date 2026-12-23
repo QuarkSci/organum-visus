@@ -11,7 +11,7 @@ import type { Lang, SceneAnimation, SceneCtx, ViewMode } from '@/contract'
 import { hasScene, loadScene, type AnyScene, type SceneKey } from '@/scenes'
 import { useOV, type SceneInfo } from '@/store/useOV'
 import { colorFor } from './palette'
-import { applyMaterialMode, createTissueMaterial } from './materials'
+import { applyMaterialMode, createTissueMaterial, setHighlight } from './materials'
 import { LightAO } from './ao'
 import { Caps, isShown } from './caps'
 import { SlideRenderer } from './slide'
@@ -23,6 +23,13 @@ THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree
 
 const HOVER = new THREE.Color('#ffffff')
 const SELECT = new THREE.Color('#4da3ff')
+const hsl = { h: 0, s: 0, l: 0 }
+/** Close to the accent blue in hue, so an accent tint would be invisible on it. */
+function isAccentLike(c: THREE.Color) {
+  c.getHSL(hsl, THREE.SRGBColorSpace)
+  const chroma = 2 * hsl.s * Math.min(hsl.l, 1 - hsl.l) // bluish white (cornea) has a high s but no real colour
+  return chroma > 0.2 && Math.abs(hsl.h - 0.586) < 0.09
+}
 const FAR = 1e9 // clip plane constant that clips nothing (the plane stays in clipPlanes: the array is never reassigned)
 
 export interface ProjectedLayer {
@@ -206,7 +213,9 @@ export class Engine {
     const c = new THREE.Color(colorFor(sid, useOV.getState().mode))
     const { selected, mode } = useOV.getState()
     // H&E: brighten without shifting hue (the stain colour is the information); elsewhere tint toward the accent.
-    return sid === selected ? c.lerp(mode === 'he' ? HOVER : SELECT, mode === 'he' ? 0.18 : 0.25) : c
+    if (sid !== selected) return c
+    if (mode === 'he') return c.lerp(HOVER, 0.3)
+    return isAccentLike(c) ? c.lerp(HOVER, 0.42) : c.lerp(SELECT, 0.65)
   }
 
   /** v2 cell level: toggle every object tagged userData.cellLayer, then tell the scene (it may swap detail). */
@@ -243,10 +252,11 @@ export class Engine {
     const animSid = anim && this.module?.animations?.find((a) => a.id === anim.id)?.steps[anim.step]?.sid
     for (const m of this.mats.values()) {
       const sid = m.userData.sid
-      if (sid === selected) he ? m.emissive.copy(m.color).multiplyScalar(0.3) : m.emissive.copy(SELECT).multiplyScalar(0.32)
-      else if (sid === animSid) m.emissive.copy(SELECT).multiplyScalar(0.12 + 0.2 * pulse)
-      else if (sid === hovered) m.emissive.copy(HOVER).multiplyScalar(0.12)
-      else m.emissive.setRGB(0, 0, 0)
+      // H&E: lighten without shifting hue (the stain colour is the information); elsewhere tint toward the accent.
+      // A structure that is blue itself (some schema / atlas colours) is lightened too: the blue tint would not show.
+      const white = he || isAccentLike(m.color)
+      const k = sid === selected ? 1 : sid === animSid ? 0.3 + 0.5 * pulse : sid === hovered ? 0.3 : 0
+      setHighlight(m, white ? HOVER : SELECT, k * (he ? 0.3 : white ? 0.42 : 0.8), white ? 0 : mode === 'schema' ? 0.5 : 1)
     }
     this.caps.recolor(this.colorOf)
   }
