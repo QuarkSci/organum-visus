@@ -474,6 +474,9 @@ H&E rejimi hech qachon qisqartirilmaydi.**
 - 2026-12-23 — ✅ Preparat naqshi master'da (`dd03844`, `cl/slide-naqsh`, merge --no-ff): `cells` va `dense` naqshlarida yadro bilan birga oralig'i
   ham kattalashadi, juda kichik masshtabda o'rtacha rang. Epiteliy va yadroli qavatlar endi yaxlit binafsha emas; nomlar 12/12 mos.
   Yuqoridagi ochiq (CL) `cells` bandi yopildi. AG-7 uchun: Meybomiy atsinuslari preparatda hali binafsharoq (aslida och, ko'piksimon).
+- 2026-12-23 — ✅ CX-10b master'da (`2c4da12` + CL tuzatishi `c950acd`, merge --no-ff, 2-ko'rik): gavhar qayta qurildi — kapsula, old epiteliy
+  (90 hujayra), yadro kamoni (102 yadro, atlas 127-rasm), olti burchakli tolalar, Sinn tolalari, akkomodatsiya. CL tolalar bo'lagini Z = 0 kesimdan
+  chetga surdi. Nomlar 8/8, 60 fps, kesimda ko'pi bilan 276 894 uchburchak. Barcha qurish vazifalari tugadi, faqat AG-7 qoldi.
 
 ---
 
@@ -613,7 +616,8 @@ ko'rsatadi (`palette.ts` → `TODO(AG-8)`), yorug'lik va AO Real bilan bir xil.
 #### AG-7 — v2 yakuniy QA   · Bog'liq: hammasi
 Jonli saytda 10 sahna × (Real, H&E + kesim, Hujayralar, hujayra ko'ruvchi) × 4 o'lcham; FPS; konsol; 10.1 mezonlari bo'yicha
 jadval. Faqat hisobot.
-Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparatda binafsharoq; `S0-bulbus` da tomir shoxlari yuqorida kesishadi.
+Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparatda binafsharoq; `S0-bulbus` da tomir shoxlari yuqorida kesishadi;
+`S1-lens` da kamon yadrolari Real'da xira va guruhlari orasida bo'shliq bor; Sinn tolalari 1,45–2,7 mm (manbada 1–1,5 mm), sxematik.
 
 ### 10.3 Taxta (v2)
 
@@ -627,10 +631,10 @@ Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparat
 | CX-9b tomirli parda (`S1-uvea`) | ✅ (2026-12-22) |
 | CX-10a bulbus, qovoq | ✅ (2026-12-23) |
 | CX-10a-2 to'r parda tomirlari yo'li (`S0-bulbus`) | ✅ (2026-12-23) |
-| CX-10b gavhar (`S1-lens`) | ⏳ **CX** (`cx/CX-10b`; CX-9b dan keyin) |
+| CX-10b gavhar (`S1-lens`) | ✅ (2026-12-23) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
-| AG-7 yakuniy QA | ⏳ |
+| AG-7 yakuniy QA | ⏳ **AG** (boshlash mumkin) |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
 → AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-9b (CX) ∥ CX-10a (AG) → CX-10b (CX) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,

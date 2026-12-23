@@ -2,11 +2,11 @@ import type { CellModel } from '@/contract'
 
 const model: CellModel = {
   sid: 'lens-fibers',
-  title: { uz: "Gavhar tolalari", la: "fibrae lentis", en: "Lens fibers" },
+  title: { uz: 'Gavhar tolalari', la: 'fibrae lentis', en: 'Lens fibers' },
   size: '7–10 mm × 8–10 mkm × 2 mkm',
   parts: [
-    { id: 'body', name: { uz: "Tolaning uzunlamasiga bo‘lagi", la: "Segmentum fibrae lentis", en: "Longitudinal fibre segment" } },
-    { id: 'section', name: { uz: "Olti burchakli ko‘ndalang kesim", la: "Sectio transversalis hexagonalis", en: "Hexagonal cross-section" } },
+    { id: 'body', name: { uz: 'Tolaning uzunlamasiga bo‘lagi', la: 'Segmentum fibrae lentis', en: 'Longitudinal fibre segment' } },
+    { id: 'section', name: { uz: 'Olti burchakli ko‘ndalang kesim', la: 'Sectio transversalis hexagonalis', en: 'Hexagonal cross-section' } },
   ],
   build({ THREE, root, material }) {
     function add(part: string, geometry: import('three').BufferGeometry, pigment = 'lens-fibers', opacity = 1) {
@@ -30,10 +30,12 @@ const model: CellModel = {
     fibre.translate(0, 0, -50)
     fibre.rotateY(-Math.PI / 2)
     add('body', fibre)
-    const face = new THREE.ShapeGeometry(profile)
+    // The labelled terminal segment is itself a closed hexagonal prism,
+    // not a one-sided overlay. Both parts have the same real cross-section.
+    const face = new THREE.ExtrudeGeometry(profile, { depth: 2.5, bevelEnabled: false })
     face.rotateY(Math.PI / 2)
-    face.translate(50.05, 0, 0)
-    add('section', face, 'lens-capsule')
+    face.translate(50, 0, 0)
+    add('section', face, 'lens')
   },
 }
 

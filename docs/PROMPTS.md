@@ -331,6 +331,24 @@ Organum Visus v2. AI.md 2, 4 va 10-bo'limni o'qi. Sen — AG. Vazifa: CX-10a-2, 
    commit va push. Javoblar o'zbekcha.
 ```
 
+### AG (Antigravity, YANGI chat) — AG-7 yakuniy QA
+```
+Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 mezonlari). Sen — AG.
+Vazifa: AG-7, yakuniy tekshiruv. Faqat hisobot: src/, content/, engine'ga TEGMA, topilgan xatoni tuzatma, yoz.
+1) git fetch origin && git switch -c ag/AG-7 origin/master && npm i
+2) Jonli sayt: https://quarksci.github.io/organum-visus/ (origin/master bilan bir xil versiya). Ochilmasa: npm run build && npx vite preview.
+3) 10 sahna: S0-bulbus, S0-development, S1-cornea, S1-wall, S1-uvea, S1-lens, S1-adnexa, S2-retina, S2-fovea, S3-photoreceptor.
+   Har birida: Real, Rangli, H&E + kesim (X, Y, Z), Sxema, "Hujayralar" yoqilgan/o'chiq, hujayra ko'ruvchi, hamma animatsiya
+   (to'xtagach geometriya va kamera joyiga qaytadimi), qavat qavslari, preparatda bosilgan nom rasmga mosmi.
+   4 o'lcham: 1440x900, 1024x768, 768x1024, 390x844: kadrga sig'adimi, matn yoki tugma ustma-ust tushmaydimi.
+4) FPS (haqiqiy GPU, kesim + Hujayralar yoqilgan, me'yor >= 50), uchburchak (<= 300 000), konsol xatosi (0).
+5) Interfeys: uz / la / en, viktorina, "Manbalar farqi", demo, yuqoridagi yo'l (sahnalararo o'tish, orqaga).
+6) Ma'lum kichik qoldiqlar AI.md AG-7 bandida: jadvalga kirit, yangi xato deb hisoblama.
+7) docs/handoff/AG-7.md: sahna x mezon jadvali (✅/⚠️/❌), har ⚠️/❌ uchun qadamlar, screenshot va og'irlik (jiddiy / o'rta / kichik).
+   Screenshotlar docs/qa/AG-7-*.jpg (JPEG <= 300 KB, ko'pi bilan 30 ta). Tekshirilmaganini "tekshirilmadi" deb yoz.
+8) Commit (o'zbekcha), git push -u origin ag/AG-7, foydalanuvchiga 5 qatorlik xulosa va hash. Javoblar o'zbekcha.
+```
+
 ### Umumiy shablon (CX-8, CX-9, CX-10, AG-6, AG-7)
 ```
 Organum Visus v2. AI.md ni o'qi: 2, 4-bo'lim va 10-bo'lim to'liq (10.1 sifat mezoni — tekshiruv shu bo'yicha). Sen — <CX|AG>.
