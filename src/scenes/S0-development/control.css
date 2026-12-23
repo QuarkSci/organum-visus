@@ -1,16 +1,17 @@
 .development-control {
   position: absolute;
   z-index: 4;
-  left: 50%;
-  bottom: 86px;
+  left: calc(50% + var(--free-x, 0px) - var(--free-r, 0px));
+  bottom: 84px;
   transform: translateX(-50%);
   display: grid;
   gap: 6px;
-  width: min(480px, calc(100% - 32px));
+  width: min(480px, calc(100vw - 2 * var(--edge, 12px) - 2 * var(--free-x, 0px) - 2 * var(--free-r, 0px)));
   padding: 10px 14px;
   border-radius: 18px;
   font-size: 13px;
   color: var(--foreground);
+  transition: left 0.45s var(--lg-glide, ease), width 0.45s var(--lg-glide, ease);
 }
 
 .development-control-heading {

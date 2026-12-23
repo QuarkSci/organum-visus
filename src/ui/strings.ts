@@ -88,6 +88,19 @@ const uz = {
   cellParts: 'Hujayra qismlari',
   cellHint: 'Aylantirish uchun suring · qism ustiga bosing',
   cellLoading: 'Hujayra modeli yuklanmoqda…',
+  tabAtlas: 'Atlas',
+  tabLearn: "O'rganish",
+  sidebar: 'Chap panel',
+  search: 'Qidiruv',
+  searchPlaceholder: 'Tuzilma nomini yozing…',
+  searchEmpty: 'Hech narsa topilmadi',
+  searchCount: '{n} ta tuzilma',
+  sceneLayers: 'Sahna qavatlari',
+  more: "Qo'shimcha",
+  theme: "Ko'rinish",
+  themeDark: 'Qora',
+  themeLight: 'Oq',
+  language: 'Til',
 }
 
 type Strings = typeof uz
@@ -178,6 +191,19 @@ const en: Strings = {
   cellParts: 'Cell parts',
   cellHint: 'Drag to rotate · click a part',
   cellLoading: 'Loading cell model…',
+  tabAtlas: 'Atlas',
+  tabLearn: 'Learn',
+  sidebar: 'Sidebar',
+  search: 'Search',
+  searchPlaceholder: 'Search structures…',
+  searchEmpty: 'Nothing found',
+  searchCount: '{n} structures',
+  sceneLayers: 'Scene layers',
+  more: 'More',
+  theme: 'Appearance',
+  themeDark: 'Dark',
+  themeLight: 'Light',
+  language: 'Language',
 }
 
 export const t = (lang: Lang): Strings => (lang === 'en' ? en : uz)

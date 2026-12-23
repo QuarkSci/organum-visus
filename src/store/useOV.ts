@@ -59,8 +59,12 @@ interface OVState {
   cellView: string | null
   /** "Compare" mode: the H&E slide panel shows a real micrograph next to the virtual slide. */
   compare: boolean
-  /** Right-hand panel that replaces the inspector: quiz or the source-differences list (CL-2). */
-  panel: 'quiz' | 'diff' | null
+  /** Right-hand panel that replaces the inspector: quiz, source differences, or search. */
+  panel: 'quiz' | 'diff' | 'search' | null
+  /** Last opened study sub-tab under "O'rganish". */
+  studyTab: 'quiz' | 'diff'
+  /** Collapsible left sidebar (scenes + current scene layers). */
+  sidebar: boolean
   /** While a quiz question is open, structure names are hidden (hover labels, breadcrumb, inspector). */
   hideNames: boolean
   /** Demo tour: index of the current step, null when not running. */
@@ -81,6 +85,7 @@ interface OVState {
   openCell(sid: string | null): void
   setCompare(on: boolean): void
   setPanel(p: OVState['panel']): void
+  setSidebar(on: boolean): void
   setHideNames(on: boolean): void
   setTour(step: number | null): void
 }
@@ -98,6 +103,14 @@ const save = (k: string, v: string) => {
   } catch {
     /* private mode */
   }
+}
+
+const isPhone = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+
+const initialSidebar = (): boolean => {
+  const s = saved('sidebar')
+  if (s !== null) return s === '1' && !isPhone()
+  return typeof window !== 'undefined' && window.innerWidth >= 1100
 }
 
 export const useOV = create<OVState>((set, get) => ({
@@ -120,6 +133,8 @@ export const useOV = create<OVState>((set, get) => ({
   cellView: null,
   compare: false,
   panel: null,
+  studyTab: 'quiz',
+  sidebar: initialSidebar(),
   hideNames: false,
   tour: null,
 
@@ -157,7 +172,11 @@ export const useOV = create<OVState>((set, get) => ({
   closeViewer: () => set({ viewer: null }),
   openCell: (sid) => set({ cellView: sid }),
   setCompare: (on) => set({ compare: on }),
-  setPanel: (p) => set({ panel: p, hideNames: false }),
+  setPanel: (p) => set((s) => ({ panel: p, studyTab: p === 'quiz' || p === 'diff' ? p : s.studyTab, hideNames: false })),
+  setSidebar(on) {
+    save('sidebar', on ? '1' : '0')
+    set({ sidebar: on })
+  },
   setHideNames: (on) => set({ hideNames: on }),
   setTour: (step) => set({ tour: step }),
 }))

@@ -65,22 +65,26 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
         const tick = compact ? 5 : 8
         const arm = compact ? 8 : 12
 
-        // Safe vertical band measured from actual Header / Breadcrumb / BottomDock bounds.
-        const topbarBot = document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0
+        // Safe vertical band measured from actual TabBar / Breadcrumb / BottomDock bounds.
+        const topbarBot = document.querySelector('.tab-bar')?.getBoundingClientRect().bottom ?? 0
         const crumbsBot = document.querySelector('.crumbs')?.getBoundingClientRect().bottom ?? 0
         const dockTop = document.querySelector('.bottom-dock')?.getBoundingClientRect().top ?? H
+        const sidebarRect = !narrow ? document.querySelector('.sidebar.open')?.getBoundingClientRect() : undefined
+        const leftWall = sidebarRect ? sidebarRect.right + 8 : 8
         // The virtual slide covers the top left corner: labels that would end up behind it move to its right edge,
         // or below it when it takes the whole width (side-by-side comparison on a phone).
         const slide = document.querySelector('.slide-panel')?.getBoundingClientRect()
         const slideWide = !!slide && slide.right + 8 + (compact ? 25 : 150) > W
-        const safeTop = Math.max(narrow ? 108 : 70, topbarBot + 16, crumbsBot + 16, slideWide ? slide.bottom + 16 : 0)
+        const safeTop = Math.max(narrow ? 104 : 74, topbarBot + 14, crumbsBot + 12, slideWide ? slide.bottom + 16 : 0)
         // The open side panel (a bottom sheet on a phone): layers behind it get no label, the other labels stay clear of it.
         const side = document.querySelector('.inspector')?.getBoundingClientRect()
         const sheet = !!side && side.left < W * 0.3
         const safeBot = Math.max(safeTop + 80, Math.min(H - (narrow ? 120 : 84), dockTop - 18, sheet ? side.top - 18 : H))
         const isVisible = (it: ProjectedLayer) => {
-          if (!it.visible || !side) return it.visible
+          if (!it.visible) return false
           const y = (it.ay + it.by) * 0.5
+          if (sidebarRect && Math.max(it.ax, it.bx) < sidebarRect.right) return false
+          if (!side) return true
           return sheet ? y < side.top : Math.max(it.ax, it.bx) < side.left || y < side.top || y > side.bottom
         }
 
@@ -132,7 +136,7 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
           const botY = Math.max(it.ay, it.by)
           const midY = (topY + botY) * 0.5
           const ly = Math.max(safeTop, Math.min(safeBot, labelY.get(i) ?? midY))
-          let labelX = Math.max(8, Math.min(rawTipX + 4, maxLabelX))
+          let labelX = Math.max(leftWall, Math.min(rawTipX + 4, maxLabelX))
           if (slide && ly - lh / 2 < slide.bottom + 4 && ly + lh / 2 > slide.top - 4 && labelX < slide.right + 8) labelX = Math.min(slide.right + 8, maxLabelX)
           const tipX = Math.min(rawTipX, labelX - 3)
           const bracketX = Math.min(rawBx + tick, Math.max(Math.max(it.ax, it.bx) + 3, tipX - 4))
