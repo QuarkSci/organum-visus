@@ -526,23 +526,24 @@ button { cursor: pointer; }
   .studio:has(.inspector) { --free-r: 0px; --right-inset: 0px; }
   .identity { display: none; }
   .tab-bar { left: var(--edge); translate: none; }
-  .tab { padding: 0 12px; font-size: 13.5px; }
+  .tab { padding: 0 11px; font-size: 13.5px; }
+  .bar-icon { width: 36px; }
   .crumbs { left: 50%; translate: -50% 0; max-width: calc(100vw - 2 * var(--edge)); }
   .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 6; background: color-mix(in oklab, #000 42%, transparent); }
   .sidebar { width: min(300px, calc(100vw - 2 * var(--edge))); z-index: 8; }
-  .tour-card { top: auto; bottom: 200px; left: var(--edge); right: var(--edge); width: auto; }
-  /* Quiz / differences / search on a phone: a bottom sheet; the tool dock is hidden while it is open. */
-  .studio:has(.quiz-panel, .diff-panel, .search-panel) .bottom-dock { display: none; }
-  .studio .quiz-panel, .studio .diff-panel, .studio .search-panel { bottom: var(--edge); height: 56dvh; }
-  .tool-strip { flex-wrap: wrap; justify-content: center; border-radius: 26px; }
+  .tour-card { top: auto; bottom: 150px; left: var(--edge); right: var(--edge); width: auto; }
+  /* Any bottom sheet (inspector, quiz, diff, search) on a phone replaces the bottom dock so it is never covered (e.g. S1-uvea). */
+  .studio:has(.inspector) .bottom-dock { display: none; }
+  .inspector { top: auto; left: var(--edge); right: var(--edge); bottom: var(--edge); width: auto; height: 47dvh; border-radius: 24px; }
+  .studio .quiz-panel, .studio .diff-panel, .studio .search-panel { bottom: var(--edge); height: 52dvh; }
+  .tool-strip { flex-wrap: wrap; justify-content: center; border-radius: 22px; gap: 4px 5px; padding: 4px 6px; }
   .tool-sep { display: none; }
-  .inspector { top: auto; left: var(--edge); right: var(--edge); width: auto; height: 50dvh; bottom: 112px; }
   .scale-bar { display: none; }
   .studio { --slide-w: min(300px, calc(100vw - 2 * var(--edge))); }
-  .slide-panel { top: calc(var(--bar-h) + 46px); padding: 6px 6px 8px; }
+  .slide-panel { top: calc(var(--edge) + var(--bar-h) + 42px); left: var(--edge); padding: 6px 6px 8px; }
   .slide-panel.collapsed { width: auto; }
   .studio:has(.inspector) .slide-panel .slide-glass { aspect-ratio: 12 / 5; }
-  .studio:has(.slide-panel) .inspector { height: 44dvh; }
+  .studio:has(.slide-panel) .inspector { height: 42dvh; }
   .slide-panel.compare, .studio:has(.inspector) .slide-panel.compare { width: calc(100vw - 2 * var(--edge)); }
   .studio .slide-panel.compare .slide-glass, .studio .slide-panel.compare .slide-photo { aspect-ratio: 1; }
   .viewer { padding: 8px; }

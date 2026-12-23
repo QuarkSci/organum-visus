@@ -100,6 +100,8 @@ export class Engine {
   private tween: CamTween | null = null
   /** Pose the engine framed the scene with; while the camera is still there, a window resize frames it again. */
   private framed: { p: THREE.Vector3; t: THREE.Vector3 } | null = null
+  /** Smoothed vertical view offset (CSS px) to lift the 3D model above the bottom sheet on phones. */
+  private viewOffsetY = 0
   private clock = new THREE.Clock()
   private time = 0
   private raycaster = new THREE.Raycaster()
@@ -660,15 +662,40 @@ export class Engine {
     const h = this.host.clientHeight || 1
     this.renderer.setSize(w, h, false)
     this.camera.aspect = w / h
-    this.camera.updateProjectionMatrix()
+    this.applyViewOffset(w, h, this.viewOffsetY)
     const dpr = this.renderer.getPixelRatio()
     this.ao.resize(Math.round(w * dpr), Math.round(h * dpr))
     this.reframe()
   }
 
+  /** Shift the projection vertically so the 3D model sits in the clear upper area when a phone bottom sheet is open. */
+  private applyViewOffset(w: number, h: number, offsetY: number) {
+    if (Math.abs(offsetY) > 0.5) this.camera.setViewOffset(w, h, 0, offsetY, w, h)
+    else this.camera.clearViewOffset()
+    this.camera.updateProjectionMatrix()
+  }
+
+  private stepViewOffset(dt: number) {
+    const w = this.host.clientWidth || 1
+    const h = this.host.clientHeight || 1
+    const st = useOV.getState()
+    const sheetOpen = w <= 767 && (st.selected !== null || st.panel !== null)
+    const target = sheetOpen ? Math.round(h * 0.21) : 0
+    if (Math.abs(target - this.viewOffsetY) < 0.5) {
+      if (this.viewOffsetY !== target) {
+        this.viewOffsetY = target
+        this.applyViewOffset(w, h, target)
+      }
+      return
+    }
+    this.viewOffsetY += (target - this.viewOffsetY) * Math.min(1, dt * 11)
+    this.applyViewOffset(w, h, this.viewOffsetY)
+  }
+
   private frame = () => {
     const dt = Math.min(this.clock.getDelta(), 0.1)
     this.time += dt
+    this.stepViewOffset(dt)
     if (this.tween) {
       const k = Math.min(1, (this.time - this.tween.start) / this.tween.dur)
       const e = easeInOut(k)
