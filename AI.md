@@ -485,7 +485,11 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   o'zgarsa sahna qayta kadrlanadi, foydalanuvchi burgan ko'rinish saqlanadi; (3) animatsiya to'xtaganda ajratish rangi tozalanadi; (4) sahna nomi "…"
   bilan qisqaradi, 900 px gacha Viktorina/Manbalar farqi/Demo menyuda; (5) qavat nomlari preparat oynasining o'ng chetiga suriladi.
   `identify-3d` savollari (kodda tuziladi) 6 sahnada sinaldi: 24/24 to'g'ri. Kuzatuv: Real'da oq va yupqa tuzilmalarda (gavhar kapsulasi,
-  rangdor parda epiteliysi) ajratish rangi xira — savolda qaysi tuzilma yoritilgani qiyin ko'rinadi (ochiq).
+  rangdor parda epiteliysi) ajratish rangi xira — savolda qaysi tuzilma yoritilgani qiyin ko'rinadi (quyida tuzatildi).
+- 2026-12-23 — ✅ Ajratish rangi master'da (`cl/ajratish`, merge --no-ff): yorug'lik qo'shish (emissive) o'rniga yoritilgan rang ko'kka bo'yaladi (`materials.ts` `setHighlight`),
+  oq to'qimada ham ko'rinadi. H&E'da tus o'zgarmaydi, faqat ochartiriladi; Sxema/Rangli'da o'zi ko'k tuzilmalar ham ochartiriladi. O'lchov (10 sahna,
+  4 rejim, ~145 tuzilma): Real'da xira ajratilganlar 109 → 15, o'rtacha farq 11 → 69; hech bir tuzilma sezilarli yomonlashmadi. Qolgan xiralar juda
+  yupqa, kichik yoki shaffof (masalan, `ciliary-basal`, `camera-posterior`).
 
 ---
 
@@ -643,7 +647,7 @@ Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparat
 | CX-10b gavhar (`S1-lens`) | ✅ (2026-12-23) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
-| AG-7 yakuniy QA | ✅ (2026-12-23), 5 ta tuzatish ham master'da; ochiq: Real'da oq/yupqa tuzilmalarda ajratish rangi xira |
+| AG-7 yakuniy QA | ✅ (2026-12-23), 5 ta tuzatish va ajratish rangi ham master'da; qoldi: haqiqiy iPhone/iPad'da ko'rish (foydalanuvchi) |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
 → AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-9b (CX) ∥ CX-10a (AG) → CX-10b (CX) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
