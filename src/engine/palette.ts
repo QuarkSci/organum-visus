@@ -208,6 +208,14 @@ const REAL_OVERRIDE: Record<string, string> = {
   retina: '#e6b8a8',
 }
 
+/** 'real' on the light backdrop: the pale lens washed out, so its yellow is deeper there (the nucleus a little more). Dark is unchanged. */
+const REAL_LIGHT: Record<string, string> = {
+  lens: '#ead19a',
+  'lens-fibers': '#ead19a',
+  'lens-nucleus': '#e2c280',
+  'lens-capsule': '#dcc9b4',
+}
+
 /**
  * Illustrated histology atlas palette ('atlas' / "Rangli" mode, AG-8).
  * Saturated, harmonious textbook hues grouped by tissue StainClass, with per-structure overrides
@@ -360,12 +368,12 @@ const schemaIndex = new Map<string, number>()
   }
 }
 
-export function colorFor(sid: string, mode: ViewMode): string {
+export function colorFor(sid: string, mode: ViewMode, light = false): string {
   const cls = CLASS_OF[sid]
   if (mode === 'he') return heColor(sid)
   if (mode === 'schema') return SCHEMA[(schemaIndex.get(sid) ?? hash(sid)) % SCHEMA.length]
   if (mode === 'atlas') return ATLAS_OVERRIDE[sid] ?? (cls ? ATLAS[cls] : '#d6b8c4')
-  return REAL_OVERRIDE[sid] ?? (cls ? REAL[cls] : '#cfc6c0')
+  return (light ? REAL_LIGHT[sid] : undefined) ?? REAL_OVERRIDE[sid] ?? (cls ? REAL[cls] : '#cfc6c0')
 }
 
 function hash(s: string): number {

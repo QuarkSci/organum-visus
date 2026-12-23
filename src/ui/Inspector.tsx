@@ -61,6 +61,7 @@ export function Inspector() {
   const sid = useOV((s) => s.selected)
   const lang = useOV((s) => s.lang)
   const mode = useOV((s) => s.mode)
+  const light = useOV((s) => s.theme === 'light')
   const info = useOV((s) => s.info)
   const panel = useOV((s) => s.panel)
   if (!sid || panel) return null
@@ -110,7 +111,7 @@ export function Inspector() {
           </span>
           {mode !== 'he' && (
             <span className="pill">
-              <span className="sw" style={{ background: colorFor(sid, mode) }} />
+              <span className="sw" style={{ background: colorFor(sid, mode, light) }} />
               {mode === 'real' ? S.modeReal : mode === 'atlas' ? S.modeAtlas : S.modeSchema}
             </span>
           )}

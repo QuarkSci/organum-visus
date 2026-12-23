@@ -209,7 +209,7 @@ export class Engine {
     let m = this.mats.get(key)
     if (!m) {
       const mode = useOV.getState().mode
-      m = createTissueMaterial(sid, mode, { transparent, opacity, clipPlanes: this.clipPlanes })
+      m = createTissueMaterial(sid, mode, { transparent, opacity, clipPlanes: this.clipPlanes }, useOV.getState().theme === 'light')
       m.userData.ovShared = true // cached across scenes: never disposed on scene switch
       this.mats.set(key, m)
     }
@@ -217,7 +217,7 @@ export class Engine {
   }
 
   private colorOf = (sid: string) => {
-    const c = new THREE.Color(colorFor(sid, useOV.getState().mode))
+    const c = new THREE.Color(colorFor(sid, useOV.getState().mode, useOV.getState().theme === 'light'))
     const { selected, mode } = useOV.getState()
     // H&E: brighten without shifting hue (the stain colour is the information); elsewhere tint toward the accent.
     if (sid !== selected) return c
@@ -235,11 +235,11 @@ export class Engine {
   }
 
   private applyMode(mode: ViewMode) {
-    for (const m of this.mats.values()) applyMaterialMode(m, mode)
     const isReal = mode === 'real'
     const isAtlas = mode === 'atlas'
     const isHE = mode === 'he'
     const isLight = useOV.getState().theme === 'light'
+    for (const m of this.mats.values()) applyMaterialMode(m, mode, isLight)
     this.scene.environment = isReal || isAtlas ? this.envRT.texture : null
     // Real: ACESFilmic for soft fresh-tissue rolloff; Atlas: NeutralToneMapping so rich illustration hues never wash out.
     this.renderer.toneMapping = isReal ? THREE.ACESFilmicToneMapping : isAtlas ? THREE.NeutralToneMapping : THREE.NoToneMapping
