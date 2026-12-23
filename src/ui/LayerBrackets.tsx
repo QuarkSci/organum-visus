@@ -69,7 +69,11 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
         const topbarBot = document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0
         const crumbsBot = document.querySelector('.crumbs')?.getBoundingClientRect().bottom ?? 0
         const dockTop = document.querySelector('.bottom-dock')?.getBoundingClientRect().top ?? H
-        const safeTop = Math.max(narrow ? 108 : 70, topbarBot + 16, crumbsBot + 16)
+        // The virtual slide covers the top left corner: labels that would end up behind it move to its right edge,
+        // or below it when it takes the whole width (side-by-side comparison on a phone).
+        const slide = document.querySelector('.slide-panel')?.getBoundingClientRect()
+        const slideWide = !!slide && slide.right + 8 + (compact ? 25 : 150) > W
+        const safeTop = Math.max(narrow ? 108 : 70, topbarBot + 16, crumbsBot + 16, slideWide ? slide.bottom + 16 : 0)
         const safeBot = Math.max(safeTop + 80, Math.min(H - (narrow ? 120 : 84), dockTop - 18))
 
         // Sort visible items top-to-bottom by midpoint Y for collision-free label stacking.
@@ -115,14 +119,15 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
 
           const rawBx = Math.max(it.ax, it.bx) + (compact ? 6 : 10)
           const rawTipX = rawBx + tick + arm
-          const labelX = Math.max(8, Math.min(rawTipX + 4, maxLabelX))
-          const tipX = Math.min(rawTipX, labelX - 3)
-          const bracketX = Math.min(rawBx + tick, Math.max(Math.max(it.ax, it.bx) + 3, tipX - 4))
 
           const topY = Math.min(it.ay, it.by)
           const botY = Math.max(it.ay, it.by)
           const midY = (topY + botY) * 0.5
           const ly = Math.max(safeTop, Math.min(safeBot, labelY.get(i) ?? midY))
+          let labelX = Math.max(8, Math.min(rawTipX + 4, maxLabelX))
+          if (slide && ly - lh / 2 < slide.bottom + 4 && ly + lh / 2 > slide.top - 4 && labelX < slide.right + 8) labelX = Math.min(slide.right + 8, maxLabelX)
+          const tipX = Math.min(rawTipX, labelX - 3)
+          const bracketX = Math.min(rawBx + tick, Math.max(Math.max(it.ax, it.bx) + 3, tipX - 4))
 
           // Draw "]" bracket + short leader to the label pill.
           if (path) {

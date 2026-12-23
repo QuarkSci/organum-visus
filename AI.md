@@ -481,6 +481,11 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   qaytmaydi va 768 px da sahna nomi "…"siz kesiladi — tasdiqlandi; `S0-bulbus` telefonda kesilishi — aslida engine: oyna o'lchami o'zgarsa kamera
   qayta moslashmaydi (yangi ochilganda sig'adi). CL qo'shimcha topdi: animatsiya qo'lda to'xtatilsa ajratish rangi qoladi; preparat oynasi qavat
   nomlarini yopadi. Beshtasini CL `cl/ag7-fix` da tuzatadi. Tekshirilmagan: haqiqiy iPhone/iPad.
+- 2026-12-23 — ✅ AG-7 tuzatishlari master'da (`cl/ag7-fix`, merge --no-ff): (1) `S1-lens` to'xtaganda/tugaganda 1,2 s da tinch shaklga qaytadi; (2) engine: oyna o'lchami
+  o'zgarsa sahna qayta kadrlanadi, foydalanuvchi burgan ko'rinish saqlanadi; (3) animatsiya to'xtaganda ajratish rangi tozalanadi; (4) sahna nomi "…"
+  bilan qisqaradi, 900 px gacha Viktorina/Manbalar farqi/Demo menyuda; (5) qavat nomlari preparat oynasining o'ng chetiga suriladi.
+  `identify-3d` savollari (kodda tuziladi) 6 sahnada sinaldi: 24/24 to'g'ri. Kuzatuv: Real'da oq va yupqa tuzilmalarda (gavhar kapsulasi,
+  rangdor parda epiteliysi) ajratish rangi xira — savolda qaysi tuzilma yoritilgani qiyin ko'rinadi (ochiq).
 
 ---
 
@@ -638,7 +643,7 @@ Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparat
 | CX-10b gavhar (`S1-lens`) | ✅ (2026-12-23) |
 | AG-6 to'r parda hujayralari | ✅ (2026-12-22) |
 | AG-8 "Rangli" rejimi + AO va kesim tuzatishi | ✅ (2026-12-22) |
-| AG-7 yakuniy QA | ✅ hisobot (2026-12-23); topilgan 5 ta kamchilik — **CL**, `cl/ag7-fix` |
+| AG-7 yakuniy QA | ✅ (2026-12-23), 5 ta tuzatish ham master'da; ochiq: Real'da oq/yupqa tuzilmalarda ajratish rangi xira |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
 → AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-9b (CX) ∥ CX-10a (AG) → CX-10b (CX) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,

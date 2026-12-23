@@ -89,6 +89,8 @@ export class Engine {
   private projA = new THREE.Vector3()
   private projB = new THREE.Vector3()
   private tween: CamTween | null = null
+  /** Pose the engine framed the scene with; while the camera is still there, a window resize frames it again. */
+  private framed: { p: THREE.Vector3; t: THREE.Vector3 } | null = null
   private clock = new THREE.Clock()
   private time = 0
   private raycaster = new THREE.Raycaster()
@@ -223,11 +225,7 @@ export class Engine {
     const isHE = mode === 'he'
     this.scene.environment = isReal || isAtlas ? this.envRT.texture : null
     // Real: ACESFilmic for soft fresh-tissue rolloff; Atlas: NeutralToneMapping so rich illustration hues never wash out.
-    this.renderer.toneMapping = isReal
-      ? THREE.ACESFilmicToneMapping
-      : isAtlas
-        ? THREE.NeutralToneMapping
-        : THREE.NoToneMapping
+    this.renderer.toneMapping = isReal ? THREE.ACESFilmicToneMapping : isAtlas ? THREE.NeutralToneMapping : THREE.NoToneMapping
     this.renderer.toneMappingExposure = isReal ? 0.86 : isAtlas ? 0.92 : 1.0
     // Real: studio PMREM + oblique key + cool rim for sculptural depth without blowing out light tissues.
     // Atlas: clean studio fill with gentler rim so saturated atlas hues stay crisp and distinct.
@@ -331,6 +329,7 @@ export class Engine {
     this.camera.updateProjectionMatrix()
     this.controls.minDistance = dist * 0.03
     this.controls.maxDistance = dist * 5
+    this.framed = { p, t }
     this.flyTo(p, t, this.camera.position.lengthSq() === 0 ? 0 : 0.7)
 
     const info: SceneInfo = {
@@ -408,7 +407,10 @@ export class Engine {
 
   private startAnim(id: string | null) {
     this.stopAnim()
-    if (!id) return
+    if (!id) {
+      this.applyHighlight() // drop the highlight of the last step
+      return
+    }
     const a = this.module?.animations?.find((x) => x.id === id)
     if (!a) return
     // Finish a running camera move first: an animation may set its own view, which the tween would overwrite.
@@ -438,8 +440,7 @@ export class Engine {
     const el = this.time - start
     if (el >= a.duration) {
       this.stopAnim()
-      useOV.setState({ anim: null })
-      this.applyHighlight()
+      useOV.setState({ anim: null }) // -> startAnim(null) restores the highlight
       return
     }
     let step = 0
@@ -480,7 +481,19 @@ export class Engine {
   reset() {
     if (!this.module) return
     const { p, t } = this.framePose(this.module.frame)
+    this.framed = { p, t }
     this.flyTo(p, t)
+  }
+
+  /** The window changed shape (rotated tablet, resized window): frame the scene again, unless the user has moved the camera. */
+  private reframe() {
+    if (!this.module || !this.framed) return
+    const { p: p0, t: t0 } = this.framed
+    const eps = p0.distanceTo(t0) * 0.02 // leftover orbit damping from the previous scene is not a user move
+    if ((this.tween?.p1 ?? this.camera.position).distanceTo(p0) > eps || (this.tween?.t1 ?? this.controls.target).distanceTo(t0) > eps) return
+    const { p, t } = this.framePose(this.module.frame)
+    this.framed = { p, t }
+    this.flyTo(p, t, 0)
   }
 
   /**
@@ -621,6 +634,7 @@ export class Engine {
     this.camera.updateProjectionMatrix()
     const dpr = this.renderer.getPixelRatio()
     this.ao.resize(Math.round(w * dpr), Math.round(h * dpr))
+    this.reframe()
   }
 
   private frame = () => {
