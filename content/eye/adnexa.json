@@ -53,7 +53,7 @@
     ],
     "stain": {
       "he": "#f2b3b5",
-      "look_uz": "qovoq kesimida teri, mushak, tarsal to‘qima va kon’yunktiva farqlanadi. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "qovoq kesimida teri, mushak, tarsal to‘qima va kon’yunktiva farqlanadi."
     }
   },
   {
@@ -111,7 +111,7 @@
     ],
     "stain": {
       "he": "#f2b3b5",
-      "look_uz": "tashqarida yupqa teri, ichkarida kon’yunktiva va ular orasida mushak hamda bezlar. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "tashqarida yupqa teri, ichkarida kon’yunktiva va ular orasida mushak hamda bezlar."
     }
   },
   {
@@ -168,7 +168,7 @@
     ],
     "stain": {
       "he": "#8e508d",
-      "look_uz": "yupqa pushti teri, epiteliy va dermada tuk follikulalari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "yupqa pushti teri, epiteliy va dermada tuk follikulalari."
     }
   },
   {
@@ -225,7 +225,7 @@
     ],
     "stain": {
       "he": "#d9707f",
-      "look_uz": "qovoq terisi ostida pushti ko‘ndalang-targ‘il mushak tutamlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "qovoq terisi ostida pushti ko‘ndalang-targ‘il mushak tutamlari."
     }
   },
   {
@@ -282,7 +282,7 @@
     ],
     "stain": {
       "he": "#d9707f",
-      "look_uz": "qovoq ichida ko‘ndalang-targ‘il mushak tutamlari va tarzal plastinkaga yo‘nalgan pay. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "qovoq ichida ko‘ndalang-targ‘il mushak tutamlari va tarzal plastinkaga yo‘nalgan pay."
     }
   },
   {
@@ -340,7 +340,7 @@
     ],
     "stain": {
       "he": "#ec7c7d",
-      "look_uz": "qovoq ichida zich pushti tolali plastinka va Meybomiy bezlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "qovoq ichida zich pushti tolali plastinka va Meybomiy bezlari."
     }
   },
   {
@@ -398,7 +398,7 @@
     ],
     "stain": {
       "he": "#8e508d",
-      "look_uz": "tarzal plastinkada yirik och sitoplazmali yog‘ bezlari lobulalari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "tarzal plastinkada yirik och sitoplazmali yog‘ bezlari lobulalari."
     },
     "numbers": [
       {
@@ -470,7 +470,7 @@
     ],
     "stain": {
       "he": "#8e508d",
-      "look_uz": "kiprik follikulasi yonida och sitoplazmali kichik yog‘ bezi. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "kiprik follikulasi yonida och sitoplazmali kichik yog‘ bezi."
     }
   },
   {
@@ -525,7 +525,7 @@
     ],
     "stain": {
       "he": "#8e508d",
-      "look_uz": "kiprik follikulasi yaqinida naysimon bez kesimlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "kiprik follikulasi yaqinida naysimon bez kesimlari."
     }
   },
   {
@@ -582,7 +582,7 @@
     ],
     "stain": {
       "he": "#5a2a14",
-      "look_uz": "qovoq erkin chetida tuk o‘qlari va follikulalar kesimlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "qovoq erkin chetida tuk o‘qlari va follikulalar kesimlari."
     }
   },
   {
@@ -639,7 +639,7 @@
     ],
     "stain": {
       "he": "#8e508d",
-      "look_uz": "qovoq ichki yuzasida epiteliy va uning ostida mayda qon tomirli stroma. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "qovoq ichki yuzasida epiteliy va uning ostida mayda qon tomirli stroma."
     }
   },
   {
@@ -697,7 +697,7 @@
     ],
     "stain": {
       "he": "#8e508d",
-      "look_uz": "siyrak biriktiruvchi to‘qima orasida to‘plangan seroz atsinuslar va chiqaruv yo‘llari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "siyrak biriktiruvchi to‘qima orasida to‘plangan seroz atsinuslar va chiqaruv yo‘llari."
     },
     "numbers": [
       {
@@ -785,7 +785,7 @@
     ],
     "stain": {
       "he": "#8e508d",
-      "look_uz": "epiteliy bilan chegaralangan mayda kanalchalar va atrofida biriktiruvchi to‘qima. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "epiteliy bilan chegaralangan mayda kanalchalar va atrofida biriktiruvchi to‘qima."
     },
     "numbers": [
       {

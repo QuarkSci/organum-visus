@@ -59,7 +59,7 @@
     ],
     "stain": {
       "he": "#8e508d",
-      "look_uz": "retina markazida qavatlar markaziy botiqlik tomon yupqalashadi. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+      "look_uz": "retina markazida qavatlar markaziy botiqlik tomon yupqalashadi."
     },
     "numbers": [
       {
@@ -196,7 +196,7 @@
     ],
     "stain": {
       "he": "#a98ac6",
-      "look_uz": "retinal qatlamlar nerv diski tomon yig‘iladi; fotoretseptor qavati diskda uziladi. Atlas 125-rasmi yarim sxematik, alohida H&E mikrofoto emas."
+      "look_uz": "retinal qatlamlar nerv diski tomon yig‘iladi; fotoretseptor qavati diskda uziladi."
     }
   },
   {
@@ -250,7 +250,7 @@
     ],
     "stain": {
       "he": "#ec7c7d",
-      "look_uz": "ko‘ruv nervi chiqishida tolali plastinka va undan o‘tuvchi nerv tutamlari. Atlasning 59–62-betlarida alohida H&E tasviri yo‘q."
+      "look_uz": "ko‘ruv nervi chiqishida tolali plastinka va undan o‘tuvchi nerv tutamlari."
     }
   }
 ]

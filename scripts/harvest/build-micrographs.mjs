@@ -1006,15 +1006,37 @@ function inferSids(text, title = '') {
   return out.filter((id) => validSids.has(id));
 }
 
+// Site, title, WSI and stain badges are on the card already: the caption only names the stain and the main structures.
+const UZ_STAINS = { HE: 'H&E', EM: 'Elektron mikroskopiya', PAS: 'PAS', silver: 'Kumushlash', toluidine: "Toluidin ko'ki" };
+
+const TITLE_LEADS = [
+  [/fovea|macula/i, 'fovea'],
+  [/retina/i, 'retina'],
+  [/retina/i, 'r04-onl'],
+  [/retina/i, 'r06-inl'],
+  [/optic (nerve|dis[ck])/i, 'n-opticus'],
+  [/cornea/i, 'cornea'],
+  [/limbus/i, 'limbus'],
+  [/sclera/i, 'sclera'],
+  [/choroid/i, 'choroidea'],
+  [/ciliary/i, 'corpus-ciliare'],
+  [/\biris\b/i, 'iris'],
+  [/\blens\b/i, 'lens'],
+  [/eyelid/i, 'palpebra'],
+  [/conjunctiva/i, 'conjunctiva'],
+  [/lacrimal/i, 'glandula-lacrimalis'],
+];
+
 function buildUzCaptionForLink(item, sids) {
-  const topNames = sids
-    .slice(0, 6)
+  // The structure named in the title comes first ("Retina 10" → To'r parda), then the rest in sids order.
+  const lead = TITLE_LEADS.filter(([re, id]) => re.test(item.title) && sids.includes(id)).map(([, id]) => id);
+  const names = [...new Set([...lead, ...sids])]
     .map((id) => UZ_NAMES[id])
     .filter(Boolean)
+    .slice(0, 3)
     .join(', ');
-  const wsiNote = item.wsi ? "Interaktiv zoom qilinadigan virtual preparat (WSI): " : "Universitet gistologiya atlasi kesimi: ";
-  const stainNote = item.stain === 'EM' ? 'elektron mikroskopiyada ' : item.stain === 'HE' ? 'H&E bo\'yog\'ida ' : '';
-  return `${wsiNote}${stainNote}${topNames} tuzilmalari ko'rsatilgan.`;
+  const stain = UZ_STAINS[item.stain];
+  return `${stain ? `${stain}: ` : ''}${names}.`;
 }
 
 function assertValidSids(entryId, sids) {

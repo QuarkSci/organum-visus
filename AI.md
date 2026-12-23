@@ -645,8 +645,11 @@ Ma'lum kichik qoldiqlar (jadvalga kiritilsin): Meybomiy atsinuslari H&E preparat
 #### AG-9 — Panellar tartibi va yorug' rejim   · Bog'liq: yo'q (CX-11 bilan parallel)
 Etalon: https://quarksci.github.io/neuro-atlas, kodi `/Users/apple/Documents/Loyihalar/neuro-atlas` (**faqat o'qish**: `src/ui/Header.tsx`,
 `src/store/useAtlas.ts`, `src/index.css`, `src/scene/BrainScene.ts`dagi `light` fon va yorug'lik).
+**So'z qoidasi (hamma vazifalar uchun):** NeuroAtlas'dan tartib va uslub olinadi, so'zlar emas. Har yozuv shu saytning vazifasidan kelib chiqadi.
+Bu sayt "atlas" deb atalmaydi ("3D model"); "atlas" faqat kitob manbasi uchun ("📙 Atlas s.61"). Ekranga ichki eslatma, vazifa kodi (CX-1 va h.k.)
+yoki bir qolipdagi takror gap chiqmaydi.
 - **Chap panel**, yig'iladi: logo, sahnalar ro'yxati, joriy sahna qavatlari (`info.layers`; bosilsa tanlanadi). Telefonda ustiga ochiladi.
-- **Yuqori o'rtada** bitta kalta panel: [chap panel | Atlas | O'rganish | qidiruv]. "O'rganish" ichida Viktorina va Manbalar farqi. Qidiruv:
+- **Yuqori o'rtada** bitta kalta panel: [chap panel | 3D model | O'rganish | qidiruv]. "O'rganish" ichida Viktorina va Manbalar farqi. Qidiruv:
   registry nomlari (uz/la/en), tanlansa sahnasi ochilib tuzilma ajratiladi. Sahna yo'li (breadcrumb) saqlanadi.
 - **O'ngda** ko'rinishni tiklash va "⋯" menyu: Ko'rinish (Qora/Oq), Til (uz/la/en), Demo.
 - **Pastda** bitta panel: [Real|Rangli|H&E|Sxema] [Kesish] [Ajratish] [Hujayralar] [animatsiyalar]. `S0-development` slideri uning ustida turadi.

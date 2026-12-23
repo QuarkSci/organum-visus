@@ -13,7 +13,7 @@ const sceneTitle = (key: SceneKey) => (key === '_example' ? 'Namuna' : (sceneMet
 /**
  * Top chrome (NeuroAtlas layout):
  * - Top-left: brand mark & wordmark when sidebar is closed (clicking opens sidebar)
- * - Top-center: compact pill [sidebar | Atlas | O'rganish | search], with breadcrumb below
+ * - Top-center: compact pill [sidebar | 3D model | O'rganish | search], with breadcrumb below
  * - Top-right: [reset view | ⋯ menu (language, demo; theme added next)]
  */
 export function Header() {
@@ -46,7 +46,7 @@ function Identity() {
   )
 }
 
-/** Compact top-center tab bar: [sidebar toggle | Atlas | O'rganish | search]. */
+/** Compact top-center tab bar: [sidebar toggle | 3D model | O'rganish | search]. */
 function TabBar() {
   const sidebar = useOV((s) => s.sidebar)
   const panel = useOV((s) => s.panel)
@@ -56,7 +56,7 @@ function TabBar() {
   const isLearn = panel === 'quiz' || panel === 'diff'
   const isSearch = panel === 'search'
 
-  const openAtlas = () => {
+  const openModel = () => {
     const s = useOV.getState()
     if (s.panel === 'quiz' || s.panel === 'diff') s.setPanel(null)
   }
@@ -85,8 +85,8 @@ function TabBar() {
         <PanelLeft size={18} />
       </button>
       <div className="tab-group" role="tablist">
-        <button role="tab" className={`tab ${!isLearn ? 'active' : ''}`} aria-selected={!isLearn} onClick={openAtlas}>
-          {S.tabAtlas}
+        <button role="tab" className={`tab ${!isLearn ? 'active' : ''}`} aria-selected={!isLearn} onClick={openModel}>
+          {S.tabModel}
         </button>
         <button role="tab" className={`tab ${isLearn ? 'active' : ''}`} aria-selected={isLearn} onClick={openLearn}>
           {S.tabLearn}

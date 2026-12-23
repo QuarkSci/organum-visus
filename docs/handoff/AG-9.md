@@ -72,3 +72,9 @@ Yo'q. Barcha mezonlar tekshirildi.
 4. `S0-development` slideri pastki panelni yopardi: endi panelning haqiqiy balandligidan (`--dock-h`) hisoblanadi.
 5. Masshtab chizig'i qavat nomini yopardi; yorug' rejimda "Ajratish" yo'lagi ko'rinmasdi; bir qator matnlar kontrasti 4,5 dan past edi.
 6. Hujayra ko'ruvchining qora rejimdagi yorug'ligi o'zgargan edi, qaytarildi. Qidiruv "tor parda"ni ham topadi.
+
+### So'zlar tuzatishi (CL, 2026-12-23, foydalanuvchi talabi)
+- "Atlas" → "3D model" (uz, en), en rang rejimi "Colour", "Chap panel" → "Sahnalar ro'yxati", "Ko'rinish" → "Fon"; ekrandagi "CX-1" kodi olindi.
+- `stain.look_uz` dan 41 ta takror ichki eslatma ("Atlas 125-rasmi yarim sxematik…") olib tashlandi, gistologik tavsif o'zgarmadi.
+- 149 ta havola kartasi izohi qisqardi (bo'yoq + 3 ta asosiy tuzilma); bir xil izoh kartadan kartaga qaytarilmaydi. Generator ham yangilandi.
+- Tekshirildi: uz/la/en × 1440, 1280, 768, 390 px, konsol 0. Rasm: `docs/qa/AG-9-cl-words.jpg`.
