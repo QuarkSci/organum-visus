@@ -490,6 +490,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   oq to'qimada ham ko'rinadi. H&E'da tus o'zgarmaydi, faqat ochartiriladi; Sxema/Rangli'da o'zi ko'k tuzilmalar ham ochartiriladi. O'lchov (10 sahna,
   4 rejim, ~145 tuzilma): Real'da xira ajratilganlar 109 → 15, o'rtacha farq 11 → 69; hech bir tuzilma sezilarli yomonlashmadi. Qolgan xiralar juda
   yupqa, kichik yoki shaffof (masalan, `ciliary-basal`, `camera-posterior`).
+- 2026-12-23 — Oyna ostidagi nomlar (`cl/oyna-nomlar`): jonli saytda oynalar xiralashmas edi — `backdrop-filter` yonida `-webkit-` varianti ham
+  yozilgani uchun build faqat `-webkit-` ni qoldirgan (Chrome uni tanimaydi). Endi faqat prefikssiz yoziladi, prefiksni build qo'shadi. Qavat nomlari
+  ochiq oynadan chetda turadi, oyna orqasidagi qavatlarga nom chiqmaydi. Build versiyada tekshirildi (4 o'lcham). Ochiq (telefon): ma'lumot
+  oynasi ochilganda model uning orqasida qoladi; `S1-uvea`da pastki tugmalar paneli oynaning quyi qismini yopadi.
 
 ---
 

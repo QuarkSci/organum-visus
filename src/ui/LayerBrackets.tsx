@@ -74,12 +74,20 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
         const slide = document.querySelector('.slide-panel')?.getBoundingClientRect()
         const slideWide = !!slide && slide.right + 8 + (compact ? 25 : 150) > W
         const safeTop = Math.max(narrow ? 108 : 70, topbarBot + 16, crumbsBot + 16, slideWide ? slide.bottom + 16 : 0)
-        const safeBot = Math.max(safeTop + 80, Math.min(H - (narrow ? 120 : 84), dockTop - 18))
+        // The open side panel (a bottom sheet on a phone): layers behind it get no label, the other labels stay clear of it.
+        const side = document.querySelector('.inspector')?.getBoundingClientRect()
+        const sheet = !!side && side.left < W * 0.3
+        const safeBot = Math.max(safeTop + 80, Math.min(H - (narrow ? 120 : 84), dockTop - 18, sheet ? side.top - 18 : H))
+        const isVisible = (it: ProjectedLayer) => {
+          if (!it.visible || !side) return it.visible
+          const y = (it.ay + it.by) * 0.5
+          return sheet ? y < side.top : Math.max(it.ax, it.bx) < side.left || y < side.top || y > side.bottom
+        }
 
         // Sort visible items top-to-bottom by midpoint Y for collision-free label stacking.
         const vis = items
           .map((it, idx) => ({ it, idx, midY: (it.ay + it.by) * 0.5 }))
-          .filter((x) => x.it.visible)
+          .filter((x) => isVisible(x.it))
           .sort((a, b) => a.midY - b.midY)
 
         const maxGap = vis.length > 1 ? Math.floor((safeBot - safeTop) / (vis.length - 1)) : 28
@@ -107,7 +115,7 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
           const it = items[i]
           const path = pathRefs.current[`${i}:${it.sid}`]
           const label = labelRefs.current[`${i}:${it.sid}`]
-          if (!it.visible) {
+          if (!isVisible(it)) {
             if (path) path.setAttribute('d', '')
             if (label) label.style.transform = 'translate3d(-9999px, -9999px, 0)'
             continue
@@ -115,7 +123,7 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
 
           const lw = label?.offsetWidth || (compact ? 25 : 150)
           const lh = label?.offsetHeight || (compact ? 25 : 26)
-          const maxLabelX = Math.max(8, W - lw - 8)
+          const maxLabelX = Math.max(8, (side && !sheet ? side.left : W) - lw - 8)
 
           const rawBx = Math.max(it.ax, it.bx) + (compact ? 6 : 10)
           const rawTipX = rawBx + tick + arm
