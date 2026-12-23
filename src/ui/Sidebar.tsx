@@ -32,6 +32,7 @@ export function Sidebar() {
   const info = useOV((s) => s.info)
   const selected = useOV((s) => s.selected)
   const mode = useOV((s) => s.mode)
+  const light = useOV((s) => s.theme === 'light')
   const lang = useOV((s) => s.lang)
   const hideNames = useOV((s) => s.hideNames)
   const S = t(lang)
@@ -106,7 +107,7 @@ export function Sidebar() {
                       }}
                     >
                       <span className="side-badge">{badges[i]}</span>
-                      <span className="side-swatch" style={{ background: colorFor(l.sid, mode) }} />
+                      <span className="side-swatch" style={{ background: colorFor(l.sid, mode, light) }} />
                       <span className="side-item-label">{cleanLayerName(layerNames[i])}</span>
                     </button>
                   )

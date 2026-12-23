@@ -160,13 +160,13 @@ export interface TissueMaterialOpts {
 }
 
 /** Create a MeshPhysicalMaterial configured for organum-visus tissue rendering. */
-export function createTissueMaterial(sid: string, mode: ViewMode, opts?: TissueMaterialOpts): THREE.MeshPhysicalMaterial {
+export function createTissueMaterial(sid: string, mode: ViewMode, opts?: TissueMaterialOpts, light = false): THREE.MeshPhysicalMaterial {
   const transparent = !!opts?.transparent || (opts?.opacity ?? 1) < 1
   const opacity = opts?.opacity ?? 1
   const normalMap = getOrganicNormalMap()
 
   const mat = new THREE.MeshPhysicalMaterial({
-    color: colorFor(sid, mode),
+    color: colorFor(sid, mode, light),
     metalness: 0,
     clearcoat: 0, // strict project rule
     transparent,
@@ -181,21 +181,22 @@ export function createTissueMaterial(sid: string, mode: ViewMode, opts?: TissueM
   mat.userData.hi = { value: new THREE.Vector4(0, 0, 0, 0) }
   mat.userData.hiShade = { value: 1 }
   mat.onBeforeCompile = injectHighlight
-  applyMaterialMode(mat, mode)
+  applyMaterialMode(mat, mode, light)
   return mat
 }
 
 /** Update a cached tissue material when switching between 'real', 'he', and 'schema'. */
-export function applyMaterialMode(mat: THREE.MeshPhysicalMaterial, mode: ViewMode) {
+export function applyMaterialMode(mat: THREE.MeshPhysicalMaterial, mode: ViewMode, light = false) {
   const sid = String(mat.userData.sid ?? '')
-  const hex = colorFor(sid, mode)
+  const hex = colorFor(sid, mode, light)
   mat.color.set(hex)
   mat.clearcoat = 0
 
   if (mode === 'real') {
     const p = tissueProfile(sid)
     mat.roughness = p.roughness
-    mat.sheen = p.sheen
+    // The whitish sheen is what bleaches the lens on the light backdrop.
+    mat.sheen = light && stainClass(sid) === 'lens' ? p.sheen * 0.3 : p.sheen
     mat.sheenRoughness = p.sheenRoughness
     // Warm tissue sheen tinted slightly by the structure color for a gentle subsurface glow.
     mat.sheenColor.set(hex).lerp(WARM_SUBSURFACE, 0.55)

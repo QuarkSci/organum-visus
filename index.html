@@ -1,11 +1,25 @@
 <!doctype html>
-<html lang="uz" class="dark">
+<html lang="uz" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Ko'ruv a'zosi gistologiyasi: interaktiv 3D model — a'zodan qavatga, hujayradan diskka; Preparat (H&E) rejimi, har bir fakt manbasi bilan." />
-    <meta name="theme-color" content="#0e1118" />
+    <meta name="theme-color" content="#dde3ec" />
+    <style>
+      html { background: #d2dae5; }
+      html.dark { background: #0e1118; }
+    </style>
+    <script>
+      // Light by default; a saved dark choice is applied before the first paint (same key as src/store/useOV.ts).
+      try {
+        if (localStorage.getItem('ov:theme') === 'dark') {
+          document.documentElement.classList.add('dark')
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]').content = '#0e1118'
+        }
+      } catch (e) {}
+    </script>
     <title>Organum Visus</title>
   </head>
   <body>

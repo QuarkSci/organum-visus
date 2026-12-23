@@ -47,7 +47,7 @@ interface OVState {
   selected: string | null
   hovered: string | null
   mode: ViewMode
-  /** UI & 3D theme: dark studio (default) or light room. Persisted in ov:theme. */
+  /** UI & 3D theme: light room (default) or dark studio. A theme the user picked is kept in ov:theme (index.html reads it too). */
   theme: Theme
   /** v2 cell level: show meshes tagged userData.cellLayer (cells inside the layers). */
   cells: boolean
@@ -115,10 +115,11 @@ const applyTheme = (theme: Theme) => {
   if (typeof document === 'undefined') return
   document.documentElement.classList.toggle('dark', theme === 'dark')
   document.documentElement.dataset.theme = theme
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0e1118' : '#dde3ec')
 }
 
 const initialTheme = (): Theme => {
-  const theme: Theme = saved('theme') === 'light' ? 'light' : 'dark'
+  const theme: Theme = saved('theme') === 'dark' ? 'dark' : 'light'
   applyTheme(theme)
   return theme
 }

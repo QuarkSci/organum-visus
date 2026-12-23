@@ -506,6 +506,9 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   Ochiq: 768 px da preparat + ma'lumot oynasi birga ochilsa bitta nom 4 px yopiladi; yorug' rejimda gavhar och; haqiqiy iPhone/iPad (foydalanuvchi).
 - 2026-12-24 — ✅ Chap panel nomlari master'da (`cl/panel-kodlar` `b1f5172`, merge --no-ff, foydalanuvchi "ha" dedi): "S2-retina" kabi ichki kodlar olindi,
   uzun sahna nomi kesilmaydi, ikkinchi qatorga o'tadi. Tekshirildi: 4 o'lcham, konsol 0, tsc, build, validator 112/112.
+- 2026-12-24 — ✅ Pastki panel va oq fon master'da (`cl/pastki-panel` `083c698`, merge --no-ff, foydalanuvchi "ha" dedi): asosiy qator hamma sahnada bir xil,
+  sozlama (kesim, ajratish, animatsiyalar) ustidagi kichik qatorda, telefonda doim 2 qator. **Standart fon endi oq**; tanlangan fon saqlanadi. Oq fonda Real'da
+  gavhar to'qroq (`REAL_LIGHT`, `palette.ts`), qora fon o'zgarmadi. Tekshirildi: 10 sahna × 4 o'lcham × 2 fon ustma-ust 0, konsol 0, 60 fps.
 
 ---
 
