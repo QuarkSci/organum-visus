@@ -276,7 +276,7 @@ button { cursor: pointer; }
 .side-item:hover:not(:disabled) { background: var(--fa-fill); color: var(--foreground); }
 .side-item:disabled { opacity: 0.4; cursor: default; }
 .side-item.active { background: var(--fa-accent-soft); color: var(--fa-accent-text); font-weight: 600; }
-.side-item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-item-label { flex: 1; min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
 .side-item-meta { font-size: 10.5px; color: var(--fa-muted); flex-shrink: 0; }
 .side-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; font-size: 10.5px; font-weight: 700; background: var(--fa-fill); color: var(--foreground); flex-shrink: 0; }
 .side-item.active .side-badge { background: var(--fa-accent-solid); color: #fff; }
