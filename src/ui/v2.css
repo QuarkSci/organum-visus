@@ -47,7 +47,6 @@
   background: rgba(18, 22, 32, 0.68);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   white-space: nowrap;
   max-width: min(290px, 44vw);
   pointer-events: auto;
@@ -126,7 +125,6 @@
   padding: 20px;
   background: rgba(8, 10, 16, 0.62);
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   animation: cell-fade-in 0.22s ease-out both;
 }
 
@@ -240,7 +238,6 @@
   background: rgba(14, 18, 28, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   white-space: nowrap;
   max-width: 210px;
   overflow: hidden;
