@@ -100,8 +100,11 @@ export class Engine {
   private tween: CamTween | null = null
   /** Pose the engine framed the scene with; while the camera is still there, a window resize frames it again. */
   private framed: { p: THREE.Vector3; t: THREE.Vector3 } | null = null
-  /** Smoothed vertical view offset (CSS px) to lift the 3D model above the bottom sheet on phones. */
-  private viewOffsetY = 0
+  /** Smoothed view offset (CSS px) that keeps the model clear of the phone bottom sheet and the open sidebar. */
+  private viewOffset = new THREE.Vector2()
+  private viewGoal = new THREE.Vector2()
+  private viewGoalAt: number | null = null
+  private viewKey = ''
   private clock = new THREE.Clock()
   private time = 0
   private raycaster = new THREE.Raycaster()
@@ -662,34 +665,73 @@ export class Engine {
     const h = this.host.clientHeight || 1
     this.renderer.setSize(w, h, false)
     this.camera.aspect = w / h
-    this.applyViewOffset(w, h, this.viewOffsetY)
+    this.applyViewOffset(w, h)
     const dpr = this.renderer.getPixelRatio()
     this.ao.resize(Math.round(w * dpr), Math.round(h * dpr))
     this.reframe()
   }
 
-  /** Shift the projection vertically so the 3D model sits in the clear upper area when a phone bottom sheet is open. */
-  private applyViewOffset(w: number, h: number, offsetY: number) {
-    if (Math.abs(offsetY) > 0.5) this.camera.setViewOffset(w, h, 0, offsetY, w, h)
+  /** Shift the projection (CSS px) so the model sits in the part of the screen no panel covers. */
+  private applyViewOffset(w: number, h: number) {
+    const { x, y } = this.viewOffset
+    if (Math.abs(x) > 0.5 || Math.abs(y) > 0.5) this.camera.setViewOffset(w, h, x, y, w, h)
     else this.camera.clearViewOffset()
     this.camera.updateProjectionMatrix()
+  }
+
+  /**
+   * Where the model should sit: above the bottom sheet on a phone, right of the open sidebar on a wide screen
+   * (below 1024 px the sidebar is an overlay and moves nothing). offsetTop / offsetLeft ignore the panels' own slide-in animation.
+   */
+  private viewOffsetGoal(w: number, h: number, sheet: boolean, sidebar: boolean) {
+    const goal = new THREE.Vector2()
+    const panel = document.querySelector<HTMLElement>('.inspector')
+    if (sheet && panel) {
+      const crumbs = document.querySelector<HTMLElement>('.crumbs')
+      const top = crumbs ? crumbs.offsetTop + crumbs.offsetHeight + 6 : 0
+      goal.y = h / 2 - (top + panel.offsetTop) / 2
+      // Never push the top of the model under the breadcrumb.
+      const cam = this.camera.clone()
+      cam.clearViewOffset()
+      cam.position.copy(this.tween?.p1 ?? this.camera.position)
+      cam.lookAt(this.tween?.t1 ?? this.controls.target)
+      cam.updateMatrixWorld()
+      const { min, max } = this.bounds
+      let ndcTop = -1
+      const v = new THREE.Vector3()
+      for (let i = 0; i < 8; i++) ndcTop = Math.max(ndcTop, v.set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).project(cam).y)
+      const modelTop = ((1 - ndcTop) / 2) * h
+      if (modelTop > top) goal.y = Math.min(goal.y, modelTop - top)
+      goal.y = Math.max(0, Math.round(goal.y))
+    } else if (sidebar) {
+      const bar = document.querySelector<HTMLElement>('.sidebar')
+      const left = bar ? bar.offsetLeft + bar.offsetWidth : 0
+      goal.x = Math.round(((panel ? w - panel.offsetLeft : 0) - left) / 2)
+    }
+    return goal
   }
 
   private stepViewOffset(dt: number) {
     const w = this.host.clientWidth || 1
     const h = this.host.clientHeight || 1
     const st = useOV.getState()
-    const sheetOpen = w <= 767 && (st.selected !== null || st.panel !== null)
-    const target = sheetOpen ? Math.round(h * 0.21) : 0
-    if (Math.abs(target - this.viewOffsetY) < 0.5) {
-      if (this.viewOffsetY !== target) {
-        this.viewOffsetY = target
-        this.applyViewOffset(w, h, target)
-      }
-      return
+    const panel = st.selected !== null || st.panel !== null
+    const sheet = w <= 767 && panel
+    const sidebar = w >= 1024 && st.sidebar
+    const key = [w, h, sheet, sidebar, sidebar && panel, st.panel, st.scene, st.ready].join()
+    if (key !== this.viewKey) {
+      this.viewKey = key
+      // A tap opens the panel: hold the model still until a double tap can no longer follow, or its second tap would miss.
+      this.viewGoalAt = this.time + (st.selected !== null ? 0.38 : 0)
     }
-    this.viewOffsetY += (target - this.viewOffsetY) * Math.min(1, dt * 11)
-    this.applyViewOffset(w, h, this.viewOffsetY)
+    if (this.viewGoalAt !== null && this.time >= this.viewGoalAt) {
+      this.viewGoalAt = null
+      this.viewGoal.copy(this.viewOffsetGoal(w, h, sheet, sidebar))
+    }
+    if (this.viewOffset.equals(this.viewGoal)) return
+    this.viewOffset.lerp(this.viewGoal, Math.min(1, dt * 11))
+    if (this.viewOffset.distanceTo(this.viewGoal) < 0.5) this.viewOffset.copy(this.viewGoal)
+    this.applyViewOffset(w, h)
   }
 
   private frame = () => {

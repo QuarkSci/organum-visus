@@ -19,11 +19,12 @@ function layerBadges(numbered: string[], shown: string[]): string[] {
   return shown.map((n, i) => nums[i] ?? n.charAt(0).toUpperCase())
 }
 
-const isMobile = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+/** Phone and upright iPad: the sidebar is an overlay that closes after a choice. */
+const isOverlay = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
 
 /**
  * Collapsible left sidebar (NeuroAtlas pattern): brand mark, scene list, and current scene's layers.
- * Floats on the left on desktop; opens as an overlay sheet on phones.
+ * Floats on the left on desktop; opens as an overlay on phones and upright iPads.
  */
 export function Sidebar() {
   const open = useOV((s) => s.sidebar)
@@ -43,8 +44,8 @@ export function Sidebar() {
     layerNames,
   )
 
-  const closeOnMobile = () => {
-    if (isMobile()) useOV.getState().setSidebar(false)
+  const closeOverlay = () => {
+    if (isOverlay()) useOV.getState().setSidebar(false)
   }
 
   return (
@@ -76,7 +77,7 @@ export function Sidebar() {
                   disabled={!built}
                   onClick={() => {
                     useOV.getState().openScene(k, { push: false })
-                    closeOnMobile()
+                    closeOverlay()
                   }}
                 >
                   <span className="side-item-label">{sceneTitle(k)}</span>
@@ -101,7 +102,7 @@ export function Sidebar() {
                       className={`side-item side-layer ${active ? 'active' : ''}`}
                       onClick={() => {
                         useOV.getState().select(l.sid)
-                        closeOnMobile()
+                        closeOverlay()
                       }}
                     >
                       <span className="side-badge">{badges[i]}</span>

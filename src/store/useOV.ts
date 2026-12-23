@@ -109,7 +109,7 @@ const save = (k: string, v: string) => {
   }
 }
 
-const isPhone = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+const sidebarIsOverlay = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
 
 const applyTheme = (theme: Theme) => {
   if (typeof document === 'undefined') return
@@ -125,7 +125,7 @@ const initialTheme = (): Theme => {
 
 const initialSidebar = (): boolean => {
   const s = saved('sidebar')
-  if (s !== null) return s === '1' && !isPhone()
+  if (s !== null) return s === '1' && !sidebarIsOverlay()
   return typeof window !== 'undefined' && window.innerWidth >= 1100
 }
 

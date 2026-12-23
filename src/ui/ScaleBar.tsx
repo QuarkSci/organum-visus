@@ -45,7 +45,7 @@ export function ScaleBar() {
 
   if (!scale) return null
   return (
-    <div className="scale-bar glass">
+    <div className="scale-bar glass dense">
       <span ref={text} />
       <div ref={rule} className="rule" />
       <span className="unit">{scale}</span>

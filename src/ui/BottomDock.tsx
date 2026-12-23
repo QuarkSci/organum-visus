@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { FlipVertical2, Microscope, Play, Scissors, Square, UnfoldVertical } from 'lucide-react'
 import { Slider } from '@/components/ui/slider'
 import type { ViewMode } from '@/contract'
@@ -14,6 +15,17 @@ export function BottomDock() {
   const cells = useOV((s) => s.cells)
   const lang = useOV((s) => s.lang)
   const S = t(lang)
+  const dock = useRef<HTMLDivElement>(null)
+  const shown = !!info
+  // The strip wraps to 2–4 rows on narrow screens: panels that sit on top of it (S0-development) read its real height.
+  useEffect(() => {
+    const el = dock.current
+    const studio = el?.closest<HTMLElement>('.studio')
+    if (!el || !studio) return
+    const ro = new ResizeObserver(() => studio.style.setProperty('--dock-h', `${el.offsetHeight}px`))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [shown])
   if (!info) return null
   const st = useOV.getState()
   const modes: [ViewMode, string][] = [
@@ -24,7 +36,7 @@ export function BottomDock() {
   ]
 
   return (
-    <div className="bottom-dock">
+    <div className="bottom-dock" ref={dock}>
       <AnimationCard />
       <div className="tool-strip glass lens">
         <div className={`seg ${mode === 'he' ? 'he-on' : ''}`}>

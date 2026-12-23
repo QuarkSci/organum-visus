@@ -6,11 +6,11 @@ import { useOV } from '@/store/useOV'
 import { goTo } from './nav'
 import { t } from './strings'
 
-/** Normalize apostrophes and case so Uzbek queries like "to'r" / "toʻr" / "tor" match reliably. */
+/** Drop apostrophes and case so Uzbek queries like "to'r" / "toʻr" / "tor" all match. */
 function norm(s: string): string {
   return s
     .toLowerCase()
-    .replace(/[ʻ’'`]/g, "'")
+    .replace(/[ʻʼ‘’'`]/g, '')
     .trim()
 }
 
@@ -92,14 +92,7 @@ export function SearchPanel() {
       </div>
       <div className="search-box">
         <Search size={16} className="search-ico" />
-        <input
-          ref={inputRef}
-          type="search"
-          value={query}
-          placeholder={S.searchPlaceholder}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={onKeyDown}
-        />
+        <input ref={inputRef} type="search" value={query} placeholder={S.searchPlaceholder} onChange={(e) => setQuery(e.target.value)} onKeyDown={onKeyDown} />
         {query && (
           <button className="icon-button search-clear" aria-label={S.close} onClick={() => setQuery('')}>
             <X size={14} />

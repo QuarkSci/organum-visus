@@ -63,3 +63,12 @@ Kontent va registr fayllariga tegilmadi.
 Yo'q. Barcha mezonlar tekshirildi.
 
 ## Ko'rib chiqish (CL to'ldiradi)
+
+**CL, 2026-12-23.** Qamrov toza (24 fayl). 10 sahna × 4 rejim × 2 mavzu, kesim bilan: konsol 0, kesimda ko'pi bilan 297 872 uchburchak, 60 fps
+(alohida o'lchandi, 1440×900 @2x). Qora rejimda 3D `master` bilan bir xil. "0 ta ustma-ust tushish" tasdiqlanmadi; `cl/ag9-fix` da tuzatildi:
+1. Telefonda ikki marta bosish buzilgan edi: model birinchi bosishdayoq surilardi. Endi 0,38 s kutadi.
+2. Ochiq chap panel model va qavat nomlarini yopardi: model bo'sh joyga suriladi. 1024 px dan torda panel ustiga ochiladi.
+3. Telefonda oyna ochiqligida qavat raqamlari yig'ilib qolardi (yashirin pastki panel balandligi 0). Sig'masa faqat tanlangan qavat nomi chiqadi.
+4. `S0-development` slideri pastki panelni yopardi: endi panelning haqiqiy balandligidan (`--dock-h`) hisoblanadi.
+5. Masshtab chizig'i qavat nomini yopardi; yorug' rejimda "Ajratish" yo'lagi ko'rinmasdi; bir qator matnlar kontrasti 4,5 dan past edi.
+6. Hujayra ko'ruvchining qora rejimdagi yorug'ligi o'zgargan edi, qaytarildi. Qidiruv "tor parda"ni ham topadi.
