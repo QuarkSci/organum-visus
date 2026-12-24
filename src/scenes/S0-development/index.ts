@@ -6,8 +6,8 @@ import { nucleiOf, sweptGeometry } from './solid'
 
 let control: Control | undefined
 
-/** Colour source per tissue: the adult structure it becomes. Every mesh is picked as 'development'. */
-const stainOf: Record<PartName, string> = { stalk: 'n-opticus', outer: 'r01-rpe', inner: 'retina', lens: 'lens-epi', fibres: 'lens-fibers', skin: 'palpebra-skin' }
+/** Colour name per tissue (engine/palette.ts). Every mesh is picked as 'development'. */
+const stainOf: Record<PartName, string> = { stalk: 'dev-stalk', outer: 'dev-outer', inner: 'dev-inner', lens: 'dev-lens', fibres: 'dev-fibres', skin: 'dev-skin' }
 const nuclei: Partial<Record<PartName, number>> = { stalk: 28, outer: 72, inner: 96, lens: 60, skin: 84 }
 
 function buildEye(ctx: SceneCtx) {
@@ -35,9 +35,9 @@ function buildEye(ctx: SceneCtx) {
     shape.holes.push(new THREE.Path(arc(-w, false).slice(0, 64)))
     return shape
   }
-  const brainMaterial = ctx.material('n-opticus')
-  const front = add(new THREE.Mesh(new THREE.BufferGeometry(), brainMaterial), 'forebrain-front', 'n-opticus')
-  const behind = add(new THREE.Mesh(new THREE.BufferGeometry(), brainMaterial), 'forebrain', 'n-opticus')
+  const brainMaterial = ctx.material(stainOf.stalk)
+  const front = add(new THREE.Mesh(new THREE.BufferGeometry(), brainMaterial), 'forebrain-front', stainOf.stalk)
+  const behind = add(new THREE.Mesh(new THREE.BufferGeometry(), brainMaterial), 'forebrain', stainOf.stalk)
   let gapNow = -1
   function updateBrain(gap: number) {
     if (Math.abs(gap - gapNow) < 0.05) return
@@ -61,6 +61,8 @@ function buildEye(ctx: SceneCtx) {
   const total = Object.values(nuclei).reduce((s, n) => s + n, 0)
   const dots: InstancedMesh = add(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), ctx.material('keratocyte'), total), 'nuclei', 'keratocyte')
   dots.userData.cellLayer = true
+  // The model is already open at z = 0, so its middle lies far behind the eye: let the default cut pass just behind the open face.
+  dots.userData.cutBox = new THREE.Box3(new THREE.Vector3(-60, -10, 0), new THREE.Vector3(-60, 10, 39.4))
 
   return (t: number) => {
     const shape = shapeAt(t)

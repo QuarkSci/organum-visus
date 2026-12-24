@@ -204,6 +204,9 @@ const scene: SceneModule = {
     buildEpiscleralVessels(ctx)
     buildRectusTendons(ctx)
     buildCiliaryAndZonuleDetails(ctx)
+
+    // The globe is already open at z = 0: the default cut passes just behind that face, so the lens and the nerve stay in it.
+    ctx.root.children[0].userData.cutBox = new THREE.Box3(new THREE.Vector3(-1, -1, 0), new THREE.Vector3(1, 1, 12.5))
   },
 }
 

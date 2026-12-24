@@ -224,6 +224,12 @@ export function CellViewer() {
     const radius = Math.max(8, size.length() * 0.5)
     const viewDir = new THREE.Vector3(0.56, 0.44, 0.7).normalize() // 3/4 oblique angle
 
+    // On a phone, side labels would cover a model that is not much taller than wide: put them in rows above and below it instead.
+    const slender = Math.hypot(size.x, size.z) < size.y * 0.6
+    const half = Math.ceil(anchors.length / 2)
+    const useRows = () => !slender && host.clientWidth < 560
+    const rowsHeight = () => 16 + Math.ceil(half / 2) * 38
+
     const resetCamera = () => {
       const w = host.clientWidth || 800
       const h = host.clientHeight || 500
@@ -231,8 +237,9 @@ export function CellViewer() {
       const vFov = THREE.MathUtils.degToRad(camera.fov)
       const hFov = 2 * Math.atan(Math.tan(vFov * 0.5) * aspect)
       // Fit bounding sphere into ~65% of vertical height and ~52% of horizontal width (margins for labels).
-      const fitV = radius / (Math.tan(vFov * 0.5) * 0.65)
-      const fitH = radius / (Math.tan(hFov * 0.5) * 0.52)
+      const rows = useRows()
+      const fitV = radius / (Math.tan(vFov * 0.5) * (rows ? Math.max(0.3, 1 - (2 * rowsHeight()) / h) : 0.65))
+      const fitH = radius / (Math.tan(hFov * 0.5) * (rows ? 0.94 : 0.52))
       const dist = Math.max(fitV, fitH)
       camera.position.copy(center).addScaledVector(viewDir, dist)
       controls.target.copy(center)
@@ -302,6 +309,53 @@ export function CellViewer() {
     ro.observe(host)
     resize()
 
+    /** Phone rows: two labels per row. Leaders run down (or up) the lane between the two columns, then to their part. */
+    let rowPlan: string[][] | null = null // kept while the model turns, so the names do not jump; renewed after a drag
+    const replan = () => {
+      rowPlan = null
+    }
+    controls.addEventListener('end', replan)
+    const layoutRows = (ids: string[], w: number, h: number, top: boolean) => {
+      const lane = 7 // px between neighbouring leaders
+      const heights: number[] = []
+      for (let i = 0; i < ids.length; i += 2) heights.push(Math.max(...ids.slice(i, i + 2).map((id) => pillRefs.current[id]?.offsetHeight || 26)))
+      // Keep the block close to the model: its inner edge a little outside the projected size of the model.
+      const reach = (radius / camera.position.distanceTo(controls.target) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * 0.8 * (h / 2)
+      let y = Math.max(8, h / 2 - reach - 26 - heights.reduce((s, x) => s + x + 6, 0))
+      let inner = 0
+      const rows: { id: string; left: boolean; mid: number }[] = []
+      for (let i = 0; i < ids.length; i += 2) {
+        const pair = ids.slice(i, i + 2)
+        const rowH = heights[i / 2]
+        pair.forEach((id, k) => rows.push({ id, left: k === 0, mid: top ? y + rowH / 2 : h - y - rowH / 2 }))
+        y += rowH + 6
+      }
+      inner = top ? y : h - y
+      const perSide = heights.length
+      rows.forEach(({ id, left, mid }, i) => {
+        const pill = pillRefs.current[id]
+        const a = anchors.find((x) => x.id === id)
+        if (!pill || !a) return
+        const pw = pill.offsetWidth
+        const x = left ? 10 : w - 10 - pw
+        pill.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(mid - pill.offsetHeight / 2)}px, 0)`
+        proj.copy(a.pos).project(camera)
+        const ax = (proj.x * 0.5 + 0.5) * w
+        const ay = (-proj.y * 0.5 + 0.5) * h
+        // The outermost row runs closest to the middle, so leaders of one side never cross each other in the lane.
+        const step = Math.min(lane, 14 / perSide)
+        const lx = w / 2 + (left ? -1 : 1) * (2 + (i >> 1) * step)
+        const edge = left ? x + pw + 2 : x - 2
+        lineRefs.current[id]?.setAttribute(
+          'points',
+          `${ax.toFixed(1)},${ay.toFixed(1)} ${lx.toFixed(1)},${inner.toFixed(1)} ${lx.toFixed(1)},${mid.toFixed(1)} ${edge.toFixed(1)},${mid.toFixed(1)}`,
+        )
+        const dot = dotRefs.current[id]
+        dot?.setAttribute('cx', ax.toFixed(1))
+        dot?.setAttribute('cy', ay.toFixed(1))
+      })
+    }
+
     // Animation loop: update controls, highlight active part, project callout leaders.
     const proj = new THREE.Vector3()
     const frame = () => {
@@ -326,6 +380,20 @@ export function CellViewer() {
       // (left or right of the projected model center) so leader lines never cross over the cell.
       const w = host.clientWidth || 1
       const h = host.clientHeight || 1
+      if (useRows()) {
+        if (!rowPlan) {
+          // Upper parts above, lower parts below; in each block the left half of the parts takes the left column.
+          const at = anchors.map((a) => ({ id: a.id, p: a.pos.clone().project(camera) })).sort((a, b) => b.p.y - a.p.y)
+          rowPlan = [at.slice(0, half), at.slice(half)].map((block) => {
+            const byX = [...block].sort((a, b) => a.p.x - b.p.x).map((x) => x.id)
+            const n = Math.ceil(byX.length / 2)
+            return byX.slice(0, n).flatMap((id, i) => (byX[byX.length - 1 - i] !== id && n + i < byX.length ? [id, byX[byX.length - 1 - i]] : [id]))
+          })
+        }
+        layoutRows(rowPlan[0], w, h, true)
+        layoutRows(rowPlan[1], w, h, false)
+        return
+      }
       proj.copy(center).project(camera)
       const centerX = (proj.x * 0.5 + 0.5) * w
       const leftSide: { id: string; ax: number; ay: number }[] = []
@@ -348,16 +416,18 @@ export function CellViewer() {
 
       const layoutColumn = (items: { id: string; ax: number; ay: number }[], isLeft: boolean) => {
         items.sort((a, b) => a.ay - b.ay)
-        const minGap = 32
+        // Long names wrap to a second line, so the distance depends on the two neighbours.
+        const half = items.map((it) => (pillRefs.current[it.id]?.offsetHeight || 26) / 2)
+        const gap = (i: number) => Math.max(32, half[i] + half[i - 1] + 6)
         const padTop = 26
         const padBot = h - 26
         const ys = items.map((it) => Math.max(padTop, Math.min(padBot, it.ay)))
         for (let i = 1; i < ys.length; i++) {
-          if (ys[i] - ys[i - 1] < minGap) ys[i] = ys[i - 1] + minGap
+          if (ys[i] - ys[i - 1] < gap(i)) ys[i] = ys[i - 1] + gap(i)
         }
         for (let i = ys.length - 1; i >= 0; i--) {
           if (ys[i] > padBot) ys[i] = padBot
-          if (i > 0 && ys[i] - ys[i - 1] < minGap) ys[i - 1] = Math.max(padTop, ys[i] - minGap)
+          if (i > 0 && ys[i] - ys[i - 1] < gap(i)) ys[i - 1] = Math.max(padTop, ys[i] - gap(i))
         }
 
         const marginX = isLeft ? 14 : w - 14
@@ -395,6 +465,7 @@ export function CellViewer() {
       renderer.setAnimationLoop(null)
       ro.disconnect()
       controls.removeEventListener('start', stopRotate)
+      controls.removeEventListener('end', replan)
       controls.dispose()
       el.removeEventListener('pointerdown', onDown)
       el.removeEventListener('pointerup', onUp)

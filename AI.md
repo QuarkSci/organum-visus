@@ -517,6 +517,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   (limb, rangdor parda, kiprikli tana, qovoq, ko'z yoshi bezi). CL: `S1-adnexa` sahnasi avvalgidek qoldi, bez kesimida yadrolar qo'shildi (odatiy kesim z ≈ 0.67,
   0 emas); hujayra oynasida ko'p nusxali qism chizig'i o'z joyida. Tekshirildi: 39 model, 4 rejim × 2 fon × kesim, 4 o'lcham, konsol 0, 56–61 fps, tsc, build,
   validator 112/112.
+- 2026-12-24 — ✅ Yakuniy tuzatishlar va qayta tekshiruv master'da (`cl/yakun` `713ced4`, merge --no-ff, foydalanuvchi "ha" dedi). **Odatiy kesim** `S0-bulbus`, `S2-fovea`,
+  `S0-development` da ochiq yuzaning o'zidan o'tadi (`userData.cutBox`): gavhar, shox parda va ko'ruv nervi endi yo'qolmaydi. Telefonda hujayra yorliqlari modelni yopmaydi,
+  bezlar H&E'da och, taraqqiyot ranglari farqlanadi. Tekshirildi: 160 sahna holati, 39 model × 3 til, 4 o'lcham, konsol 0, 60–61 fps, 8 fakt. Hisobot:
+  `docs/qa/CL-yakun.md`. Qoldi: haqiqiy iPhone/iPad (foydalanuvchi).
 
 ---
 
@@ -713,6 +717,7 @@ Sahnadagi mayda tuzilmalar `userData.cellLayer`. Animatsiyalar saqlanadi. **Tayy
 | AG-9 panellar va yorug' rejim | ✅ (2026-12-24; CL tuzatishlari va so'zlar bilan) |
 | CX-11a tayoqcha va kolbacha ichi | ✅ (2026-12-24) |
 | CX-11b qolgan hujayra modellari | ✅ (2026-12-24) |
+| CL yakuniy tuzatishlar va qayta tekshiruv | ✅ (2026-12-24); qoldi: haqiqiy iPhone/iPad'da ko'rish (foydalanuvchi) |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
 → AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-9b (CX) ∥ CX-10a (AG) → CX-10b (CX) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,
