@@ -5,6 +5,8 @@ import { LID_HALF_Z, LID_Y_MAX, LID_Y_MIN, TARSUS_Y_MAX, xConjPost, xSkinIn, xSk
 import type { LacrimalAcinusCell } from './lacrimal'
 import type { LidAnatomy } from './lid'
 
+const CUT_Z = 0.65
+
 type CellSpot = { x: number; y: number; z: number; yaw: number }
 
 function placeCellNuclei(ctx: SceneCtx, sid: string, geo: THREE.BufferGeometry, spots: CellSpot[], scale: [number, number, number], seed: number, stain = 'keratocyte') {
@@ -123,7 +125,9 @@ export function buildAdnexaCells(ctx: SceneCtx, lid: LidAnatomy, lacCells: Lacri
   const lacSpots: CellSpot[] = lacCells.map((c) => ({
     x: c.x,
     y: c.y,
-    z: c.z + 0.15,
+    // The default cut runs through the middle of the scene bounds (z ≈ 0.67), not through 0. Serous cells that it
+    // crosses keep their nucleus on it; 2.3 r is still inside the cell body.
+    z: Math.abs(c.z - CUT_Z) < c.r * 2.3 ? CUT_Z : c.z + 0.15,
     yaw: c.angle,
   }))
   placeCellNuclei(ctx, 'glandula-lacrimalis', nucGeo, lacSpots, [0.46, 0.46, 0.46], 1022)
