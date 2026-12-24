@@ -1,128 +1,134 @@
 import * as THREE from 'three'
 import type { SceneCtx } from '@/contract'
 import { mulberry32, scatter2D } from '@/engine/organic'
-import { LID_HALF_Z, xConjPost, xSkinOut, xTarsusAnt, xTarsusPost } from './geometry'
+import { LID_HALF_Z, LID_Y_MAX, LID_Y_MIN, TARSUS_Y_MAX, xConjPost, xSkinIn, xSkinOut, xTarsusAnt, xTarsusPost } from './geometry'
 import type { LacrimalAcinusCell } from './lacrimal'
 import type { LidAnatomy } from './lid'
 
-type V3 = [number, number, number]
-type Cell = { at: V3; size: V3; angle?: number; tone?: number }
-type Pair = { bodies: Cell[]; nuclei: Cell[] }
+const CUT_Z = 0.65
 
-function pair(): Pair { return { bodies: [], nuclei: [] } }
+type CellSpot = { x: number; y: number; z: number; yaw: number }
 
-function batch(ctx:SceneCtx,sid:string,geo:THREE.BufferGeometry,specs:Cell[],opacity=1,stain=sid,kind='body') {
-  if(!specs.length) return
-  const mesh=new THREE.InstancedMesh(geo,ctx.material(stain,{opacity}),specs.length)
-  const o=new THREE.Object3D(),color=new THREE.Color()
-  specs.forEach((s,i)=>{
-    o.position.set(...s.at);o.scale.set(...s.size);o.rotation.z=s.angle??0;o.updateMatrix()
-    mesh.setMatrixAt(i,o.matrix)
-    const t=s.tone??1;mesh.setColorAt(i,color.setRGB(t,t,t))
-  })
-  mesh.instanceMatrix.needsUpdate=true
-  mesh.userData.sid=sid;mesh.userData.cellLayer=true
-  mesh.userData.adnexaDetail=kind
-  if(stain!==sid)mesh.userData.stain=stain
+function placeCellNuclei(ctx: SceneCtx, sid: string, geo: THREE.BufferGeometry, spots: CellSpot[], scale: [number, number, number], seed: number, stain = 'keratocyte') {
+  if (spots.length === 0) return
+  const mesh = new THREE.InstancedMesh(geo, ctx.material(stain), spots.length)
+  const rnd = mulberry32(seed)
+  const m = new THREE.Matrix4()
+  const q = new THREE.Quaternion()
+  const e = new THREE.Euler()
+  const jitter = () => 0.85 + rnd() * 0.3 // ±15% organic jitter
+
+  for (let i = 0; i < spots.length; i++) {
+    const s = spots[i]
+    q.setFromEuler(e.set((rnd() - 0.5) * 0.2, s.yaw, (rnd() - 0.5) * 0.2))
+    m.compose(new THREE.Vector3(s.x, s.y, s.z), q, new THREE.Vector3(scale[0] * jitter(), scale[1] * jitter(), scale[2] * jitter()))
+    mesh.setMatrixAt(i, m)
+  }
+  mesh.instanceMatrix.needsUpdate = true
+  mesh.userData.sid = sid
+  mesh.userData.stain = stain
+  mesh.userData.cellLayer = true
   ctx.root.add(mesh)
 }
 
 /**
- * Local 0.3 × 0.3 mm inspection windows at the central cut and the exposed
- * sagittal edge. All dimensions in scene units (1 = 100 µm), not a global
- * grid of giant nuclei. Individual cells become readable by zooming in.
+ * Cell-level inspection layers (`userData.cellLayer = true`) placed BOTH on the front sagittal face
+ * (`z ≈ +15.5`) AND around the default `z = 0` section plane:
+ * - Continuous basal/spinous nuclear rows in epidermis and palpebral conjunctiva.
+ * - Subsarcolemmal nuclei hugging the orbicularis fascicle rims.
+ * - Flattened fibroblasts inside tarsal plate.
+ * - Holocrine sebocyte nuclei strictly INSIDE each Meibomian acinus.
+ * - Basal serous nuclei strictly INSIDE each lacrimal acinar cell.
  */
-export function buildAdnexaCells(ctx:SceneCtx,lid:LidAnatomy,_lacCells:LacrimalAcinusCell[]) {
-  const random=mulberry32(1102)
-  const jitter=()=>.85+random()*.3
-  const cellGeo=new THREE.SphereGeometry(1,8,5)
-  const nucleusGeo=new THREE.SphereGeometry(1,8,4)
-  const dotGeo=new THREE.SphereGeometry(1,6,4)
-  const skin=pair(),conj=pair(),goblet=pair(),muscle=pair(),tarsus=pair(),meib=pair(),lac=pair()
-  const lipids:Cell[]=[],mucin:Cell[]=[],serousGranules:Cell[]=[],lacLumens:Cell[]=[],myo:Cell[]=[]
-  // Sparse z rows follow actual organ surfaces; two cross-sectional patches.
-  for(const z0 of [0,LID_HALF_Z-.12]){
-    for(const [dy,dz] of scatter2D({w:3,d:z0===0?.44:.24,minDist:.14,seed:z0===0?1103:1104})){
-      const y=8+dy,z=z0+dz*.6
-      const scale=jitter()
-      for(let row=0;row<2;row++){
-        const x=xSkinOut(y,z)+.065+row*.13
-        skin.bodies.push({at:[x,y,z],size:[.065*scale,.082*scale,.081*scale],angle:(random()-.5)*.15})
-        skin.nuclei.push({at:[x,y,z],size:[.038,.047,.044],tone:.55})
-        const xp=xConjPost(y,z)-.09-row*.17
-        if(row===0 && random()<.18){
-          goblet.bodies.push({at:[xp-.045,y,z],size:[.14,.08,.08],angle:0})
-          goblet.nuclei.push({at:[xp-.12,y,z],size:[.043,.041,.043],tone:.55})
-          mucin.push({at:[xp+.015,y,z],size:[.058,.052,.052]})
-        } else {
-          conj.bodies.push({at:[xp,y,z],size:[.085*scale,.079*scale,.078*scale],angle:(random()-.5)*.1})
-          conj.nuclei.push({at:[xp-.018,y,z],size:[.038,.043,.043],tone:.55})
-        }
-      }
-    }
-    // Flattened tarsal fibroblasts within the same window.
-    for(const [dy,dz] of scatter2D({w:3,d:.35,minDist:.25,seed:z0===0?1105:1106})){
-      const y=8+dy,z=z0+dz*.55,x=(xTarsusAnt(y,z)+xTarsusPost(y,z))/2-3
-      tarsus.bodies.push({at:[x,y,z],size:[.06,.22*jitter(),.045],angle:(random()-.5)*.5})
-      tarsus.nuclei.push({at:[x,y,z],size:[.035,.09,.025],tone:.55})
-    }
-  }
-  // A few skeletal fibres in the existing orbicularis fascicles, near the cut.
-  const chosen=lid.fascicles.filter(f=>Math.abs(f.y-8)<10).slice(0,3)
-  for(const f of chosen)for(const z of [0,LID_HALF_Z-.18]){
-    for(let k=0;k<5;k++){
-      const a=k*Math.PI*2/5,x=f.x+Math.cos(a)*f.rx*.58,y=f.y+Math.sin(a)*f.ry*.58
-      muscle.bodies.push({at:[x,y,z],size:[.19,.19,.27],angle:f.angle})
-      muscle.nuclei.push({at:[x+.15*Math.cos(a),y+.15*Math.sin(a),z],size:[.047,.045,.09],tone:.55})
-    }
-  }
-  // Select physically intersected Meibomian acini around the same Y region.
-  for(const targetZ of [0,LID_HALF_Z]){
-    const candidates=lid.meibAcini.filter(a=>Math.abs(a.z-targetZ)<.55).sort((a,b)=>Math.abs(a.y-8)-Math.abs(b.y-8)).slice(0,2)
-    for(const ac of candidates){
-      const z=targetZ===0?0:LID_HALF_Z-.09
-      for(const [dx,dy] of scatter2D({w:Math.min(2.05,ac.rx*1.45),d:Math.min(1.9,ac.ry*1.45),minDist:.29,seed:Math.round(ac.y*100)+4000})){
-        if((dx/ac.rx)**2+(dy/ac.ry)**2+((z-ac.z)/ac.rz)**2>.52)continue
-        const x=ac.x+dx,y=ac.y+dy
-        const s=.13*jitter()
-        meib.bodies.push({at:[x,y,z],size:[s,s,s*.9]})
-        meib.nuclei.push({at:[x-.04,y-.035,z],size:[.044,.047,.043],tone:.52})
-        for(const sign of [-1,1])lipids.push({at:[x+.045,y+sign*.054,z+.045],size:[.054,.051,.051]})
+export function buildAdnexaCells(ctx: SceneCtx, lid: LidAnatomy, lacCells: LacrimalAcinusCell[]) {
+  const rnd = mulberry32(1010)
+  const nucGeo = new THREE.SphereGeometry(1, 5, 4)
+  const zBands = [0, LID_HALF_Z + 0.08]
+
+  // 1. Epidermal keratinocytes: continuous basal + spinous rows along palpebra-skin
+  const skinSpots: CellSpot[] = []
+  for (const zb of zBands) {
+    for (let y = LID_Y_MIN + 2.5; y <= LID_Y_MAX - 2; y += 1.65) {
+      const zj = zb === 0 ? (rnd() - 0.5) * 1.4 : zb
+      const xIn = xSkinIn(y, zj)
+      const xOut = xSkinOut(y, zj)
+      // Basal row near dermal-epidermal junction
+      skinSpots.push({ x: xIn - 0.75 + (rnd() - 0.5) * 0.25, y: y + (rnd() - 0.5) * 0.3, z: zj, yaw: rnd() * Math.PI })
+      // Spinous row mid-epidermis
+      if (Math.abs(xIn - xOut) > 2.2) {
+        skinSpots.push({ x: (xIn + xOut) * 0.5 + (rnd() - 0.5) * 0.3, y: y + 0.7 + (rnd() - 0.5) * 0.3, z: zj, yaw: rnd() * Math.PI })
       }
     }
   }
-  // Actual-size serous microacini in a small window of the interlobular stroma.
-  // The scene's existing larger acinar arrangement remains as a gross overview.
-  for(const z of [0,9.85]){
-    for(const [dx,dy] of scatter2D({w:2.6,d:2.6,minDist:.58,seed:z===0?1107:1108})){
-      const x=35+dx,y=28.5+dy
-      lacLumens.push({at:[x,y,z],size:[.05,.05,.055]})
-      for(let i=0;i<6;i++){
-        const a=i*Math.PI/3,c=Math.cos(a),s=Math.sin(a)
-        const cx=x+.145*c,cy=y+.145*s
-        lac.bodies.push({at:[cx,cy,z],size:[.11,.079,.105],angle:a})
-        lac.nuclei.push({at:[x+.192*c,y+.192*s,z],size:[.037,.039,.042],tone:.55})
-        serousGranules.push({at:[x+.10*c,y+.10*s,z+.045],size:[.032,.032,.031]})
-        if(i%2===0)myo.push({at:[x+.25*c,y+.25*s,z],size:[.027,.085,.047],angle:a})
+  placeCellNuclei(ctx, 'palpebra-skin', nucGeo, skinSpots, [0.36, 0.56, 0.44], 1012)
+
+  // 2. Palpebral conjunctiva: continuous stratified epithelial + goblet nuclear rows
+  const conjSpots: CellSpot[] = []
+  for (const zb of zBands) {
+    for (let y = LID_Y_MIN + 2.5; y <= TARSUS_Y_MAX + 4; y += 1.6) {
+      const zj = zb === 0 ? (rnd() - 0.5) * 1.4 : zb
+      const xL = xTarsusPost(y, zj)
+      const xR = xConjPost(y, zj)
+      conjSpots.push({ x: xL + 0.7 + (rnd() - 0.5) * 0.2, y: y + (rnd() - 0.5) * 0.3, z: zj, yaw: rnd() * Math.PI })
+      conjSpots.push({ x: xR - 0.7 + (rnd() - 0.5) * 0.2, y: y + 0.6 + (rnd() - 0.5) * 0.3, z: zj, yaw: rnd() * Math.PI })
+    }
+  }
+  placeCellNuclei(ctx, 'conjunctiva', nucGeo, conjSpots, [0.34, 0.54, 0.42], 1020)
+
+  // 3. Orbicularis oculi subsarcolemmal peripheral nuclei hugging each muscle fascicle rim
+  const orbSpots: CellSpot[] = []
+  for (const f of lid.fascicles) {
+    for (const zb of [0, LID_HALF_Z + 0.22]) {
+      const nNuc = 2
+      for (let k = 0; k < nNuc; k++) {
+        const a = rnd() * Math.PI * 2
+        const nx = f.x + Math.cos(a) * f.rx * 0.82
+        const ny = f.y + Math.sin(a) * f.ry * 0.82
+        orbSpots.push({ x: nx, y: ny, z: zb === 0 ? (rnd() - 0.5) * 1.6 : zb, yaw: a })
       }
     }
   }
-  // Existing eosinophilic cytoplasm tint contrasts with each structure's own
-  // nuclear stain in the actual section cap (no new registry IDs).
-  function draw(sid:string,p:Pair,kind:string,cytoplasm=sid) {
-    batch(ctx,sid,cellGeo,p.bodies,.58,cytoplasm,kind)
-    batch(ctx,sid,nucleusGeo,p.nuclei,1,sid,kind+'-nucleus')
+  placeCellNuclei(ctx, 'm-orbicularis', nucGeo, orbSpots, [0.28, 0.42, 0.75], 1014)
+
+  // 4. Tarsal plate flattened dense-CT fibroblasts (at both z = 0 and front sagittal face)
+  const tarsusSpots: CellSpot[] = []
+  for (const zb of zBands) {
+    for (const [py, fx] of scatter2D({ w: 76, d: 8.5, minDist: 2.8, seed: zb === 0 ? 1015 : 1016 })) {
+      const y = py - 6
+      if (y < LID_Y_MIN + 4 || y > TARSUS_Y_MAX - 2) continue
+      const zj = zb === 0 ? (rnd() - 0.5) * 1.6 : zb
+      const f = (fx + 4.25) / 8.5
+      const x = xTarsusAnt(y, zj) * (1 - f) + xTarsusPost(y, zj) * f
+      tarsusSpots.push({ x, y, z: zj, yaw: rnd() * Math.PI })
+    }
   }
-  draw('palpebra-skin',skin,'skin','palpebra')
-  draw('conjunctiva',conj,'epithelium','palpebra')
-  draw('conjunctiva',goblet,'goblet','palpebra')
-  draw('m-orbicularis',muscle,'muscle')
-  draw('tarsus',tarsus,'fibroblast')
-  draw('meibomian',meib,'sebocyte','palpebra')
-  draw('glandula-lacrimalis',lac,'serous','palpebra')
-  batch(ctx,'meibomian',dotGeo,lipids,.85,'lens','lipid')
-  batch(ctx,'conjunctiva',dotGeo,mucin,.8,'camera-anterior','mucin')
-  batch(ctx,'glandula-lacrimalis',dotGeo,serousGranules,.85,'lens','secretory-granule')
-  batch(ctx,'glandula-lacrimalis',dotGeo,lacLumens,.65,'camera-anterior','lumen')
-  batch(ctx,'glandula-lacrimalis',nucleusGeo,myo,.65,'m-ciliaris','myoepithelial')
+  placeCellNuclei(ctx, 'tarsus', nucGeo, tarsusSpots, [0.22, 0.86, 0.4], 1016, 'scleral-fibroblast')
+
+  // 5. Holocrine sebocyte nuclei strictly INSIDE each Meibomian acinus (for z = 0 and front z = 14.8 glands)
+  const meibSpots: CellSpot[] = []
+  for (const ac of lid.meibAcini) {
+    if (ac.z < -3) continue // keep budget lean: cover z = 0 cut plane and front sagittal face
+    for (let k = 0; k < 2; k++) {
+      const a = rnd() * Math.PI * 2
+      const rad = 0.25 + rnd() * 0.35
+      meibSpots.push({
+        x: ac.x + Math.cos(a) * ac.rx * rad,
+        y: ac.y + Math.sin(a) * ac.ry * rad,
+        z: ac.z > 10 ? Math.min(LID_HALF_Z + 0.55, ac.z + ac.rz * 0.45) : ac.z + (rnd() - 0.5) * ac.rz * 0.5,
+        yaw: a,
+      })
+    }
+  }
+  placeCellNuclei(ctx, 'meibomian', nucGeo, meibSpots, [0.36, 0.36, 0.36], 1018)
+
+  // 6. Lacrimal gland basal serous nuclei strictly INSIDE the basal third of each serous acinar cell
+  const lacSpots: CellSpot[] = lacCells.map((c) => ({
+    x: c.x,
+    y: c.y,
+    // The default cut runs through the middle of the scene bounds (z ≈ 0.67), not through 0. Serous cells that it
+    // crosses keep their nucleus on it; 2.3 r is still inside the cell body.
+    z: Math.abs(c.z - CUT_Z) < c.r * 2.3 ? CUT_Z : c.z + 0.15,
+    yaw: c.angle,
+  }))
+  placeCellNuclei(ctx, 'glandula-lacrimalis', nucGeo, lacSpots, [0.46, 0.46, 0.46], 1022)
 }

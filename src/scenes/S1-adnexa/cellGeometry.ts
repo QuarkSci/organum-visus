@@ -221,7 +221,7 @@ export const capillary=cellModel('process-capillary',{uz:'Fenestrali siliar kapi
   }
 })
 
-export const irisDilator=cellModel('m-dilatator-pupillae',{uz:'Qorachiq dilatatorining mioepitelial hujayrasi',la:'Cellula myoepithelialis m. dilatatoris pupillae',en:'Pupillary dilator myoepithelial cell'},'4–8 mkm (pars contractilis)',[
+export const irisDilator=cellModel('m-dilatator-pupillae',{uz:'Qorachiq dilatatorining mioepitelial hujayrasi',la:'Cellula myoepithelialis m. dilatatoris pupillae',en:'Pupillary dilator myoepithelial cell'},'',[
   part('body','Pigmentli epitelial tana','Corpus epitheliale pigmentosum','Pigmented epithelial body'),nucleus,
   part('process','Radial bazal qisqaruvchi o‘simta','Processus basalis radialis','Radial basal contractile process'),fibers,
   part('pigment','Melanosomalar','Melanosomata','Melanosomes'),
@@ -249,10 +249,10 @@ export const irisPigment=cellModel('iris-pig-epi',{uz:'Rangdor pardaning orqa pi
 })
 
 export const meibomian=cellModel('meibomian',{uz:'Meybomiy bezi alveolasi',la:'Alveolus glandulae tarsalis',en:'Meibomian gland acinus'},'',[
-  part('basal-cells','Meybomiy — bazal sebotsitlar','Meibomiana — sebocyti basales','Meibomian — basal sebocytes'),
-  part('basal-nuclei','Bazal sebotsit yadrosi','Nucleus sebocyti basalis','Basal sebocyte nucleus'),
-  part('mature','Meybomiy — yetilayotgan sebotsitlar','Meibomiana — sebocyti maturantes','Meibomian — maturing sebocytes'),
-  part('mature-nuclei','Yetilayotgan sebotsit yadrosi','Nucleus sebocyti maturantis','Maturing sebocyte nucleus'),
+  part('basal-cells','Bazal sebotsitlar','Sebocyti basales','Basal sebocytes'),
+  part('basal-nuclei','Bazal hujayra yadrosi','Nucleus sebocyti basalis','Basal sebocyte nucleus'),
+  part('mature','Yetilayotgan sebotsitlar','Sebocyti maturantes','Maturing sebocytes'),
+  part('mature-nuclei','Yetilayotgan hujayra yadrosi','Nucleus sebocyti maturantis','Maturing sebocyte nucleus'),
   part('lipids','Yog‘ tomchilari','Guttae lipideae','Lipid droplets'),
   part('duct','Chiqaruv nayi','Ductus excretorius','Excretory duct'),
 ],p=>{
@@ -282,12 +282,12 @@ export const meibomian=cellModel('meibomian',{uz:'Meybomiy bezi alveolasi',la:'A
 })
 
 export const conjunctiva=cellModel('conjunctiva',{uz:'Kon’yunktiva epiteliysi va qadahsimon hujayra',la:'Epithelium conjunctivae et cellula caliciformis',en:'Conjunctival epithelium and goblet cell'},'',[
-  part('basal-cells','Kon’yunktiva — bazal hujayralar','Conjunctiva — cellulae basales','Conjunctiva — basal cells'),
-  part('surface-cells','Kon’yunktiva — yuza hujayralari','Conjunctiva — cellulae superficiales','Conjunctiva — superficial cells'),
-  part('epi-nuclei','Epiteliy hujayralari yadrolari','Nuclei cellularum epithelialium','Epithelial cell nuclei'),
-  part('goblet','Qadahsimon hujayra tanasi','Cellula caliciformis','Goblet cell body'),
-  part('goblet-nucleus','Qadahsimon hujayra bazal yadrosi','Nucleus basalis cellulae caliciformis','Goblet cell basal nucleus'),
-  part('mucin','Qadahsimon hujayra mutsin donachalari','Granula mucini cellulae caliciformis','Goblet cell mucin granules'),
+  part('basal-cells','Bazal hujayralar','Cellulae basales','Basal cells'),
+  part('surface-cells','Yuza hujayralari','Cellulae superficiales','Superficial cells'),
+  part('epi-nuclei','Epiteliy yadrolari','Nuclei cellularum epithelialium','Epithelial cell nuclei'),
+  part('goblet','Qadahsimon hujayra','Cellula caliciformis','Goblet cell body'),
+  part('goblet-nucleus','Qadahsimon hujayra yadrosi','Nucleus basalis cellulae caliciformis','Goblet cell basal nucleus'),
+  part('mucin','Mutsin donachalari','Granula mucini cellulae caliciformis','Goblet cell mucin granules'),
 ],p=>{
   const bas:Spec[]=[],surface:Spec[]=[],nuc:Spec[]=[]
   for(const x of [-39,-19,3,24,43]){
@@ -315,7 +315,7 @@ export const conjunctiva=cellModel('conjunctiva',{uz:'Kon’yunktiva epiteliysi 
 
 export const lacrimal=cellModel('glandula-lacrimalis',{uz:'Ko‘z yoshi bezining seroz atsinusi',la:'Acinus serosus glandulae lacrimalis',en:'Serous acinus of the lacrimal gland'},'',[
   part('serous','Seroz sekretor hujayralar','Cellulae secretoriae serosae','Serous secretory cells'),
-  part('serous-nuclei','Seroz hujayralarning bazal yadrolari','Nuclei basales cellularum serosarum','Basal nuclei of serous cells'),
+  part('serous-nuclei','Seroz hujayra yadrolari','Nuclei basales cellularum serosarum','Basal nuclei of serous cells'),
   part('granules','Seroz sekret donachalari','Granula secretoria serosa','Serous secretory granules'),
   part('myo','Savatsimon mioepitelial hujayra','Cellula myoepithelialis stellata','Basket myoepithelial cell'),
   part('myo-nucleus','Mioepitelial hujayra yadrosi','Nucleus cellulae myoepithelialis','Myoepithelial cell nucleus'),

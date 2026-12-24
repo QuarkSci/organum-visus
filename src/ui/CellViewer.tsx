@@ -180,8 +180,26 @@ export function CellViewer() {
       const meshes = partMap.get(part.id) ?? []
       let pos = new THREE.Vector3()
       if (meshes.length === 1) {
-        const box = new THREE.Box3().setFromObject(meshes[0])
-        if (!box.isEmpty()) box.getCenter(pos)
+        const only = meshes[0]
+        if (only instanceof THREE.InstancedMesh && only.count > 1) {
+          // The middle of a repeated part is often empty or another part: point at its outermost copy instead.
+          if (!only.geometry.boundingBox) only.geometry.computeBoundingBox()
+          const mid = only.geometry.boundingBox!.getCenter(new THREE.Vector3())
+          const m4 = new THREE.Matrix4()
+          const c = new THREE.Vector3()
+          let best = -1
+          for (let i = 0; i < only.count; i++) {
+            only.getMatrixAt(i, m4)
+            c.copy(mid).applyMatrix4(m4).applyMatrix4(only.matrixWorld)
+            if (c.lengthSq() > best) {
+              best = c.lengthSq()
+              pos.copy(c)
+            }
+          }
+        } else {
+          const box = new THREE.Box3().setFromObject(only)
+          if (!box.isEmpty()) box.getCenter(pos)
+        }
       } else if (meshes.length > 1) {
         let bestDist = -1
         for (const m of meshes) {

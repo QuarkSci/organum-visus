@@ -42,3 +42,14 @@
 - Git staging ham bloklandi: asosiy repodagi worktree `index.lock` yaratishda Operation not permitted. Commit/push bajarilmadi; fayllar `cx/CX-11b` worktree’ida (baza 2e78f9f). CL faqat yuqorida nomlangan fayllarni stage/commit/push qiladi; CX-7-work/ qo‘shilmaydi.
 
 ## Ko‘rib chiqish (CL to‘ldiradi)
+
+2026-12-24, CL (`cl/cx11b`). Qamrov toza. 12 model qabul qilindi (To'xtayev 395–398, 412–415-betlarga mos).
+- **`S1-adnexa` sahnasidagi o'zgarish olinmadi**, sahna `master` holatida: 0,3 mm oynalar odatiy ko'rinishda ko'rinmaydi, teri, kon'yunktiva va Meybomiy
+  bezidagi yadrolar yo'qolgan edi, bez stromasining 0.5 shaffofligi kesimda atsinuslarni oqartirardi, ikki xil masshtabdagi atsinus yonma-yon turardi.
+- CL qo'shdi: ko'z yoshi bezida kesilgan har bir seroz hujayraning yadrosi kesim tekisligida (z ≈ 0.67, 0 emas).
+- `CellViewer.tsx`: ko'p nusxali qismda chiziq model markazini emas, qismning o'zini ko'rsatadi (39 modelning hammasi ko'rildi).
+- Qism nomlari qisqartirildi (kesilib qolardi), dilatatordagi "4–8 mkm (pars contractilis)" olindi: bu qavat qalinligi, hujayra o'lchami emas.
+- Geometriya testi sahna `master` holatiga moslandi.
+
+Tekshirildi: 12 model ma'lumot oynasidan ochiladi, 4 rejim × 2 fon × kesim, 1440/1280/768/390, konsol 0, fps alohida (1440×900@2x) 10 sahnada 56–61 (eng pasti `S1-uvea` 56),
+sahnada ko'pi bilan 243 790 uchburchak, tsc, build, validator 112/112.

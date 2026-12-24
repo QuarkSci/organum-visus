@@ -85,7 +85,7 @@ export function buildLacrimalSystem(ctx: SceneCtx): LacrimalAcinusCell[] {
     curveSegments: 8,
   })
   stromaGeo.translate(0, 0, -2.5)
-  addMesh(ctx, GLAND, stromaGeo, { stain: 'palpebra', opacity: 0.5 })
+  addMesh(ctx, GLAND, stromaGeo, { stain: 'palpebra', opacity: 0.42 })
 
   // 2. Serous acini + tightly adherent myoepithelial basket cells + central fluid lumen
   const acinusLumens: THREE.BufferGeometry[] = []
@@ -221,11 +221,11 @@ export function buildLacrimalSystem(ctx: SceneCtx): LacrimalAcinusCell[] {
   if (dLumMerged) addMesh(ctx, DRAINAGE, dLumMerged, { stain: 'camera-anterior' })
 
   // Lacrimal sac (outer wall + inner fluid cavity)
-  const sac = addMesh(ctx, DRAINAGE, new THREE.SphereGeometry(1, 28, 18))
+  const sac = addMesh(ctx, DRAINAGE, new THREE.SphereGeometry(1, 20, 14))
   sac.position.set(48, -30, 9)
   sac.scale.set(3.6, 7.3, 3.3)
 
-  const sacLum = addMesh(ctx, DRAINAGE, new THREE.SphereGeometry(1, 28, 18), { stain: 'camera-anterior' })
+  const sacLum = addMesh(ctx, DRAINAGE, new THREE.SphereGeometry(1, 16, 12), { stain: 'camera-anterior' })
   sacLum.position.set(48, -30, 9)
   sacLum.scale.set(2.2, 5.4, 2.0)
 
