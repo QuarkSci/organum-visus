@@ -521,6 +521,7 @@ H&E rejimi hech qachon qisqartirilmaydi.**
   `S0-development` da ochiq yuzaning o'zidan o'tadi (`userData.cutBox`): gavhar, shox parda va ko'ruv nervi endi yo'qolmaydi. Telefonda hujayra yorliqlari modelni yopmaydi,
   bezlar H&E'da och, taraqqiyot ranglari farqlanadi. Tekshirildi: 160 sahna holati, 39 model × 3 til, 4 o'lcham, konsol 0, 60–61 fps, 8 fakt. Hisobot:
   `docs/qa/CL-yakun.md`. Qoldi: haqiqiy iPhone/iPad (foydalanuvchi).
+- 2026-12-24 — ✅ Registry: `S0-development` nomidan "(ixtiyoriy, vaqt qolsa)" olib tashlandi (foydalanuvchi rozi bo'ldi). Id'lar o'zgarmadi.
 
 ---
 
