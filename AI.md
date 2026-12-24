@@ -509,6 +509,10 @@ H&E rejimi hech qachon qisqartirilmaydi.**
 - 2026-12-24 — ✅ Pastki panel va oq fon master'da (`cl/pastki-panel` `083c698`, merge --no-ff, foydalanuvchi "ha" dedi): asosiy qator hamma sahnada bir xil,
   sozlama (kesim, ajratish, animatsiyalar) ustidagi kichik qatorda, telefonda doim 2 qator. **Standart fon endi oq**; tanlangan fon saqlanadi. Oq fonda Real'da
   gavhar to'qroq (`REAL_LIGHT`, `palette.ts`), qora fon o'zgarmadi. Tekshirildi: 10 sahna × 4 o'lcham × 2 fon ustma-ust 0, konsol 0, 60 fps.
+- 2026-12-24 — ✅ CX-11a master'da (`cl/cx11a` `c1d18c6` Codex ishi + `fc11eee` CL tuzatishlari, merge --no-ff, foydalanuvchi "ha" dedi): tayoqcha va kolbachaning
+  ichki tuzilishi, 6 yangi hujayra modeli, `rod` va `cone` yangilandi. CL tuzatdi: kesimda qobiq yo'qolmaydi (**shaffoflik 0.5 dan past bo'lsa kesim yuzasi
+  chizilmaydi**, `caps.ts`), 88 disk, yadro bo'yog'i, yonma-yon modellarda nomlar. Tekshirildi: 4 rejim × 2 fon × kesim, 8 model, 3 animatsiya, 4 o'lcham,
+  konsol 0, 60 fps, ≤ 187k uchburchak, tsc, build, validator 112/112.
 
 ---
 
@@ -703,8 +707,8 @@ Sahnadagi mayda tuzilmalar `userData.cellLayer`. Animatsiyalar saqlanadi. **Tayy
 | AG-7 yakuniy QA | ✅ (2026-12-23), 5 ta tuzatish va ajratish rangi ham master'da; qoldi: haqiqiy iPhone/iPad'da ko'rish (foydalanuvchi) |
 | CL v3 1-bosqich: taraqqiyot slideri, eski sahifa, belgilar | ✅ (2026-12-23) |
 | AG-9 panellar va yorug' rejim | ✅ (2026-12-24; CL tuzatishlari va so'zlar bilan) |
-| CX-11a tayoqcha va kolbacha ichi | ⬜ |
-| CX-11b qolgan hujayra modellari | ⬜ (CX-11a dan keyin) |
+| CX-11a tayoqcha va kolbacha ichi | ✅ (2026-12-24) |
+| CX-11b qolgan hujayra modellari | ⬜ (navbatda) |
 
 Navbat: **AG-5 ∥ CX-7 A** → CX-7 B → **CX-8 ∥ CX-9 ∥ AG-6** (CX-8 va CX-9 ketma-ket, bitta Codex chatida emas — har biri yangi chat)
 → AG-8 (AG-6 dan keyin) → CX-10 → AG-7. **2026-12-22 dan:** CX-9b (CX) ∥ CX-10a (AG) → CX-10b (CX) → AG-7. Vaqt yetmasa qisqartirish: CX-10 (qovoq) → CX-10 (gavhar) → AG-6 (fovea). **Shox parda, tomirli parda,

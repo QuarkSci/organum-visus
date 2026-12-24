@@ -4,7 +4,7 @@ import type { SceneCtx } from '@/contract'
 type Motion = 'phototransduction' | 'disc-renewal' | 'melanosome-migration'
 
 interface Model {
-  rod: { x: number; base: number; tip: number; radius: number }
+  rod: { x: number; base: number; tip: number; radius: number; terminalY: number }
   shiftRod(fraction: number): void
   migrate(amount: number): void
 }
@@ -99,14 +99,14 @@ export function createAnimations(ctx: SceneCtx, tissue: THREE.Group, { rod, shif
     waves.forEach((wave, i) => {
       const travel = (t - 6 - i * 0.27) / 2.66
       wave.visible = travel >= 0 && travel <= 1
-      wave.position.set(rod.x, T.MathUtils.lerp(36, -9.9, travel), 0)
+      wave.position.set(rod.x, T.MathUtils.lerp(36, rod.terminalY + 1.6, travel), 0)
       wave.scale.setScalar(1.31 + 0.63 * Math.exp(-Math.pow((wave.position.y + 0.12) / 4, 2)))
     })
 
     released.forEach((marker, i) => {
       const travel = ((t - 9) * 0.93 + i * 0.14) % 1
       marker.visible = t >= 9 && (i === 0 || t < 10.2 - i * 0.15)
-      marker.position.set(rod.x + (i % 3 - 1) * 0.46, -11.8 - 1.6 * travel, 0.38 + (i % 2) * 0.42)
+      marker.position.set(rod.x + (i % 3 - 1) * 0.46, rod.terminalY - 0.3 - 1.6 * travel, 0.38 + (i % 2) * 0.42)
       marker.scale.setScalar(0.16 + 0.06 * (1 - travel))
     })
   }

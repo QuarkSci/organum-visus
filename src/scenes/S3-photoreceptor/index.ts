@@ -1,6 +1,7 @@
 import type * as THREE from 'three'
 import type { SceneCtx, SceneModule } from '@/contract'
 import { createAnimations } from './motion'
+import { builder, buildSegment, layout, outer } from './ultrastructure'
 
 const ROD = 'rod-outer-segment'
 const CONE = 'cone-outer-segment'
@@ -10,12 +11,7 @@ const SOMA = 'photoreceptor-perikaryon'
 const SYNAPSE = 'photoreceptor-synapse'
 const RPE = 'rpe-cell'
 
-const anatomy = {
-  rod: { x: -4.8, base: 25, tip: 50, radius: 1 },
-  cone: { x: 4.1, base: 37, tip: 50 },
-  rpeApical: 50.6,
-  rodDiscCount: 108,
-}
+const anatomy = { rod: layout.rod, cone: layout.cone, rpeApical: 50.6 }
 
 type V3 = [number, number, number]
 type Profile = [radius: number, y: number]
@@ -30,7 +26,6 @@ function build(ctx: SceneCtx) {
 
   const sphere = new T.SphereGeometry(1, 16, 12)
   const granule = new T.SphereGeometry(1, 8, 6)
-  const disc = new T.CylinderGeometry(0.97, 1, 1, 16)
   const dummy = new T.Object3D()
 
   function mesh(sid: string, geometry: THREE.BufferGeometry, at: V3, size: V3 = [1, 1, 1], opacity = 1) {
@@ -61,6 +56,7 @@ function build(ctx: SceneCtx) {
 
   function instances(sid: string, geometry: THREE.BufferGeometry, specs: Instance[]) {
     const batch = new T.InstancedMesh(geometry, ctx.material(sid), specs.length)
+    batch.userData.cellLayer = true
     batch.userData.sid = sid
     const shade = new T.Color()
     specs.forEach((spec, i) => {
@@ -72,163 +68,15 @@ function build(ctx: SceneCtx) {
     return batch
   }
 
-  const { rod, cone, rpeApical, rodDiscCount } = anatomy
-  shell(
-    ROD,
-    rod.x,
-    [
-      [0, 25],
-      [0.83, 25],
-      [1, 25.25],
-      [1, 49.74],
-      [0.84, 50],
-      [0, 50],
-    ],
-    0.2,
-  )
-  const pitch = (rod.tip - rod.base - 0.5) / rodDiscCount
-  const rodDiscs = Array.from({ length: rodDiscCount }, (_, i): Instance => ({
-    at: [0, 0, 0],
-    size: [0.91, pitch * 0.42, 0.91],
-    shade: i % 5 === 0 ? 1 : 0.8,
-  }))
-  const stack = instances(ROD, disc, rodDiscs)
-  stack.instanceMatrix.setUsage(T.DynamicDrawUsage)
-  function shiftRod(fraction: number) {
-    for (let i = 0; i < rodDiscCount; i++) {
-      const layer = ((i + 0.5 + fraction) % rodDiscCount) * pitch
-      rodDiscs[i].at = [rod.x, rod.base + 0.25 + layer, 0]
-      place(stack, i, rodDiscs[i])
-    }
-    stack.instanceMatrix.needsUpdate = true
-  }
-  shiftRod(0)
-  stack.computeBoundingSphere()
-  stack.boundingSphere!.radius += pitch
-
-  // The cone lamellae and their shared membrane spine are one closed surface.
-  // The narrow rings shift toward +X to leave each fold open toward the opposite side.
-  const folds: Profile[] = [[0, cone.base]]
-  for (let i = 0; i < 52; i++) {
-    const y = cone.base + i * 0.25
-    const radius = 1.5 - i / 51
-    folds.push([radius, y], [radius, y + 0.09], [radius * 0.24, y + 0.125], [radius * 0.24, y + 0.21])
-  }
-  folds.push([0, cone.tip])
-  const coneFolds = shell(CONE, cone.x, folds, 1, 16)
-  const pos = coneFolds.geometry.attributes.position
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i)
-    const radius = Math.hypot(pos.getX(i), pos.getZ(i))
-    const outerRadius = 1.5 - (y - cone.base) / (cone.tip - cone.base)
-    const shift = radius < 1e-5 && y === cone.base ? 0 : Math.max(0, outerRadius - radius) * 0.9
-    pos.setX(i, pos.getX(i) + shift)
-  }
-  coneFolds.geometry.computeVertexNormals()
-
-  for (const cell of [rod, cone]) {
-    // The ciliary bridge is 0.28 µm in diameter.
-    mesh(CILIUM, new T.CylinderGeometry(0.14, 0.14, 1.05, 12), [cell.x, cell.base - 0.48, 0])
-  }
-
-  shell(
-    INNER,
-    rod.x,
-    [
-      [0, 3.1],
-      [0.48, 3.1],
-      [0.64, 9],
-      [0.83, 13.6],
-      [1, 17],
-      [1, 22],
-      [0.82, 23.3],
-      [0.32, 24.03],
-      [0, 24.03],
-    ],
-    0.53,
-  )
-  shell(
-    INNER,
-    cone.x,
-    [
-      [0, 6.6],
-      [0.86, 6.6],
-      [0.85, 14],
-      [1.16, 19],
-      [2.08, 23.5],
-      [2.75, 28.6],
-      [2.44, 32.9],
-      [1.55, 35.1],
-      [0.36, 36.03],
-      [0, 36.03],
-    ],
-    0.53,
-  )
-  const mitochondria: Instance[] = []
-  for (const [x, y, radial, count, length] of [
-    [rod.x, 18.65, 0.54, 7, 2.3],
-    [cone.x, 28.45, 1.55, 10, 2.65],
-  ]) {
-    for (let i = 0; i < count; i++) {
-      const angle = (2 * Math.PI * i) / count
-      mitochondria.push({
-        at: [x + radial * Math.cos(angle), y + ((i % 3) - 1) * 0.68, radial * Math.sin(angle)],
-        size: [radial * 0.34, length - (i % 3) * 0.32, radial * 0.34],
-        tilt: Math.cos(angle) * 0.09,
-        shade: 0.62 + (i % 3) * 0.12,
-      })
+  const { rod, cone, rpeApical } = anatomy
+  const b = builder(ctx, tissue, true)
+  const shiftRod = outer(b, 'rod', rod.x, rod.base, rod.tip, rod.radius)
+  outer(b, 'cone', cone.x, cone.base, cone.tip, cone.radius)
+  for (const kind of ['rod', 'cone'] as const) {
+    for (const segment of ['cilium', 'inner', 'soma', 'synapse'] as const) {
+      buildSegment(b, kind, segment, layout[kind].x)
     }
   }
-  instances(INNER, sphere, mitochondria)
-  mesh(INNER, sphere, [cone.x, 31.5, 0.25], [0.77, 1.02, 0.78])
-
-  for (const [x, y, width, height] of [
-    [rod.x, 0, 1.85, 3.45],
-    [cone.x, 3.4, 2.55, 3.7],
-  ]) {
-    mesh(SOMA, sphere, [x, y, 0], [width, height, width * 0.87], 0.42)
-    mesh(SOMA, sphere, [x, y + 0.15, 0], [width * 0.77, height * 0.74, width * 0.67])
-  }
-  shell(
-    SYNAPSE,
-    rod.x,
-    [
-      [0, -11.25],
-      [0.42, -11.25],
-      [1, -10.65],
-      [1.18, -9.6],
-      [0.83, -8.7],
-      [0.4, -8.1],
-      [0.35, -3.1],
-      [0, -3.1],
-    ],
-    1,
-  )
-  shell(
-    SYNAPSE,
-    cone.x,
-    [
-      [0, -11.52],
-      [1.5, -11.52],
-      [3.64, -11.27],
-      [4, -10.75],
-      [3.65, -9.95],
-      [1.7, -8.5],
-      [0.79, -7.4],
-      [0.72, 0],
-      [0, 0],
-    ],
-    1,
-  )
-  mesh(SYNAPSE, sphere, [rod.x, -11.1, 0.25], [0.36, 0.32, 0.43])
-  instances(
-    SYNAPSE,
-    granule,
-    [-1.9, -0.95, 0, 0.95, 1.9].map((x): Instance => ({
-      at: [cone.x + x, -11.47, 1.0 - 0.14 * Math.abs(x)],
-      size: [0.41, 0.32, 0.44],
-    })),
-  )
 
   shell(
     RPE,
@@ -285,6 +133,7 @@ function build(ctx: SceneCtx) {
   // Enclose the cell-body and projection positions throughout migration.
   melanosomes.boundingSphere = new T.Sphere(new T.Vector3(0, 51, 0), 10)
   function migrate(amount: number) {
+    melanosomes.visible = ctx.cells() || amount > 0
     pigment.forEach(({ body, top, end, size }, i) => {
       const [a, b, t] = amount < 0.5 ? [body, top, amount * 2] : [top, end, amount * 2 - 1]
       place(melanosomes, i, { at: [T.MathUtils.lerp(a[0], b[0], t), T.MathUtils.lerp(a[1], b[1], t), T.MathUtils.lerp(a[2], b[2], t)], size })
@@ -309,14 +158,14 @@ const scene: SceneModule = {
   id: 'S3-photoreceptor',
   title: { uz: 'Tayoqcha va kolbacha', la: 'Bacillus et conus', en: 'Rod and cone' },
   scale: '1 birlik = 0.1 mkm',
-  frame: { position: [150, 280, 1560], target: [35, 215, 0] }, // lifted + pulled back + room for right-side zone brackets
+  frame: { position: [150, 257, 1560], target: [35, 207, 0] }, // lifted + pulled back + room for right-side zone brackets
   layers: [
     { sid: RPE, a: [95, 595, 0], b: [95, 505, 0] },
-    { sid: CONE, a: [95, 500, 0], b: [95, 370, 0] },
-    { sid: CILIUM, a: [95, 368, 0], b: [95, 355, 0] },
-    { sid: INNER, a: [95, 350, 0], b: [95, 66, 0] },
-    { sid: SOMA, a: [95, 61, 0], b: [95, -2, 0] },
-    { sid: SYNAPSE, a: [95, -6, 0], b: [95, -122, 0] },
+    { sid: CONE, a: [95, 500, 0], b: [95, 320, 0] },
+    { sid: CILIUM, a: [95, 320, 0], b: [95, 308, 0] },
+    { sid: INNER, a: [95, 308, 0], b: [95, 48, 0] },
+    { sid: SOMA, a: [95, 48, 0], b: [95, -30, 0] },
+    { sid: SYNAPSE, a: [95, -30, 0], b: [95, -160, 0] },
   ],
   build,
   update(dt) {
