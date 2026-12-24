@@ -356,6 +356,9 @@ const scene: SceneModule = {
       return m
     })
 
+    // The block is already open at z = 0, through the pit: the default cut passes just behind that face, not through the middle of the block.
+    root.children[0].userData.cutBox = new THREE.Box3(new THREE.Vector3(0, -1, 0), new THREE.Vector3(1, 0, 132.8))
+
     if (import.meta.env.DEV) {
       let tris = 0
       root.traverse((o) => {

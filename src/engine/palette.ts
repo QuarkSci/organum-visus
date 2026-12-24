@@ -141,6 +141,13 @@ const CLASS_OF: Record<string, StainClass> = {
   'glandula-lacrimalis': 'cells',
   'lacrimal-ducts': 'cells',
   development: 'cells',
+  // Colour-only names of S0-development: its five tissues have to stay apart in every mode and in the legend.
+  'dev-stalk': 'nerve',
+  'dev-outer': 'pigment',
+  'dev-inner': 'cells',
+  'dev-lens': 'cells',
+  'dev-fibres': 'lens',
+  'dev-skin': 'cells',
 }
 
 const HE: Record<StainClass, string> = {
@@ -163,6 +170,13 @@ const HE_OVERRIDE: Record<string, string> = {
   sclera: '#f87b6d',
   'tunica-fibrosa': '#f87b6d',
   'r04-onl': '#6f3886',
+  // Gland cytoplasm after the H&E panels of PMC13238145 (fig. 15: #b18dc5 … #bf9ed3; fig. 8), a little warmer:
+  // pale, and foamy in the sebaceous glands; only the nuclei are dark.
+  'glandula-lacrimalis': '#bf92c4',
+  meibomian: '#ecc8d8',
+  zeis: '#ecc8d8',
+  'dev-lens': '#c25c94',
+  'dev-skin': '#e3a3ad',
 }
 
 /** The CL-0 class colors that CX-1 copied into stain.he: treated as "no deliberate color". */
@@ -206,14 +220,27 @@ const REAL_OVERRIDE: Record<string, string> = {
   'ciliary-supra': '#5f4030', // continues the suprachoroid
   'choriocap-endo': '#d58f86', // also the wall of choroidal vessels
   retina: '#e6b8a8',
+  'dev-stalk': '#efe3cf',
+  'dev-inner': '#dd8f86',
+  'dev-lens': '#dcb455',
+  'dev-fibres': '#efdca6',
+  'dev-skin': '#a97f68',
 }
 
-/** 'real' on the light backdrop: the pale lens washed out, so its yellow is deeper there (the nucleus a little more). Dark is unchanged. */
+/** 'real' on the light backdrop: the pale lens and photoreceptors washed out, so they are deeper there. Dark is unchanged. */
 const REAL_LIGHT: Record<string, string> = {
   lens: '#ead19a',
   'lens-fibers': '#ead19a',
   'lens-nucleus': '#e2c280',
   'lens-capsule': '#dcc9b4',
+  rod: '#dcb7aa',
+  cone: '#d6a897',
+  'rod-outer-segment': '#d8ad9f',
+  'cone-outer-segment': '#cf9c8a',
+  'connecting-cilium': '#b98a7c',
+  'inner-segment': '#dcb09f',
+  'photoreceptor-synapse': '#cb978c',
+  muller: '#dcb8a8',
 }
 
 /**
@@ -347,10 +374,24 @@ const ATLAS_OVERRIDE: Record<string, string> = {
   conjunctiva: '#e39aa8',
   'glandula-lacrimalis': '#9a6ec4',
   'lacrimal-ducts': '#b6d8f0',
+  // S0-development
+  'dev-inner': '#8e5cb8',
+  'dev-lens': '#e6b93f',
+  'dev-fibres': '#f4d67c',
+  'dev-skin': '#e8a08a',
 }
 
 /** Schema: clear categorical colors (Okabe–Ito based, color-blind safe), assigned by registry order inside a scene. */
 const SCHEMA = ['#56b4e9', '#e69f00', '#009e73', '#f0e442', '#0072b2', '#d55e00', '#cc79a7', '#8fd3c8', '#b39ddb', '#ffb38a', '#9ccc65', '#90a4ae']
+
+const SCHEMA_OVERRIDE: Record<string, string> = {
+  'dev-stalk': '#56b4e9',
+  'dev-outer': '#d55e00',
+  'dev-inner': '#009e73',
+  'dev-lens': '#f0e442',
+  'dev-fibres': '#e69f00',
+  'dev-skin': '#cc79a7',
+}
 
 const NEUTRAL = '#e7b3c0'
 
@@ -371,7 +412,7 @@ const schemaIndex = new Map<string, number>()
 export function colorFor(sid: string, mode: ViewMode, light = false): string {
   const cls = CLASS_OF[sid]
   if (mode === 'he') return heColor(sid)
-  if (mode === 'schema') return SCHEMA[(schemaIndex.get(sid) ?? hash(sid)) % SCHEMA.length]
+  if (mode === 'schema') return SCHEMA_OVERRIDE[sid] ?? SCHEMA[(schemaIndex.get(sid) ?? hash(sid)) % SCHEMA.length]
   if (mode === 'atlas') return ATLAS_OVERRIDE[sid] ?? (cls ? ATLAS[cls] : '#d6b8c4')
   return (light ? REAL_LIGHT[sid] : undefined) ?? REAL_OVERRIDE[sid] ?? (cls ? REAL[cls] : '#cfc6c0')
 }

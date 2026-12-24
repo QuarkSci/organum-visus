@@ -93,6 +93,7 @@ export class Engine {
   readonly slide = new SlideRenderer()
   private pickables: THREE.Object3D[] = []
   private bounds = new THREE.Box3()
+  private cutBounds = new THREE.Box3() // range of the cut slider; its middle is the default cut
   private explodeBase = new Map<THREE.Object3D, { base: THREE.Vector3; off: THREE.Vector3 }>()
   private explodeNow = 0
   private projA = new THREE.Vector3()
@@ -324,6 +325,9 @@ export class Engine {
     // (a direct child of root with userData.altView, e.g. the whole anterior segment shown during a cornea animation).
     this.bounds.makeEmpty()
     for (const o of this.root.children) if (!o.userData.altView) this.bounds.expandByObject(o)
+    // A scene can widen the cut range so that the default cut (its middle) goes through the part that matters.
+    this.cutBounds.copy(this.bounds)
+    for (const o of this.root.children) if (o.userData.cutBox) this.cutBounds.union(o.userData.cutBox)
 
     // Pickables: meshes that carry (or inherit) a sid; not engine-internal helpers.
     this.pickables = []
@@ -417,8 +421,8 @@ export class Engine {
       this.caps.setVisible(false)
       return
     }
-    const c = this.bounds.getCenter(new THREE.Vector3())
-    const half = this.bounds.getSize(new THREE.Vector3()).multiplyScalar(0.5)
+    const c = this.cutBounds.getCenter(new THREE.Vector3())
+    const half = this.cutBounds.getSize(new THREE.Vector3()).multiplyScalar(0.5)
     const coord = c.dot(axis) + clip.pos * half.dot(axis) * 1.02
     // Kept side: coordinate <= cut (flip: >=). three.js discards points with negative signed distance.
     const n = clip.flip ? axis : axis.clone().negate()
@@ -555,7 +559,21 @@ export class Engine {
     }
     // Same camera at the current aspect: NDC x grows by FRAME_ASPECT / aspect. Allowed half-width: what the desktop showed
     // (models that were cropped on purpose stay cropped the same way), but at least 0.92 of the screen.
-    const k = Math.max(1, ((FRAME_ASPECT / aspect) * xRef) / Math.max(xRef, 0.92))
+    let k = Math.max(1, ((FRAME_ASPECT / aspect) * xRef) / Math.max(xRef, 0.92))
+    // Phone: a tall model must also fit between the breadcrumb and the dock with its option row open (98 + 177 px).
+    const h = this.host.clientHeight || 1
+    if (this.host.clientWidth <= 767) {
+      cam.position.copy(t).add(p.clone().sub(t).multiplyScalar(k))
+      cam.updateMatrixWorld()
+      let [lo, hi] = [1, -1]
+      for (let i = 0; i < 8; i++) {
+        v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(cam)
+        lo = Math.min(lo, v.y)
+        hi = Math.max(hi, v.y)
+      }
+      const tall = (hi - lo) / 2 / Math.max(0.3, 1 - 275 / h)
+      if (tall > 1 && hi - lo < 2) k *= tall
+    }
     if (k === 1) return { p, t }
     return { p: t.clone().add(p.clone().sub(t).multiplyScalar(k)), t }
   }
@@ -681,15 +699,14 @@ export class Engine {
 
   /**
    * Where the model should sit: above the bottom sheet on a phone, right of the open sidebar on a wide screen
-   * (below 1024 px the sidebar is an overlay and moves nothing). offsetTop / offsetLeft ignore the panels' own slide-in animation.
+   * (below 1024 px the sidebar is an overlay and moves nothing), and on a phone clear of the option row above the dock. offsetTop / offsetLeft ignore the panels' own slide-in animation.
    */
-  private viewOffsetGoal(w: number, h: number, sheet: boolean, sidebar: boolean) {
+  private viewOffsetGoal(w: number, h: number, sheet: boolean, sidebar: boolean, options: boolean) {
     const goal = new THREE.Vector2()
     const panel = document.querySelector<HTMLElement>('.inspector')
-    if (sheet && panel) {
+    if ((sheet && panel) || options) {
       const crumbs = document.querySelector<HTMLElement>('.crumbs')
       const top = crumbs ? crumbs.offsetTop + crumbs.offsetHeight + 6 : 0
-      goal.y = h / 2 - (top + panel.offsetTop) / 2
       // Never push the top of the model under the breadcrumb.
       const cam = this.camera.clone()
       cam.clearViewOffset()
@@ -698,9 +715,16 @@ export class Engine {
       cam.updateMatrixWorld()
       const { min, max } = this.bounds
       let ndcTop = -1
+      let ndcBottom = 1
       const v = new THREE.Vector3()
-      for (let i = 0; i < 8; i++) ndcTop = Math.max(ndcTop, v.set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).project(cam).y)
+      for (let i = 0; i < 8; i++) {
+        v.set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).project(cam)
+        ndcTop = Math.max(ndcTop, v.y)
+        ndcBottom = Math.min(ndcBottom, v.y)
+      }
       const modelTop = ((1 - ndcTop) / 2) * h
+      if (sheet && panel) goal.y = h / 2 - (top + panel.offsetTop) / 2
+      else goal.y = ((1 - ndcBottom) / 2) * h - (document.querySelector<HTMLElement>('.bottom-dock')?.offsetTop ?? h) + 8
       if (modelTop > top) goal.y = Math.min(goal.y, modelTop - top)
       goal.y = Math.max(0, Math.round(goal.y))
     } else if (sidebar) {
@@ -718,7 +742,8 @@ export class Engine {
     const panel = st.selected !== null || st.panel !== null
     const sheet = w <= 767 && panel
     const sidebar = w >= 1024 && st.sidebar
-    const key = [w, h, sheet, sidebar, sidebar && panel, st.panel, st.scene, st.ready].join()
+    const options = w <= 767 && !panel && !!document.querySelector('.tool-options')
+    const key = [w, h, sheet, options, sidebar, sidebar && panel, st.panel, st.scene, st.ready].join()
     if (key !== this.viewKey) {
       this.viewKey = key
       // A tap opens the panel: hold the model still until a double tap can no longer follow, or its second tap would miss.
@@ -726,7 +751,7 @@ export class Engine {
     }
     if (this.viewGoalAt !== null && this.time >= this.viewGoalAt) {
       this.viewGoalAt = null
-      this.viewGoal.copy(this.viewOffsetGoal(w, h, sheet, sidebar))
+      this.viewGoal.copy(this.viewOffsetGoal(w, h, sheet, sidebar, options))
     }
     if (this.viewOffset.equals(this.viewGoal)) return
     this.viewOffset.lerp(this.viewGoal, Math.min(1, dt * 11))

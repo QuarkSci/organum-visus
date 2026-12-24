@@ -134,6 +134,11 @@ export const LayerBrackets = forwardRef<LayerBracketsHandle>(function LayerBrack
             continue
           }
 
+          // Between the slide and the side panel the room can be narrower than the name: shorten the name, never cover it.
+          if (label) {
+            const beside = !!slide && !!side && !sheet && !slideWide && (labelY.get(i) ?? 0) - 17 < slide.bottom
+            label.style.maxWidth = beside ? `${Math.max(60, side.left - slide.right - 16)}px` : ''
+          }
           const lw = label?.offsetWidth || (compact ? 25 : 150)
           const lh = label?.offsetHeight || (compact ? 25 : 26)
           const maxLabelX = Math.max(8, (side && !sheet ? side.left : W) - lw - 8)

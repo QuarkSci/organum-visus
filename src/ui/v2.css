@@ -238,10 +238,11 @@
   background: rgba(14, 18, 28, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(8px);
-  white-space: nowrap;
+  width: max-content;
   max-width: 210px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  text-align: left;
+  text-wrap: balance;
   transform: translate3d(-9999px, -9999px, 0);
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
@@ -405,6 +406,6 @@
 @media (max-width: 640px) {
   .cell-backdrop { padding: 8px; }
   .cell-modal { width: 100%; height: calc(100dvh - 16px); border-radius: 18px; }
-  .cell-callout { max-width: 140px; font-size: 11px; padding: 3px 7px; }
+  .cell-callout { max-width: min(150px, 41vw); font-size: 11px; padding: 3px 8px; border-radius: 13px; }
   .lb-label { font-size: 11px; padding: 2px 7px 2px 3px; }
 }
